@@ -1,0 +1,24 @@
+{
+  "_note": "Danh bạ địa danh dùng chung cho mọi sách. Tọa độ [kinh độ, vĩ độ]. certainty: high = được xác định khá chắc; medium = có ứng viên chính; low = phỏng đoán theo một giả thuyết; region = chỉ một vùng. Cần đối chiếu với OpenBible.info / atlas học thuật trước khi phát hành.",
+  "places": [
+    { "id": "goshen", "name": "Xứ Gô-sen", "aliases": ["Gôsen", "Goshen"], "coords": [31.7, 30.75], "certainty": "region", "labelSide": "left", "note": "Vùng đông châu thổ sông Nin." },
+    { "id": "rameses", "name": "Ram-se", "aliases": ["Ramses", "Pi-Ramesses"], "coords": [31.834, 30.799], "certainty": "medium", "note": "Thường đồng nhất với Pi-Ramesses gần Qantir ngày nay." },
+    { "id": "sukkot", "name": "Su-cốt", "aliases": ["Sucốt", "Succoth"], "coords": [32.098, 30.552], "certainty": "medium", "note": "Ứng viên: Tell el-Maskhuta." },
+    { "id": "etham", "name": "Ê-tam", "aliases": ["Étham"], "coords": [32.3, 30.43], "certainty": "low", "note": "“Ở đầu đồng vắng” (Xuất 13:20); vị trí chưa rõ." },
+
+    { "id": "pihahiroth-south", "name": "Phi-Ha-hi-rốt", "aliases": ["Pi Hakhirốt"], "coords": [32.55, 29.98], "certainty": "low", "note": "Theo giả thuyết vượt biển ở đầu vịnh Suez." },
+    { "id": "ayun-musa", "name": "Bờ đông vịnh Suez", "aliases": ["Ayun Musa", "Đồng vắng Su-rơ"], "coords": [32.65, 29.88], "certainty": "low", "note": "Nơi lên bờ theo giả thuyết phía nam." },
+    { "id": "marah-south", "name": "Ma-ra", "aliases": ["Mara"], "coords": [32.96, 29.4], "certainty": "low", "note": "Ứng viên truyền thống: Ain Hawarah." },
+    { "id": "elim-south", "name": "Ê-lim", "aliases": ["Êlim"], "coords": [33.0, 29.29], "certainty": "low", "note": "Ứng viên truyền thống: Wadi Gharandel." },
+    { "id": "sin-south", "name": "Đồng vắng Sin", "aliases": ["Hoang địa Xin"], "coords": [33.2, 28.98], "certainty": "low", "note": "Đồng bằng ven biển tây nam bán đảo Sinai." },
+    { "id": "rephidim-south", "name": "Rê-phi-đim", "aliases": ["Rơphiđim"], "coords": [33.64, 28.71], "certainty": "low", "note": "Ứng viên: Wadi Feiran." },
+    { "id": "sinai-south", "name": "Núi Si-na-i", "aliases": ["Hô-rếp", "Jebel Musa", "Núi Xinai"], "coords": [33.975, 28.539], "certainty": "low", "note": "Vị trí truyền thống từ thế kỷ 4 (Jebel Musa)." },
+
+    { "id": "nuweiba", "name": "Nuweiba", "aliases": ["Phi-Ha-hi-rốt"], "coords": [34.65, 28.975], "certainty": "low", "note": "Nơi vượt biển theo giả thuyết Ả Rập (vịnh Aqaba)." },
+    { "id": "midian-coast", "name": "Bờ biển Ma-đi-an", "aliases": ["Midian"], "coords": [34.82, 28.9], "certainty": "low", "note": "Nơi lên bờ theo giả thuyết Ả Rập." },
+    { "id": "elim-arabia", "name": "Ê-lim", "aliases": ["al-Bad'"], "coords": [35.0, 28.48], "certainty": "low", "note": "Theo giả thuyết Ả Rập; Ma-ra cũng được đặt quanh đây." },
+    { "id": "sin-arabia", "name": "Đồng vắng Sin", "aliases": ["Hoang địa Xin"], "coords": [35.12, 28.56], "certainty": "low", "note": "Theo giả thuyết Ả Rập." },
+    { "id": "rephidim-arabia", "name": "Rê-phi-đim", "aliases": ["Rơphiđim"], "coords": [35.22, 28.62], "certainty": "low", "note": "Theo giả thuyết Ả Rập." },
+    { "id": "sinai-arabia", "name": "Núi Si-na-i", "aliases": ["Hô-rếp", "Jabal al-Lawz"], "coords": [35.305, 28.654], "certainty": "low", "note": "Giả thuyết Jabal al-Lawz (tây bắc Ả Rập Xê Út)." }
+  ]
+}

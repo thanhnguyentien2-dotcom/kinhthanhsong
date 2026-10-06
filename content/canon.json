@@ -1,0 +1,500 @@
+{
+ "groups": [
+  {
+   "id": "pentateuch",
+   "name": "Ngũ Kinh / Ngũ Thư"
+  },
+  {
+   "id": "history",
+   "name": "Lịch sử"
+  },
+  {
+   "id": "wisdom",
+   "name": "Văn thơ"
+  },
+  {
+   "id": "prophets",
+   "name": "Tiên tri"
+  },
+  {
+   "id": "gospels",
+   "name": "Phúc Âm / Tin Mừng"
+  },
+  {
+   "id": "acts",
+   "name": "Công vụ"
+  },
+  {
+   "id": "letters",
+   "name": "Thư tín"
+  },
+  {
+   "id": "revelation",
+   "name": "Khải huyền"
+  }
+ ],
+ "books": [
+  {
+   "id": "Gen",
+   "index": 0,
+   "name": "Sáng-thế Ký",
+   "testament": "OT",
+   "group": "pentateuch"
+  },
+  {
+   "id": "Exod",
+   "index": 1,
+   "name": "Xuất Ê-díp-tô Ký",
+   "testament": "OT",
+   "group": "pentateuch"
+  },
+  {
+   "id": "Lev",
+   "index": 2,
+   "name": "Lê-vi Ký",
+   "testament": "OT",
+   "group": "pentateuch"
+  },
+  {
+   "id": "Num",
+   "index": 3,
+   "name": "Dân-số Ký",
+   "testament": "OT",
+   "group": "pentateuch"
+  },
+  {
+   "id": "Deut",
+   "index": 4,
+   "name": "Phục-truyền Luật-lệ Ký",
+   "testament": "OT",
+   "group": "pentateuch"
+  },
+  {
+   "id": "Josh",
+   "index": 5,
+   "name": "Giô-suê",
+   "testament": "OT",
+   "group": "history"
+  },
+  {
+   "id": "Judg",
+   "index": 6,
+   "name": "Các Quan Xét",
+   "testament": "OT",
+   "group": "history"
+  },
+  {
+   "id": "Ruth",
+   "index": 7,
+   "name": "Ru-tơ",
+   "testament": "OT",
+   "group": "history"
+  },
+  {
+   "id": "1Sam",
+   "index": 8,
+   "name": "I Sa-mu-ên",
+   "testament": "OT",
+   "group": "history"
+  },
+  {
+   "id": "2Sam",
+   "index": 9,
+   "name": "II Sa-mu-ên",
+   "testament": "OT",
+   "group": "history"
+  },
+  {
+   "id": "1Kgs",
+   "index": 10,
+   "name": "I Các Vua",
+   "testament": "OT",
+   "group": "history"
+  },
+  {
+   "id": "2Kgs",
+   "index": 11,
+   "name": "II Các Vua",
+   "testament": "OT",
+   "group": "history"
+  },
+  {
+   "id": "1Chr",
+   "index": 12,
+   "name": "I Sử-ký",
+   "testament": "OT",
+   "group": "history"
+  },
+  {
+   "id": "2Chr",
+   "index": 13,
+   "name": "II Sử-ký",
+   "testament": "OT",
+   "group": "history"
+  },
+  {
+   "id": "Ezra",
+   "index": 14,
+   "name": "E-xơ-ra",
+   "testament": "OT",
+   "group": "history"
+  },
+  {
+   "id": "Neh",
+   "index": 15,
+   "name": "Nê-hê-mi",
+   "testament": "OT",
+   "group": "history"
+  },
+  {
+   "id": "Esth",
+   "index": 16,
+   "name": "Ê-xơ-tê",
+   "testament": "OT",
+   "group": "history"
+  },
+  {
+   "id": "Job",
+   "index": 17,
+   "name": "Gióp",
+   "testament": "OT",
+   "group": "wisdom"
+  },
+  {
+   "id": "Ps",
+   "index": 18,
+   "name": "Thi-thiên",
+   "testament": "OT",
+   "group": "wisdom"
+  },
+  {
+   "id": "Prov",
+   "index": 19,
+   "name": "Châm-ngôn",
+   "testament": "OT",
+   "group": "wisdom"
+  },
+  {
+   "id": "Eccl",
+   "index": 20,
+   "name": "Truyền-đạo",
+   "testament": "OT",
+   "group": "wisdom"
+  },
+  {
+   "id": "Song",
+   "index": 21,
+   "name": "Nhã-ca",
+   "testament": "OT",
+   "group": "wisdom"
+  },
+  {
+   "id": "Isa",
+   "index": 22,
+   "name": "Ê-sai",
+   "testament": "OT",
+   "group": "prophets"
+  },
+  {
+   "id": "Jer",
+   "index": 23,
+   "name": "Giê-rê-mi",
+   "testament": "OT",
+   "group": "prophets"
+  },
+  {
+   "id": "Lam",
+   "index": 24,
+   "name": "Ca-thương",
+   "testament": "OT",
+   "group": "prophets"
+  },
+  {
+   "id": "Ezek",
+   "index": 25,
+   "name": "Ê-xê-chi-ên",
+   "testament": "OT",
+   "group": "prophets"
+  },
+  {
+   "id": "Dan",
+   "index": 26,
+   "name": "Đa-ni-ên",
+   "testament": "OT",
+   "group": "prophets"
+  },
+  {
+   "id": "Hos",
+   "index": 27,
+   "name": "Ô-sê",
+   "testament": "OT",
+   "group": "prophets"
+  },
+  {
+   "id": "Joel",
+   "index": 28,
+   "name": "Giô-ên",
+   "testament": "OT",
+   "group": "prophets"
+  },
+  {
+   "id": "Amos",
+   "index": 29,
+   "name": "A-mốt",
+   "testament": "OT",
+   "group": "prophets"
+  },
+  {
+   "id": "Obad",
+   "index": 30,
+   "name": "Áp-đia",
+   "testament": "OT",
+   "group": "prophets"
+  },
+  {
+   "id": "Jonah",
+   "index": 31,
+   "name": "Giô-na",
+   "testament": "OT",
+   "group": "prophets"
+  },
+  {
+   "id": "Mic",
+   "index": 32,
+   "name": "Mi-chê",
+   "testament": "OT",
+   "group": "prophets"
+  },
+  {
+   "id": "Nah",
+   "index": 33,
+   "name": "Na-hum",
+   "testament": "OT",
+   "group": "prophets"
+  },
+  {
+   "id": "Hab",
+   "index": 34,
+   "name": "Ha-ba-cúc",
+   "testament": "OT",
+   "group": "prophets"
+  },
+  {
+   "id": "Zeph",
+   "index": 35,
+   "name": "Sô-phô-ni",
+   "testament": "OT",
+   "group": "prophets"
+  },
+  {
+   "id": "Hag",
+   "index": 36,
+   "name": "A-ghê",
+   "testament": "OT",
+   "group": "prophets"
+  },
+  {
+   "id": "Zech",
+   "index": 37,
+   "name": "Xa-cha-ri",
+   "testament": "OT",
+   "group": "prophets"
+  },
+  {
+   "id": "Mal",
+   "index": 38,
+   "name": "Ma-la-chi",
+   "testament": "OT",
+   "group": "prophets"
+  },
+  {
+   "id": "Matt",
+   "index": 39,
+   "name": "Ma-thi-ơ",
+   "testament": "NT",
+   "group": "gospels"
+  },
+  {
+   "id": "Mark",
+   "index": 40,
+   "name": "Mác",
+   "testament": "NT",
+   "group": "gospels"
+  },
+  {
+   "id": "Luke",
+   "index": 41,
+   "name": "Lu-ca",
+   "testament": "NT",
+   "group": "gospels"
+  },
+  {
+   "id": "John",
+   "index": 42,
+   "name": "Giăng",
+   "testament": "NT",
+   "group": "gospels"
+  },
+  {
+   "id": "Acts",
+   "index": 43,
+   "name": "Công-vụ các Sứ-đồ",
+   "testament": "NT",
+   "group": "acts"
+  },
+  {
+   "id": "Rom",
+   "index": 44,
+   "name": "Rô-ma",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "1Cor",
+   "index": 45,
+   "name": "I Cô-rinh-tô",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "2Cor",
+   "index": 46,
+   "name": "II Cô-rinh-tô",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "Gal",
+   "index": 47,
+   "name": "Ga-la-ti",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "Eph",
+   "index": 48,
+   "name": "Ê-phê-sô",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "Phil",
+   "index": 49,
+   "name": "Phi-líp",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "Col",
+   "index": 50,
+   "name": "Cô-lô-se",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "1Thess",
+   "index": 51,
+   "name": "I Tê-sa-lô-ni-ca",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "2Thess",
+   "index": 52,
+   "name": "II Tê-sa-lô-ni-ca",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "1Tim",
+   "index": 53,
+   "name": "I Ti-mô-thê",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "2Tim",
+   "index": 54,
+   "name": "II Ti-mô-thê",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "Titus",
+   "index": 55,
+   "name": "Tít",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "Phlm",
+   "index": 56,
+   "name": "Phi-lê-môn",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "Heb",
+   "index": 57,
+   "name": "Hê-bơ-rơ",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "Jas",
+   "index": 58,
+   "name": "Gia-cơ",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "1Pet",
+   "index": 59,
+   "name": "I Phi-e-rơ",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "2Pet",
+   "index": 60,
+   "name": "II Phi-e-rơ",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "1John",
+   "index": 61,
+   "name": "I Giăng",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "2John",
+   "index": 62,
+   "name": "II Giăng",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "3John",
+   "index": 63,
+   "name": "III Giăng",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "Jude",
+   "index": 64,
+   "name": "Giu-đe",
+   "testament": "NT",
+   "group": "letters"
+  },
+  {
+   "id": "Rev",
+   "index": 65,
+   "name": "Khải-huyền",
+   "testament": "NT",
+   "group": "revelation"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "Exod",
+  "title": "Xuất Ê-díp-tô Ký",
+  "shortTitle": "Xuất Hành",
+  "abbr": "Xuất",
+  "intro": "Từ ách nô lệ ở Ai Cập đến núi Si-na-i: đi theo dân Y-sơ-ra-ên qua biển và đồng vắng.",
+  "translation": "vi1925",
+  "view": {
+    "bounds": [
+      [
+        30.8,
+        27.9
+      ],
+      [
+        36.0,
+        31.4
+      ]
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "south",
+      "label": "Tuyến phía nam",
+      "description": "Vượt biển ở đầu vịnh Suez, núi Si-na-i là Jebel Musa. Quan điểm truyền thống.",
+      "default": true
+    },
+    {
+      "id": "arabia",
+      "label": "Tuyến Ả Rập",
+      "description": "Vượt vịnh Aqaba tại Nuweiba, núi Si-na-i ở tây bắc Ả Rập. Ít học giả ủng hộ."
+    }
+  ]
+}

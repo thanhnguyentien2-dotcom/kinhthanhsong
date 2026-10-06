@@ -1,0 +1,12 @@
+{
+  "_note": "Nhân vật dùng chung cho mọi sách. name theo bản dịch đang dùng; aliases gồm cách gọi trong các bản dịch khác để tìm kiếm.",
+  "characters": [
+    { "id": "moses", "name": "Môi-se", "aliases": ["Môsê", "Moses"], "summary": "Người được Đức Chúa Trời gọi để dẫn dân Y-sơ-ra-ên ra khỏi Ai Cập." },
+    { "id": "aaron", "name": "A-rôn", "aliases": ["Aharon", "Aaron"], "summary": "Anh của Môi-se, người phát ngôn và thầy tế lễ thượng phẩm đầu tiên." },
+    { "id": "miriam", "name": "Mi-ri-am", "aliases": ["Mirjam", "Miriam"], "summary": "Chị của Môi-se, nữ tiên tri dẫn hát mừng sau khi qua biển." },
+    { "id": "pharaoh", "name": "Pha-ra-ôn", "aliases": ["Pharaô", "Pharaoh"], "summary": "Vua Ai Cập cứng lòng không cho dân đi." },
+    { "id": "joshua", "name": "Giô-suê", "aliases": ["Giôsuê", "Joshua"], "summary": "Người phụ tá của Môi-se, chỉ huy trận đánh dân A-ma-léc." },
+    { "id": "jethro", "name": "Giê-trô", "aliases": ["Gitrô", "Jethro"], "summary": "Cha vợ Môi-se, thầy tế lễ xứ Ma-đi-an." },
+    { "id": "israel", "name": "Dân Y-sơ-ra-ên", "aliases": ["Ít-ra-en", "Israel"], "summary": "Con cháu Gia-cốp, dân được giải cứu." }
+  ]
+}

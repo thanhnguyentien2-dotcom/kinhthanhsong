@@ -1,0 +1,74 @@
+:root {
+	--serif: 'Literata Variable', 'Noto Serif', Georgia, serif;
+	--ui: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+
+	--bg: #dfe3e4;
+	--panel: #f2f1ed;
+	--ink: #2a2119;
+	--ink-soft: #4a3f34;
+	--muted: #75695c;
+	--line: #d6d1c7;
+	--line-strong: #b6ad9f;
+	--chip: #e4e0d7;
+	--hover: #e9e3d6;
+	--highlight: #f6dfb3;
+	--tekhelet: #2c4a9a;
+	--on-tekhelet: #ffffff;
+	--fire: #e59a2f;
+
+	color-scheme: light dark;
+	box-sizing: border-box;
+	padding-top: env(safe-area-inset-top, 0px);
+	padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		--bg: #10141b;
+		--panel: #181d26;
+		--ink: #e6e0d4;
+		--ink-soft: #c9c1b3;
+		--muted: #998f80;
+		--line: #2b323e;
+		--line-strong: #4a5263;
+		--chip: #232a36;
+		--hover: #222a37;
+		--highlight: #4a3a1c;
+		--tekhelet: #8fa6e8;
+		--on-tekhelet: #10141b;
+	}
+}
+:root[data-theme='dark'] {
+		--bg: #10141b;
+		--panel: #181d26;
+		--ink: #e6e0d4;
+		--ink-soft: #c9c1b3;
+		--muted: #998f80;
+		--line: #2b323e;
+		--line-strong: #4a5263;
+		--chip: #232a36;
+		--hover: #222a37;
+		--highlight: #4a3a1c;
+		--tekhelet: #8fa6e8;
+		--on-tekhelet: #10141b;
+	}
+*,
+*::before,
+*::after {
+	box-sizing: inherit;
+}
+html,
+body {
+	height: 100%;
+	overflow: hidden;
+	margin: 0;
+}
+body {
+	background: var(--bg);
+	color: var(--ink);
+	font-family: var(--ui);
+	-webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+	outline: 2px solid var(--tekhelet);
+	outline-offset: 2px;
+}
