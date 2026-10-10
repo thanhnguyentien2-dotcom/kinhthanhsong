@@ -1,301 +1,359 @@
 <script lang="ts">
-	import { APP_NAME } from '#lib/theme.ts';
+	import { onMount } from 'svelte';
+	import TopBar from '#lib/features/shell/TopBar.svelte';
+	import BookCard from '#lib/features/library/BookCard.svelte';
+	import LibraryBrowser from '#lib/features/library/LibraryBrowser.svelte';
+	import Sketch from '#lib/scene/Sketch.svelte';
+	import Icon, { type IconName } from '#lib/ui/Icon.svelte';
+	import { t, bookName } from '#lib/app/i18n.svelte.ts';
+	import { lastRead, savedEvent } from '#lib/engine/persist.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+
+	// Tiến độ và "đọc tiếp" lấy từ bộ nhớ cục bộ sau khi hydrate, để HTML prerender khớp.
+	let progress = $state<Record<string, number>>({});
+	let resume = $state<{ href: string; book: string; name: string; event: string } | null>(null);
+	onMount(() => {
+		const p: Record<string, number> = {};
+		for (const b of data.featured) {
+			const i = b.events.findIndex((e) => e.id === savedEvent(b.id));
+			if (i > 0) p[b.id] = i / Math.max(b.events.length - 1, 1);
+		}
+		progress = p;
+		const last = lastRead();
+		const book = last && data.featured.find((b) => b.id === last.book);
+		const ev = book && book.events.find((e) => e.id === last!.e);
+		if (book && ev) resume = { href: `/${book.id}/${ev.id}`, book: book.id, name: book.name, event: ev.title };
+	});
+
+	const first = $derived(data.featured[0]);
+	const hero = $derived(data.featured.find((b) => b.cover) ?? null);
+	const FEATURES = $derived<{ icon: IconName; title: string; text: string }[]>([
+		{ icon: 'image', title: t('feat1'), text: t('feat1d') },
+		{ icon: 'route', title: t('feat2'), text: t('feat2d') },
+		{ icon: 'search', title: t('feat3'), text: t('feat3d') }
+	]);
 </script>
 
 <svelte:head>
-	<title>{APP_NAME}</title>
-	<meta name="description" content="Đọc Kinh Thánh cùng bản đồ và dòng thời gian: thấy sự kiện xảy ra ở đâu, ai có mặt, và hành trình đi qua những nơi nào." />
+	<title>{t('appName')}</title>
+	<meta name="description" content={t('tagline')} />
 </svelte:head>
 
-<main>
-	<article class="page">
-		<header>
-			<p class="kicker">Kinh Thánh · Bản Truyền Thống 1925</p>
-			<h1>{APP_NAME}</h1>
-			<div class="rule" aria-hidden="true"><span></span></div>
-			<p class="lede">Đọc Kinh Thánh cùng bản đồ và tranh minh họa: thấy sự kiện xảy ra ở đâu, ai có mặt, và đường đi qua những nơi nào.</p>
-		</header>
+<div class="page">
+	<div class="bar"><TopBar home /></div>
+
+	<main>
+		<section class="hero">
+			<div class="copy">
+				<p class="kicker"><Icon name="flame" size={14} fill stroke={0} />{t('heroKicker')}</p>
+				<h1>
+					{#each t('heroTitle').split('\n') as line, i (i)}<span>{line}</span>{/each}
+				</h1>
+				<p class="lede">{t('tagline')}</p>
+				<div class="ctas">
+					{#if resume}
+						<a class="btn primary" href={resume.href}>
+							<Icon name="play" size={16} fill stroke={0} />
+							<span>{t('continue')}: <strong>{resume.event}</strong></span>
+						</a>
+					{:else if first}
+						<a class="btn primary" href="/{first.id}">
+							<Icon name="play" size={16} fill stroke={0} />
+							<span>{t('startWith', { b: bookName(first.id, first.name) })}</span>
+						</a>
+					{/if}
+					<a class="btn" href="#library">{t('explore')}</a>
+				</div>
+			</div>
+			{#if hero?.cover}
+				<a class="art" href="/{hero.id}" aria-label={bookName(hero.id, hero.name)}>
+					<div class="canvas"><Sketch scene={hero.cover.scene} id={hero.cover.id} boilFps={6} /></div>
+					<span class="float a"><Icon name="pin" size={14} />{bookName(hero.id, hero.name)}</span>
+					<span class="float b"><Icon name="sparkle" size={14} />{t('nEvents', { n: hero.events.length })}</span>
+				</a>
+			{/if}
+		</section>
+
+		<section class="features" aria-label={t('heroKicker')}>
+			{#each FEATURES as f (f.title)}
+				<div class="feature">
+					<span class="ic"><Icon name={f.icon} size={20} /></span>
+					<div>
+						<h3>{f.title}</h3>
+						<p>{f.text}</p>
+					</div>
+				</div>
+			{/each}
+		</section>
 
 		{#if data.featured.length}
-			<section class="featured" aria-labelledby="open-books">
-				<h2 id="open-books">Sách đã mở</h2>
-				<ul>
+			<section class="block" aria-labelledby="ready">
+				<header>
+					<h2 id="ready">{t('readyTitle')}</h2>
+					<p>{t('readySub')}</p>
+				</header>
+				<ul class="cards">
 					{#each data.featured as b (b.id)}
 						<li>
-							<a href="/{b.id}">
-								<span class="name">{b.name}</span>
-								<span class="intro">{b.intro}</span>
-								<span class="meta">
-									{b.events} sự kiện{#if b.journey}<span aria-hidden="true"> · </span>có bản đồ hành trình{/if}
-								</span>
-								<span class="open">Mở sách<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
-							</a>
+							<BookCard id={b.id} name={b.name} intro={b.intro} events={b.events.length} journey={b.journey} cover={b.cover} progress={progress[b.id] ?? null} />
 						</li>
 					{/each}
 				</ul>
 			</section>
 		{/if}
 
-		<section class="contents" aria-labelledby="toc">
-			<h2 id="toc">Mục lục</h2>
-			<div class="testaments">
-				{#each data.testaments as t (t.id)}
-					<div class="testament">
-						<h3>{t.name}</h3>
-						{#each t.groups as g (g.id)}
-							<div class="group">
-								<h4>{g.name}</h4>
-								<ul>
-									{#each g.books as b (b.id)}
-										<li>
-											{#if b.ready}
-												<a href="/{b.id}">{b.name}</a>
-											{:else}
-												<span title="Đang soạn nội dung">{b.name}</span>
-											{/if}
-										</li>
-									{/each}
-								</ul>
-							</div>
-						{/each}
-					</div>
-				{/each}
-			</div>
-			<p class="note">Sách in đậm đã có bản đồ, tranh và dòng thời gian. Các sách khác đang được soạn.</p>
+		<section class="block" id="library" aria-labelledby="lib">
+			<header>
+				<h2 id="lib">{t('libraryTitle')}</h2>
+				<p>{t('librarySub')}</p>
+			</header>
+			<LibraryBrowser groups={data.groups} />
 		</section>
-	</article>
-</main>
+	</main>
+
+	<footer>
+		<p>{t('footer')}</p>
+	</footer>
+</div>
 
 <style>
-	main {
-		height: 100%;
-		overflow-y: auto;
-		padding: clamp(0px, 3vw, 2.5rem) clamp(0px, 3vw, 2rem);
-		background:
-			radial-gradient(120% 90% at 50% 30%, transparent 55%, rgb(0 0 0 / 0.35)),
-			var(--grain),
-			var(--desk);
-	}
 	.page {
-		max-width: 60rem;
-		margin: 0 auto;
-		padding: clamp(2.5rem, 7vw, 5rem) clamp(1.25rem, 6vw, 4.5rem) 3.5rem;
-		border-radius: 4px;
+		min-height: 100dvh;
 		background:
-			radial-gradient(140% 100% at 50% 40%, transparent 65%, color-mix(in srgb, var(--gold) 16%, transparent)),
-			var(--grain),
-			var(--panel);
-		box-shadow:
-			0 0 0 1px rgb(0 0 0 / 0.25),
-			var(--page-shadow);
-		/* Khung viền đôi màu nhũ như trang lót sách cổ. */
-		outline: 1px solid var(--gold-soft);
-		outline-offset: -14px;
+			radial-gradient(60rem 30rem at 85% -10%, color-mix(in srgb, var(--fire) 12%, transparent), transparent 70%),
+			radial-gradient(50rem 30rem at -10% 10%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
+			var(--bg);
 	}
-	header {
-		text-align: center;
-		margin-bottom: 3rem;
+	.bar {
+		position: sticky;
+		top: 0;
+		z-index: 20;
+		background: color-mix(in srgb, var(--bg) 82%, transparent);
+		backdrop-filter: blur(12px);
+	}
+	main {
+		max-width: 1180px;
+		margin: 0 auto;
+		padding: 0 clamp(1rem, 4vw, 2rem) 4rem;
+	}
+	.hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+		align-items: center;
+		gap: clamp(2rem, 5vw, 4rem);
+		padding: clamp(2rem, 6vw, 4.5rem) 0 clamp(2rem, 5vw, 3.5rem);
 	}
 	.kicker {
-		margin: 0 0 1rem;
-		font: 600 0.75rem/1.4 var(--ui);
-		letter-spacing: 0.18em;
-		text-transform: uppercase;
-		color: var(--rubric);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		margin: 0 0 1.25rem;
+		padding: 0.375rem 0.75rem;
+		border-radius: 999px;
+		background: var(--fire-soft);
+		color: color-mix(in srgb, var(--fire) 70%, var(--text));
+		font: 600 0.8125rem/1 var(--font-ui);
 	}
 	h1 {
 		margin: 0;
-		font: 600 clamp(2.25rem, 7vw, 4rem)/1.05 var(--serif);
-		font-variation-settings: 'opsz' 72;
-		letter-spacing: -0.015em;
-		color: var(--ink);
+		font: 650 clamp(2.5rem, 6vw, 4.25rem)/1.05 var(--font-serif);
+		letter-spacing: -0.03em;
 		text-wrap: balance;
 	}
-	h1::first-letter {
-		color: var(--rubric);
+	h1 span {
+		display: block;
 	}
-	.rule {
-		position: relative;
-		width: min(18rem, 70%);
-		height: 14px;
-		margin: 1.5rem auto;
-		background:
-			linear-gradient(var(--gold-soft), var(--gold-soft)) left center / calc(50% - 16px) 1px no-repeat,
-			linear-gradient(var(--gold-soft), var(--gold-soft)) right center / calc(50% - 16px) 1px no-repeat;
-	}
-	.rule span {
-		position: absolute;
-		left: 50%;
-		top: 50%;
-		width: 9px;
-		height: 9px;
-		background: var(--gold);
-		transform: translate(-50%, -50%) rotate(45deg);
+	h1 span + span {
+		color: var(--accent);
 	}
 	.lede {
-		max-width: 32em;
-		margin: 0 auto;
-		font: italic 400 clamp(1.0625rem, 2.2vw, 1.25rem)/1.6 var(--serif);
-		color: var(--ink-soft);
-		text-wrap: balance;
+		max-width: 34em;
+		margin: 1.25rem 0 2rem;
+		font: 400 clamp(1rem, 1.6vw, 1.125rem)/1.6 var(--font-ui);
+		color: var(--text-2);
+	}
+	.ctas {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		max-width: 100%;
+		min-height: 48px;
+		padding: 0 1.375rem;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		background: var(--surface);
+		color: var(--text);
+		font: 600 0.9375rem/1.2 var(--font-ui);
+		text-decoration: none;
+		box-shadow: var(--shadow-sm);
+		transition:
+			transform 0.2s var(--ease),
+			box-shadow 0.2s,
+			background-color 0.2s;
+	}
+	.btn span {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.btn:hover {
+		transform: translateY(-1px);
+		box-shadow: var(--shadow);
+	}
+	.btn.primary {
+		border-color: transparent;
+		background: var(--accent);
+		color: var(--on-accent);
+		box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+	}
+	.btn.primary:hover {
+		background: var(--accent-hover);
+	}
+	.btn strong {
+		font-weight: 700;
+	}
+	.art {
+		position: relative;
+		display: block;
+		aspect-ratio: 4 / 3;
+		color: inherit;
+		text-decoration: none;
+	}
+	.canvas {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		border: 1px solid var(--border);
+		border-radius: 28px;
+		background-color: var(--paper);
+		background-image: radial-gradient(circle, var(--paper-dot) 1px, transparent 1.3px);
+		background-size: 20px 20px;
+		box-shadow: var(--shadow-lg);
+		transform: rotate(1.5deg);
+		transition: transform 0.4s var(--ease);
+	}
+	.art:hover .canvas {
+		transform: rotate(0deg) scale(1.01);
+	}
+	.float {
+		position: absolute;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		padding: 0.5rem 0.875rem;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		background: var(--surface);
+		box-shadow: var(--shadow);
+		font: 600 0.8125rem/1 var(--font-ui);
+	}
+	.float.a {
+		left: -1rem;
+		bottom: 12%;
+	}
+	.float.a :global(.icon) {
+		color: var(--fire);
+	}
+	.float.b {
+		right: -0.5rem;
+		top: 8%;
+	}
+	.float.b :global(.icon) {
+		color: var(--accent);
+	}
+	.features {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+		margin-bottom: clamp(3rem, 7vw, 5rem);
+	}
+	.feature {
+		display: flex;
+		gap: 0.875rem;
+		padding: 1.25rem;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		background: color-mix(in srgb, var(--surface) 70%, transparent);
+	}
+	.ic {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 40px;
+		height: 40px;
+		border-radius: 12px;
+		background: var(--accent-soft);
+		color: var(--accent);
+	}
+	.feature h3 {
+		margin: 0 0 0.25rem;
+		font: 600 0.9375rem/1.3 var(--font-ui);
+	}
+	.feature p {
+		margin: 0;
+		font: 400 0.875rem/1.5 var(--font-ui);
+		color: var(--text-2);
+	}
+	.block {
+		margin-bottom: clamp(3rem, 7vw, 5rem);
+		scroll-margin-top: 80px;
+	}
+	.block header {
+		margin-bottom: 1.5rem;
 	}
 	h2 {
-		display: flex;
-		align-items: center;
-		gap: 1rem;
-		margin: 0 0 1.25rem;
-		font: 600 1rem/1.2 var(--serif);
-		font-variant-caps: all-small-caps;
-		letter-spacing: 0.16em;
-		font-size: 1.125rem;
-		color: var(--rubric);
+		margin: 0 0 0.375rem;
+		font: 650 clamp(1.5rem, 3vw, 2rem)/1.2 var(--font-serif);
+		letter-spacing: -0.02em;
 	}
-	h2::before,
-	h2::after {
-		content: '';
-		flex: 1;
-		height: 1px;
-		background: var(--gold-soft);
+	.block header p {
+		margin: 0;
+		color: var(--text-2);
 	}
-	ul {
+	.cards {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+		gap: 1.25rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-	.featured {
-		margin-bottom: 3.5rem;
-	}
-	.featured ul {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-		gap: 1rem;
-	}
-	.featured a {
-		display: flex;
-		flex-direction: column;
-		height: 100%;
-		padding: 1.375rem 1.5rem 1.25rem;
-		border: 1px solid var(--line-strong);
-		border-radius: 3px;
-		background: color-mix(in srgb, var(--paper-edge) 55%, transparent);
-		box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--panel) 80%, transparent), inset 0 0 0 4px var(--line);
-		color: inherit;
-		text-decoration: none;
-		transition:
-			transform 0.2s,
-			box-shadow 0.2s,
-			border-color 0.2s;
-	}
-	.featured a:hover {
-		border-color: var(--gold);
-		transform: translateY(-2px);
-		box-shadow:
-			inset 0 0 0 3px color-mix(in srgb, var(--panel) 80%, transparent),
-			inset 0 0 0 4px var(--gold-soft),
-			0 12px 22px -14px rgb(30 16 6 / 0.5);
-	}
-	.name {
-		font: 600 1.625rem/1.15 var(--serif);
-		font-variation-settings: 'opsz' 48;
-		color: var(--ink);
-	}
-	.intro {
-		margin: 0.5rem 0 1rem;
-		font: italic 400 1rem/1.55 var(--serif);
-		color: var(--ink-soft);
-	}
-	.meta {
-		margin-top: auto;
-		font: 500 0.8125rem/1.4 var(--ui);
-		color: var(--muted);
-	}
-	.open {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.375rem;
-		margin-top: 0.875rem;
-		font: 600 0.875rem/1 var(--ui);
-		color: var(--rubric);
-	}
-	.open svg {
-		width: 16px;
-		height: 16px;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 2;
-		stroke-linecap: round;
-		stroke-linejoin: round;
-		transition: transform 0.2s;
-	}
-	.featured a:hover .open svg {
-		transform: translateX(3px);
-	}
-	.testaments {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-		gap: 1rem 3rem;
-	}
-	h3 {
-		margin: 0 0 0.75rem;
-		font: 600 1.375rem/1.2 var(--serif);
-		font-variation-settings: 'opsz' 36;
-		color: var(--ink);
+	footer {
+		padding: 2rem clamp(1rem, 4vw, 2rem) 3rem;
+		border-top: 1px solid var(--border);
 		text-align: center;
 	}
-	.group {
-		padding: 0.75rem 0;
-		border-top: 1px solid var(--line);
+	footer p {
+		margin: 0;
+		font: 400 0.8125rem/1.5 var(--font-ui);
+		color: var(--text-3);
 	}
-	h4 {
-		margin: 0 0 0.375rem;
-		font: italic 400 0.9375rem/1.3 var(--serif);
-		color: var(--rubric);
-	}
-	.group ul {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.125rem 1.125rem;
-	}
-	.group li {
-		font: 400 1rem/1.6 var(--serif);
-	}
-	.group span {
-		color: var(--muted);
-	}
-	.group a {
-		color: var(--ink);
-		font-weight: 650;
-		text-decoration: underline;
-		text-decoration-color: var(--gold);
-		text-decoration-thickness: 1px;
-		text-underline-offset: 4px;
-	}
-	.group a:hover {
-		color: var(--rubric);
-	}
-	.note {
-		margin: 2rem 0 0;
-		font: italic 0.875rem/1.5 var(--serif);
-		color: var(--muted);
-		text-align: center;
-	}
-	@media (max-width: 640px) {
-		main {
-			padding: 0;
+	@media (max-width: 860px) {
+		.hero {
+			grid-template-columns: 1fr;
 		}
-		.page {
-			border-radius: 0;
-			min-height: 100%;
-			outline-offset: -8px;
+		.art {
+			order: -1;
+			max-width: 520px;
+		}
+		.features {
+			grid-template-columns: 1fr;
 		}
 	}
-	@media (prefers-reduced-motion: reduce) {
-		.featured a,
-		.open svg {
-			transition: none;
+	@media (max-width: 480px) {
+		.float {
+			display: none;
+		}
+		.btn {
+			width: 100%;
+			justify-content: center;
 		}
 	}
 </style>

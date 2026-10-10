@@ -6,7 +6,7 @@
 	import type { BookBundle, Place } from '#lib/content/schema.ts';
 	import { placeOf, routeOf } from '#lib/content/resolve.ts';
 	import { Journey, prefersReducedMotion } from '#lib/engine/journey.svelte.ts';
-	import { MAP } from '#lib/theme.ts';
+	import { MAP } from '#lib/app/theme.ts';
 	import { attachOnline, setTerrain, ONLINE_MAP, type OnlineMap } from '#lib/map/online.ts';
 
 	type Basemap = Record<'land' | 'lakes' | 'rivers', string | GeoJSON.FeatureCollection>;

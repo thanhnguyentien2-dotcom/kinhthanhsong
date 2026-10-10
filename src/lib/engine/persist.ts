@@ -37,7 +37,29 @@ export function load(bundle: BookBundle): Saved {
 export function save(bundle: BookBundle, s: Saved) {
 	try {
 		localStorage.setItem(key(bundle.meta.id), JSON.stringify(s));
+		localStorage.setItem(LAST, JSON.stringify({ book: bundle.meta.id, e: s.e }));
 	} catch {}
+}
+
+/** Sách và sự kiện đọc gần nhất (cho nút "Đọc tiếp" ở trang chủ). */
+const LAST = 'last-read';
+export function lastRead(): { book: string; e?: string } | null {
+	try {
+		const v = JSON.parse(localStorage.getItem(LAST) ?? 'null');
+		return v && typeof v.book === 'string' ? { book: v.book, e: typeof v.e === 'string' ? v.e : undefined } : null;
+	} catch {
+		return null;
+	}
+}
+
+/** Sự kiện đã lưu của một sách (chưa kiểm tra với nội dung sách). */
+export function savedEvent(book: string): string | undefined {
+	try {
+		const v = JSON.parse(localStorage.getItem(key(book)) ?? '{}');
+		return typeof v.e === 'string' ? v.e : undefined;
+	} catch {
+		return undefined;
+	}
 }
 
 /**

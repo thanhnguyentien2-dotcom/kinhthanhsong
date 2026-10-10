@@ -1,5 +1,5 @@
 import { mount } from 'svelte';
-import Explorer from '#lib/components/Explorer.svelte';
+import Workspace from '#lib/features/workspace/Workspace.svelte';
 import { loadBook, checkRefs } from '#lib/content/loader.ts';
 import text from '../static/text/vi1925/Exod.json';
 import land from '../static/basemap/land.geojson?raw';
@@ -15,12 +15,11 @@ checkRefs(bundle, text);
 // Worker chạy từ Blob URL vì trang demo không có file nào khác để tải.
 const workerUrl = URL.createObjectURL(new Blob([workerSource], { type: 'text/javascript' }));
 
-mount(Explorer, {
+mount(Workspace, {
 	target: document.getElementById('app')!,
 	props: {
 		bundle,
 		text,
-		backHref: null,
 		basemap: { land: JSON.parse(land), lakes: JSON.parse(lakes), rivers: JSON.parse(rivers) },
 		workerUrl: async () => workerUrl
 	}

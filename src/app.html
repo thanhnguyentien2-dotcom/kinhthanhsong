@@ -3,8 +3,20 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-		<meta name="theme-color" content="#3b2a1e" />
+		<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)" />
 		<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>" />
+		<script>
+			// Áp dụng tùy chọn hiển thị trước khi vẽ trang (cùng khóa với lib/app/settings).
+			try {
+				var s = JSON.parse(localStorage.getItem('settings') || '{}');
+				var r = document.documentElement;
+				if (s.theme === 'light' || s.theme === 'dark') r.dataset.theme = s.theme;
+				if (s.size >= 0 && s.size < 5) r.dataset.readingSize = s.size;
+				if (s.font === 'sans') r.dataset.readingFont = 'sans';
+				if (s.locale === 'en') r.lang = 'en';
+			} catch (e) {}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

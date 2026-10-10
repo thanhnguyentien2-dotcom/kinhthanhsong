@@ -7,8 +7,11 @@
 	import '@fontsource/be-vietnam-pro/600.css';
 	import '@fontsource/be-vietnam-pro/700.css';
 	import '../app.css';
+	import { onMount } from 'svelte';
+	import { settings } from '#lib/app/settings.svelte.ts';
 
 	let { children } = $props();
+	onMount(() => settings.init());
 </script>
 
 {@render children()}

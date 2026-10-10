@@ -11,6 +11,7 @@ npm run dev        # http://localhost:5173
 npm run build      # xuất site tĩnh ra ./build (prerender, nén br/gz)
 npm run preview
 npm run check      # kiểm tra kiểu TypeScript/Svelte
+npm test           # test đơn vị (tìm kiếm, tách văn bản YouVersion), chạy bằng node:test
 npm run validate   # kiểm tra nội dung (liên kết, hồi, cảnh, độ phủ câu) không cần chạy Vite
 ```
 
@@ -24,21 +25,53 @@ npm run import:text -- Num     # hoặc chỉ một số sách (bước nhập t
 npm run build:basemap          # tạo lại bản đồ nền từ Natural Earth
 ```
 
-## Trang sách và cảnh vẽ phác
+## Giao diện và điều hướng
 
-Bố cục như cuốn sách mở: trang trái là văn bản, trang phải là tranh minh họa của sự kiện với bản
-đồ dán ở góc (bấm để đổi chỗ to/nhỏ). Sự kiện chưa có cảnh thì bản đồ chiếm cả trang.
-Điện thoại: tranh hoặc bản đồ nằm trong khung ảnh rộng với viền lượn sóng nhẹ phía trên phần đọc,
-chiếm khoảng 34% chiều cao màn hình. Chạm khung để đổi Tranh minh họa / Bản đồ; nút cài đặt trên bản đồ mở popup chọn tuyến đường;
-thẻ sự kiện ở góc phải trên cùng, bài đọc Kinh Thánh ở bên dưới. Timeline và điều khiển phát được ẩn trên mobile. Khi điện thoại quay ngang, văn bản Kinh Thánh vẫn bên trái; thẻ sự kiện nằm trên cùng bên phải,
-khung minh họa/bản đồ nằm phía dưới thẻ.
+- **Trang chủ**: nút *Đọc tiếp* (nhớ sách và sự kiện đọc gần nhất), thẻ các sách đã có minh họa
+  (ảnh bìa là chính cảnh vẽ phác, kèm tiến độ đã đọc), và thư viện 66 sách lọc theo Cựu/Tân Ước hoặc tên.
+- **Trang sách** (màn hình rộng): thanh trên (chọn sách, tìm kiếm, tùy chọn hiển thị) · mục lục sự kiện
+  theo hồi bên trái (≥ 1280 px cố định, hẹp hơn thì mở dạng ngăn kéo) · khung đọc · khung minh họa ·
+  thanh phát ở dưới. Khung minh họa có ba chế độ **Minh họa / Bản đồ / Chi tiết**; chế độ còn lại
+  (tranh hoặc bản đồ) hiện thành ô nhỏ ở góc, bấm để đổi chỗ. Sự kiện chưa có cảnh thì chỉ có bản đồ.
+- **Điện thoại**: một khung tại một thời điểm, chọn bằng thanh tab dưới (Đọc · Tranh · Bản đồ · Mục lục),
+  kèm mini player. Điện thoại ngang: thanh tab nằm dọc bên trái.
+- **Tìm kiếm** (⌘K / Ctrl K hoặc `/`): sự kiện, địa danh, nhân vật, câu (`14:21`, `Xuất 2`) và tên sách;
+  không phân biệt dấu ("moi se", "bien do").
+- **Tùy chọn hiển thị** (nút Aa): ngôn ngữ Tiếng Việt/English, giao diện Sáng/Tối/Tự động, 5 cỡ chữ đọc,
+  chữ có chân/không chân. Lưu cục bộ, áp dụng trước khi vẽ trang nên không nháy màu.
+- Phím tắt: Cách = phát/dừng, ←/→ = sự kiện trước/sau, Home/End, `[` = ẩn/hiện mục lục.
+
+## Ngôn ngữ và bản dịch
+
+Giao diện có tiếng Việt và tiếng Anh (`src/lib/app/i18n.svelte.ts`; thêm chuỗi mới vào `vi`,
+TypeScript sẽ báo thiếu bên `en`). Tên sách có tên tiếng Anh chuẩn. Nội dung soạn sẵn (tên sự kiện,
+tóm tắt, địa danh, nhân vật) hiện chỉ có tiếng Việt.
+
+Văn bản Kinh Thánh chọn riêng ở nút bản dịch đầu khung đọc. Bản 1925 có sẵn trong ứng dụng (đọc được
+khi mất mạng). Các bản khác lấy qua [YouVersion Platform API](https://developers.youversion.com) khi có
+khóa trong `.env` (xem `.env.example`):
+
+| Biến môi trường | Ý nghĩa |
+|---|---|
+| `VITE_YVP_APP_KEY` | khóa ứng dụng YouVersion; bỏ trống = chỉ có bản 1925 |
+
+- Danh sách bản dịch là những bản tài khoản đã được cấp phép (vào trang quản lý của YouVersion để
+  chấp nhận thêm giấy phép, ví dụ bản tiếng Việt). Giao diện tiếng Anh mặc định đọc **BSB**.
+- Văn bản tải theo chương, giữ trong bộ nhớ của phiên, không lưu xuống máy. Dòng bản quyền của
+  từng bản hiện ở cuối khung đọc.
+- Đây là site tĩnh nên trình duyệt gọi API trực tiếp và **khóa nằm trong mã JS đã build**. Trước khi
+  phát hành công khai, nên đặt một proxy nhỏ (vd Cloudflare Worker) giữ khóa ở phía máy chủ.
+- Đánh số câu theo từng bản dịch; sự kiện vẫn tham chiếu theo đánh số của bản 1925 (với Xuất Ê-díp-tô Ký
+  và Lê-vi Ký hai cách đánh số trùng nhau).
+
+## Cảnh vẽ phác
 
 Cảnh không dùng file ảnh: mỗi cảnh trong `scenes.json` là danh sách hình có sẵn (`k`: núi, người,
 đám đông, trụ lửa, tường nước…) đặt trong khung 400 × 300. Nét tự vẽ ra khi vào sự kiện, rung nhẹ
 như vẽ tay; `loop` cho chuyển động lặp (flicker, sway, drift, bob, flash, pulse); `from` là độ lệch
 lúc bắt đầu đoạn đường, giảm dần về 0 khi đến nơi (vd biển rẽ ra khi trụ lửa đi qua).
 
-Nút **Phác thảo / Chi tiết** (dưới trang phải) đổi giữa tranh phác một khung và bản giải thích nhiều
+Chế độ **Chi tiết** (bộ chuyển ở đầu khung minh họa) thay tranh phác một khung bằng bản giải thích nhiều
 bước. **Chi tiết** dùng phong cách khác hẳn: nền tối như phòng trưng bày, ảnh thật và tranh cổ phạm vi
 công cộng từ Wikimedia Commons, nhãn chỉ vào từng chi tiết, và thẻ thông tin (infographic) khi chưa có
 ảnh phù hợp. Khai báo trong `content/books/<OSIS>/explain.json`:
@@ -80,6 +113,8 @@ Cả hai nguồn mặc định miễn phí, không cần khóa API; ghi nguồn 
 | Hình học | Turf (`along`, `length`) |
 | Kiểm tra nội dung | Zod, chạy lúc build, không gửi xuống trình duyệt |
 | Font | Literata (văn bản), Be Vietnam Pro (giao diện), tự host |
+| Bản dịch trực tuyến | YouVersion Platform API (tùy chọn) |
+| Test | `node:test` với `--experimental-strip-types`, không thêm thư viện |
 
 Lưu ý SvelteKit 3: cấu hình nằm trong `vite.config.ts` và dùng `#lib/...` (khai báo trong `imports` của `package.json`) thay cho `$lib`.
 
@@ -99,14 +134,24 @@ static/
   text/vi1925/<OSIS>.json văn bản Bản Truyền Thống 1925 (phạm vi công cộng)
   basemap/*.geojson       bản đồ nền offline (Natural Earth, phạm vi công cộng)
 src/lib/
+  app/                    cấp ứng dụng: settings (giao diện, cỡ chữ, ngôn ngữ, bản dịch), i18n, theme (màu bản đồ)
+  ui/                     thành phần dùng chung: Icon, IconButton, Segmented, Popover, Sheet
+  features/               mỗi tính năng một thư mục, chỉ phụ thuộc ui/, app/ và tầng dữ liệu
+    shell/                TopBar, BookSwitcher, SettingsMenu
+    library/              BookCard, LibraryBrowser (trang chủ)
+    workspace/            Workspace (bố cục trang sách, đồng bộ URL/lưu vị trí), BookView
+    reader/               Reader (văn bản, chọn câu), EventHeader, VerseBar
+    stage/                Stage (tranh / bản đồ / chi tiết), MapView, RoutePicker
+    player/               Player (phát, thanh tiến trình theo hồi)
+    outline/              Outline (mục lục sự kiện)
+    search/               search.ts (hàm thuần, có test), CommandPalette
+    translation/          youversion.ts (API + tách câu, có test), translations (danh mục, tải theo chương), TranslationPicker
   content/                schema, loader (glob + kiểm tra chéo), hàm tra cứu
-  engine/journey.svelte.ts  trạng thái trung tâm: tiến độ, phát/dừng, giả thuyết
-  engine/quality.svelte.ts  tự chọn mức đồ họa theo thiết bị
-  scene/                  hình vẽ phác (prims), tranh SVG (Sketch), lớp hạt WebGL2 (Particles)
-  components/             Stage (tranh + bản đồ), MapView, Timeline, Reader, EventCard, HypothesisSwitch
+  engine/                 journey (trạng thái trung tâm), quality (mức đồ họa), persist, marks
+  scene/, scene3d/, map/  hình vẽ phác, mô hình 3D, lớp bản đồ trực tuyến
 src/routes/
-  +page                   thư viện sách
-  [book]/                 trang khám phá một sách (prerender cho mỗi sách có nội dung)
+  +page                   trang chủ và thư viện
+  [book]/, [book]/[event] trang sách và trang từng sự kiện (prerender)
 ```
 
 ### Cách các phần đồng bộ

@@ -1,113 +1,139 @@
 /*
- * Phong cách sách cổ: trang giấy da, mực nâu sẫm, chữ đỏ (rubric) cho số chương, số câu và tiêu đề
- * như các bản Kinh Thánh chép tay; vàng nhũ cho đường viền và hoa văn. Xanh tekhelet giữ cho
- * đường đi trên bản đồ, màu trụ lửa cho vị trí hiện tại.
+ * Design tokens. Giao diện: nền trắng ngà ấm, bề mặt trắng, bo góc mềm, bóng nhẹ nhiều lớp.
+ * Màu nhấn xanh tekhelet (màu chỉ trên áo tua, Dân 15:38) cũng là màu đường đi trên bản đồ;
+ * màu trụ lửa đánh dấu vị trí hiện tại. Giao diện chọn qua <html data-theme> (xem app/settings).
  */
 :root {
-	--serif: 'Literata Variable', 'Noto Serif', Georgia, serif;
-	--ui: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+	--font-ui: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+	--font-serif: 'Literata Variable', 'Noto Serif', Georgia, serif;
+	/* Tên cũ vẫn dùng trong các cảnh vẽ. */
+	--ui: var(--font-ui);
+	--serif: var(--font-serif);
+	--font-reading: var(--font-serif);
 
-	/* Mặt bàn bọc da sau cuốn sách. */
-	--desk: #3b2a1e;
-	--desk-deep: #24180f;
-	--bg: #e9dfc8;
-	--panel: #f5eedc;
-	--ink: #2b1f14;
-	--ink-soft: #4d3d2c;
-	--muted: #7d6a54;
-	--ink-dim: #6f6050;
-	--line: #ddd0b4;
-	--line-strong: #bfae8c;
-	--chip: #ebe0c6;
-	--hover: #ece0c3;
-	--highlight: #f0dca8;
-	--wash: rgb(214 170 84 / 0.16);
-	--mark: #d6e3bd;
-	--mark-line: #7f9a55;
-	--rubric: #9b2d20;
-	--on-rubric: #fbf3e2;
-	--gold: #a97c2f;
-	--gold-soft: #d8bf86;
-	--tekhelet: #2c4a9a;
-	--on-tekhelet: #ffffff;
+	--radius-sm: 8px;
+	--radius: 12px;
+	--radius-lg: 18px;
+	--radius-xl: 24px;
+	--ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+	/* Cỡ chữ đọc: 5 mức, đổi trong Cài đặt. */
+	--reading-size: 1.0625rem;
+
+	--bg: #f6f5f1;
+	--surface: #ffffff;
+	--surface-2: #f2f0eb;
+	--surface-3: #e9e6df;
+	--border: #e5e1d8;
+	--border-strong: #d3cdc1;
+	--text: #1d1b18;
+	--text-2: #57524b;
+	--text-3: #8a847a;
+	--accent: #3552c4;
+	--accent-hover: #2a45ad;
+	--on-accent: #ffffff;
+	--accent-soft: #e8ecfb;
+	--accent-text: #2c47b0;
 	--fire: #e59a2f;
-	/* Trang phải: giấy cho tranh phác. */
-	--paper: #f3ead3;
-	--paper-dot: #ddcfae;
-	--paper-edge: #fbf5e6;
-	--sketch-ink: #3d2b1c;
-	/* Vân giấy: nhiễu rất nhẹ, không cần file ảnh. */
-	--grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-	--page-shadow: 0 1px 2px rgb(40 24 10 / 0.25), 0 18px 40px -18px rgb(20 10 4 / 0.6);
+	--fire-soft: #fdf0dc;
+	--success: #2f8a5b;
+	--wash: rgb(53 82 196 / 0.07);
+	--mark: #fbe9b7;
+	--mark-line: #e0b43f;
+	--overlay: rgb(20 18 14 / 0.4);
+	--shadow-sm: 0 1px 2px rgb(30 25 15 / 0.06), 0 1px 1px rgb(30 25 15 / 0.04);
+	--shadow: 0 1px 2px rgb(30 25 15 / 0.05), 0 6px 16px -4px rgb(30 25 15 / 0.1);
+	--shadow-lg: 0 2px 4px rgb(30 25 15 / 0.05), 0 18px 40px -10px rgb(30 25 15 / 0.22);
 
-	color-scheme: light dark;
+	/* Giấy cho tranh phác (dùng trong scene/). */
+	--paper: #f6f1e5;
+	--paper-dot: #e2d9c5;
+	--paper-edge: #fffaf0;
+	--sketch-ink: #3d2b1c;
+
+	/* Tên cũ, giữ cho các thành phần cảnh vẽ. */
+	--ink: var(--text);
+	--ink-soft: var(--text-2);
+	--muted: var(--text-3);
+	--panel: var(--surface);
+	--line: var(--border);
+	--line-strong: var(--border-strong);
+	--tekhelet: var(--accent);
+	--on-tekhelet: var(--on-accent);
+
+	color-scheme: light;
 	box-sizing: border-box;
-	padding-top: env(safe-area-inset-top, 0px);
-	padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-/* Tối: đọc dưới ánh đèn dầu, giấy sẫm màu và mực ngà. */
+:root[data-reading-size='0'] { --reading-size: 0.9375rem; }
+:root[data-reading-size='2'] { --reading-size: 1.1875rem; }
+:root[data-reading-size='3'] { --reading-size: 1.3125rem; }
+:root[data-reading-size='4'] { --reading-size: 1.5rem; }
+:root[data-reading-font='sans'] { --font-reading: var(--font-ui); }
+
+/* Tối: hai khối giống hệt nhau, một cho "theo hệ thống", một cho chọn tay. */
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme='light']) {
-		--desk: #0e0a07;
-		--desk-deep: #070504;
-		--bg: #15110c;
-		--panel: #1d1812;
-		--ink: #ebe0c9;
-		--ink-soft: #cdbfa6;
-		--muted: #9a8a72;
-		--ink-dim: #a99a82;
-		--line: #342b20;
-		--line-strong: #54473a;
-		--chip: #2a231a;
-		--hover: #2b241b;
-		--highlight: #4a3a1c;
-		--wash: rgb(214 170 84 / 0.12);
-		--mark: #2f4228;
-		--mark-line: #7f9f62;
-		--rubric: #e0846a;
-		--on-rubric: #1d1812;
-		--gold: #d2a95c;
-		--gold-soft: #6d5833;
-		--tekhelet: #8fa6e8;
-		--on-tekhelet: #10141b;
-		--paper: #241e16;
-		--paper-dot: #3a3126;
-		--paper-edge: #3a3126;
+		--bg: #121214;
+		--surface: #1b1b1e;
+		--surface-2: #232327;
+		--surface-3: #2c2c31;
+		--border: #2f2f35;
+		--border-strong: #43434a;
+		--text: #edebe7;
+		--text-2: #b7b2aa;
+		--text-3: #85807a;
+		--accent: #8ea3f4;
+		--accent-hover: #a7b7f7;
+		--on-accent: #10121a;
+		--accent-soft: rgb(142 163 244 / 0.14);
+		--accent-text: #a9b9f7;
+		--fire-soft: rgb(229 154 47 / 0.14);
+		--success: #6cc495;
+		--wash: rgb(142 163 244 / 0.09);
+		--mark: rgb(240 196 80 / 0.22);
+		--mark-line: #c99a2e;
+		--overlay: rgb(0 0 0 / 0.55);
+		--shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+		--shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 20px -6px rgb(0 0 0 / 0.5);
+		--shadow-lg: 0 2px 4px rgb(0 0 0 / 0.4), 0 22px 48px -12px rgb(0 0 0 / 0.7);
+		--paper: #23201b;
+		--paper-dot: #383228;
+		--paper-edge: #3a3329;
 		--sketch-ink: #eadfc8;
-		--grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .8 0 0 0 0 .6 0 0 0 .04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-		--page-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 18px 40px -18px rgb(0 0 0 / 0.9);
+		color-scheme: dark;
 	}
 }
 :root[data-theme='dark'] {
-	--desk: #0e0a07;
-	--desk-deep: #070504;
-	--bg: #15110c;
-	--panel: #1d1812;
-	--ink: #ebe0c9;
-	--ink-soft: #cdbfa6;
-	--muted: #9a8a72;
-	--ink-dim: #a99a82;
-	--line: #342b20;
-	--line-strong: #54473a;
-	--chip: #2a231a;
-	--hover: #2b241b;
-	--highlight: #4a3a1c;
-	--wash: rgb(214 170 84 / 0.12);
-	--mark: #2f4228;
-	--mark-line: #7f9f62;
-	--rubric: #e0846a;
-	--on-rubric: #1d1812;
-	--gold: #d2a95c;
-	--gold-soft: #6d5833;
-	--tekhelet: #8fa6e8;
-	--on-tekhelet: #10141b;
-	--paper: #241e16;
-	--paper-dot: #3a3126;
-	--paper-edge: #3a3126;
+	--bg: #121214;
+	--surface: #1b1b1e;
+	--surface-2: #232327;
+	--surface-3: #2c2c31;
+	--border: #2f2f35;
+	--border-strong: #43434a;
+	--text: #edebe7;
+	--text-2: #b7b2aa;
+	--text-3: #85807a;
+	--accent: #8ea3f4;
+	--accent-hover: #a7b7f7;
+	--on-accent: #10121a;
+	--accent-soft: rgb(142 163 244 / 0.14);
+	--accent-text: #a9b9f7;
+	--fire-soft: rgb(229 154 47 / 0.14);
+	--success: #6cc495;
+	--wash: rgb(142 163 244 / 0.09);
+	--mark: rgb(240 196 80 / 0.22);
+	--mark-line: #c99a2e;
+	--overlay: rgb(0 0 0 / 0.55);
+	--shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+	--shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 20px -6px rgb(0 0 0 / 0.5);
+	--shadow-lg: 0 2px 4px rgb(0 0 0 / 0.4), 0 22px 48px -12px rgb(0 0 0 / 0.7);
+	--paper: #23201b;
+	--paper-dot: #383228;
+	--paper-edge: #3a3329;
 	--sketch-ink: #eadfc8;
-	--grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .8 0 0 0 0 .6 0 0 0 .04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-	--page-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 18px 40px -18px rgb(0 0 0 / 0.9);
+	color-scheme: dark;
 }
+
 *,
 *::before,
 *::after {
@@ -116,19 +142,40 @@
 html,
 body {
 	height: 100%;
-	overflow: hidden;
 	margin: 0;
 }
 body {
-	background: var(--desk);
-	color: var(--ink);
-	font-family: var(--ui);
+	background: var(--bg);
+	color: var(--text);
+	font: 400 0.9375rem/1.5 var(--font-ui);
 	-webkit-font-smoothing: antialiased;
+	-webkit-tap-highlight-color: transparent;
+}
+button,
+input,
+select {
+	font: inherit;
+	color: inherit;
 }
 :focus-visible {
-	outline: 2px solid var(--rubric);
+	outline: 2px solid var(--accent);
 	outline-offset: 2px;
 }
 ::selection {
-	background: color-mix(in srgb, var(--gold) 35%, transparent);
+	background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+	}
 }

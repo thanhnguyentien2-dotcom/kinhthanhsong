@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { tick, onDestroy } from 'svelte';
+	import { tick, onDestroy, untrack } from 'svelte';
 	import type { BookBundle } from '#lib/content/schema.ts';
 	import { verseIndex } from '#lib/content/resolve.ts';
 	import { prefersReducedMotion, type Journey } from '#lib/engine/journey.svelte.ts';
 	import type { Marks } from '#lib/engine/marks.svelte.ts';
 	import { toUrl, pinLabel, type Pin } from '#lib/engine/persist.ts';
 	import VerseBar from './VerseBar.svelte';
-
-	const TRANSLATION = 'Bản Truyền Thống 1925';
+	import { t } from '#lib/app/i18n.svelte.ts';
+	import { builtIn, type TranslationInfo } from '#lib/features/translation/translations.svelte.ts';
 
 	let {
 		bundle,
@@ -15,10 +15,8 @@
 		text,
 		marks,
 		pin = null,
-		topInset = 0,
 		ready = true,
-		onreadingchange,
-		oncontrolschange
+		translation = builtIn
 	}: {
 		bundle: BookBundle;
 		journey: Journey;
@@ -27,11 +25,9 @@
 		marks: Marks;
 		/** Câu được liên kết chia sẻ trỏ tới: cuộn tới và nhấn mạnh một lúc. */
 		pin?: Pin | null;
-		/** Chiều cao phần nổi phía trên (thẻ sự kiện) che lên đầu khung đọc. */
-		topInset?: number;
 		ready?: boolean;
-		onreadingchange?: (reading: boolean) => void;
-		oncontrolschange?: (hidden: boolean) => void;
+		/** Bản dịch đang hiển thị, để ghi nguồn và bản quyền. */
+		translation?: TranslationInfo;
 	} = $props();
 
 	let scroller: HTMLDivElement;
@@ -46,16 +42,6 @@
 	let clickTarget = -1;
 	let clickUntil = 0;
 
-	// Thẻ đổi chiều cao (thu gọn/mở rộng, đổi sự kiện) → bù scrollTop để chữ đang đọc đứng yên.
-	let prevInset = 0;
-	$effect(() => {
-		const d = topInset - prevInset;
-		prevInset = topInset;
-		if (!scroller || !d || scroller.scrollTop <= 0) return;
-		programmaticUntil = performance.now() + 200;
-		scroller.scrollTop += d;
-	});
-
 	/** Cuộn tới câu đầu tiên của sự kiện `i`, rồi kiểm tra lại cho khớp. */
 	let revealToken = 0;
 	let revealed = false;
@@ -69,7 +55,7 @@
 		const el = scroller?.querySelector<HTMLElement>(`#${id}`);
 		const section = el?.closest<HTMLElement>('.chapter');
 		if (!el || !section) return;
-		const target = () => el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - topInset - 16;
+		const target = () => el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 16;
 		programmaticUntil = performance.now() + 1500;
 		// Chương ngoài màn hình chưa được dựng (content-visibility), nên tới chương trước
 		// rồi mới đo vị trí câu.
@@ -79,15 +65,29 @@
 			if (mine !== revealToken) return;
 		}
 		scroller.scrollTo({ top: target(), behavior: smooth && !prefersReducedMotion() ? 'smooth' : 'auto' });
-		// Các chương vừa dựng xong có thể cao khác ước lượng, làm câu lệch khỏi đích: chỉnh lại một lần.
+		// Các chương vừa dựng xong có thể cao khác ước lượng, làm câu lệch khỏi đích: chỉnh lại vài lần
+		// cho tới khi đứng yên (đổi bản dịch làm mọi chương đổi chiều cao cùng lúc).
 		await wait(smooth ? 700 : 50);
-		if (mine !== revealToken || current !== i) return;
-		const off = target() - scroller.scrollTop;
-		if (Math.abs(off) > 4) {
+		for (let k = 0; k < 4; k++) {
+			if (mine !== revealToken || current !== i) return;
+			const off = target() - scroller.scrollTop;
+			if (Math.abs(off) <= 4) return;
 			programmaticUntil = performance.now() + 300;
 			scroller.scrollTop += off;
+			await frames(2);
 		}
 	}
+
+	// Đổi bản dịch: giữ nguyên khung đọc, cuộn lại tới đầu sự kiện đang đọc.
+	// svelte-ignore state_referenced_locally
+	let lastText = text;
+	$effect(() => {
+		if (text === lastText || !ready) return;
+		lastText = text;
+		focusKey = '';
+		fromScroll = -1;
+		reveal(untrack(() => current), false);
+	});
 	const frames = (n: number) =>
 		new Promise<void>((done) => {
 			const f = (k: number) => requestAnimationFrame(() => (k > 1 ? f(k - 1) : done()));
@@ -105,9 +105,30 @@
 		return () => clearTimeout(t);
 	});
 
+	/** Câu cần mở (từ ô tìm kiếm): đi tới sự kiện chứa nó, cuộn tới câu và nhấn mạnh. */
+	let wanted: Pin | null = null;
+	export function revealVerse(c: number, v: number) {
+		const i = table[c - 1]?.[v - 1] ?? -1;
+		if (i < 0) return;
+		wanted = { c, a: v, b: v };
+		fromScroll = -1;
+		clickTarget = -1;
+		if (i !== journey.index) journey.goto(i);
+		else showWanted(i);
+	}
+	function showWanted(i: number) {
+		if (!wanted) return;
+		const w = wanted;
+		wanted = null;
+		pinShown = w;
+		setTimeout(() => pinShown === w && (pinShown = null), 4000);
+		reveal(i, true, `c${w.c}v${w.a}`);
+	}
+
 	// Sự kiện đổi → cuộn văn bản tới câu đầu tiên của sự kiện.
 	$effect(() => {
 		if (!ready) return;
+		if (wanted && table[wanted.c - 1]?.[wanted.a - 1] === current) return showWanted(current);
 		if (current === fromScroll) return;
 		if (clickTarget >= 0 && performance.now() < clickUntil) {
 			if (current === clickTarget) clickTarget = -1;
@@ -130,21 +151,7 @@
 		sceneTimer = undefined;
 		pendingScene = -1;
 	}
-	let reading = false;
-	let lastScrollTop = 0;
-	let scrollTravel = 0;
 	function onScroll() {
-		const delta = scroller.scrollTop - lastScrollTop;
-		lastScrollTop = scroller.scrollTop;
-		if (performance.now() >= programmaticUntil) {
-			if (userScrolled && Math.abs(delta) > 0.5) {
-				scrollTravel = Math.sign(delta) === Math.sign(scrollTravel) ? scrollTravel + delta : delta;
-				if (scroller.scrollTop <= 8 || scrollTravel < -20) { oncontrolschange?.(false); scrollTravel = 0; }
-				else if (scrollTravel > 32) { oncontrolschange?.(true); scrollTravel = 0; }
-			}
-			const next = scroller.scrollTop > topInset + 48;
-			if (next !== reading) { reading = next; onreadingchange?.(next); }
-		} else scrollTravel = 0;
 		// Người đọc cuộn thì thanh của cú chạm biến mất; còn cuộn do code (thẻ đổi chiều cao…) thì thanh bám theo câu.
 		if (bar) {
 			if (bar.via === 'click' && performance.now() >= programmaticUntil) bar = null;
@@ -157,7 +164,7 @@
 		cancelAnimationFrame(raf);
 		raf = requestAnimationFrame(() => {
 			const r = scroller.getBoundingClientRect();
-			const at = document.elementFromPoint(r.left + 40, r.top + topInset + 24);
+			const at = document.elementFromPoint(r.left + 40, r.top + 24);
 			const hit = at?.closest<HTMLElement>('[data-c]');
 			let i: number | undefined;
 			if (hit) i = table[+hit.dataset.c! - 1]?.[+hit.dataset.v! - 1];
@@ -212,10 +219,10 @@
 
 	/** Đặt thanh thao tác dưới câu (hoặc trên câu nếu hết chỗ), luôn nằm trong khung đọc: không đè lên thẻ hay thanh thời gian. */
 	function barAt(rect: DOMRect, below: boolean): { x: number; y: number } {
-		const W = 250;
+		const W = Math.min(390, innerWidth - 16);
 		const H = 44;
 		const view = scroller.getBoundingClientRect();
-		const [minY, maxY] = [view.top + topInset + 4, view.bottom - H - 6];
+		const [minY, maxY] = [view.top + 4, view.bottom - H - 6];
 		const x = Math.min(Math.max(rect.left + rect.width / 2 - W / 2, 8), innerWidth - W - 8);
 		let y = below ? rect.bottom + 10 : rect.top - H - 8;
 		if (y > maxY) y = rect.top - H - 8;
@@ -259,7 +266,7 @@
 	const quote = (b: Bar) =>
 		`${refText(b)}\n` +
 		Array.from({ length: b.b - b.a + 1 }, (_, k) => `${b.a + k} ${text[b.c - 1][b.a + k - 1]}`).join('\n') +
-		`\n— ${TRANSLATION}`;
+		`\n— ${translation.title}`;
 	const linkTo = (b: Bar) => {
 		const e = bundle.events[table[b.c - 1][b.a - 1] >= 0 ? table[b.c - 1][b.a - 1] : journey.index].id;
 		return location.origin + toUrl(bundle, { e, h: journey.hypothesis }, { c: b.c, a: b.a, b: b.b });
@@ -282,7 +289,7 @@
 	}
 	async function doCopy() {
 		if (!bar) return;
-		say((await toClipboard(quote(bar))) ? `Đã chép ${refText(bar)}` : 'Không chép được');
+		say((await toClipboard(quote(bar))) ? t('copied', { r: refText(bar) }) : t('copyFailed'));
 		bar = null;
 	}
 	async function doShare() {
@@ -295,13 +302,13 @@
 			} catch {
 				return; // người dùng đóng hộp chia sẻ
 			}
-		} else say((await toClipboard(url)) ? 'Đã chép liên kết' : 'Không chép được liên kết');
+		} else say((await toClipboard(url)) ? t('linkCopied') : t('linkFailed'));
 		bar = null;
 	}
 	function doMark() {
 		if (!bar) return;
 		const on = marks.toggle(bar.c, bar.a, bar.b);
-		say(on ? `Đã tô ${refText(bar)}` : `Đã bỏ tô ${refText(bar)}`);
+		say(on ? t('marked', { r: refText(bar) }) : t('unmarked', { r: refText(bar) }));
 		getSelection()?.removeAllRanges();
 		bar = null;
 	}
@@ -352,14 +359,12 @@
 	ontouchstart={markUser}
 	onkeydown={markUser}
 	role="region"
-	aria-label="Văn bản Kinh Thánh"
+	aria-label={t('bibleText')}
 	tabindex="0"
-	style:padding-top="{topInset + 8}px"
-	style:scroll-padding-top="{topInset + 8}px"
 >
 	{#each text as verses, ci (ci)}
-		<section class="chapter" data-ch={ci + 1} aria-label="Chương {ci + 1}">
-			<h3><span class="sr">Chương </span>{ci + 1}</h3>
+		<section class="chapter" data-ch={ci + 1} aria-label={t('chapter', { n: ci + 1 })}>
+			<h3>{t('chapter', { n: ci + 1 })}</h3>
 			<p>
 				{#each verses as verse, vi (vi)}
 					{@const ei = table[ci][vi]}
@@ -373,10 +378,9 @@
 						class:active={ei === current}
 						class:marked={marks.has(ci + 1, vi + 1)}
 						class:pinned={inPin}
-						class:first={vi === 0}
 						role="button"
 						tabindex={rover === `${ci + 1}:${vi + 1}` ? 0 : -1}
-						aria-label={marks.has(ci + 1, vi + 1) ? 'Câu đã tô màu' : undefined}
+						aria-label={marks.has(ci + 1, vi + 1) ? t('markedVerse') : undefined}
 						onclick={() => pick(ci + 1, vi + 1)}
 						onfocus={() => (focusKey = `${ci + 1}:${vi + 1}`)}
 						onkeydown={(e) => onVerseKey(e, ci + 1, vi + 1)}
@@ -386,7 +390,20 @@
 			</p>
 		</section>
 	{/each}
-	<p class="source">{TRANSLATION}, thuộc phạm vi công cộng.</p>
+	<footer class="source">
+		<strong>{translation.title}</strong>
+		{#if translation.copyright}
+			<span>{translation.copyright}</span>
+		{:else}
+			<span>{t('publicDomain')}</span>
+		{/if}
+		{#if translation.online}
+			<span>
+				{#if translation.publisherUrl}<a href={translation.publisherUrl} target="_blank" rel="noopener">{translation.publisherUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a> · {/if}
+				<a href="https://www.youversion.com" target="_blank" rel="noopener">YouVersion</a>
+			</span>
+		{/if}
+	</footer>
 </div>
 
 {#if bar}
@@ -407,10 +424,11 @@
 	.reader {
 		position: relative;
 		overflow-y: auto;
-		padding: 0.75rem 1.75rem 3rem;
+		padding: 0.5rem 1.5rem 4rem;
 		overscroll-behavior: contain;
+		scroll-padding-top: 0.5rem;
 		scrollbar-width: thin;
-		scrollbar-color: var(--line-strong) transparent;
+		scrollbar-color: var(--border-strong) transparent;
 	}
 	.reader:focus:not(:focus-visible) {
 		outline: none;
@@ -419,51 +437,45 @@
 		/* Trình duyệt bỏ qua dựng hình các chương ngoài màn hình. */
 		content-visibility: auto;
 		contain-intrinsic-size: auto 1200px;
-		display: flow-root;
-		max-width: 36em;
+		max-width: 38em;
 		margin: 0 auto;
-		padding-top: 1.25rem;
 	}
-	/* Số chương lớn màu đỏ son ở đầu chương, chữ chảy quanh như bản in Kinh Thánh. */
+	/* Nhãn chương: chữ nhỏ viết hoa, một vạch mảnh kéo dài. */
 	h3 {
-		float: left;
-		margin: 0.12em 0.18em 0 0;
-		font: 600 3.6rem/0.8 var(--serif);
-		font-variation-settings: 'opsz' 72;
-		font-variant-numeric: lining-nums;
-		color: var(--rubric);
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin: 2rem 0 0.75rem;
+		font: 600 0.75rem/1 var(--font-ui);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--text-3);
 	}
-	.sr {
-		position: absolute;
-		width: 1px;
+	h3::after {
+		content: '';
+		flex: 1;
 		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
+		background: var(--border);
 	}
 	p {
 		margin: 0;
-		font: 400 1.125rem/1.8 var(--serif);
-		font-variation-settings: 'opsz' 14;
-		color: var(--ink);
+		font: 400 var(--reading-size) / 1.8 var(--font-reading);
+		color: var(--text);
 		text-wrap: pretty;
 	}
 	.verse {
-		border-radius: 2px;
+		border-radius: 4px;
 		box-decoration-break: clone;
 		-webkit-box-decoration-break: clone;
-		transition: background-color 0.3s;
-	}
-	.verse.first sup {
-		display: none;
+		transition: background-color 0.25s;
 	}
 	.verse.linked {
 		cursor: pointer;
 	}
 	.verse.linked:hover {
-		background: var(--hover);
+		background: var(--surface-2);
 	}
-	/* Đoạn đang đọc: một lớp màu nhũ rất nhạt, không lấn át chữ. */
+	/* Đoạn đang đọc: một lớp màu nhấn rất nhạt. */
 	.verse.active {
 		background: var(--wash);
 	}
@@ -473,12 +485,9 @@
 		background-size: 100% 100%;
 		box-shadow: inset 0 -2px 0 var(--mark-line);
 	}
-	.verse.marked.active {
-		background-color: var(--wash);
-	}
 	.verse.pinned {
 		animation: pin 1.4s ease-out 2;
-		outline: 2px solid var(--rubric);
+		outline: 2px solid var(--fire);
 		outline-offset: 1px;
 	}
 	@keyframes pin {
@@ -487,60 +496,65 @@
 		}
 	}
 	.verse:focus-visible {
-		outline: 2px solid var(--rubric);
+		outline: 2px solid var(--accent);
+	}
+	sup {
+		margin: 0 0.2em 0 0.25em;
+		font: 600 0.6875em var(--font-ui);
+		color: var(--accent-text);
+		vertical-align: 0.45em;
+		opacity: 0.85;
+	}
+	.source {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		max-width: 38em;
+		margin: 3rem auto 0;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--border);
+		font: 0.8125rem/1.5 var(--font-ui);
+		color: var(--text-3);
+		text-align: center;
+	}
+	.source strong {
+		color: var(--text-2);
+		font-weight: 600;
+	}
+	.source a {
+		color: inherit;
 	}
 	.toast {
 		position: fixed;
 		left: 50%;
-		bottom: 5.5rem;
-		z-index: 30;
+		bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+		z-index: 60;
 		max-width: calc(100vw - 2rem);
-		padding: 0.5rem 1rem;
+		padding: 0.625rem 1rem;
 		border-radius: 999px;
-		background: var(--ink);
-		color: var(--panel);
-		font: 500 0.8125rem/1.3 var(--ui);
+		background: var(--text);
+		color: var(--bg);
+		font: 500 0.8125rem/1.3 var(--font-ui);
+		box-shadow: var(--shadow-lg);
 		transform: translate(-50%, 8px);
 		opacity: 0;
 		pointer-events: none;
 		transition:
 			opacity 0.2s,
-			transform 0.2s;
+			transform 0.2s var(--ease);
 	}
 	.toast.show {
 		opacity: 1;
 		transform: translate(-50%, 0);
 	}
-	sup {
-		margin: 0 0.15em 0 0.2em;
-		font: 600 0.625rem var(--ui);
-		color: var(--rubric);
-		vertical-align: 0.6em;
-		opacity: 0.9;
-	}
-	.source {
-		max-width: 36em;
-		margin: 2.5rem auto 0;
-		padding-top: 1rem;
-		border-top: 1px solid var(--line);
-		font: italic 0.8125rem/1.5 var(--serif);
-		color: var(--muted);
-		text-align: center;
-	}
-	@media (max-width: 860px) {
-		.reader { padding-inline: 1.125rem; }
-		p { font-size: 1.0625rem; }
-		h3 { font-size: 3.1rem; }
+	@media (max-width: 767px) {
+		.reader {
+			padding-inline: 1.125rem;
+		}
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.verse {
-			transition: none;
-		}
 		.verse.pinned {
 			animation: none;
-		}
-		.toast {
-			transition: none;
 		}
 	}
 </style>

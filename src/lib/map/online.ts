@@ -1,5 +1,5 @@
 import type { Map as MLMap, LayerSpecification, SourceSpecification } from 'maplibre-gl';
-import { MAP } from '#lib/theme.ts';
+import { MAP } from '#lib/app/theme.ts';
 
 /**
  * Lớp bản đồ trực tuyến, phủ lên bản đồ nền offline (Natural Earth).
