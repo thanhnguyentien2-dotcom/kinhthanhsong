@@ -1,5 +1,6 @@
 import { settings, type Locale } from '#lib/app/settings.svelte.ts';
-import { USFM, YouVersion, type RemoteBible } from './youversion.ts';
+import { t } from '#lib/app/i18n.svelte.ts';
+import { USFM, YouVersion, YouVersionError, type RemoteBible } from './youversion.ts';
 
 /**
  * Bản dịch để đọc: bản 1925 có sẵn trong ứng dụng (offline) và các bản YouVersion tài khoản được dùng.
@@ -25,7 +26,10 @@ export type TranslationInfo = {
 export const builtIn: TranslationInfo = {
 	id: BUILT_IN,
 	abbr: 'TT1925',
-	title: 'Bản Truyền Thống 1925',
+	// Tên hiển thị đổi theo ngôn ngữ giao diện.
+	get title() {
+		return t('builtInTitle');
+	},
 	lang: 'vi',
 	copyright: '',
 	publisherUrl: '',
@@ -81,69 +85,73 @@ export function resolveTranslation(pref: string, locale: Locale): string {
 	return locale === 'en' && api ? DEFAULT_EN : BUILT_IN;
 }
 
+/** Chương đã tải, giữ suốt phiên (kể cả khi chuyển sách): khóa "<bible>:<sách>:<chương>". */
+const chapters = new Map<string, string[]>();
+
+export type TextError = { id: string; status: number; retryAt?: number };
+
 /**
- * Văn bản một sách theo bản dịch đang chọn. Bản trực tuyến tải theo chương (tối đa 6 yêu cầu cùng lúc),
- * giữ trong bộ nhớ của phiên; đổi bản giữa chừng thì hủy lượt tải cũ.
+ * Văn bản một sách theo bản dịch đang chọn. Bản trực tuyến tải theo chương (3 yêu cầu cùng lúc),
+ * chương đang đọc trước. Lỗi thì quay về bản 1925 và không tự tải lại: chỉ thử lại khi người đọc chọn lại.
  */
 export class BookText {
 	text = $state.raw<string[][]>([]);
 	/** Bản đang hiển thị (có thể khác bản muốn chọn nếu đang tải hoặc tải lỗi). */
 	shown = $state(BUILT_IN);
 	loading = $state<{ id: string; done: number; total: number } | null>(null);
-	error = $state<string | null>(null);
+	error = $state<TextError | null>(null);
 
 	#base: string[][];
 	#book: string;
-	#cache = new Map<string, string[][]>();
 	#abort: AbortController | null = null;
 
 	constructor(book: string, base: string[][]) {
 		this.#book = book;
 		this.#base = base;
 		this.text = base;
-		this.#cache.set(BUILT_IN, base);
 	}
 
 	get wanted() {
 		return resolveTranslation(settings.translation, settings.locale);
 	}
 
-	async use(id: string): Promise<void> {
+	/** Đổi sang bản `id`; `first` = chỉ số chương đang đọc, tải trước. */
+	async use(id: string, first = 0): Promise<void> {
 		this.#abort?.abort();
 		this.error = null;
-		const hit = this.#cache.get(id);
-		if (hit) {
+		if (!api || !id.startsWith('yv:')) {
 			this.loading = null;
-			this.text = hit;
-			this.shown = id;
+			this.text = this.#base;
+			this.shown = BUILT_IN;
 			return;
 		}
-		if (!api || !id.startsWith('yv:')) return this.use(BUILT_IN);
 		const ctrl = (this.#abort = new AbortController());
 		const bible = +id.slice(3);
 		const total = this.#base.length;
-		const chapters: string[][] = new Array(total);
-		this.loading = { id, done: 0, total };
+		const key = (c: number) => `${bible}:${this.#book}:${c}`;
+		// Chương đang đọc trước, rồi các chương sau nó, rồi các chương trước.
+		const order = Array.from({ length: total }, (_, i) => (first + i) % total).filter((c) => !chapters.has(key(c)));
+		this.loading = { id, done: total - order.length, total };
 		try {
 			let next = 0;
 			const worker = async () => {
-				while (next < total) {
-					const c = next++;
+				while (next < order.length) {
+					const c = order[next++];
 					const verses = await api.chapter(bible, this.#book, c + 1, ctrl.signal);
-					chapters[c] = verses.length ? verses : this.#base[c].map(() => '');
+					chapters.set(key(c), verses.length ? verses : this.#base[c].map(() => ''));
 					if (!ctrl.signal.aborted) this.loading = { id, done: this.loading!.done + 1, total };
 				}
 			};
-			await Promise.all(Array.from({ length: Math.min(6, total) }, worker));
+			await Promise.all(Array.from({ length: Math.min(3, order.length) }, worker));
 			if (ctrl.signal.aborted) return;
-			this.#cache.set(id, chapters);
-			this.text = chapters;
+			this.text = Array.from({ length: total }, (_, c) => chapters.get(key(c))!);
 			this.shown = id;
 			this.loading = null;
 		} catch (e) {
 			if (ctrl.signal.aborted) return;
+			ctrl.abort();
 			this.loading = null;
-			this.error = id;
+			this.error = { id, status: e instanceof YouVersionError ? e.status : 0, retryAt: e instanceof YouVersionError ? e.retryAt : undefined };
 			this.text = this.#base;
 			this.shown = BUILT_IN;
 		}

@@ -1,15 +1,13 @@
 <script lang="ts">
-	import { settings, READING_SIZES, type ThemePref, type ReadingFont, type Locale } from '#lib/app/settings.svelte.ts';
+	import { settings, READING_SIZES, type ThemePref, type ReadingFont } from '#lib/app/settings.svelte.ts';
 	import { t } from '#lib/app/i18n.svelte.ts';
+	import { LOCALES, LOCALE_NAMES } from '#lib/content/locale.ts';
 	import Popover from '#lib/ui/Popover.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import Segmented from '#lib/ui/Segmented.svelte';
 
 	/** Tùy chọn hiển thị: ngôn ngữ, giao diện sáng/tối, cỡ chữ đọc, kiểu chữ đọc. */
-	const locales: { value: Locale; label: string }[] = [
-		{ value: 'vi', label: 'Tiếng Việt' },
-		{ value: 'en', label: 'English' }
-	];
+	const locales = LOCALES.map((value) => ({ value, label: LOCALE_NAMES[value] }));
 	const themes = $derived<{ value: ThemePref; label: string; icon: 'sun' | 'moon' | 'monitor' }[]>([
 		{ value: 'light', label: t('light'), icon: 'sun' },
 		{ value: 'dark', label: t('dark'), icon: 'moon' },

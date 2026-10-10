@@ -23,4 +23,3 @@ export const MAP = {
 	horizon: '#e9dcc0'
 } as const;
 
-export const APP_NAME = 'Hành Trình Kinh Thánh';

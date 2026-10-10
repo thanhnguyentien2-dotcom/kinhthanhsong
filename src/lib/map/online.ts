@@ -41,7 +41,7 @@ function sources(cfg: OnlineMap): Record<string, SourceSpecification> {
 			encoding: 'terrarium',
 			tileSize: 256,
 			maxzoom: 12,
-			attribution: 'Địa hình: Mapzen, AWS Terrain Tiles'
+			attribution: 'Mapzen, AWS Terrain Tiles'
 		};
 	return out;
 }

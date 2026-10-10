@@ -43,9 +43,25 @@ npm run build:basemap          # tạo lại bản đồ nền từ Natural Eart
 
 ## Ngôn ngữ và bản dịch
 
-Giao diện có tiếng Việt và tiếng Anh (`src/lib/app/i18n.svelte.ts`; thêm chuỗi mới vào `vi`,
-TypeScript sẽ báo thiếu bên `en`). Tên sách có tên tiếng Anh chuẩn. Nội dung soạn sẵn (tên sự kiện,
-tóm tắt, địa danh, nhân vật) hiện chỉ có tiếng Việt.
+Ứng dụng đa ngôn ngữ ở cả giao diện lẫn nội dung; hiện có **tiếng Việt** (ngôn ngữ gốc) và **tiếng Anh**.
+Danh sách ngôn ngữ nằm ở một chỗ: `src/lib/content/locale.ts`.
+
+| Phần | Ở đâu |
+|---|---|
+| Chuỗi giao diện | `src/lib/app/locales/<mã>.ts` (thêm khóa vào `vi.ts`, TypeScript báo thiếu ở ngôn ngữ khác) |
+| Nội dung gốc | `content/` (tiếng Việt) |
+| Nội dung đã dịch | `content/locales/<mã>/`: `canon.json` (tên sách, nhóm), `places.json`, `characters.json`, `books/<OSIS>/{book,events,scenes,explain}.json` |
+
+File bản dịch khóa theo id của nội dung gốc và chỉ chứa chữ (tọa độ, câu, cảnh vẽ dùng chung). Ví dụ
+`content/locales/en/books/Exod/events.json`: `{ "events": { "ex-red-sea": { "title": "Crossing the Red Sea", "summary": "…" } } }`.
+Các bước Chi tiết dịch theo đúng thứ tự: `labels`, `card.points`, `tags` là mảng cùng số phần tử với bản gốc.
+
+- `npm run validate` báo **lỗi** khi bản dịch có id lạ hoặc lệch số bước/nhãn/ý, và liệt kê chỗ **còn thiếu**
+  (chưa dịch thì app hiện bản gốc). Lỗi cấu trúc cũng làm build thất bại.
+- Khi build, mỗi trang sách mang theo bản dịch của riêng những gì sách đó dùng; đổi ngôn ngữ áp dụng tại
+  chỗ, không tải lại trang (`src/lib/content/localize.ts`).
+- Ở ngôn ngữ khác, tên gốc tiếng Việt được giữ làm tên phụ nên tìm "Môi-se" hay "Moses" đều ra.
+- Thêm một ngôn ngữ: thêm mã vào `LOCALES`, tạo `src/lib/app/locales/<mã>.ts` và `content/locales/<mã>/`.
 
 Văn bản Kinh Thánh chọn riêng ở nút bản dịch đầu khung đọc. Bản 1925 có sẵn trong ứng dụng (đọc được
 khi mất mạng). Các bản khác lấy qua [YouVersion Platform API](https://developers.youversion.com) khi có
@@ -55,6 +71,9 @@ khóa trong `.env` (xem `.env.example`):
 |---|---|
 | `VITE_YVP_APP_KEY` | khóa ứng dụng YouVersion; bỏ trống = chỉ có bản 1925 |
 
+- Trình duyệt chỉ gửi 3 yêu cầu cùng lúc, chương đang đọc tải trước, chương đã tải được giữ suốt phiên.
+  Tải lỗi (mất mạng, YouVersion giới hạn lượt gọi) thì quay về bản 1925 và **không tự tải lại**; người đọc
+  bấm *Thử lại*.
 - Danh sách bản dịch là những bản tài khoản đã được cấp phép (vào trang quản lý của YouVersion để
   chấp nhận thêm giấy phép, ví dụ bản tiếng Việt). Giao diện tiếng Anh mặc định đọc **BSB**.
 - Văn bản tải theo chương, giữ trong bộ nhớ của phiên, không lưu xuống máy. Dòng bản quyền của
@@ -122,6 +141,7 @@ Lưu ý SvelteKit 3: cấu hình nằm trong `vite.config.ts` và dùng `#lib/..
 
 ```
 content/
+  locales/en/             bản dịch tiếng Anh của mọi nội dung bên dưới (cùng cấu trúc, khóa theo id)
   canon.json              66 sách, nhóm sách (thư viện)
   places.json             danh bạ địa danh dùng chung mọi sách
   characters.json         nhân vật dùng chung mọi sách
@@ -134,7 +154,7 @@ static/
   text/vi1925/<OSIS>.json văn bản Bản Truyền Thống 1925 (phạm vi công cộng)
   basemap/*.geojson       bản đồ nền offline (Natural Earth, phạm vi công cộng)
 src/lib/
-  app/                    cấp ứng dụng: settings (giao diện, cỡ chữ, ngôn ngữ, bản dịch), i18n, theme (màu bản đồ)
+  app/                    cấp ứng dụng: settings (giao diện, cỡ chữ, ngôn ngữ, bản dịch), i18n + locales/ (chuỗi giao diện), theme
   ui/                     thành phần dùng chung: Icon, IconButton, Segmented, Popover, Sheet
   features/               mỗi tính năng một thư mục, chỉ phụ thuộc ui/, app/ và tầng dữ liệu
     shell/                TopBar, BookSwitcher, SettingsMenu
@@ -146,7 +166,7 @@ src/lib/
     outline/              Outline (mục lục sự kiện)
     search/               search.ts (hàm thuần, có test), CommandPalette
     translation/          youversion.ts (API + tách câu, có test), translations (danh mục, tải theo chương), TranslationPicker
-  content/                schema, loader (glob + kiểm tra chéo), hàm tra cứu
+  content/                schema, loader (glob + kiểm tra chéo), locale, localize (ghép bản dịch), hàm tra cứu
   engine/                 journey (trạng thái trung tâm), quality (mức đồ họa), persist, marks
   scene/, scene3d/, map/  hình vẽ phác, mô hình 3D, lớp bản đồ trực tuyến
 src/routes/

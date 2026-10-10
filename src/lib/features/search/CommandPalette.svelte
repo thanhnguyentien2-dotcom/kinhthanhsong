@@ -35,7 +35,7 @@
 		if (!open) query = '';
 	});
 
-	const SUGGEST = ['Môi-se', 'Biển Đỏ', 'Si-na-i', '14:21'];
+	const SUGGEST = $derived(t('searchSuggestions').split('|'));
 
 	function choose(h: SearchHit | undefined) {
 		if (!h) return;

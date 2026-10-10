@@ -4,13 +4,13 @@
 	import Popover from '#lib/ui/Popover.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import { catalog, type BookText, type TranslationInfo } from './translations.svelte.ts';
+	import { LOCALE_NAMES, isLocale } from '#lib/content/locale.ts';
 
 	/** Chọn bản Kinh Thánh để đọc. Danh sách bản trực tuyến chỉ tải khi mở bảng chọn. */
-	let { book, text }: { book: string; text: BookText } = $props();
+	let { book, text, onretry }: { book: string; text: BookText; onretry?: () => void } = $props();
 
 	const current = $derived(catalog.info(text.shown));
 	const options = $derived(catalog.forBook(book));
-	const LANGS: Record<string, string> = { vi: 'Tiếng Việt', en: 'English' };
 	const groups = $derived(
 		['vi', 'en']
 			.map((lang) => ({ lang, items: options.filter((o) => o.lang === lang) }))
@@ -19,6 +19,8 @@
 
 	function pick(o: TranslationInfo, close: () => void) {
 		settings.setTranslation(o.id);
+		// Chọn lại đúng bản vừa tải lỗi = thử lại.
+		if (text.error?.id === o.id) onretry?.();
 		close();
 	}
 </script>
@@ -45,7 +47,7 @@
 	{#snippet children({ close })}
 		<p class="title">{t('translation')}</p>
 		{#each groups as g (g.lang)}
-			<p class="lang">{LANGS[g.lang] ?? g.lang}</p>
+			<p class="lang">{isLocale(g.lang) ? LOCALE_NAMES[g.lang] : g.lang}</p>
 			{#each g.items as o (o.id)}
 				<button type="button" class="opt" role="menuitemradio" aria-checked={text.shown === o.id} onclick={() => pick(o, close)}>
 					<span class="abbr">{o.abbr}</span>

@@ -1,5 +1,5 @@
 import { MODELS } from '#lib/scene3d/anchors.ts';
-import type { BookMeta, BibleEvent, Character, Explain, ImageInfo, Place, RouteFeature, Scene } from './schema.ts';
+import type { BookLocale, BookMeta, BibleEvent, Character, Explain, ImageInfo, Place, RouteFeature, Scene } from './schema.ts';
 
 /**
  * Kiểm tra nội dung một sách. Không phụ thuộc Vite nên dùng được cả lúc build (loader)
@@ -149,4 +149,64 @@ export const checkBook = (b: RawBook) => [...checkLinks(b), ...checkActs(b), ...
 
 export function fail(id: string, what: string, errors: string[]): never {
 	throw new Error(`${what} ${id}:\n- ${errors.join('\n- ')}`);
+}
+
+/**
+ * Bản dịch một sách so với bản gốc. errors = sai cấu trúc (id lạ, lệch số bước/nhãn/ý) làm build thất bại;
+ * missing = chỗ chưa dịch (vẫn chạy được, hiện bản gốc).
+ */
+export function checkLocale(b: RawBook, loc: BookLocale): { errors: string[]; missing: string[] } {
+	const errors: string[] = [];
+	const missing: string[] = [];
+	const unknown = (kind: string, ids: string[], known: (id: string) => boolean) => {
+		for (const id of ids) if (!known(id)) errors.push(`${kind}: id lạ "${id}"`);
+	};
+
+	const m = loc.meta;
+	if (!m) missing.push('book.json');
+	else {
+		for (const k of ['title', 'shortTitle', 'abbr', 'intro'] as const) if (!m[k]) missing.push(`book.${k}`);
+		unknown('book.hypotheses', Object.keys(m.hypotheses), (id) => b.meta.hypotheses.some((h) => h.id === id));
+		unknown('book.acts', Object.keys(m.acts), (id) => b.meta.acts.some((a) => a.id === id));
+		for (const h of b.meta.hypotheses) if (!m.hypotheses[h.id]) missing.push(`giả thuyết ${h.id}`);
+		for (const a of b.meta.acts) if (!m.acts[a.id]) missing.push(`hồi ${a.id}`);
+	}
+
+	unknown('events', Object.keys(loc.events), (id) => b.events.some((e) => e.id === id));
+	for (const e of b.events) if (!loc.events[e.id]) missing.push(`sự kiện ${e.id}`);
+	unknown('scenes', Object.keys(loc.scenes), (id) => !!b.scenes[id]);
+	for (const id of Object.keys(b.scenes)) if (!loc.scenes[id]) missing.push(`cảnh ${id}`);
+
+	unknown('explain', Object.keys(loc.explain), (id) => !!b.explain[id]);
+	for (const [id, ex] of Object.entries(b.explain)) {
+		const tx = loc.explain[id];
+		if (!tx) {
+			missing.push(`chi tiết ${id}`);
+			continue;
+		}
+		if (tx.steps.length !== ex.steps.length) {
+			errors.push(`explain ${id}: ${tx.steps.length} bước, bản gốc có ${ex.steps.length}`);
+			continue;
+		}
+		ex.steps.forEach((st, i) => {
+			const t = tx.steps[i];
+			const at = `explain ${id} bước ${i + 1}`;
+			const same = (what: string, n: number | undefined, base: number) => {
+				if (n !== undefined && n !== base) errors.push(`${at}: ${n} ${what}, bản gốc có ${base}`);
+				if (n === undefined && base > 0) missing.push(`${at}: ${what}`);
+			};
+			same('nhãn', t.labels?.length, st.labels.length);
+			same('nhãn mô hình', t.tags?.length, st.model?.tags.length ?? 0);
+			if (t.card && !st.card) errors.push(`${at}: có thẻ nhưng bản gốc không có`);
+			else if (st.card) same('ý trong thẻ', t.card?.points.length, st.card.points.length);
+			if (t.ref && !st.model?.ref) errors.push(`${at}: có ref nhưng bản gốc không có`);
+			if (st.model?.ref && !t.ref) missing.push(`${at}: ref`);
+		});
+	}
+
+	const usedPlaces = new Set(b.events.flatMap((e) => Object.values(e.places)));
+	const usedPeople = new Set(b.events.flatMap((e) => e.characters));
+	for (const id of usedPlaces) if (!loc.places[id]) missing.push(`địa danh ${id}`);
+	for (const id of usedPeople) if (!loc.characters[id]) missing.push(`nhân vật ${id}`);
+	return { errors, missing };
 }

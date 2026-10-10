@@ -1,10 +1,12 @@
+import { isLocale, type Locale } from '#lib/content/locale.ts';
+
 /**
  * Tùy chọn của người đọc, lưu cục bộ. Áp dụng bằng thuộc tính trên <html> để CSS tự đổi;
  * app.html có một đoạn script nhỏ đọc cùng khóa này trước khi vẽ trang, tránh nháy màu.
  */
 export type ThemePref = 'system' | 'light' | 'dark';
 export type ReadingFont = 'serif' | 'sans';
-export type Locale = 'vi' | 'en';
+export type { Locale };
 /** 'auto' = theo ngôn ngữ giao diện; 'vi1925' = bản có sẵn; 'yv:<id>' = bản dịch YouVersion. */
 export type TranslationPref = string;
 
@@ -28,8 +30,8 @@ export class Settings {
 			if (s.theme === 'light' || s.theme === 'dark' || s.theme === 'system') this.theme = s.theme;
 			if (Number.isInteger(s.size) && s.size! >= 0 && s.size! < READING_SIZES) this.readingSize = s.size!;
 			if (s.font === 'sans' || s.font === 'serif') this.readingFont = s.font;
-			if (s.locale === 'vi' || s.locale === 'en') this.locale = s.locale;
-			else if (!s.locale && navigator.language && !navigator.language.startsWith('vi')) this.locale = 'en';
+			if (isLocale(s.locale)) this.locale = s.locale;
+			else if (navigator.language && !navigator.language.startsWith('vi')) this.locale = 'en';
 			if (typeof s.translation === 'string' && /^(auto|vi1925|yv:\d+)$/.test(s.translation)) this.translation = s.translation;
 		} catch {}
 		document.documentElement.lang = this.locale;

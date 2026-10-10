@@ -1,0 +1,30 @@
+{
+  "scenes": {
+    "lev-burnt": { "alt": "A priest presents a burnt offering on the altar; the worshipper lays a hand on the head of the bull he has brought." },
+    "lev-grain": { "alt": "A grain offering: fine flour, oil and frankincense are brought to the altar; the priest burns a handful of it." },
+    "lev-peace": { "alt": "A peace offering: the fat is burned on the altar while the worshipper and his family eat their share." },
+    "lev-sin": { "alt": "A person who has sinned brings a young bull as a sin offering and lays a hand on its head before the priest." },
+    "lev-guilt": { "alt": "A man returns what he took dishonestly, plus a fifth, and brings a ram as a guilt offering." },
+    "lev-priest-rules": { "alt": "The fire on the altar never goes out; a priest tends it and receives his share of the offerings by law." },
+    "lev-ordination": { "alt": "Moses washes, clothes and anoints Aaron and his sons at the entrance of the tent of meeting." },
+    "lev-first-offerings": { "alt": "Fire from the Lord comes down and consumes the offering on the altar; the people shout for joy and fall facedown." },
+    "lev-nadab": { "alt": "Nadab and Abihu hold censers with unauthorized fire before the altar; fire from the Lord consumes them as Aaron stands silent." },
+    "lev-clean-food": { "alt": "Moses and Aaron show the people which animals may be eaten (cattle, sheep, birds) and which may not (frogs, insects)." },
+    "lev-childbirth": { "alt": "A mother rests after giving birth as the law requires; later she brings a lamb and a dove to the priest." },
+    "lev-skin": { "alt": "A priest examines a mark on the skin; a person with the disease must live outside the camp, away from the tents." },
+    "lev-cleansing": { "alt": "A sick person is healed: the priest takes two live birds, water and a sprig of hyssop for the cleansing ritual." },
+    "lev-discharge": { "alt": "Laws on bodily uncleanness: the unclean person bathes in water and waits until evening to be clean." },
+    "lev-atonement": { "alt": "The Day of Atonement: Aaron in white linen enters the holy place; one goat is offered on the altar, the other is driven into the wilderness." },
+    "lev-blood": { "alt": "The people bring their offerings to the entrance of the tent of meeting instead of sacrificing anywhere; blood is splashed on the altar for atonement." },
+    "lev-conduct": { "alt": "The Israelites stand between two places: Egypt and its pyramids behind them, Canaan ahead; Moses tells them not to follow the customs of either." },
+    "lev-holy": { "alt": "Be holy: the people leave grain at the edges of the field for the poor, deal fairly, and love their neighbors as themselves." },
+    "lev-penalties": { "alt": "Moses declares the penalties for grave sins and tells the people to stay set apart from other nations to inherit a land flowing with milk and honey." },
+    "lev-priests": { "alt": "Priests in holy garments stand around the Tabernacle; only animals without blemish may be offered." },
+    "lev-feasts": { "alt": "The people build shelters of palm branches for the Feast of Tabernacles; the yearly festivals are marked by trumpets and sacred assemblies." },
+    "lev-lamp": { "alt": "The golden lampstand burns continually and twelve loaves are set on the table in the tent of meeting." },
+    "lev-blasphemer": { "alt": "The whole assembly gathers outside the camp and lays hands on the blasphemer before judging him by the Lord’s word." },
+    "lev-jubilee": { "alt": "The Jubilee: trumpets sound across the land, slaves go free, and land returns to its original owners." },
+    "lev-covenant": { "alt": "Two sides of the covenant: on the left the blessings (warm sun, harvest, peace); on the right the curses (storm, hail) for disobedience." },
+    "lev-vows": { "alt": "The people bring people, animals, houses, fields and tithes they have vowed to the priest to be valued." }
+  }
+}

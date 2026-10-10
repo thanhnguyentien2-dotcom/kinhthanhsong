@@ -4,7 +4,7 @@
 	import { actRanges, refLabel } from '#lib/content/resolve.ts';
 	import type { Journey } from '#lib/engine/journey.svelte.ts';
 	import Icon from '#lib/ui/Icon.svelte';
-	import { t, bookName } from '#lib/app/i18n.svelte.ts';
+	import { t } from '#lib/app/i18n.svelte.ts';
 
 	/** Mục lục sự kiện theo hồi. Bấm một sự kiện để đi tới đó; onpick báo cho nơi chứa (vd đóng ngăn kéo). */
 	let { bundle, journey, onpick }: { bundle: BookBundle; journey: Journey; onpick?: () => void } = $props();
@@ -33,7 +33,7 @@
 <nav class="outline" aria-label={t('outlineLabel')}>
 	<div class="head">
 		<p class="eyebrow">{t('outline')}</p>
-		<h2>{bookName(bundle.meta.id, bundle.meta.title)}</h2>
+		<h2>{bundle.meta.title}</h2>
 		<div class="progress" role="progressbar" aria-label={t('passed')} aria-valuenow={done} aria-valuemin={0} aria-valuemax={100}>
 			<span style:width="{done}%"></span>
 		</div>

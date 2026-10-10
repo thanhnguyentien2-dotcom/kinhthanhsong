@@ -1,0 +1,24 @@
+{
+  "title": "Exodus",
+  "shortTitle": "Exodus",
+  "abbr": "Exod",
+  "intro": "From slavery in Egypt to Mount Sinai: follow Israel through the sea and the wilderness.",
+  "hypotheses": {
+    "south": {
+      "label": "Southern route",
+      "description": "Crosses at the head of the Gulf of Suez; Mount Sinai is Jebel Musa. The traditional view."
+    },
+    "arabia": {
+      "label": "Arabian route",
+      "description": "Crosses the Gulf of Aqaba at Nuweiba; Mount Sinai lies in northwestern Arabia. Few scholars hold this view."
+    }
+  },
+  "acts": {
+    "called": "Moses is called",
+    "plagues": "The ten plagues",
+    "exodus": "Out of Egypt",
+    "wilderness": "The wilderness",
+    "sinai": "Mount Sinai",
+    "tabernacle": "The Tabernacle"
+  }
+}

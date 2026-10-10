@@ -57,16 +57,35 @@ export function parseChapterHtml(html: string): string[] {
 	return Array.from(verses, (v) => v ?? '');
 }
 
+/** Lỗi từ API. Với 429 (quá nhiều yêu cầu), retryAt là thời điểm (ms) được gọi lại. */
+export class YouVersionError extends Error {
+	readonly status: number;
+	readonly retryAt?: number;
+	constructor(status: number, retryAt?: number) {
+		super(`YouVersion ${status}`);
+		this.status = status;
+		this.retryAt = retryAt;
+	}
+}
+
 export class YouVersion {
+	/** Đang bị giới hạn lượt gọi: không gửi thêm yêu cầu nào trước thời điểm này. */
+	#blockedUntil = 0;
 	#key: string;
 	constructor(key: string) {
 		this.#key = key;
 	}
 
 	async #get<T>(path: string, signal?: AbortSignal): Promise<T | null> {
+		if (Date.now() < this.#blockedUntil) throw new YouVersionError(429, this.#blockedUntil);
 		const res = await fetch(`${BASE}${path}`, { headers: { 'X-YVP-App-Key': this.#key }, signal });
 		if (res.status === 204) return null;
-		if (!res.ok) throw new Error(`YouVersion ${res.status}`);
+		if (res.status === 429) {
+			const wait = Number(res.headers.get('retry-after'));
+			this.#blockedUntil = Date.now() + (Number.isFinite(wait) && wait > 0 ? wait : 60) * 1000;
+			throw new YouVersionError(429, this.#blockedUntil);
+		}
+		if (!res.ok) throw new YouVersionError(res.status);
 		return res.json();
 	}
 

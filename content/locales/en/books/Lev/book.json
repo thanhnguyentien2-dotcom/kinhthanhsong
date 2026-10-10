@@ -1,0 +1,25 @@
+{
+  "title": "Leviticus",
+  "shortTitle": "Leviticus",
+  "abbr": "Lev",
+  "intro": "Laws on offerings, the priesthood, purity and the festivals, given to Israel at Mount Sinai.",
+  "hypotheses": {
+    "south": {
+      "label": "Southern route",
+      "description": "Crosses at the head of the Gulf of Suez; Mount Sinai is Jebel Musa. The traditional view."
+    },
+    "arabia": {
+      "label": "Arabian route",
+      "description": "Crosses the Gulf of Aqaba at Nuweiba; Mount Sinai lies in northwestern Arabia. Few scholars hold this view."
+    }
+  },
+  "acts": {
+    "offerings": "The offerings",
+    "priesthood": "The priesthood",
+    "clean": "Clean and unclean",
+    "atonement": "The Day of Atonement",
+    "holy": "Holy living",
+    "feasts": "Festivals and Jubilee",
+    "covenant": "The covenant"
+  }
+}

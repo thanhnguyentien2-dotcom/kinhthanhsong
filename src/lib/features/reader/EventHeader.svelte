@@ -22,7 +22,7 @@
 	};
 	const initials = (name: string) =>
 		name
-			.replace(/^(Dân|Vua|Thầy)\s+/i, '')
+			.replace(/^(Dân|Vua|Thầy|The|King)\s+/i, '')
 			.split(/[\s-]+/)
 			.filter(Boolean)
 			.slice(0, 2)

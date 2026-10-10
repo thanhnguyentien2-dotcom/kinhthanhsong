@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/app/i18n.svelte.ts';
 	import { onMount } from 'svelte';
 	import type * as THREE from 'three';
 	import type { Built } from './build.ts';
@@ -463,7 +464,7 @@
 	});
 </script>
 
-<div class="host" bind:this={host} role="group" aria-label="{label || 'Mô hình 3D'}">
+<div class="host" bind:this={host} role="group" aria-label={label || t('model3d')}>
 	<canvas bind:this={canvas} class:ready aria-hidden="true"></canvas>
 
 	<svg class="lines" aria-hidden="true">
@@ -476,19 +477,19 @@
 		<div class="tag" bind:this={tagEls[i]} style:--d="{0.6 + i * 0.12}s">{t.text}</div>
 	{/each}
 
-	{#if !ready && !failed}<p class="msg">Đang dựng mô hình 3D…</p>{/if}
-	{#if failed}<p class="msg">Trình duyệt này chưa hiện được mô hình 3D.</p>{/if}
-	{#if ready && !touched}<p class="hint" aria-hidden="true">Kéo để xoay · cuộn để phóng to</p>{/if}
-	<div class="pad" role="group" aria-label="Điều khiển góc nhìn">
-		<button onclick={() => api?.nudge(-12, 0, 1)} aria-label="Xoay sang trái">◀</button>
-		<button onclick={() => api?.nudge(12, 0, 1)} aria-label="Xoay sang phải">▶</button>
-		<button onclick={() => api?.nudge(0, 8, 1)} aria-label="Nhìn từ cao hơn">▲</button>
-		<button onclick={() => api?.nudge(0, -8, 1)} aria-label="Nhìn thấp xuống">▼</button>
-		<button onclick={() => api?.nudge(0, 0, 0.85)} aria-label="Phóng to">＋</button>
-		<button onclick={() => api?.nudge(0, 0, 1.18)} aria-label="Thu nhỏ">－</button>
+	{#if !ready && !failed}<p class="msg">{t('modelLoading')}</p>{/if}
+	{#if failed}<p class="msg">{t('modelFailed')}</p>{/if}
+	{#if ready && !touched}<p class="hint" aria-hidden="true">{t('modelHint')}</p>{/if}
+	<div class="pad" role="group" aria-label={t('viewControls')}>
+		<button onclick={() => api?.nudge(-12, 0, 1)} aria-label={t('rotateLeft')}>◀</button>
+		<button onclick={() => api?.nudge(12, 0, 1)} aria-label={t('rotateRight')}>▶</button>
+		<button onclick={() => api?.nudge(0, 8, 1)} aria-label={t('lookHigher')}>▲</button>
+		<button onclick={() => api?.nudge(0, -8, 1)} aria-label={t('lookLower')}>▼</button>
+		<button onclick={() => api?.nudge(0, 0, 0.85)} aria-label={t('zoomIn')}>＋</button>
+		<button onclick={() => api?.nudge(0, 0, 1.18)} aria-label={t('zoomOut')}>－</button>
 	</div>
 	{#if moved}
-		<button class="reset" onclick={() => api?.reset()}>Về góc nhìn gốc</button>
+		<button class="reset" onclick={() => api?.reset()}>{t('resetView')}</button>
 	{/if}
 </div>
 

@@ -1,0 +1,463 @@
+{
+  "explain": {
+    "lev-burnt": {
+      "steps": [
+        {
+          "caption": "The worshipper brings an unblemished male from the herd or flock to the entrance of the tent of meeting; the courtyard gate faces east, with the altar just inside.",
+          "tags": ["Courtyard gate", "Altar of burnt offering", "Bronze basin", "Tent of meeting"],
+          "ref": "Exod 26–27, 36–38"
+        },
+        {
+          "caption": "A full-size model of the Tabernacle at Timna Park, Israel, built to the biblical dimensions: the altar in the front court, the tent behind it.",
+          "labels": ["Tent of meeting", "Altar of burnt offering"]
+        },
+        {
+          "caption": "The worshipper lays a hand on the animal’s head, accepting it as a substitute, so that it is accepted to make atonement for them.",
+          "labels": ["Hand on the head", "Animal without blemish"],
+          "card": {
+            "kicker": "Leviticus 1:3–4",
+            "title": "Laying on of hands",
+            "points": [
+              { "t": "A male animal without blemish" },
+              { "t": "Hand on its head: the animal stands in for the worshipper" },
+              { "t": "It is accepted to make atonement for them" }
+            ]
+          }
+        },
+        {
+          "caption": "An altar reconstructed from the description: acacia wood overlaid with bronze, square, with a horn at each of its four corners.",
+          "labels": ["Horns of the altar", "Acacia wood overlaid with bronze", "Rings for the poles"]
+        },
+        {
+          "caption": "The worshipper slaughters the animal; Aaron’s sons, the priests, splash its blood against the sides of the altar at the entrance of the tent.",
+          "tags": ["A horn at each corner", "Acacia wood overlaid with bronze", "Rings for the poles"],
+          "ref": "Exod 27:1–8"
+        },
+        {
+          "caption": "The animal is skinned, cut into pieces and burned completely on the bronze grating, a pleasing aroma to the Lord.",
+          "tags": ["The fire on the altar never goes out", "Bronze grating"],
+          "ref": "Exod 27:4–5; Lev 6:12–13"
+        }
+      ]
+    },
+    "lev-grain": {
+      "steps": [
+        {
+          "caption": "The grain offering is made of fine flour: finely ground wheat, the fruit of a harvest.",
+          "labels": ["Wheat → fine flour"],
+          "card": {
+            "kicker": "Leviticus 2",
+            "title": "Fine flour",
+            "points": [
+              { "t": "Wheat harvested when golden ripe" },
+              { "t": "Ground fine into flour" },
+              { "t": "An offering from the worshipper’s own labor" }
+            ]
+          }
+        },
+        {
+          "caption": "The flour is mixed with olive oil and topped with frankincense, always seasoned with the salt of the covenant, never with yeast or honey.",
+          "labels": ["Olive oil", "Oil jar"],
+          "card": {
+            "kicker": "Leviticus 2:1–13",
+            "title": "Three things that go with it",
+            "points": [
+              { "k": "O", "t": "Olive oil mixed into the flour" },
+              { "k": "F", "t": "Frankincense sprinkled on top" },
+              { "k": "S", "t": "The salt of the covenant, never left out" }
+            ]
+          }
+        },
+        {
+          "caption": "Only a handful of the flour with the frankincense is burned as a memorial portion; the rest belongs to the priests.",
+          "card": {
+            "kicker": "Grain offering",
+            "title": "The Lord’s portion and the priests’ portion",
+            "points": [
+              { "t": "A handful of flour, oil and frankincense burned on the altar" },
+              { "t": "The rest belongs to Aaron and his sons: most holy" },
+              { "t": "No yeast, no honey; always salt" }
+            ]
+          }
+        }
+      ]
+    },
+    "lev-ordination": {
+      "steps": [
+        {
+          "caption": "Moses gathers the whole assembly at the entrance of the tent of meeting and brings Aaron and his four sons forward before everyone.",
+          "tags": ["Courtyard gate", "Altar", "Entrance of the tent"],
+          "ref": "Exod 26–27, 36–38"
+        },
+        {
+          "caption": "The ordination follows a fixed order: washing, clothing, anointing, then three offerings.",
+          "card": {
+            "kicker": "Leviticus 8",
+            "title": "Five steps of ordination",
+            "points": [
+              { "t": "Washed with water" },
+              { "t": "Clothed in tunic, ephod and turban" },
+              { "t": "Holy oil poured on Aaron’s head" },
+              { "t": "Sin offering, burnt offering, ordination offering" },
+              { "t": "Remain at the tent entrance for 7 days" }
+            ]
+          }
+        },
+        {
+          "caption": "Moses dresses Aaron in the blue robe and the ephod woven of gold, blue, purple and scarlet, and ties the sash; the hem has golden bells between pomegranates.",
+          "tags": ["Robe all of blue", "Ephod of four colors and gold", "Sash", "Golden bells and pomegranates"],
+          "ref": "Exod 28:31–35; Lev 8:7"
+        },
+        {
+          "caption": "The breastpiece holds twelve precious stones, one for each tribe. Two onyx stones on the shoulders are also engraved with the tribes’ names, and the gold plate on the turban reads “Holy to the Lord.”",
+          "tags": ["Breastpiece: 12 stones, 12 tribes", "Onyx stones on the shoulders", "“Holy to the Lord”"],
+          "ref": "Exod 28:9–21, 36–38"
+        },
+        {
+          "caption": "Moses pours the anointing oil on Aaron’s head to consecrate him.",
+          "labels": ["Anointing oil"],
+          "card": {
+            "kicker": "Leviticus 8:12",
+            "title": "The anointing",
+            "points": [
+              { "t": "Holy oil poured on Aaron’s head" },
+              { "t": "Set apart for his service" },
+              { "t": "The Tabernacle and the altar are anointed too" }
+            ]
+          }
+        },
+        {
+          "caption": "They present the sin offering, the burnt offering and the ordination offering on the altar, then stay at the entrance of the tent for seven days.",
+          "tags": ["Blood on the horns of the altar", "Burnt offering"],
+          "ref": "Lev 8:14–36"
+        }
+      ]
+    },
+    "lev-nadab": {
+      "steps": [
+        {
+          "caption": "Nadab and Abihu each take a censer, put coals and incense in it, and offer unauthorized fire that the Lord had not commanded.",
+          "labels": ["Censer", "Coals and incense"],
+          "card": {
+            "kicker": "Leviticus 10:1",
+            "title": "Unauthorized fire",
+            "points": [
+              { "t": "Each took his own censer" },
+              { "t": "Put coals and incense in it" },
+              { "t": "Offered what the Lord had not commanded" }
+            ]
+          }
+        },
+        {
+          "caption": "Fire comes out from the presence of the Lord and consumes them; they die before the Lord.",
+          "labels": ["Altar", "Nadab and Abihu"],
+          "card": {
+            "kicker": "Leviticus 10:2",
+            "title": "Fire from the Lord",
+            "points": [
+              { "t": "Fire came out from his presence" },
+              { "t": "Aaron’s two sons died where they stood" }
+            ]
+          }
+        },
+        {
+          "caption": "Aaron remains silent. Moses tells them not to mourn in the usual way, because the Lord’s anointing oil is on them.",
+          "card": {
+            "kicker": "The lesson",
+            "title": "Coming near to God",
+            "points": [
+              { "t": "Offer only what he has commanded" },
+              { "t": "He shows himself holy among those who come near" },
+              { "t": "Aaron is silent before the judgment" },
+              { "t": "No wine when entering the tent of meeting" }
+            ]
+          }
+        }
+      ]
+    },
+    "lev-atonement": {
+      "steps": [
+        {
+          "caption": "Once a year Aaron sets aside his splendid garments, bathes, and puts on the holy white linen to enter the Most Holy Place.",
+          "tags": ["No breastpiece on this day", "No ephod either"],
+          "ref": "Lev 16:4"
+        },
+        {
+          "caption": "The people bring two male goats. Aaron casts lots: one for the Lord, one for Azazel.",
+          "card": {
+            "kicker": "Leviticus 16",
+            "title": "Two goats",
+            "points": [
+              { "t": "Lot for the Lord: slaughtered as a sin offering" },
+              { "t": "Lot for Azazel: kept alive, carries the people’s sins into the wilderness" },
+              { "t": "Aaron also offers a young bull for himself and his household" }
+            ]
+          }
+        },
+        {
+          "caption": "Aaron carries a censer full of coals behind the curtain; the cloud of incense covers the atonement cover so that he will not die.",
+          "tags": ["Altar of incense", "Curtain before the Most Holy Place", "Ark of the covenant"],
+          "ref": "Exod 26:31–35; Lev 16:12–13"
+        },
+        {
+          "caption": "He sprinkles the blood of the bull and the goat on and in front of the atonement cover, making atonement for the holy place.",
+          "tags": ["Atonement cover: blood sprinkled 7 times", "Cherubim shelter it with their wings", "Carrying poles"],
+          "ref": "Exod 25:17–22; Lev 16:14–15"
+        },
+        {
+          "caption": "Aaron lays both hands on the live goat, confesses all the people’s sins, and a man leads it away into the wilderness.",
+          "labels": ["The goat for Azazel carries their sins", "Wilderness"]
+        },
+        {
+          "caption": "All the people rest and fast: every sin of the year is atoned for, a lasting ordinance.",
+          "card": {
+            "kicker": "Seventh month, tenth day",
+            "title": "Yom Kippur",
+            "points": [
+              { "t": "No work, as on a Sabbath" },
+              { "t": "Humble yourselves and fast" },
+              { "t": "Atonement for the people’s sins of the whole year" },
+              { "t": "A lasting ordinance" }
+            ]
+          }
+        }
+      ]
+    },
+    "lev-holy": {
+      "steps": [
+        {
+          "caption": "The heart of the law: “Be holy, because I am holy,” and holiness is lived out in concrete everyday acts.",
+          "card": {
+            "kicker": "Leviticus 19",
+            "title": "Be holy",
+            "points": [
+              { "t": "Honor your parents, keep the Sabbath" },
+              { "t": "Leave grain for the poor and the foreigner" },
+              { "t": "Honest scales and measures, no cheating" },
+              { "t": "Love your neighbor as yourself" }
+            ]
+          }
+        },
+        {
+          "caption": "At harvest, do not reap to the very edges of the field or gather the gleanings: leave them for the poor and the foreigner.",
+          "labels": ["Reapers", "The poor gleaning"],
+          "card": {
+            "kicker": "Leviticus 19:9–10",
+            "title": "Leave some for the poor",
+            "points": [
+              { "t": "Do not reap the edges of the field" },
+              { "t": "Do not gather the gleanings or strip the vineyard" },
+              { "t": "“I am the Lord your God”" }
+            ]
+          }
+        },
+        {
+          "caption": "Honest scales, honest weights, an honest ephah and an honest hin: fairness in trade.",
+          "labels": ["Honest scales", "Ancient coins"],
+          "card": {
+            "kicker": "Leviticus 19:35–36",
+            "title": "Fair trade",
+            "points": [
+              { "t": "Honest scales" },
+              { "t": "Honest weights" },
+              { "t": "Honest ephah and hin" }
+            ]
+          }
+        }
+      ]
+    },
+    "lev-feasts": {
+      "steps": [
+        {
+          "caption": "Each year has seven sacred assemblies, following the rhythm of the barley harvest, then the wheat harvest and the grape harvest.",
+          "card": {
+            "kicker": "Leviticus 23",
+            "title": "Seven festivals",
+            "points": [
+              { "t": "Passover (Nisan 14) and Unleavened Bread" },
+              { "t": "Firstfruits and the Feast of Weeks (7 weeks later)" },
+              { "t": "Trumpets (seventh month, day 1)" },
+              { "t": "Day of Atonement (seventh month, day 10)" },
+              { "t": "Tabernacles (seventh month, days 15–21)" }
+            ]
+          }
+        },
+        {
+          "caption": "Passover: remembering the night of blood on the doorframes, when the Lord brought the people out of Egypt.",
+          "labels": ["Blood on the lintel"],
+          "card": {
+            "kicker": "Leviticus 23:4–5",
+            "title": "Passover",
+            "points": [
+              { "t": "Evening of the 14th of Nisan" },
+              { "t": "Remember the night of blood on the doorframes (Exod 12)" }
+            ]
+          }
+        },
+        {
+          "caption": "For the seven days that follow, the people eat unleavened bread, with no yeast in the house.",
+          "labels": ["Unleavened bread (matzah)"],
+          "card": {
+            "kicker": "Leviticus 23:6–8",
+            "title": "Unleavened Bread",
+            "points": [
+              { "t": "Seven days of unleavened bread" },
+              { "t": "Sacred assembly on the first and seventh days" }
+            ]
+          }
+        },
+        {
+          "caption": "Firstfruits: the first sheaf of the harvest is waved before the Lord; seven weeks later comes the Feast of Weeks.",
+          "labels": ["Harvest of the firstfruits"],
+          "card": {
+            "kicker": "Leviticus 23:9–21",
+            "title": "Firstfruits and Weeks",
+            "points": [
+              { "t": "The first sheaf waved before the Lord" },
+              { "t": "Count seven weeks, then the Feast of Weeks" },
+              { "t": "Two loaves baked with yeast presented" }
+            ]
+          }
+        },
+        {
+          "caption": "Trumpets: on the first day of the seventh month, the trumpet sounds and the people gather in sacred assembly.",
+          "labels": ["Ram’s horn (shofar)", "Mouthpiece"]
+        },
+        {
+          "caption": "The seventh month also brings the Day of Atonement and the Feast of Tabernacles, when the people live for seven days in shelters of branches to remember the wilderness.",
+          "card": {
+            "kicker": "The seventh month",
+            "title": "The last two festivals",
+            "points": [
+              { "t": "Day of Atonement: no work, fasting" },
+              { "t": "Tabernacles: live in shelters for 7 days" },
+              { "t": "Four kinds of branches: good fruit, palm, leafy tree, willow" }
+            ]
+          }
+        }
+      ]
+    },
+    "lev-lamp": {
+      "steps": [
+        {
+          "caption": "In the holy place the lamp burns continually before the Lord, fueled with pure pressed olive oil; Aaron tends it from evening until morning.",
+          "tags": ["Lampstand of pure gold, 7 lamps", "Table of the bread"],
+          "ref": "Exod 25:31–40; Lev 24:1–4"
+        },
+        {
+          "caption": "Every Sabbath the priest sets out twelve loaves of fine flour in two stacks of six on the table of pure gold.",
+          "tags": ["12 loaves, two stacks of six"],
+          "ref": "Lev 24:5–9"
+        },
+        {
+          "caption": "The lampstand has a central shaft and six branches, each with cups shaped like almond blossoms; seven lamps burn bright.",
+          "tags": ["Seven lamps"],
+          "ref": "Exod 25:31–37"
+        },
+        {
+          "caption": "A golden seven-branched lampstand reconstructed from Exodus 25: a central shaft with six branches, each with almond-blossom cups.",
+          "labels": ["Seven lamps", "Gold base"]
+        }
+      ]
+    },
+    "lev-jubilee": {
+      "steps": [
+        {
+          "caption": "Six years of sowing and reaping; in the seventh year the land rests, a Sabbath to the Lord.",
+          "card": {
+            "kicker": "Leviticus 25",
+            "title": "The Sabbath year",
+            "points": [
+              { "t": "Six years of sowing and harvest" },
+              { "t": "Seventh year: the land rests, no sowing or pruning" },
+              { "t": "Eat what grows by itself; God gives plenty in the sixth year" }
+            ]
+          }
+        },
+        {
+          "caption": "Count seven times seven years, 49 years; the fiftieth year is the Jubilee.",
+          "card": {
+            "kicker": "The cycle",
+            "title": "7 × 7 = 49",
+            "points": [
+              { "t": "Seven Sabbath years, seven years each" },
+              { "t": "The Jubilee: liberty proclaimed throughout the land" }
+            ]
+          }
+        },
+        {
+          "caption": "On the Day of Atonement in the fiftieth year, the trumpet sounds throughout the land to proclaim liberty to all its inhabitants.",
+          "labels": ["Jubilee trumpet"]
+        },
+        {
+          "caption": "Everyone returns to their own property and their own clan; land may not be sold permanently.",
+          "labels": ["Land returns to its owner"],
+          "card": {
+            "kicker": "Leviticus 25:10, 23",
+            "title": "Return to your property",
+            "points": [
+              { "t": "Everyone returns to their own land" },
+              { "t": "Land must not be sold permanently: “the land is mine”" },
+              { "t": "Slaves go free" }
+            ]
+          }
+        },
+        {
+          "caption": "Land is priced by the number of harvests left until the Jubilee, so no one is cheated and no one is exploited.",
+          "labels": ["Priced by harvests"],
+          "card": {
+            "kicker": "Leviticus 25:15–16",
+            "title": "The price of land",
+            "points": [
+              { "t": "Based on the years left until the Jubilee" },
+              { "t": "What is really sold is the number of harvests" },
+              { "t": "Do not take advantage of each other" }
+            ]
+          }
+        }
+      ]
+    },
+    "lev-covenant": {
+      "steps": [
+        {
+          "caption": "If the people keep the laws: rain in its season, a fruitful land, peace in the land, and God walking among his people.",
+          "labels": ["Abundant harvest"],
+          "card": {
+            "kicker": "Leviticus 26:3–13",
+            "title": "Blessings",
+            "points": [
+              { "t": "Rain in season, a fruitful land" },
+              { "t": "Peace in the land" },
+              { "t": "God walks among his people" }
+            ]
+          }
+        },
+        {
+          "caption": "If they will not listen, the punishments will multiply sevenfold with each step of their stubbornness.",
+          "card": {
+            "kicker": "Leviticus 26",
+            "title": "Sevenfold punishment",
+            "points": [
+              { "t": "Disease, enemies pursuing them" },
+              { "t": "Sky like iron, ground like bronze" },
+              { "t": "Wild animals, the sword, famine" },
+              { "t": "Scattered among the nations" }
+            ]
+          }
+        },
+        {
+          "caption": "Even so, when they repent, I will remember my covenant with Jacob, Isaac and Abraham, and I will remember the land.",
+          "card": {
+            "kicker": "There is still hope",
+            "title": "The covenant is not abandoned",
+            "points": [
+              { "t": "The people repent and confess their sin" },
+              { "t": "God remembers his covenant with their ancestors" },
+              { "t": "He will not reject them or abhor them" }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

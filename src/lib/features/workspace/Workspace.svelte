@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount, onDestroy, type ComponentProps } from 'svelte';
+	import { onMount, onDestroy, untrack, type ComponentProps } from 'svelte';
 	import MapView from '#lib/features/stage/MapView.svelte';
 	import Stage, { type StageView } from '#lib/features/stage/Stage.svelte';
 	import Player from '#lib/features/player/Player.svelte';
@@ -22,6 +22,7 @@
 	import * as persist from '#lib/engine/persist.ts';
 	import { Marks } from '#lib/engine/marks.svelte.ts';
 	import { refLabel } from '#lib/content/resolve.ts';
+	import { localize } from '#lib/content/localize.ts';
 	import type { BookBundle } from '#lib/content/schema.ts';
 
 	/**
@@ -63,15 +64,18 @@
 	const startIdx = initialEvent ? bundle.events.findIndex((e) => e.id === initialEvent) : -1;
 	if (startIdx > 0) journey.set(startIdx);
 
+	/** Nội dung theo ngôn ngữ giao diện; id, câu, tọa độ giống hệt bản gốc nên Journey và URL không đổi. */
+	const book = $derived(localize(bundle, settings.locale));
+
 	// Tiêu đề và thẻ chia sẻ theo sự kiện đang xem.
-	const current = $derived(bundle.events[journey.index]);
+	const current = $derived(book.events[journey.index]);
 	const bookLevel = $derived(journey.index === 0 && !initialEvent);
 	const pageTitle = $derived(
 		bookLevel
-			? `${bookName(bundle.meta.id, bundle.meta.shortTitle)}: ${t('journey').toLowerCase()} | ${t('appName')}`
-			: `${current.title} (${refLabel(bundle.meta.abbr, current.refs)}) | ${bookName(bundle.meta.id, bundle.meta.shortTitle)} | ${t('appName')}`
+			? `${book.meta.shortTitle}: ${t('journey').toLowerCase()} | ${t('appName')}`
+			: `${current.title} (${refLabel(book.meta.abbr, current.refs)}) | ${book.meta.shortTitle} | ${t('appName')}`
 	);
-	const pageDesc = $derived(bookLevel ? bundle.meta.intro : current.summary);
+	const pageDesc = $derived(bookLevel ? book.meta.intro : current.summary);
 	const quality = new Quality();
 	// svelte-ignore state_referenced_locally
 	const marks = new Marks(bundle.meta.id);
@@ -80,8 +84,12 @@
 	const bookText = new BookText(bundle.meta.id, text);
 	const translation = $derived(catalog.info(bookText.shown));
 	onDestroy(() => bookText.destroy());
+	/** Chương đang đọc (tải trước khi đổi bản dịch). */
+	const firstChapter = () => bundle.events[journey.index].refs[0].c - 1;
+	const retryText = () => bookText.use(bookText.wanted, firstChapter());
+	const minutes = (at?: number) => Math.max(1, Math.ceil(((at ?? 0) - Date.now()) / 60000));
 	const searchIndex = $derived(
-		buildIndex(bundle, library, bookText.text, {
+		buildIndex(book, library, bookText.text, {
 			events: (n) => t('nEvents', { n }),
 			ready: t('bookReady'),
 			soon: t('bookSoon'),
@@ -167,9 +175,10 @@
 		$effect.root(() => {
 			$effect(() => {
 				const want = bookText.wanted;
-				if (want !== bookText.shown && want !== bookText.loading?.id) {
+				// Bản vừa tải lỗi thì không tự tải lại (tránh dội yêu cầu lên API); người đọc bấm Thử lại.
+				if (want !== bookText.shown && want !== bookText.loading?.id && bookText.error?.id !== want) {
 					if (want.startsWith('yv:')) catalog.load();
-					bookText.use(want);
+					bookText.use(want, untrack(firstChapter));
 				}
 			});
 		});
@@ -251,21 +260,21 @@
 			{/snippet}
 			{#snippet center()}
 				{#if library.length}
-					<BookSwitcher current={bundle.meta.id} title={bundle.meta.title} {library} />
+					<BookSwitcher current={book.meta.id} title={book.meta.title} {library} />
 				{:else}
-					<span class="book-title">{bundle.meta.title}</span>
+					<span class="book-title">{book.meta.title}</span>
 				{/if}
 			{/snippet}
 		</TopBar>
 	</div>
 
 	{#if !mobile && wide && outlineOpen}
-		<aside class="outline-col"><Outline {bundle} {journey} /></aside>
+		<aside class="outline-col"><Outline bundle={book} {journey} /></aside>
 	{/if}
 
 	<section class="read panel" aria-label={t('readBible')}>
-		<EventHeader {bundle} {journey}>
-			{#snippet extra()}<TranslationPicker book={bundle.meta.id} text={bookText} />{/snippet}
+		<EventHeader bundle={book} {journey}>
+			{#snippet extra()}<TranslationPicker book={bundle.meta.id} text={bookText} onretry={retryText} />{/snippet}
 		</EventHeader>
 		{#if bookText.loading}
 			<div class="loading" role="status">
@@ -273,27 +282,32 @@
 				<span class="label">{t('translationLoading', { t: catalog.info(bookText.loading.id)?.abbr ?? 'YouVersion', d: bookText.loading.done, n: bookText.loading.total })}</span>
 			</div>
 		{:else if bookText.error}
-			<p class="notice" role="status">{t('translationError', { t: catalog.info(bookText.error)?.abbr ?? 'YouVersion' })}</p>
-		{:else if settings.locale === 'en'}
-			<p class="notice subtle">{t('textNotTranslated')}</p>
+			<p class="notice" role="status">
+				<span>
+					{bookText.error.status === 429
+						? t('translationLimited', { m: minutes(bookText.error.retryAt) })
+						: t('translationError', { t: catalog.info(bookText.error.id)?.abbr ?? 'YouVersion' })}
+				</span>
+				<button type="button" onclick={retryText}>{t('retry')}</button>
+			</p>
 		{/if}
-		<Reader bind:this={reader} {bundle} {journey} text={bookText.text} {marks} {pin} ready={restored} {translation} />
+		<Reader bind:this={reader} bundle={book} {journey} text={bookText.text} {marks} {pin} ready={restored} {translation} />
 	</section>
 
 	<div class="stage panel">
 		{#if mounted}
-			<Stage {bundle} {journey} {quality} {basemap} {workerUrl} bind:view={stageView} compact={mobile} />
+			<Stage bundle={book} {journey} {quality} {basemap} {workerUrl} bind:view={stageView} compact={mobile} />
 		{/if}
 	</div>
 
 	{#if mobile}
 		<section class="outline-pane" aria-label={t('outline')}>
-			<Outline {bundle} {journey} onpick={() => setTab('read')} />
+			<Outline bundle={book} {journey} onpick={() => setTab('read')} />
 		</section>
 	{/if}
 
 	<footer class="player">
-		<Player {bundle} {journey} compact={mobile} />
+		<Player bundle={book} {journey} compact={mobile} />
 	</footer>
 
 	{#if mobile}
@@ -310,7 +324,7 @@
 
 {#if !wide && !mobile}
 	<Sheet bind:open={drawerOpen} side="left" label={t('outline')} width={340}>
-		{#snippet children({ close })}<Outline {bundle} {journey} onpick={close} />{/snippet}
+		{#snippet children({ close })}<Outline bundle={book} {journey} onpick={close} />{/snippet}
 	</Sheet>
 {/if}
 <CommandPalette bind:open={paletteOpen} index={searchIndex} onselect={onSearch} />
@@ -386,6 +400,9 @@
 		transition: width 0.2s;
 	}
 	.notice {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
 		margin: 0;
 		padding: 0.5rem 1.5rem;
 		border-bottom: 1px solid var(--border);
@@ -393,16 +410,25 @@
 		font: 500 0.75rem/1.4 var(--font-ui);
 		color: var(--text-2);
 	}
-	.notice.subtle {
-		background: var(--surface-2);
-		color: var(--text-3);
+	.notice span {
+		flex: 1;
+	}
+	.notice button {
+		flex: none;
+		padding: 0.25rem 0.75rem;
+		border: 1px solid var(--border-strong);
+		border-radius: 999px;
+		background: var(--surface);
+		color: var(--text);
+		font: 600 0.75rem/1.3 var(--font-ui);
+		cursor: pointer;
 	}
 	.stage {
 		grid-area: stage;
 		position: relative;
 		background: var(--paper);
 	}
-	.stage :global(.stage) {
+	.stage > :global(.stage) {
 		position: absolute;
 		inset: 0;
 	}

@@ -4,7 +4,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import { t, bookName } from '#lib/app/i18n.svelte.ts';
 
-	/** Nút tên sách ở thanh trên: mở danh sách sách đã có nội dung để chuyển nhanh. */
+	/** Nút tên sách ở thanh trên: mở danh sách sách đã có nội dung để chuyển nhanh. `title` đã theo ngôn ngữ. */
 	let { current, title, library }: { current: string; title: string; library: LibraryBook[] } = $props();
 	const ready = $derived(library.filter((b) => b.ready));
 	const soon = $derived(library.filter((b) => !b.ready).length);
@@ -13,7 +13,7 @@
 <Popover align="start" width={280}>
 	{#snippet trigger({ open, toggle, id })}
 		<button type="button" class="trigger" aria-expanded={open} aria-controls={id} aria-haspopup="true" onclick={toggle}>
-			<span class="title">{bookName(current, title)}</span>
+			<span class="title">{title}</span>
 			<Icon name="chevron-down" size={16} />
 		</button>
 	{/snippet}

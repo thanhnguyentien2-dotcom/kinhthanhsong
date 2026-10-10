@@ -7,6 +7,7 @@
 	import { placeOf, routeOf } from '#lib/content/resolve.ts';
 	import { Journey, prefersReducedMotion } from '#lib/engine/journey.svelte.ts';
 	import { MAP } from '#lib/app/theme.ts';
+	import { t } from '#lib/app/i18n.svelte.ts';
 	import { attachOnline, setTerrain, ONLINE_MAP, type OnlineMap } from '#lib/map/online.ts';
 
 	type Basemap = Record<'land' | 'lakes' | 'rivers', string | GeoJSON.FeatureCollection>;
@@ -85,7 +86,7 @@
 				container,
 				bounds: bundle.meta.view.bounds as LngLatBoundsLike,
 				fitBoundsOptions: { padding: 24 },
-				attributionControl: { compact: true, customAttribution: 'Bản đồ nền: Natural Earth' },
+				attributionControl: { compact: true, customAttribution: 'Natural Earth' },
 				dragRotate: false,
 				pitchWithRotate: false,
 				touchPitch: false,
@@ -249,7 +250,7 @@
 	});
 </script>
 
-<div class="map" class:compact bind:this={container} role="region" aria-label="Bản đồ hành trình"></div>
+<div class="map" class:compact bind:this={container} role="region" aria-label={t('journeyMap')}></div>
 
 <style>
 	.map {

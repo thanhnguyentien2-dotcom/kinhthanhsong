@@ -2,6 +2,7 @@
 	import { Pen, PRIMS } from './prims.ts';
 	import { VIEW, hash } from './motion.ts';
 	import type { Explain, ImageInfo, Label, Scene, SceneItem } from '#lib/content/schema.ts';
+	import { t } from '#lib/app/i18n.svelte.ts';
 
 	/**
 	 * Bản giải thích chi tiết, nhiều bước. Mỗi bước là một trong ba kiểu:
@@ -71,12 +72,26 @@
 		return { lines, w, h, x, y: l.y - h / 2 - 1 };
 	};
 
+	/** Chữ SVG không tự xuống dòng: ngắt theo số ký tự vừa với bề ngang thẻ (tối đa 3 dòng). */
+	function wrap(text: string, max = 54): string[] {
+		const lines: string[] = [];
+		let line = '';
+		for (const w of text.split(' ')) {
+			if (line && (line + ' ' + w).length > max) {
+				lines.push(line);
+				line = w;
+			} else line = line ? `${line} ${w}` : w;
+		}
+		if (line) lines.push(line);
+		return lines.length > 3 ? [...lines.slice(0, 2), lines.slice(2).join(' ')] : lines;
+	}
+
 	function go(d: number) {
 		step = Math.min(Math.max(step + d, 0), total - 1);
 	}
 </script>
 
-<section class="explain" aria-roledescription="trình chiếu" aria-label="Giải thích chi tiết">
+<section class="explain" aria-roledescription={t('slideshow')} aria-label={t('explainLabel')}>
 	<div class="stage">
 		<div class="frame">
 			{#if useModel && cur.model}
@@ -140,9 +155,12 @@
 								<text x="26" y="72" class="title">{cur.card.title}</text>
 								{#each cur.card.points as p, i (i)}
 									{@const y = 112 + i * (cur.card.points.length > 3 ? 36 : 44)}
+									{@const lines = wrap(p.t)}
 									<g class="point" style:--d="{0.15 + i * 0.12}s">
 										<text x="26" y={y} class="num">{p.k}</text>
-										<text x="78" y={y - 2} class="ptext">{p.t}</text>
+										<text x="78" y={y - 2 - (lines.length - 1) * 5.5} class="ptext">
+											{#each lines as line, li (li)}<tspan x="78" dy={li === 0 ? 0 : 11.5}>{line}</tspan>{/each}
+										</text>
 									</g>
 								{/each}
 							</g>
@@ -170,30 +188,30 @@
 	</div>
 
 	<div class="cap" aria-live="polite">
-		<p class="step">Bước {step + 1} / {total}</p>
+		<p class="step">{t('stepOf', { i: step + 1, n: total })}</p>
 		<p class="caption">{cur.caption}</p>
 		{#if useModel && cur.model}
 			<p class="credit">
-				Mô hình 3D tự dựng{cur.model.ref ? ` theo ${cur.model.ref}` : ' theo mô tả trong Kinh Thánh'}; kích thước tính bằng khuỷu tay (≈ 45 cm), chi tiết mang tính minh họa.
+				{cur.model.ref ? t('modelCreditRef', { r: cur.model.ref }) : t('modelCredit')}
 			</p>
 		{:else if info}
 			<p class="credit">
-				Ảnh: {info.author} · {#if info.licenseUrl}<a href={info.licenseUrl} target="_blank" rel="noopener noreferrer">{info.license}</a>{:else}{info.license}{/if}
+				{t('photo')}: {info.author} · {#if info.licenseUrl}<a href={info.licenseUrl} target="_blank" rel="noopener noreferrer">{info.license}</a>{:else}{info.license}{/if}
 				· <a href={info.source} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
 			</p>
 		{/if}
 	</div>
 
-	<div class="nav" role="group" aria-label="Chuyển bước">
-		<button onclick={() => go(-1)} disabled={step === 0} aria-label="Bước trước">
+	<div class="nav" role="group" aria-label={t('stepNav')}>
+		<button onclick={() => go(-1)} disabled={step === 0} aria-label={t('prevStep')}>
 			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
 		</button>
 		<div class="dots">
 			{#each explain.steps as _, i (i)}
-				<button class="dot" class:on={i === step} onclick={() => (step = i)} aria-label="Bước {i + 1}" aria-current={i === step ? 'step' : undefined}></button>
+				<button class="dot" class:on={i === step} onclick={() => (step = i)} aria-label={t('stepN', { n: i + 1 })} aria-current={i === step ? 'step' : undefined}></button>
 			{/each}
 		</div>
-		<button onclick={() => go(1)} disabled={step === total - 1} aria-label="Bước sau">
+		<button onclick={() => go(1)} disabled={step === total - 1} aria-label={t('nextStep')}>
 			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
 		</button>
 	</div>

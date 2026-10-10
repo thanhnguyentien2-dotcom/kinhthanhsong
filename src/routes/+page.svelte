@@ -6,6 +6,7 @@
 	import Sketch from '#lib/scene/Sketch.svelte';
 	import Icon, { type IconName } from '#lib/ui/Icon.svelte';
 	import { t, bookName } from '#lib/app/i18n.svelte.ts';
+	import { settings } from '#lib/app/settings.svelte.ts';
 	import { lastRead, savedEvent } from '#lib/engine/persist.ts';
 	import type { PageProps } from './$types';
 
@@ -13,7 +14,7 @@
 
 	// Tiến độ và "đọc tiếp" lấy từ bộ nhớ cục bộ sau khi hydrate, để HTML prerender khớp.
 	let progress = $state<Record<string, number>>({});
-	let resume = $state<{ href: string; book: string; name: string; event: string } | null>(null);
+	let resume = $state<{ href: string; book: string; event: string } | null>(null);
 	onMount(() => {
 		const p: Record<string, number> = {};
 		for (const b of data.featured) {
@@ -24,10 +25,14 @@
 		const last = lastRead();
 		const book = last && data.featured.find((b) => b.id === last.book);
 		const ev = book && book.events.find((e) => e.id === last!.e);
-		if (book && ev) resume = { href: `/${book.id}/${ev.id}`, book: book.id, name: book.name, event: ev.title };
+		if (book && ev) resume = { href: `/${book.id}/${ev.id}`, book: book.id, event: ev.id };
 	});
 
 	const first = $derived(data.featured[0]);
+	const resumeTitle = $derived.by(() => {
+		const ev = resume && data.featured.find((b) => b.id === resume!.book)?.events.find((e) => e.id === resume!.event);
+		return ev ? ev.title[settings.locale] : '';
+	});
 	const hero = $derived(data.featured.find((b) => b.cover) ?? null);
 	const FEATURES = $derived<{ icon: IconName; title: string; text: string }[]>([
 		{ icon: 'image', title: t('feat1'), text: t('feat1d') },
@@ -56,7 +61,7 @@
 					{#if resume}
 						<a class="btn primary" href={resume.href}>
 							<Icon name="play" size={16} fill stroke={0} />
-							<span>{t('continue')}: <strong>{resume.event}</strong></span>
+							<span>{t('continue')}: <strong>{resumeTitle}</strong></span>
 						</a>
 					{:else if first}
 						<a class="btn primary" href="/{first.id}">
@@ -97,7 +102,7 @@
 				<ul class="cards">
 					{#each data.featured as b (b.id)}
 						<li>
-							<BookCard id={b.id} name={b.name} intro={b.intro} events={b.events.length} journey={b.journey} cover={b.cover} progress={progress[b.id] ?? null} />
+							<BookCard id={b.id} name={b.name} intro={b.intro[settings.locale]} events={b.events.length} journey={b.journey} cover={b.cover} progress={progress[b.id] ?? null} />
 						</li>
 					{/each}
 				</ul>

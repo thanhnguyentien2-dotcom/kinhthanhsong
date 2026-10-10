@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { MODEL_IDS } from '#lib/scene3d/anchors.ts';
+import type { Locale } from './locale.ts';
 
 /** [kinh độ, vĩ độ] — cùng thứ tự với GeoJSON và MapLibre. */
 export const Coord = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]);
@@ -174,6 +175,8 @@ export interface BookBundle {
 	explain: Record<string, Explain>;
 	/** Ảnh các bước Chi tiết dùng (kèm ghi công), khóa theo id ảnh. */
 	images: Record<string, ImageInfo>;
+	/** Bản dịch nội dung theo ngôn ngữ (chỉ phần sách này dùng); thiếu chỗ nào thì dùng bản gốc. */
+	locales: Partial<Record<Locale, BookLocale>>;
 }
 
 
@@ -254,3 +257,51 @@ export const ExplainStep = z.object({
 	labels: z.array(Label).default([])
 });
 export const Explain = z.object({ steps: z.array(ExplainStep).min(2).max(10) });
+
+// ---- Bản dịch nội dung (content/locales/<mã>/) ----
+// Mỗi file khóa theo id của nội dung gốc. Giới hạn độ dài giống bản gốc vì nhãn, thẻ có kích thước cố định.
+// Mọi trường đều không bắt buộc: chỗ nào chưa dịch thì hiện bản gốc, `npm run validate` liệt kê chỗ thiếu.
+const Txt = z.string().min(1);
+
+export const PlaceText = z.strictObject({ name: Txt, aliases: z.array(z.string()).default([]), note: Txt.optional() });
+export const CharacterText = z.strictObject({ name: Txt, aliases: z.array(z.string()).default([]), summary: Txt });
+export const CanonText = z.strictObject({
+	groups: z.record(z.string(), Txt).default({}),
+	books: z.record(z.string(), Txt).default({})
+});
+export const BookMetaText = z.strictObject({
+	title: Txt.optional(),
+	shortTitle: Txt.optional(),
+	abbr: Txt.optional(),
+	intro: Txt.optional(),
+	hypotheses: z.record(z.string(), z.strictObject({ label: Txt, description: Txt })).default({}),
+	acts: z.record(z.string(), Txt).default({})
+});
+export const EventText = z.strictObject({ title: Txt, summary: Txt });
+export const SceneText = z.strictObject({ alt: Txt });
+/** Một bước Chi tiết: các mảng (labels, points, tags) theo đúng thứ tự và số lượng của bản gốc. */
+export const ExplainStepText = z.strictObject({
+	caption: Txt.max(260),
+	labels: z.array(Txt.max(60)).optional(),
+	card: z
+		.strictObject({
+			kicker: z.string().max(40).optional(),
+			title: Txt.max(80),
+			points: z.array(z.strictObject({ k: z.string().max(8).optional(), t: Txt.max(110) }))
+		})
+		.optional(),
+	tags: z.array(Txt.max(70)).optional(),
+	ref: Txt.max(60).optional()
+});
+export const ExplainText = z.strictObject({ steps: z.array(ExplainStepText) });
+
+/** Bản dịch đi kèm gói dữ liệu một sách. */
+export type BookLocale = {
+	meta?: z.infer<typeof BookMetaText>;
+	events: Record<string, z.infer<typeof EventText>>;
+	scenes: Record<string, z.infer<typeof SceneText>>;
+	explain: Record<string, z.infer<typeof ExplainText>>;
+	places: Record<string, z.infer<typeof PlaceText>>;
+	characters: Record<string, z.infer<typeof CharacterText>>;
+};
+export type CanonText = z.infer<typeof CanonText>;

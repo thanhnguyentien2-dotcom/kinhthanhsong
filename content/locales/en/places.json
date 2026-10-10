@@ -1,0 +1,22 @@
+{
+  "places": {
+    "goshen": { "name": "Land of Goshen", "aliases": ["Goshen"], "note": "The eastern Nile Delta." },
+    "rameses": { "name": "Rameses", "aliases": ["Ramses", "Pi-Ramesses"], "note": "Usually identified with Pi-Ramesses near modern Qantir." },
+    "sukkot": { "name": "Succoth", "aliases": ["Sukkot"], "note": "Candidate: Tell el-Maskhuta." },
+    "etham": { "name": "Etham", "note": "“On the edge of the wilderness” (Exodus 13:20); location unknown." },
+    "pihahiroth-south": { "name": "Pi-hahiroth", "note": "Following the view that Israel crossed at the head of the Gulf of Suez." },
+    "ayun-musa": { "name": "East shore of the Gulf of Suez", "aliases": ["Ayun Musa", "Wilderness of Shur"], "note": "Landing place under the southern route." },
+    "marah-south": { "name": "Marah", "note": "Traditional candidate: Ain Hawarah." },
+    "elim-south": { "name": "Elim", "note": "Traditional candidate: Wadi Gharandel." },
+    "sin-south": { "name": "Wilderness of Sin", "note": "Coastal plain in the southwest of the Sinai Peninsula." },
+    "rephidim-south": { "name": "Rephidim", "note": "Candidate: Wadi Feiran." },
+    "sinai-south": { "name": "Mount Sinai", "aliases": ["Horeb", "Jebel Musa"], "note": "Traditional site since the 4th century (Jebel Musa)." },
+    "nuweiba": { "name": "Nuweiba", "aliases": ["Pi-hahiroth"], "note": "Crossing point under the Arabian route (Gulf of Aqaba)." },
+    "midian-coast": { "name": "Coast of Midian", "aliases": ["Midian"], "note": "Landing place under the Arabian route." },
+    "elim-arabia": { "name": "Elim", "aliases": ["al-Bad'"], "note": "Under the Arabian route; Marah is also placed nearby." },
+    "sin-arabia": { "name": "Wilderness of Sin", "note": "Under the Arabian route." },
+    "rephidim-arabia": { "name": "Rephidim", "note": "Under the Arabian route." },
+    "sinai-arabia": { "name": "Mount Sinai", "aliases": ["Horeb", "Jabal al-Lawz"], "note": "The Jabal al-Lawz view (northwestern Saudi Arabia)." },
+    "midian": { "name": "Land of Midian", "aliases": ["Midian"], "note": "East of the Gulf of Aqaba, in the northwest of the Arabian Peninsula; where Moses lived for 40 years." }
+  }
+}

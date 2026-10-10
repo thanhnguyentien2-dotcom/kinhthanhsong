@@ -193,8 +193,9 @@
 		z-index: 2;
 		background: #12100d;
 	}
+	/* Chừa chỗ cho thanh công cụ nổi phía trên. */
 	.detail :global(.explain) {
-		padding-top: 3.5rem;
+		padding-top: 3.75rem;
 	}
 	.swap {
 		position: absolute;
