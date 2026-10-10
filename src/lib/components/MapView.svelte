@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import type { Map as MLMap, GeoJSONSource, Marker, LngLatBoundsLike } from 'maplibre-gl';
 	import along from '@turf/along';
 	import length from '@turf/length';
@@ -7,7 +7,7 @@
 	import { placeOf, routeOf } from '#lib/content/resolve.ts';
 	import { Journey, prefersReducedMotion } from '#lib/engine/journey.svelte.ts';
 	import { MAP } from '#lib/theme.ts';
-	import { attachOnline, ONLINE_MAP, type OnlineMap } from '#lib/map/online.ts';
+	import { attachOnline, setTerrain, ONLINE_MAP, type OnlineMap } from '#lib/map/online.ts';
 
 	type Basemap = Record<'land' | 'lakes' | 'rivers', string | GeoJSON.FeatureCollection>;
 	const defaultWorker = async () =>
@@ -21,13 +21,24 @@
 		basemap = { land: '/basemap/land.geojson', lakes: '/basemap/lakes.geojson', rivers: '/basemap/rivers.geojson' },
 		workerUrl = defaultWorker,
 		// Lớp chi tiết tải qua mạng, phủ lên bản nền offline; null = chỉ dùng offline.
-		online = ONLINE_MAP
+		online = ONLINE_MAP,
+		// Ô nhỏ ở góc trang: ẩn điều khiển, chỉ để xem.
+		compact = false,
+		active = true,
+		terrain = false,
+		pitch = 0
 	}: {
 		bundle: BookBundle;
 		journey: Journey;
 		basemap?: Basemap;
 		workerUrl?: () => Promise<string>;
 		online?: OnlineMap | null;
+		compact?: boolean;
+		active?: boolean;
+		/** Địa hình 3D (cần lớp trực tuyến). */
+		terrain?: boolean;
+		/** Góc nghiêng camera khi theo sự kiện, độ. */
+		pitch?: number;
 	} = $props();
 
 	let container: HTMLDivElement;
@@ -59,6 +70,7 @@
 
 	onMount(() => {
 		let cancelled = false;
+		let instance: MLMap | undefined;
 		let detach = () => {};
 		(async () => {
 			const [maplibregl, worker] = await Promise.all([
@@ -118,17 +130,29 @@
 					]
 				}
 			});
-			m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
+			instance = m;
+			m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-left');
 			m.on('load', () => {
+				if (cancelled) return;
 				detach = attachOnline(m, online);
 				map = m;
 				ready = true;
 			});
 		})();
+		// Khung đổi cỡ (ô nhỏ ↔ cả trang, xoay máy) → vẽ lại và đóng khung lại sự kiện khi đã ổn định.
+		let settle = 0;
+		const ro = new ResizeObserver(() => {
+			map?.resize();
+			clearTimeout(settle);
+			settle = window.setTimeout(frame, 180);
+		});
+		ro.observe(container);
 		return () => {
 			cancelled = true;
+			ro.disconnect();
+			clearTimeout(settle);
 			detach();
-			map?.remove();
+			instance?.remove();
 		};
 	});
 
@@ -148,14 +172,18 @@
 
 	// Đổi giả thuyết → dựng lại nhãn và điểm.
 	$effect(() => {
-		if (!ready || !map) return;
+		if (!ready || !map || !active) return;
 		void visiblePlaces;
-		import('maplibre-gl').then((ml) => buildLabels(ml));
+		let cancelled = false;
+		import('maplibre-gl').then((ml) => {
+			if (!cancelled) buildLabels(ml);
+		});
+		return () => { cancelled = true; };
 	});
 
 	// Đổi sự kiện → cập nhật các đoạn đã đi, đoạn hiện tại, điểm, camera.
 	$effect(() => {
-		if (!ready || !map) return;
+		if (!ready || !map || !active) return;
 		const past = bundle.events
 			.slice(0, idx)
 			.map((e) => routeOf(bundle, e, h))
@@ -171,29 +199,43 @@
 			}))
 		});
 		for (const [id, m] of labels) m.getElement().classList.toggle('active', id === currentPlace?.id);
-		frame();
+		untrack(frame);
+	});
+
+	// Bật/tắt địa hình 3D theo mức đồ họa; về góc nhìn thẳng khi tắt.
+	$effect(() => {
+		if (!ready || !map || !active) return;
+		setTerrain(map, terrain);
+		untrack(frame);
 	});
 
 	function frame() {
-		if (!map) return;
+		if (!map || !container || !active) return;
 		const duration = prefersReducedMotion() ? 0 : 1400;
+		const w = container.clientWidth;
+		const h = container.clientHeight;
+		if (!w || !h) return;
+		// Lề tỉ lệ theo khung để ô bản đồ nhỏ vẫn đóng khung được.
+		const v = Math.min(70, h * 0.14);
+		const s = Math.min(60, w * 0.12);
+		const tilt = compact ? 0 : pitch;
 		if (currentRoute) {
 			const cs = currentRoute.geometry.coordinates;
 			const lons = cs.map((c) => c[0]);
 			const lats = cs.map((c) => c[1]);
-			map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], {
-				padding: { top: 70, bottom: 70, left: 60, right: 60 },
-				maxZoom: 7.5,
-				duration
+			const cam = map.cameraForBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], {
+				padding: { top: v, bottom: v, left: s, right: s },
+				maxZoom: 7.5
 			});
+			if (cam) map.easeTo({ ...cam, zoom: (cam.zoom ?? 6) - (tilt ? 0.4 : 0), pitch: tilt, bearing: 0, duration });
 		} else if (currentPlace) {
-			map.flyTo({ center: currentPlace.coords, zoom: 6.3, duration });
+			map.easeTo({ center: currentPlace.coords, zoom: compact ? 5.6 : 6.3, pitch: tilt, bearing: 0, duration });
 		}
 	}
 
 	// Mỗi khung hình: chỉ cập nhật đầu đường đang vẽ và vị trí trụ lửa (rẻ, không tạo layer mới).
 	$effect(() => {
-		if (!ready || !map) return;
+		if (!ready || !map || !active) return;
 		const t = journey.legT;
 		const stop = Math.min(Math.max(t, 0.0001), 1);
 		map.setPaintProperty('current', 'line-gradient', ['step', ['line-progress'], MAP.route, stop, 'rgba(0,0,0,0)']);
@@ -207,7 +249,7 @@
 	});
 </script>
 
-<div class="map" bind:this={container} role="region" aria-label="Bản đồ hành trình"></div>
+<div class="map" class:compact bind:this={container} role="region" aria-label="Bản đồ hành trình"></div>
 
 <style>
 	.map {
@@ -233,6 +275,12 @@
 		font-weight: 700;
 		font-size: 0.9375rem;
 		z-index: 2;
+	}
+	/* Ô nhỏ: thu ghi nguồn về nút (i); ghi nguồn đầy đủ hiện khi bản đồ ở cả trang. */
+	.map.compact :global(.maplibregl-ctrl-attrib-inner),
+	.map.compact :global(.maplibregl-ctrl-bottom-left),
+	.map.compact :global(.place-label:not(.active)) {
+		display: none;
 	}
 	.map :global(.maplibregl-ctrl-attrib) {
 		font: 0.6875rem var(--ui);

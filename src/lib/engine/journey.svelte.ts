@@ -31,8 +31,11 @@ export class Journey {
 	/** Chuyển vòng quanh các mức tốc độ 0.5× → 1× → 1.5× → 2×. */
 	cycleRate() {
 		const r = Journey.RATES;
-		this.rate = r[(r.indexOf(this.rate) + 1) % r.length];
-		this.speed = Journey.BASE_SPEED * this.rate;
+		this.setRate(r[(r.indexOf(this.rate) + 1) % r.length]);
+	}
+	setRate(rate: number) {
+		this.rate = rate;
+		this.speed = Journey.BASE_SPEED * rate;
 	}
 
 	get max() {
@@ -45,6 +48,11 @@ export class Journey {
 	/** 0..1: tiến độ trên đoạn đường của sự kiện hiện tại. */
 	get legT() {
 		return this.index === 0 ? 1 : Math.min(Math.max(this.progress - (this.index - 1), 0), 1);
+	}
+
+	/** Đặt thẳng tới sự kiện i, không chạm vào bộ đếm khung hình: dùng được cả lúc dựng trang trên máy chủ (prerender). */
+	set(i: number) {
+		this.progress = Math.min(Math.max(Math.round(i), 0), this.max);
 	}
 
 	/** Nhảy tới sự kiện i. animate = phát lại đoạn đường dẫn đến sự kiện đó. */
@@ -93,6 +101,11 @@ export class Journey {
 
 	#tick = (now: number) => {
 		if (!this.playing) return;
+		// Tối đa 30 lần cập nhật/giây cho văn bản, bản đồ và timeline.
+		if (now - this.#last < 1000 / 30) {
+			this.#raf = requestAnimationFrame(this.#tick);
+			return;
+		}
 		const dt = Math.min((now - this.#last) / 1000, 0.1);
 		this.#last = now;
 

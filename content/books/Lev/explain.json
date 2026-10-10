@@ -1,0 +1,1565 @@
+{
+  "explain": {
+    "lev-burnt": {
+      "steps": [
+        {
+          "caption": "Người dâng đem con bò, chiên hoặc dê đực không tì vít đến cửa hội mạc — cổng sân hướng đông, bàn thờ đặt ngay trước cửa.",
+          "model": {
+            "id": "tabernacle",
+            "view": {
+              "az": 26,
+              "el": 40,
+              "dist": 140,
+              "target": [
+                0,
+                0,
+                -6
+              ]
+            },
+            "tags": [
+              {
+                "anchor": "gate",
+                "text": "Cổng sân",
+                "dx": -30,
+                "dy": -30
+              },
+              {
+                "anchor": "altar",
+                "text": "Bàn thờ của lễ thiêu",
+                "dx": 50,
+                "dy": -30
+              },
+              {
+                "anchor": "laver",
+                "text": "Thùng đồng",
+                "dx": 60,
+                "dy": -12
+              },
+              {
+                "anchor": "tent",
+                "text": "Hội mạc",
+                "dx": -60,
+                "dy": -30
+              }
+            ],
+            "ref": "Xuất 26–27, 36–38"
+          }
+        },
+        {
+          "caption": "Mô hình Đền Tạm dựng thật tại công viên Timna (Y-sơ-ra-ên), theo kích thước trong Kinh Thánh: bàn thờ ở sân trước, lều ở phía sau.",
+          "photo": {
+            "id": "tabernacle-timna",
+            "x": 0.445,
+            "y": 0.49,
+            "zoom": 1.0
+          },
+          "labels": [
+            {
+              "x": 318.9,
+              "y": 66.0,
+              "text": "Hội mạc (lều)",
+              "to": [
+                278.9,
+                114.0
+              ],
+              "anchor": "middle"
+            },
+            {
+              "x": 141.1,
+              "y": 228.0,
+              "text": "Bàn thờ của lễ thiêu",
+              "to": [
+                121.1,
+                180.0
+              ],
+              "anchor": "middle"
+            }
+          ]
+        },
+        {
+          "caption": "Người dâng đặt tay trên đầu con vật — nhận nó đứng thay cho mình, để được nhậm lấy làm lễ chuộc tội.",
+          "photo": {
+            "id": "lamb",
+            "x": 0.525,
+            "y": 0.445,
+            "zoom": 1.0
+          },
+          "labels": [
+            {
+              "x": 129.7,
+              "y": 41.0,
+              "text": "Đặt tay trên đầu",
+              "to": [
+                189.7,
+                81.0
+              ],
+              "anchor": "middle"
+            },
+            {
+              "x": 270.7,
+              "y": 246.0,
+              "text": "Con vật không tì vít",
+              "to": [
+                210.7,
+                186.0
+              ],
+              "anchor": "middle"
+            }
+          ],
+          "card": {
+            "kicker": "Lê-vi 1:3–4",
+            "title": "Đặt tay",
+            "points": [
+              {
+                "k": "1",
+                "t": "Con vật đực, không tì vít"
+              },
+              {
+                "k": "2",
+                "t": "Đặt tay trên đầu: con vật thay cho người dâng"
+              },
+              {
+                "k": "3",
+                "t": "Con vật được nhậm để chuộc tội cho người"
+              }
+            ]
+          }
+        },
+        {
+          "caption": "Bàn thờ phục dựng theo mô tả: bằng gỗ si-tim bọc đồng, vuông vức, có bốn sừng ở bốn góc.",
+          "photo": {
+            "id": "altar-replica",
+            "x": 0.317,
+            "y": 0.4,
+            "zoom": 1.0
+          },
+          "labels": [
+            {
+              "x": 168.0,
+              "y": 20.6,
+              "text": "Sừng bàn thờ",
+              "to": [
+                108.0,
+                26.6
+              ],
+              "anchor": "middle"
+            },
+            {
+              "x": 210.0,
+              "y": 266.3,
+              "text": "Gỗ si-tim bọc đồng",
+              "to": [
+                220.0,
+                206.3
+              ],
+              "anchor": "middle"
+            },
+            {
+              "x": 122.0,
+              "y": 196.3,
+              "text": "Khoen xỏ đòn khiêng",
+              "to": [
+                52.0,
+                166.3
+              ],
+              "anchor": "middle"
+            }
+          ]
+        },
+        {
+          "caption": "Người dâng giết con vật; các thầy tế lễ con A-rôn rảy huyết chung quanh bàn thờ, trước cửa hội mạc.",
+          "model": {
+            "id": "altar",
+            "view": {
+              "az": 32,
+              "el": 32,
+              "dist": 15,
+              "target": [
+                0,
+                1.7,
+                0
+              ]
+            },
+            "tags": [
+              {
+                "anchor": "horn",
+                "text": "Bốn sừng ở bốn góc",
+                "dx": 50,
+                "dy": -40
+              },
+              {
+                "anchor": "bronze",
+                "text": "Gỗ si-tim bọc đồng",
+                "dx": -60,
+                "dy": 10
+              },
+              {
+                "anchor": "ring",
+                "text": "Khoen xỏ đòn khiêng",
+                "dx": 20,
+                "dy": 50
+              }
+            ],
+            "ref": "Xuất 27:1–8"
+          }
+        },
+        {
+          "caption": "Con vật được lột da, chặt ra từng miếng và thiêu trọn trên lưới đồng — mùi thơm đẹp lòng Đức Giê-hô-va.",
+          "model": {
+            "id": "altar",
+            "view": {
+              "az": 48,
+              "el": 52,
+              "dist": 13,
+              "target": [
+                0,
+                2.2,
+                0
+              ]
+            },
+            "tags": [
+              {
+                "anchor": "fire",
+                "text": "Lửa luôn cháy trên bàn thờ",
+                "dx": 40,
+                "dy": -50
+              },
+              {
+                "anchor": "grate",
+                "text": "Lưới đồng",
+                "dx": -50,
+                "dy": 30
+              }
+            ],
+            "ref": "Xuất 27:4–5; Lê-vi 6:12–13"
+          }
+        }
+      ]
+    },
+    "lev-grain": {
+      "steps": [
+        {
+          "caption": "Của lễ chay làm bằng bột lọc — lúa mì xay mịn, kết quả của một mùa gặt.",
+          "photo": {
+            "id": "wheat-field",
+            "x": 0.5,
+            "y": 0.66,
+            "zoom": 1.0
+          },
+          "labels": [
+            {
+              "x": 200.0,
+              "y": 128.0,
+              "text": "Lúa mì → bột lọc",
+              "to": [
+                200.0,
+                198.0
+              ],
+              "anchor": "middle"
+            }
+          ],
+          "card": {
+            "kicker": "Lê-vi 2",
+            "title": "Bột lọc",
+            "points": [
+              {
+                "k": "1",
+                "t": "Lúa mì gặt lúc chín vàng"
+              },
+              {
+                "k": "2",
+                "t": "Xay mịn thành bột lọc"
+              },
+              {
+                "k": "3",
+                "t": "Là của lễ do người dâng tự lao động mà có"
+              }
+            ]
+          }
+        },
+        {
+          "caption": "Bột chế dầu ô-li-ve và rắc nhũ hương; luôn kèm muối của giao ước, không bao giờ có men hay mật.",
+          "photo": {
+            "id": "olive-oil",
+            "x": 0.475,
+            "y": 0.425,
+            "zoom": 1.0
+          },
+          "labels": [
+            {
+              "x": 290.0,
+              "y": 16,
+              "text": "Dầu ô-li-ve",
+              "to": [
+                200.0,
+                22.0
+              ],
+              "anchor": "middle"
+            },
+            {
+              "x": 270.0,
+              "y": 284,
+              "text": "Bình đựng dầu",
+              "to": [
+                180.0,
+                278.0
+              ],
+              "anchor": "middle"
+            }
+          ],
+          "card": {
+            "kicker": "Lê-vi 2:1–13",
+            "title": "Ba thứ đi kèm",
+            "points": [
+              {
+                "k": "D",
+                "t": "Dầu ô-li-ve chế vào bột"
+              },
+              {
+                "k": "N",
+                "t": "Nhũ hương rắc lên trên"
+              },
+              {
+                "k": "M",
+                "t": "Muối của giao ước, không bao giờ thiếu"
+              }
+            ]
+          }
+        },
+        {
+          "caption": "Chỉ có một nắm bột cùng nhũ hương được đốt làm phần kỷ niệm; phần còn lại thuộc về thầy tế lễ.",
+          "card": {
+            "kicker": "Của lễ chay",
+            "title": "Phần của Chúa và phần của thầy tế lễ",
+            "points": [
+              {
+                "k": "1",
+                "t": "Một nắm bột, dầu và nhũ hương đốt trên bàn thờ"
+              },
+              {
+                "k": "2",
+                "t": "Phần còn lại thuộc A-rôn và các con: rất thánh"
+              },
+              {
+                "k": "3",
+                "t": "Không men, không mật; luôn có muối"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "lev-ordination": {
+      "steps": [
+        {
+          "caption": "Môi-se nhóm cả hội chúng trước cửa hội mạc, rồi đem A-rôn và bốn con trai ra trước mặt mọi người.",
+          "model": {
+            "id": "tabernacle",
+            "view": {
+              "az": 14,
+              "el": 16,
+              "dist": 70,
+              "target": [
+                0,
+                4,
+                6
+              ]
+            },
+            "tags": [
+              {
+                "anchor": "gate",
+                "text": "Cổng sân",
+                "dx": -50,
+                "dy": -20
+              },
+              {
+                "anchor": "altar",
+                "text": "Bàn thờ",
+                "dx": -50,
+                "dy": 10
+              },
+              {
+                "anchor": "tent",
+                "text": "Cửa hội mạc",
+                "dx": 60,
+                "dy": -30
+              }
+            ],
+            "ref": "Xuất 26–27, 36–38"
+          }
+        },
+        {
+          "caption": "Nghi lễ phong chức diễn ra theo thứ tự: rửa, mặc áo, xức dầu, rồi ba của lễ.",
+          "card": {
+            "kicker": "Lê-vi 8",
+            "title": "Năm việc phong chức",
+            "points": [
+              {
+                "k": "1",
+                "t": "Rửa bằng nước"
+              },
+              {
+                "k": "2",
+                "t": "Mặc áo dài, ê-phót và đội mão"
+              },
+              {
+                "k": "3",
+                "t": "Xức dầu thánh trên đầu A-rôn"
+              },
+              {
+                "k": "4",
+                "t": "Dâng của lễ chuộc tội, của lễ thiêu, của lễ phong chức"
+              },
+              {
+                "k": "5",
+                "t": "Ở lại cửa hội mạc 7 ngày"
+              }
+            ]
+          }
+        },
+        {
+          "caption": "Môi-se mặc cho A-rôn áo dài xanh, ê-phót dệt vàng, xanh, tím và đỏ thẫm, thắt dây nịt; viền áo có chuông vàng xen quả lựu.",
+          "model": {
+            "id": "ephod",
+            "view": {
+              "az": 16,
+              "el": 8,
+              "dist": 11,
+              "target": [
+                0,
+                1.7,
+                0
+              ]
+            },
+            "tags": [
+              {
+                "anchor": "robe",
+                "text": "Áo choàng toàn màu xanh",
+                "dx": -70,
+                "dy": 10
+              },
+              {
+                "anchor": "ephod",
+                "text": "Ê-phót dệt 4 màu và vàng",
+                "dx": -70,
+                "dy": -30
+              },
+              {
+                "anchor": "girdle",
+                "text": "Dây nịt",
+                "dx": 70,
+                "dy": 0
+              },
+              {
+                "anchor": "hem",
+                "text": "Chuông vàng xen quả lựu",
+                "dx": 70,
+                "dy": 30
+              }
+            ],
+            "ref": "Xuất 28:31–35; Lê-vi 8:7"
+          }
+        },
+        {
+          "caption": "Bảng đeo ngực có mười hai hòn đá quý — tên mười hai chi phái. Hai hòn ngọc trên vai cũng khắc tên các chi phái, và bảng vàng trên mão ghi “Biệt riêng ra thánh”.",
+          "model": {
+            "id": "ephod",
+            "view": {
+              "az": 10,
+              "el": 14,
+              "dist": 4.6,
+              "target": [
+                0,
+                2.55,
+                0.3
+              ]
+            },
+            "tags": [
+              {
+                "anchor": "breastplate",
+                "text": "Bảng đeo ngực: 12 hòn đá, 12 chi phái",
+                "dx": -80,
+                "dy": 50
+              },
+              {
+                "anchor": "shoulder-stone",
+                "text": "Ngọc sắc-đô-ni trên vai",
+                "dx": 70,
+                "dy": -10
+              },
+              {
+                "anchor": "turban-plate",
+                "text": "“Biệt riêng ra thánh cho Đức Giê-hô-va”",
+                "dx": -30,
+                "dy": -45
+              }
+            ],
+            "ref": "Xuất 28:9–21, 36–38"
+          }
+        },
+        {
+          "caption": "Môi-se xức dầu thánh trên đầu A-rôn để biệt người riêng ra thánh.",
+          "photo": {
+            "id": "olive-oil",
+            "x": 0.5,
+            "y": 0.18,
+            "zoom": 1.0
+          },
+          "labels": [
+            {
+              "x": 290.0,
+              "y": 102.4,
+              "text": "Dầu xức thánh",
+              "to": [
+                200.0,
+                102.4
+              ],
+              "anchor": "middle"
+            }
+          ],
+          "card": {
+            "kicker": "Lê-vi 8:12",
+            "title": "Dầu xức",
+            "points": [
+              {
+                "k": "1",
+                "t": "Dầu thánh đổ trên đầu A-rôn"
+              },
+              {
+                "k": "2",
+                "t": "Biệt riêng người ra cho chức vụ"
+              },
+              {
+                "k": "3",
+                "t": "Cả đền tạm và bàn thờ cũng được xức dầu"
+              }
+            ]
+          }
+        },
+        {
+          "caption": "Họ dâng của lễ chuộc tội, của lễ thiêu và của lễ phong chức trên bàn thờ, rồi ở lại cửa hội mạc suốt bảy ngày.",
+          "model": {
+            "id": "altar",
+            "view": {
+              "az": 24,
+              "el": 30,
+              "dist": 16,
+              "target": [
+                0,
+                1.7,
+                0
+              ]
+            },
+            "tags": [
+              {
+                "anchor": "horn",
+                "text": "Huyết bôi trên các sừng bàn thờ",
+                "dx": 50,
+                "dy": -40
+              },
+              {
+                "anchor": "fire",
+                "text": "Của lễ thiêu",
+                "dx": -40,
+                "dy": -60
+              }
+            ],
+            "ref": "Lê-vi 8:14–36"
+          }
+        }
+      ]
+    },
+    "lev-nadab": {
+      "steps": [
+        {
+          "caption": "Na-đáp và A-bi-hu, mỗi người cầm lư hương, bỏ than lửa và hương vào, dâng thứ lửa lạ mà Chúa không truyền.",
+          "photo": {
+            "id": "censer",
+            "x": 0.5,
+            "y": 0.375,
+            "zoom": 1.0
+          },
+          "labels": [
+            {
+              "x": 280.0,
+              "y": 79.3,
+              "text": "Lư hương",
+              "to": [
+                200.0,
+                119.3
+              ],
+              "anchor": "middle"
+            },
+            {
+              "x": 130.0,
+              "y": 230.7,
+              "text": "Than lửa và hương",
+              "to": [
+                200.0,
+                180.7
+              ],
+              "anchor": "middle"
+            }
+          ],
+          "card": {
+            "kicker": "Lê-vi 10:1",
+            "title": "Lửa lạ",
+            "points": [
+              {
+                "k": "1",
+                "t": "Mỗi người cầm lư hương của mình"
+              },
+              {
+                "k": "2",
+                "t": "Bỏ than lửa và hương vào"
+              },
+              {
+                "k": "3",
+                "t": "Dâng điều Chúa không hề truyền"
+              }
+            ]
+          }
+        },
+        {
+          "caption": "Có lửa từ trước mặt Đức Giê-hô-va lòe ra thiêu họ; hai người chết ngay trước mặt Ngài.",
+          "photo": {
+            "id": "priests-destroyed",
+            "x": 0.31,
+            "y": 0.45,
+            "zoom": 1.0
+          },
+          "labels": [
+            {
+              "x": 81.0,
+              "y": 70.0,
+              "text": "Bàn thờ",
+              "to": [
+                31.0,
+                120.0
+              ],
+              "anchor": "middle"
+            },
+            {
+              "x": 243.5,
+              "y": 70.0,
+              "text": "Na-đáp và A-bi-hu",
+              "to": [
+                243.5,
+                150.0
+              ],
+              "anchor": "middle"
+            }
+          ],
+          "card": {
+            "kicker": "Lê-vi 10:2",
+            "title": "Lửa từ Đức Giê-hô-va",
+            "points": [
+              {
+                "k": "!",
+                "t": "Lửa lòe ra từ trước mặt Ngài"
+              },
+              {
+                "k": "2",
+                "t": "Hai con trai A-rôn chết tại chỗ"
+              }
+            ]
+          }
+        },
+        {
+          "caption": "A-rôn làm thinh. Môi-se dặn không được để tang như thường lệ, vì dầu xức của Đức Giê-hô-va ở trên họ.",
+          "card": {
+            "kicker": "Bài học",
+            "title": "Đến gần Đức Chúa Trời",
+            "points": [
+              {
+                "k": "1",
+                "t": "Chỉ dâng điều Ngài đã truyền"
+              },
+              {
+                "k": "2",
+                "t": "Ngài nên thánh trong người đến gần Ngài"
+              },
+              {
+                "k": "3",
+                "t": "A-rôn làm thinh trước án phạt"
+              },
+              {
+                "k": "4",
+                "t": "Không uống rượu khi vào hội mạc"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "lev-atonement": {
+      "steps": [
+        {
+          "caption": "Một năm một lần, A-rôn bỏ y phục lộng lẫy, tắm mình và mặc áo vải gai trắng thánh để vào nơi chí thánh.",
+          "model": {
+            "id": "ephod",
+            "view": {
+              "az": 22,
+              "el": 10,
+              "dist": 10,
+              "target": [
+                0,
+                1.8,
+                0
+              ]
+            },
+            "tags": [
+              {
+                "anchor": "breastplate",
+                "text": "Ngày này không mặc bảng đeo ngực",
+                "dx": -85,
+                "dy": 40
+              },
+              {
+                "anchor": "ephod",
+                "text": "Cũng không mặc ê-phót",
+                "dx": -85,
+                "dy": -75
+              }
+            ],
+            "ref": "Lê-vi 16:4"
+          }
+        },
+        {
+          "caption": "Dân dâng hai con dê đực. A-rôn bắt thăm: một con cho Đức Giê-hô-va, một con cho A-xa-sên.",
+          "card": {
+            "kicker": "Lê-vi 16",
+            "title": "Hai con dê",
+            "points": [
+              {
+                "k": "A",
+                "t": "Thăm cho Đức Giê-hô-va: giết làm của lễ chuộc tội"
+              },
+              {
+                "k": "B",
+                "t": "Thăm cho A-xa-sên: để sống, mang tội dân vào đồng vắng"
+              },
+              {
+                "k": "+",
+                "t": "A-rôn còn dâng một bò tơ cho mình và nhà mình"
+              }
+            ]
+          }
+        },
+        {
+          "caption": "A-rôn đem lư hương đầy than lửa vào sau bức màn; khói hương phủ lên nắp thi ân để người không chết.",
+          "model": {
+            "id": "tabernacle",
+            "view": {
+              "az": 70,
+              "el": 34,
+              "dist": 40,
+              "target": [
+                0,
+                3.5,
+                -27
+              ]
+            },
+            "tags": [
+              {
+                "anchor": "incense",
+                "text": "Bàn thờ xông hương",
+                "dx": -70,
+                "dy": 10
+              },
+              {
+                "anchor": "veil",
+                "text": "Bức màn ngăn nơi chí thánh",
+                "dx": -20,
+                "dy": -60
+              },
+              {
+                "anchor": "ark",
+                "text": "Hòm giao ước",
+                "dx": 70,
+                "dy": -30
+              }
+            ],
+            "hide": [
+              "roof",
+              "wall-near"
+            ],
+            "ref": "Xuất 26:31–35; Lê-vi 16:12–13"
+          }
+        },
+        {
+          "caption": "Người rảy huyết của bò tơ và dê trên và trước nắp thi ân, chuộc tội cho nơi thánh.",
+          "model": {
+            "id": "ark",
+            "view": {
+              "az": 24,
+              "el": 24,
+              "dist": 9.5,
+              "target": [
+                0,
+                1.8,
+                0
+              ]
+            },
+            "tags": [
+              {
+                "anchor": "mercy-seat",
+                "text": "Nắp thi ân: rảy huyết 7 lần",
+                "dx": 60,
+                "dy": -50
+              },
+              {
+                "anchor": "cherub",
+                "text": "Chê-ru-bim che nắp bằng cánh",
+                "dx": -70,
+                "dy": -30
+              },
+              {
+                "anchor": "pole",
+                "text": "Đòn khiêng",
+                "dx": 40,
+                "dy": 40
+              }
+            ],
+            "ref": "Xuất 25:17–22; Lê-vi 16:14–15"
+          }
+        },
+        {
+          "caption": "A-rôn đặt hai tay trên con dê sống, xưng mọi tội của dân, rồi một người dẫn nó vào đồng vắng.",
+          "photo": {
+            "id": "scapegoat",
+            "x": 0.4,
+            "y": 0.345,
+            "zoom": 1.0
+          },
+          "labels": [
+            {
+              "x": 206.7,
+              "y": 75.0,
+              "text": "Con dê A-xa-sên mang tội dân",
+              "to": [
+                146.7,
+                165.0
+              ],
+              "anchor": "middle"
+            },
+            {
+              "x": 244.6,
+              "y": 66.0,
+              "text": "Đồng vắng",
+              "to": [
+                244.6,
+                42.0
+              ],
+              "anchor": "middle"
+            }
+          ]
+        },
+        {
+          "caption": "Cả dân nghỉ việc, kiêng ăn: mọi tội trong năm được chuộc, lệ này đời đời.",
+          "card": {
+            "kicker": "Ngày thứ mười tháng bảy",
+            "title": "Yom Kippur",
+            "points": [
+              {
+                "k": "1",
+                "t": "Nghỉ mọi việc như ngày Sa-bát"
+              },
+              {
+                "k": "2",
+                "t": "Hạ mình, kiêng ăn"
+              },
+              {
+                "k": "3",
+                "t": "Tội cả năm được chuộc cho dân"
+              },
+              {
+                "k": "4",
+                "t": "Lệ định đời đời"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "lev-holy": {
+      "steps": [
+        {
+          "caption": "Câu then chốt của luật: “Các ngươi hãy nên thánh, vì ta là thánh” — và thánh được sống ra trong từng việc cụ thể.",
+          "card": {
+            "kicker": "Lê-vi 19",
+            "title": "Hãy nên thánh",
+            "points": [
+              {
+                "k": "1",
+                "t": "Kính cha mẹ, giữ ngày Sa-bát"
+              },
+              {
+                "k": "2",
+                "t": "Chừa bông lúa cho người nghèo và khách lạ"
+              },
+              {
+                "k": "3",
+                "t": "Cân đúng, đo đúng, không gian lận"
+              },
+              {
+                "k": "4",
+                "t": "Yêu thương kẻ lân cận như mình"
+              }
+            ]
+          }
+        },
+        {
+          "caption": "Khi gặt, đừng gặt hết các góc ruộng và đừng mót lúa sót: hãy để lại cho người nghèo và khách lạ.",
+          "photo": {
+            "id": "gleaners",
+            "x": 0.6,
+            "y": 0.52,
+            "zoom": 1.0
+          },
+          "labels": [
+            {
+              "x": 87.1,
+              "y": 116.0,
+              "text": "Thợ gặt",
+              "to": [
+                117.1,
+                186.0
+              ],
+              "anchor": "middle"
+            },
+            {
+              "x": 247.9,
+              "y": 76.0,
+              "text": "Người nghèo mót lúa",
+              "to": [
+                317.9,
+                126.0
+              ],
+              "anchor": "middle"
+            }
+          ],
+          "card": {
+            "kicker": "Lê-vi 19:9–10",
+            "title": "Để lại cho người nghèo",
+            "points": [
+              {
+                "k": "1",
+                "t": "Không gặt hết các góc ruộng"
+              },
+              {
+                "k": "2",
+                "t": "Không mót lúa sót, không hái hết nho"
+              },
+              {
+                "k": "3",
+                "t": "“Ta là Giê-hô-va Đức Chúa Trời ngươi”"
+              }
+            ]
+          }
+        },
+        {
+          "caption": "Cân đúng, trái cân đúng, ê-pha đúng, hin đúng — đó là công bình trong buôn bán.",
+          "photo": {
+            "id": "scales-coins",
+            "x": 0.41,
+            "y": 0.42,
+            "zoom": 1.0
+          },
+          "labels": [
+            {
+              "x": 150.0,
+              "y": 84.7,
+              "text": "Cân đúng",
+              "to": [
+                80.0,
+                124.7
+              ],
+              "anchor": "middle"
+            },
+            {
+              "x": 248.0,
+              "y": 225.3,
+              "text": "Đồng tiền cổ",
+              "to": [
+                248.0,
+                175.3
+              ],
+              "anchor": "middle"
+            }
+          ],
+          "card": {
+            "kicker": "Lê-vi 19:35–36",
+            "title": "Công bình trong buôn bán",
+            "points": [
+              {
+                "k": "1",
+                "t": "Cân đúng"
+              },
+              {
+                "k": "2",
+                "t": "Trái cân đúng"
+              },
+              {
+                "k": "3",
+                "t": "Ê-pha và hin đúng"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "lev-feasts": {
+      "steps": [
+        {
+          "caption": "Mỗi năm có bảy kỳ lễ nhóm hội thánh, theo nhịp của mùa gặt lúa mạch rồi lúa mì và mùa nho.",
+          "card": {
+            "kicker": "Lê-vi 23",
+            "title": "Bảy kỳ lễ",
+            "points": [
+              {
+                "k": "1",
+                "t": "Vượt Qua (tháng Nisan, ngày 14) và bánh không men"
+              },
+              {
+                "k": "2",
+                "t": "Bông trái đầu mùa và lễ Ngũ Tuần (7 tuần sau)"
+              },
+              {
+                "k": "3",
+                "t": "Lễ thổi kèn (tháng bảy, ngày 1)"
+              },
+              {
+                "k": "4",
+                "t": "Ngày chuộc tội (tháng bảy, ngày 10)"
+              },
+              {
+                "k": "5",
+                "t": "Lễ lều tạm (tháng bảy, ngày 15–21)"
+              }
+            ]
+          }
+        },
+        {
+          "caption": "Lễ Vượt Qua: nhớ đêm huyết bôi trên khung cửa và Đức Giê-hô-va đưa dân ra khỏi Ai Cập.",
+          "photo": {
+            "id": "signs-door",
+            "x": 0.88,
+            "y": 0.13,
+            "zoom": 1.0
+          },
+          "labels": [
+            {
+              "x": 252.0,
+              "y": 145.5,
+              "text": "Huyết bôi trên mày cửa",
+              "to": [
+                352.0,
+                105.5
+              ],
+              "anchor": "middle"
+            }
+          ],
+          "card": {
+            "kicker": "Lê-vi 23:4–5",
+            "title": "Vượt Qua",
+            "points": [
+              {
+                "k": "14",
+                "t": "Chiều ngày 14 tháng Nisan"
+              },
+              {
+                "k": "→",
+                "t": "Nhớ đêm huyết trên khung cửa (Xuất 12)"
+              }
+            ]
+          }
+        },
+        {
+          "caption": "Bảy ngày kế đó, dân ăn bánh không men, không hề có men trong nhà.",
+          "photo": {
+            "id": "matzah",
+            "x": 0.62,
+            "y": 0.55,
+            "zoom": 1.0
+          },
+          "labels": [
+            {
+              "x": 220.2,
+              "y": 85.0,
+              "text": "Bánh không men (matzah)",
+              "to": [
+                220.2,
+                165.0
+              ],
+              "anchor": "middle"
+            }
+          ],
+          "card": {
+            "kicker": "Lê-vi 23:6–8",
+            "title": "Bánh không men",
+            "points": [
+              {
+                "k": "7",
+                "t": "Bảy ngày ăn bánh không men"
+              },
+              {
+                "k": "1",
+                "t": "Ngày đầu và ngày thứ bảy nhóm hội thánh"
+              }
+            ]
+          }
+        },
+        {
+          "caption": "Lễ bông trái đầu mùa: đem bó lúa đầu mùa gặt lắc trước mặt Đức Giê-hô-va, rồi sau bảy tuần là lễ Ngũ Tuần.",
+          "photo": {
+            "id": "wheat-field",
+            "x": 0.5,
+            "y": 0.66,
+            "zoom": 1.0
+          },
+          "labels": [
+            {
+              "x": 200.0,
+              "y": 128.0,
+              "text": "Mùa gặt dâng đầu mùa",
+              "to": [
+                200.0,
+                198.0
+              ],
+              "anchor": "middle"
+            }
+          ],
+          "card": {
+            "kicker": "Lê-vi 23:9–21",
+            "title": "Đầu mùa và Ngũ Tuần",
+            "points": [
+              {
+                "k": "1",
+                "t": "Bó lúa đầu mùa lắc trước mặt Chúa"
+              },
+              {
+                "k": "7",
+                "t": "Đếm bảy tuần, rồi lễ Ngũ Tuần"
+              },
+              {
+                "k": "2",
+                "t": "Hai ổ bánh có men dâng lên"
+              }
+            ]
+          }
+        },
+        {
+          "caption": "Lễ thổi kèn: ngày mồng một tháng bảy, tiếng kèn vang lên và dân nhóm hội thánh.",
+          "photo": {
+            "id": "shofar",
+            "x": 0.295,
+            "y": 0.47,
+            "zoom": 1.0
+          },
+          "labels": [
+            {
+              "x": 178.3,
+              "y": 126.0,
+              "text": "Kèn sừng chiên đực (shofar)",
+              "to": [
+                178.3,
+                216.0
+              ],
+              "anchor": "middle"
+            },
+            {
+              "x": 142.2,
+              "y": 96.0,
+              "text": "Miệng kèn",
+              "to": [
+                72.2,
+                66.0
+              ],
+              "anchor": "middle"
+            }
+          ]
+        },
+        {
+          "caption": "Tháng bảy còn có ngày chuộc tội và lễ lều tạm, khi dân ở bảy ngày trong lều bằng nhành cây để nhớ đồng vắng.",
+          "card": {
+            "kicker": "Tháng bảy",
+            "title": "Hai kỳ lễ cuối",
+            "points": [
+              {
+                "k": "10",
+                "t": "Ngày chuộc tội: nghỉ việc, kiêng ăn"
+              },
+              {
+                "k": "15",
+                "t": "Lễ lều tạm: ở trong lều 7 ngày"
+              },
+              {
+                "k": "4",
+                "t": "Bốn loại nhành: trái cây tốt, chà là, cây rậm, cây liễu"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "lev-lamp": {
+      "steps": [
+        {
+          "caption": "Trong nơi thánh, đèn luôn cháy trước mặt Đức Giê-hô-va, thắp bằng dầu ô-li-ve ép nguyên chất; chiều tối đến sáng, A-rôn lo săn sóc.",
+          "model": {
+            "id": "tabernacle",
+            "view": {
+              "az": 62,
+              "el": 28,
+              "dist": 26,
+              "target": [
+                0,
+                3.2,
+                -19
+              ]
+            },
+            "tags": [
+              {
+                "anchor": "menorah",
+                "text": "Chân đèn vàng ròng, 7 ngọn",
+                "dx": -60,
+                "dy": -60
+              },
+              {
+                "anchor": "table",
+                "text": "Bàn bày bánh",
+                "dx": -60,
+                "dy": 20
+              }
+            ],
+            "hide": [
+              "roof",
+              "wall-near"
+            ],
+            "ref": "Xuất 25:31–40; Lê-vi 24:1–4"
+          }
+        },
+        {
+          "caption": "Mỗi ngày Sa-bát, thầy tế lễ bày mười hai ổ bánh bằng bột lọc thành hai chồng, mỗi chồng sáu ổ, trên bàn bằng vàng ròng.",
+          "model": {
+            "id": "tabernacle",
+            "view": {
+              "az": 70,
+              "el": 38,
+              "dist": 10,
+              "target": [
+                -3.2,
+                1.8,
+                -20
+              ]
+            },
+            "tags": [
+              {
+                "anchor": "table",
+                "text": "12 ổ bánh, hai chồng sáu ổ",
+                "dx": 60,
+                "dy": -50
+              }
+            ],
+            "hide": [
+              "roof",
+              "wall-near"
+            ],
+            "ref": "Lê-vi 24:5–9"
+          }
+        },
+        {
+          "caption": "Chân đèn có thân giữa và sáu nhánh, mỗi nhánh có chén hình hoa hạnh nhân; bảy ngọn đèn cháy sáng.",
+          "model": {
+            "id": "tabernacle",
+            "view": {
+              "az": 55,
+              "el": 20,
+              "dist": 9.5,
+              "target": [
+                3.2,
+                2.4,
+                -20
+              ]
+            },
+            "tags": [
+              {
+                "anchor": "menorah",
+                "text": "Bảy ngọn đèn",
+                "dx": 60,
+                "dy": -60
+              }
+            ],
+            "hide": [
+              "roof",
+              "wall-near"
+            ],
+            "ref": "Xuất 25:31–37"
+          }
+        },
+        {
+          "caption": "Chân đèn vàng bảy ngọn phục dựng thật theo Xuất Ê-díp-tô Ký 25: thân giữa cùng sáu nhánh, mỗi nhánh có chén hình hoa hạnh nhân.",
+          "photo": {
+            "id": "menorah",
+            "x": 0.69,
+            "y": 0.5,
+            "zoom": 1.0
+          },
+          "labels": [
+            {
+              "x": 175.0,
+              "y": 28.0,
+              "text": "Bảy ngọn đèn",
+              "to": [
+                265.0,
+                36.0
+              ],
+              "anchor": "middle"
+            },
+            {
+              "x": 166.0,
+              "y": 244.0,
+              "text": "Đế vàng",
+              "to": [
+                256.0,
+                264.0
+              ],
+              "anchor": "middle"
+            }
+          ]
+        }
+      ]
+    },
+    "lev-jubilee": {
+      "steps": [
+        {
+          "caption": "Sáu năm gieo gặt, năm thứ bảy đất nghỉ một năm Sa-bát cho Đức Giê-hô-va.",
+          "card": {
+            "kicker": "Lê-vi 25",
+            "title": "Năm Sa-bát",
+            "points": [
+              {
+                "k": "6",
+                "t": "Sáu năm gieo và gặt"
+              },
+              {
+                "k": "7",
+                "t": "Năm thứ bảy: đất nghỉ, không gieo, không tỉa"
+              },
+              {
+                "k": "∞",
+                "t": "Ăn hoa lợi tự mọc; Chúa ban mùa thứ sáu dư dật"
+              }
+            ]
+          }
+        },
+        {
+          "caption": "Đếm bảy lần bảy năm là 49 năm; năm thứ 50 là năm hân hỉ.",
+          "card": {
+            "kicker": "Chu kỳ",
+            "title": "7 × 7 = 49",
+            "points": [
+              {
+                "k": "49",
+                "t": "Bảy kỳ Sa-bát, mỗi kỳ bảy năm"
+              },
+              {
+                "k": "50",
+                "t": "Năm hân hỉ: rao tự do khắp xứ"
+              }
+            ]
+          }
+        },
+        {
+          "caption": "Ngày chuộc tội năm thứ 50, tiếng kèn thổi vang khắp xứ để rao sự tự do cho mọi người trong xứ.",
+          "photo": {
+            "id": "shofar",
+            "x": 0.42,
+            "y": 0.72,
+            "zoom": 1.0
+          },
+          "labels": [
+            {
+              "x": 178.3,
+              "y": 126.0,
+              "text": "Kèn năm hân hỉ",
+              "to": [
+                178.3,
+                216.0
+              ],
+              "anchor": "middle"
+            }
+          ]
+        },
+        {
+          "caption": "Mỗi người trở về cơ nghiệp mình, mỗi người trở về gia tộc mình; ruộng đất không được bán đứt.",
+          "photo": {
+            "id": "wheat-field",
+            "x": 0.5,
+            "y": 0.66,
+            "zoom": 1.0
+          },
+          "labels": [
+            {
+              "x": 200.0,
+              "y": 128.0,
+              "text": "Đất trở về chủ cũ",
+              "to": [
+                200.0,
+                198.0
+              ],
+              "anchor": "middle"
+            }
+          ],
+          "card": {
+            "kicker": "Lê-vi 25:10, 23",
+            "title": "Về cơ nghiệp",
+            "points": [
+              {
+                "k": "1",
+                "t": "Mỗi người trở về sản nghiệp mình"
+              },
+              {
+                "k": "2",
+                "t": "Đất không được bán đứt: “đất là của Ta”"
+              },
+              {
+                "k": "3",
+                "t": "Nô lệ được tự do"
+              }
+            ]
+          }
+        },
+        {
+          "caption": "Giá đất tính theo số mùa gặt còn lại cho tới năm hân hỉ, nên không ai bị thiệt, không ai bị bóc lột.",
+          "photo": {
+            "id": "scales-coins",
+            "x": 0.2,
+            "y": 0.37,
+            "zoom": 1.0
+          },
+          "labels": [
+            {
+              "x": 160.0,
+              "y": 120.0,
+              "text": "Tính theo số mùa gặt",
+              "to": [
+                80.0,
+                150.0
+              ],
+              "anchor": "middle"
+            }
+          ],
+          "card": {
+            "kicker": "Lê-vi 25:15–16",
+            "title": "Giá đất",
+            "points": [
+              {
+                "k": "1",
+                "t": "Tính theo số năm còn lại tới năm hân hỉ"
+              },
+              {
+                "k": "2",
+                "t": "Bán thật ra là bán số mùa gặt"
+              },
+              {
+                "k": "3",
+                "t": "Không bóc lột nhau"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "lev-covenant": {
+      "steps": [
+        {
+          "caption": "Nếu dân vâng theo các luật lệ: mưa đúng mùa, đất sinh hoa lợi, bình an trong xứ, và Đức Chúa Trời đi lại giữa dân.",
+          "photo": {
+            "id": "wheat-field",
+            "x": 0.5,
+            "y": 0.66,
+            "zoom": 1.0
+          },
+          "labels": [
+            {
+              "x": 200.0,
+              "y": 128.0,
+              "text": "Mùa màng dồi dào",
+              "to": [
+                200.0,
+                198.0
+              ],
+              "anchor": "middle"
+            }
+          ],
+          "card": {
+            "kicker": "Lê-vi 26:3–13",
+            "title": "Phước",
+            "points": [
+              {
+                "k": "1",
+                "t": "Mưa đúng mùa, đất sinh hoa lợi"
+              },
+              {
+                "k": "2",
+                "t": "Bình an trong xứ"
+              },
+              {
+                "k": "3",
+                "t": "Đức Chúa Trời đi lại giữa dân"
+              }
+            ]
+          }
+        },
+        {
+          "caption": "Nếu không nghe, họa sẽ tăng gấp bảy lần theo mỗi bước cứng cổ của dân.",
+          "card": {
+            "kicker": "Lê-vi 26",
+            "title": "Họa gấp bảy",
+            "points": [
+              {
+                "k": "1",
+                "t": "Bệnh tật, kẻ thù đuổi dân"
+              },
+              {
+                "k": "2",
+                "t": "Trời như sắt, đất như đồng"
+              },
+              {
+                "k": "3",
+                "t": "Thú dữ, gươm dao, đói kém"
+              },
+              {
+                "k": "4",
+                "t": "Dân bị tản lạc giữa các nước"
+              }
+            ]
+          }
+        },
+        {
+          "caption": "Dẫu vậy, khi họ ăn năn, Ta sẽ nhớ lại giao ước với Gia-cốp, I-sác và Áp-ra-ham — và nhớ lại xứ.",
+          "card": {
+            "kicker": "Vẫn còn hy vọng",
+            "title": "Giao ước không bị bỏ",
+            "points": [
+              {
+                "k": "1",
+                "t": "Dân ăn năn, nhận tội mình"
+              },
+              {
+                "k": "2",
+                "t": "Đức Chúa Trời nhớ lại giao ước với tổ phụ"
+              },
+              {
+                "k": "3",
+                "t": "Ngài không bỏ, không ghê gớm họ"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

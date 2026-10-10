@@ -29,5 +29,38 @@
       "label": "Tuyến Ả Rập",
       "description": "Vượt vịnh Aqaba tại Nuweiba, núi Si-na-i ở tây bắc Ả Rập. Ít học giả ủng hộ."
     }
+  ],
+  "coverage": "full",
+  "acts": [
+    {
+      "id": "called",
+      "title": "Môi-se được gọi",
+      "start": "ex-oppression"
+    },
+    {
+      "id": "plagues",
+      "title": "Mười tai vạ",
+      "start": "ex-plague-blood"
+    },
+    {
+      "id": "exodus",
+      "title": "Ra khỏi Ai Cập",
+      "start": "ex-passover"
+    },
+    {
+      "id": "wilderness",
+      "title": "Đồng vắng",
+      "start": "ex-marah-elim"
+    },
+    {
+      "id": "sinai",
+      "title": "Núi Si-na-i",
+      "start": "ex-sinai"
+    },
+    {
+      "id": "tabernacle",
+      "title": "Đền Tạm",
+      "start": "ex-build"
+    }
   ]
 }

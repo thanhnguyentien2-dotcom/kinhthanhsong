@@ -1,0 +1,71 @@
+{
+  "id": "Lev",
+  "title": "Lê-vi Ký",
+  "shortTitle": "Lê-vi",
+  "abbr": "Lê",
+  "intro": "Luật pháp về của lễ, thầy tế lễ, sự thánh sạch và các kỳ lễ, ban cho dân Y-sơ-ra-ên tại núi Si-na-i.",
+  "translation": "vi1925",
+  "view": {
+    "bounds": [
+      [
+        32.9,
+        27.8
+      ],
+      [
+        36.0,
+        29.4
+      ]
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "south",
+      "label": "Tuyến phía nam",
+      "description": "Vượt biển ở đầu vịnh Suez, núi Si-na-i là Jebel Musa. Quan điểm truyền thống.",
+      "default": true
+    },
+    {
+      "id": "arabia",
+      "label": "Tuyến Ả Rập",
+      "description": "Vượt vịnh Aqaba tại Nuweiba, núi Si-na-i ở tây bắc Ả Rập. Ít học giả ủng hộ."
+    }
+  ],
+  "coverage": "full",
+  "acts": [
+    {
+      "id": "offerings",
+      "title": "Các của lễ",
+      "start": "lev-burnt"
+    },
+    {
+      "id": "priesthood",
+      "title": "Chức tế lễ",
+      "start": "lev-ordination"
+    },
+    {
+      "id": "clean",
+      "title": "Sạch và ô uế",
+      "start": "lev-clean-food"
+    },
+    {
+      "id": "atonement",
+      "title": "Ngày chuộc tội",
+      "start": "lev-atonement"
+    },
+    {
+      "id": "holy",
+      "title": "Sống thánh",
+      "start": "lev-conduct"
+    },
+    {
+      "id": "feasts",
+      "title": "Kỳ lễ và năm hân hỉ",
+      "start": "lev-feasts"
+    },
+    {
+      "id": "covenant",
+      "title": "Giao ước",
+      "start": "lev-covenant"
+    }
+  ]
+}

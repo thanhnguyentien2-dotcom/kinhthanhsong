@@ -1,12 +1,134 @@
 {
   "_note": "Nhân vật dùng chung cho mọi sách. name theo bản dịch đang dùng; aliases gồm cách gọi trong các bản dịch khác để tìm kiếm.",
   "characters": [
-    { "id": "moses", "name": "Môi-se", "aliases": ["Môsê", "Moses"], "summary": "Người được Đức Chúa Trời gọi để dẫn dân Y-sơ-ra-ên ra khỏi Ai Cập." },
-    { "id": "aaron", "name": "A-rôn", "aliases": ["Aharon", "Aaron"], "summary": "Anh của Môi-se, người phát ngôn và thầy tế lễ thượng phẩm đầu tiên." },
-    { "id": "miriam", "name": "Mi-ri-am", "aliases": ["Mirjam", "Miriam"], "summary": "Chị của Môi-se, nữ tiên tri dẫn hát mừng sau khi qua biển." },
-    { "id": "pharaoh", "name": "Pha-ra-ôn", "aliases": ["Pharaô", "Pharaoh"], "summary": "Vua Ai Cập cứng lòng không cho dân đi." },
-    { "id": "joshua", "name": "Giô-suê", "aliases": ["Giôsuê", "Joshua"], "summary": "Người phụ tá của Môi-se, chỉ huy trận đánh dân A-ma-léc." },
-    { "id": "jethro", "name": "Giê-trô", "aliases": ["Gitrô", "Jethro"], "summary": "Cha vợ Môi-se, thầy tế lễ xứ Ma-đi-an." },
-    { "id": "israel", "name": "Dân Y-sơ-ra-ên", "aliases": ["Ít-ra-en", "Israel"], "summary": "Con cháu Gia-cốp, dân được giải cứu." }
+    {
+      "id": "moses",
+      "name": "Môi-se",
+      "aliases": [
+        "Môsê",
+        "Moses"
+      ],
+      "summary": "Người được Đức Chúa Trời gọi để dẫn dân Y-sơ-ra-ên ra khỏi Ai Cập."
+    },
+    {
+      "id": "aaron",
+      "name": "A-rôn",
+      "aliases": [
+        "Aharon",
+        "Aaron"
+      ],
+      "summary": "Anh của Môi-se, người phát ngôn và thầy tế lễ thượng phẩm đầu tiên."
+    },
+    {
+      "id": "miriam",
+      "name": "Mi-ri-am",
+      "aliases": [
+        "Mirjam",
+        "Miriam"
+      ],
+      "summary": "Chị của Môi-se, nữ tiên tri dẫn hát mừng sau khi qua biển."
+    },
+    {
+      "id": "pharaoh",
+      "name": "Pha-ra-ôn",
+      "aliases": [
+        "Pharaô",
+        "Pharaoh"
+      ],
+      "summary": "Vua Ai Cập cứng lòng không cho dân đi."
+    },
+    {
+      "id": "joshua",
+      "name": "Giô-suê",
+      "aliases": [
+        "Giôsuê",
+        "Joshua"
+      ],
+      "summary": "Người phụ tá của Môi-se, chỉ huy trận đánh dân A-ma-léc."
+    },
+    {
+      "id": "jethro",
+      "name": "Giê-trô",
+      "aliases": [
+        "Gitrô",
+        "Jethro"
+      ],
+      "summary": "Cha vợ Môi-se, thầy tế lễ xứ Ma-đi-an."
+    },
+    {
+      "id": "israel",
+      "name": "Dân Y-sơ-ra-ên",
+      "aliases": [
+        "Ít-ra-en",
+        "Israel"
+      ],
+      "summary": "Con cháu Gia-cốp, dân được giải cứu."
+    },
+    {
+      "id": "zipporah",
+      "name": "Sê-phô-ra",
+      "aliases": [
+        "Sipporah",
+        "Zipporah"
+      ],
+      "summary": "Con gái Giê-trô, vợ Môi-se."
+    },
+    {
+      "id": "pharaoh-daughter",
+      "name": "Con gái Pha-ra-ôn",
+      "aliases": [
+        "Công chúa Ai Cập"
+      ],
+      "summary": "Công chúa vớt Môi-se khỏi sông Nin và nuôi như con."
+    },
+    {
+      "id": "bezalel",
+      "name": "Bết-sa-lê-ên",
+      "aliases": [
+        "Bơxalel",
+        "Bezalel"
+      ],
+      "summary": "Thợ khéo được Thánh Linh đầy dẫy, làm các vật dụng Đền Tạm."
+    },
+    {
+      "id": "hur",
+      "name": "Hu-rơ",
+      "aliases": [
+        "Hur"
+      ],
+      "summary": "Người cùng A-rôn đỡ tay Môi-se trong trận đánh A-ma-léc."
+    },
+    {
+      "id": "nadab",
+      "name": "Na-đáp",
+      "aliases": [
+        "Nadab"
+      ],
+      "summary": "Con trai cả của A-rôn, thầy tế lễ; chết vì dâng lửa lạ trước mặt Đức Giê-hô-va."
+    },
+    {
+      "id": "abihu",
+      "name": "A-bi-hu",
+      "aliases": [
+        "Abihu"
+      ],
+      "summary": "Con trai thứ của A-rôn, thầy tế lễ; chết cùng Na-đáp vì dâng lửa lạ."
+    },
+    {
+      "id": "eleazar",
+      "name": "Ê-lê-a-sa",
+      "aliases": [
+        "Eleazar"
+      ],
+      "summary": "Con trai A-rôn; về sau là thầy tế lễ thượng phẩm kế vị cha."
+    },
+    {
+      "id": "ithamar",
+      "name": "Y-tha-ma",
+      "aliases": [
+        "Ithamar"
+      ],
+      "summary": "Con trai út của A-rôn, thầy tế lễ."
+    }
   ]
 }

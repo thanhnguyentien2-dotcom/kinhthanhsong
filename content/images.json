@@ -1,0 +1,61 @@
+{
+  "_note": "Ảnh minh họa mở nguồn từ Wikimedia Commons cho phần Chi tiết. Mỗi mục: id dùng trong explain.json, tên file trên Commons, mô tả thay thế. Chạy `npm run fetch:images` để tải về static/img và ghi giấy phép vào images.lock.json.",
+  "images": {
+    "altar-replica": {
+      "commons": "Horned Altar (28047317459).jpg",
+      "alt": "Bàn thờ có bốn sừng, bản phục dựng theo mô tả trong Xuất Ê-díp-tô Ký 27"
+    },
+    "tabernacle-timna": {
+      "commons": "Tabernacle timna.jpg",
+      "alt": "Mô hình Đền Tạm tại công viên Timna, phía trước là bàn thờ"
+    },
+    "shofar": {
+      "commons": "Shofar-16-Zachi-Evenor.jpg",
+      "alt": "Kèn sừng chiên đực (shofar)"
+    },
+    "scapegoat": {
+      "commons": "William Holman Hunt - The Scapegoat.jpg",
+      "alt": "Tranh Con dê A-xa-sên của William Holman Hunt, một con dê lạc giữa đồng vắng bên Biển Chết"
+    },
+    "matzah": {
+      "commons": "Shmura Matzo.jpg",
+      "alt": "Bánh không men (matzah)"
+    },
+    "wheat-field": {
+      "commons": "Ripe for harvest - geograph.org.uk - 8099754.jpg",
+      "alt": "Cánh đồng lúa mì chín vàng"
+    },
+    "scales-coins": {
+      "commons": "Scales and coins AncRus GIM.jpg",
+      "alt": "Cân và đồng tiền cổ"
+    },
+    "censer": {
+      "commons": "Syrian - Censer with Scenes from the Life of Christ - Walters 542575 - Bottom.jpg",
+      "alt": "Lư hương cổ bằng đồng"
+    },
+    "menorah": {
+      "commons": "Model of the Menorah Temple - next to the Temple Institute.jpg",
+      "alt": "Chân đèn vàng bảy ngọn, bản phục dựng"
+    },
+    "lamb": {
+      "commons": "Merino lamb. (16507853662).jpg",
+      "alt": "Chiên con"
+    },
+    "olive-oil": {
+      "commons": "Amphora for olive oil - 2nd century- Escombreras Murcia Spain- ARQVA.jpg",
+      "alt": "Bình cổ đựng dầu ô-li-ve"
+    },
+    "priests-destroyed": {
+      "commons": "Tissot The Two Priests Are Destroyed.jpg",
+      "alt": "Tranh của James Tissot: hai thầy tế lễ bị lửa từ Đức Giê-hô-va thiêu"
+    },
+    "signs-door": {
+      "commons": "Tissot The Signs on the Door.jpg",
+      "alt": "Tranh của James Tissot: bôi huyết lên khung cửa trong đêm Vượt Qua"
+    },
+    "gleaners": {
+      "commons": "Tissot Gleaners.jpg",
+      "alt": "Tranh của James Tissot: những người mót lúa theo sau thợ gặt"
+    }
+  }
+}

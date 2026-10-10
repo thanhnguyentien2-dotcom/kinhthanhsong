@@ -1,43 +1,857 @@
 {
   "events": [
-    { "id": "ex-oppression", "title": "Bị áp bức ở Ai Cập", "refs": [{ "c": 1, "v": [1, 22] }],
+    {
+      "id": "ex-oppression",
+      "title": "Bị áp bức ở Ai Cập",
+      "scene": "oppression",
+      "refs": [
+        {
+          "c": 1,
+          "v": [
+            1,
+            22
+          ]
+        }
+      ],
       "summary": "Dân Y-sơ-ra-ên sinh sôi đông đúc. Vua mới bắt họ làm nô lệ, xây thành Phi-thom và Ram-se.",
-      "places": { "*": "goshen" }, "characters": ["israel", "pharaoh"] },
-    { "id": "ex-burning-bush", "title": "Bụi gai cháy", "refs": [{ "c": 3, "v": [1, 22] }, { "c": 4, "v": [1, 17] }],
+      "places": {
+        "*": "goshen"
+      },
+      "characters": [
+        "israel",
+        "pharaoh"
+      ]
+    },
+    {
+      "id": "ex-moses-born",
+      "title": "Môi-se chào đời",
+      "refs": [
+        {
+          "c": 2,
+          "v": [
+            1,
+            10
+          ]
+        }
+      ],
+      "summary": "Bà mẹ giấu đứa con trai ba tháng, rồi đặt trong rương sậy thả trên sông Nin. Con gái Pha-ra-ôn vớt lên và nuôi, đặt tên là Môi-se.",
+      "places": {
+        "*": "rameses"
+      },
+      "characters": [
+        "moses",
+        "pharaoh-daughter"
+      ],
+      "scene": "moses-born"
+    },
+    {
+      "id": "ex-moses-flees",
+      "title": "Môi-se trốn sang Ma-đi-an",
+      "refs": [
+        {
+          "c": 2,
+          "v": [
+            11,
+            25
+          ]
+        }
+      ],
+      "summary": "Môi-se giết một người Ai Cập đánh người Hê-bơ-rơ, sợ bị Pha-ra-ôn giết nên trốn sang Ma-đi-an, cưới Sê-phô-ra, con gái Giê-trô. Dân Y-sơ-ra-ên rên siết, Đức Chúa Trời nhớ lại giao ước.",
+      "places": {
+        "*": "midian"
+      },
+      "characters": [
+        "moses",
+        "jethro",
+        "zipporah",
+        "pharaoh"
+      ],
+      "scene": "moses-flees"
+    },
+    {
+      "id": "ex-burning-bush",
+      "title": "Bụi gai cháy",
+      "scene": "burning-bush",
+      "refs": [
+        {
+          "c": 3,
+          "v": [
+            1,
+            22
+          ]
+        },
+        {
+          "c": 4,
+          "v": [
+            1,
+            17
+          ]
+        }
+      ],
       "summary": "Khi chăn chiên cho Giê-trô, Môi-se thấy bụi gai cháy mà không tàn tại núi Hô-rếp và được sai về giải cứu dân.",
-      "places": { "south": "sinai-south", "arabia": "sinai-arabia" }, "characters": ["moses", "jethro"] },
-    { "id": "ex-plagues", "title": "Mười tai vạ", "refs": [{ "c": 7, "v": [14, 25] }, { "c": 8 }, { "c": 9 }, { "c": 10 }, { "c": 11 }],
-      "summary": "Nước hóa huyết, ếch nhái, muỗi, ruồi, dịch súc vật, ung nhọt, mưa đá, cào cào, tối tăm, và lời báo về con đầu lòng.",
-      "places": { "*": "rameses" }, "characters": ["moses", "aaron", "pharaoh"] },
-    { "id": "ex-passover", "title": "Lễ Vượt Qua và ra đi", "refs": [{ "c": 12, "v": [1, 42] }],
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "jethro"
+      ]
+    },
+    {
+      "id": "ex-return",
+      "title": "Môi-se trở về Ai Cập",
+      "refs": [
+        {
+          "c": 4,
+          "v": [
+            18,
+            31
+          ]
+        }
+      ],
+      "summary": "Môi-se từ biệt Giê-trô, đem vợ con và cây gậy của Đức Chúa Trời về Ai Cập. Gặp A-rôn tại núi Đức Chúa Trời; hai người nhóm các trưởng lão và dân tin.",
+      "places": {
+        "*": "goshen"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "zipporah",
+        "israel"
+      ],
+      "scene": "return"
+    },
+    {
+      "id": "ex-pharaoh-first",
+      "title": "Môi-se và A-rôn trước mặt Pha-ra-ôn",
+      "refs": [
+        {
+          "c": 5,
+          "v": [
+            1,
+            23
+          ]
+        },
+        {
+          "c": 6,
+          "v": [
+            1,
+            1
+          ]
+        }
+      ],
+      "summary": "Môi-se và A-rôn xin Pha-ra-ôn cho dân đi ba ngày hầu việc Đức Giê-hô-va. Pha-ra-ôn từ chối, bắt dân làm gạch mà không cấp rơm; dân Y-sơ-ra-ên oán trách Môi-se.",
+      "places": {
+        "*": "rameses"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "pharaoh",
+        "israel"
+      ],
+      "scene": "pharaoh-first"
+    },
+    {
+      "id": "ex-promise",
+      "title": "Lời hứa và gậy hóa rắn",
+      "refs": [
+        {
+          "c": 6,
+          "v": [
+            2,
+            30
+          ]
+        },
+        {
+          "c": 7,
+          "v": [
+            1,
+            13
+          ]
+        }
+      ],
+      "summary": "Đức Chúa Trời lập lại lời hứa giải cứu và dùng danh Giê-hô-va. Gia phổ Môi-se và A-rôn. A-rôn liệng gậy trước Pha-ra-ôn, gậy hóa rắn nuốt gậy của các thuật sĩ, nhưng lòng Pha-ra-ôn vẫn cứng.",
+      "places": {
+        "*": "rameses"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "pharaoh"
+      ],
+      "scene": "promise"
+    },
+    {
+      "id": "ex-plague-blood",
+      "title": "Tai vạ 1: Nước hóa huyết",
+      "scene": "plague-blood",
+      "refs": [
+        {
+          "c": 7,
+          "v": [
+            14,
+            25
+          ]
+        }
+      ],
+      "summary": "A-rôn giơ gậy đập nước sông trước mặt Pha-ra-ôn; nước khắp xứ hóa huyết, cá chết, người Ê-díp-tô không uống được.",
+      "places": {
+        "*": "rameses"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "pharaoh"
+      ]
+    },
+    {
+      "id": "ex-plague-frogs",
+      "title": "Tai vạ 2: Ếch nhái",
+      "scene": "plague-frogs",
+      "refs": [
+        {
+          "c": 8,
+          "v": [
+            1,
+            15
+          ]
+        }
+      ],
+      "summary": "Ếch nhái từ sông bò lên đầy nhà, giường, lò và thùng nhồi bột. Pha-ra-ôn xin Môi-se cầu nguyện, rồi lại rắn lòng.",
+      "places": {
+        "*": "rameses"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "pharaoh"
+      ]
+    },
+    {
+      "id": "ex-plague-gnats",
+      "title": "Tai vạ 3: Muỗi",
+      "scene": "plague-gnats",
+      "refs": [
+        {
+          "c": 8,
+          "v": [
+            16,
+            19
+          ]
+        }
+      ],
+      "summary": "A-rôn đập bụi trên đất, bụi hóa thành muỗi bu người và súc vật. Các thuật sĩ không làm theo được và nhìn nhận đó là ngón tay của Đức Chúa Trời.",
+      "places": {
+        "*": "rameses"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "pharaoh"
+      ]
+    },
+    {
+      "id": "ex-plague-flies",
+      "title": "Tai vạ 4: Ruồi mòng",
+      "scene": "plague-flies",
+      "refs": [
+        {
+          "c": 8,
+          "v": [
+            20,
+            32
+          ]
+        }
+      ],
+      "summary": "Ruồi mòng bu đầy cung điện và nhà người Ê-díp-tô, nhưng xứ Gô-sen nơi dân Y-sơ-ra-ên ở thì không có.",
+      "places": {
+        "*": "rameses"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "pharaoh"
+      ]
+    },
+    {
+      "id": "ex-plague-livestock",
+      "title": "Tai vạ 5: Dịch lệ súc vật",
+      "scene": "plague-livestock",
+      "refs": [
+        {
+          "c": 9,
+          "v": [
+            1,
+            7
+          ]
+        }
+      ],
+      "summary": "Dịch lệ giết súc vật của người Ê-díp-tô ngoài đồng; súc vật của dân Y-sơ-ra-ên không chết một con nào.",
+      "places": {
+        "*": "rameses"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "pharaoh"
+      ]
+    },
+    {
+      "id": "ex-plague-boils",
+      "title": "Tai vạ 6: Ghẻ chốc",
+      "scene": "plague-boils",
+      "refs": [
+        {
+          "c": 9,
+          "v": [
+            8,
+            12
+          ]
+        }
+      ],
+      "summary": "Môi-se vãi tro lên trời; ghẻ chốc cương mủ nổi trên người và súc vật, các thuật sĩ cũng không đứng nổi trước mặt Môi-se.",
+      "places": {
+        "*": "rameses"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "pharaoh"
+      ]
+    },
+    {
+      "id": "ex-plague-hail",
+      "title": "Tai vạ 7: Mưa đá",
+      "scene": "plague-hail",
+      "refs": [
+        {
+          "c": 9,
+          "v": [
+            13,
+            35
+          ]
+        }
+      ],
+      "summary": "Mưa đá lẫn lửa giáng khắp xứ, đánh người, súc vật và cây cỏ ngoài đồng; riêng xứ Gô-sen không có mưa đá.",
+      "places": {
+        "*": "rameses"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "pharaoh"
+      ]
+    },
+    {
+      "id": "ex-plague-locusts",
+      "title": "Tai vạ 8: Cào cào",
+      "scene": "plague-locusts",
+      "refs": [
+        {
+          "c": 10,
+          "v": [
+            1,
+            20
+          ]
+        }
+      ],
+      "summary": "Gió đông đem cào cào phủ kín mặt đất, ăn hết cây cỏ và trái cây còn sót lại sau mưa đá.",
+      "places": {
+        "*": "rameses"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "pharaoh"
+      ]
+    },
+    {
+      "id": "ex-plague-darkness",
+      "title": "Tai vạ 9: Tối tăm",
+      "scene": "plague-darkness",
+      "refs": [
+        {
+          "c": 10,
+          "v": [
+            21,
+            29
+          ]
+        }
+      ],
+      "summary": "Tối tăm dày đặc ba ngày khắp xứ Ê-díp-tô, người ta không thấy nhau, nhưng nơi dân Y-sơ-ra-ên ở vẫn có ánh sáng.",
+      "places": {
+        "*": "rameses"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "pharaoh"
+      ]
+    },
+    {
+      "id": "ex-plague-firstborn",
+      "title": "Tai vạ 10: Con đầu lòng",
+      "scene": "plague-firstborn",
+      "refs": [
+        {
+          "c": 11,
+          "v": [
+            1,
+            10
+          ]
+        }
+      ],
+      "summary": "Môi-se báo trước Pha-ra-ôn: nửa đêm, mọi con đầu lòng trong xứ Ê-díp-tô sẽ chết. Lời ấy ứng nghiệm trong đêm Vượt Qua (12:29).",
+      "places": {
+        "*": "rameses"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "pharaoh"
+      ]
+    },
+    {
+      "id": "ex-passover",
+      "title": "Lễ Vượt Qua và ra đi",
+      "scene": "passover",
+      "refs": [
+        {
+          "c": 12,
+          "v": [
+            1,
+            42
+          ]
+        }
+      ],
       "summary": "Đêm Vượt Qua, dân ra khỏi Ram-se và đến Su-cốt, khoảng sáu mươi vạn người đàn ông đi bộ.",
-      "places": { "*": "sukkot" }, "characters": ["moses", "aaron", "israel"] },
-    { "id": "ex-pillar", "title": "Trụ mây, trụ lửa", "refs": [{ "c": 13, "v": [17, 22] }],
+      "places": {
+        "*": "sukkot"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "israel"
+      ]
+    },
+    {
+      "id": "ex-consecration",
+      "title": "Biệt riêng con đầu lòng",
+      "refs": [
+        {
+          "c": 12,
+          "v": [
+            43,
+            51
+          ]
+        },
+        {
+          "c": 13,
+          "v": [
+            1,
+            16
+          ]
+        }
+      ],
+      "summary": "Luật về lễ Vượt Qua và biệt riêng mọi con đầu lòng cho Đức Giê-hô-va, để con cháu nhớ ngày ra khỏi Ai Cập.",
+      "places": {
+        "*": "sukkot"
+      },
+      "characters": [
+        "moses",
+        "israel"
+      ],
+      "scene": "consecration"
+    },
+    {
+      "id": "ex-pillar",
+      "title": "Trụ mây, trụ lửa",
+      "scene": "pillar",
+      "refs": [
+        {
+          "c": 13,
+          "v": [
+            17,
+            22
+          ]
+        }
+      ],
       "summary": "Đức Chúa Trời dẫn dân đi vòng đường đồng vắng, ban ngày trong trụ mây, ban đêm trong trụ lửa. Họ đóng trại tại Ê-tam.",
-      "places": { "*": "etham" }, "characters": ["israel"] },
-    { "id": "ex-red-sea", "title": "Vượt Biển Đỏ", "refs": [{ "c": 14, "v": [1, 31] }],
+      "places": {
+        "*": "etham"
+      },
+      "characters": [
+        "israel"
+      ]
+    },
+    {
+      "id": "ex-red-sea",
+      "title": "Vượt Biển Đỏ",
+      "scene": "red-sea",
+      "refs": [
+        {
+          "c": 14,
+          "v": [
+            1,
+            31
+          ]
+        }
+      ],
       "summary": "Bị quân Pha-ra-ôn đuổi theo, dân đi qua giữa biển trên đất khô. Nước trở lại phủ lấp xe binh Ai Cập.",
-      "places": { "south": "ayun-musa", "arabia": "midian-coast" }, "characters": ["moses", "pharaoh", "israel"] },
-    { "id": "ex-song", "title": "Bài ca của Môi-se", "refs": [{ "c": 15, "v": [1, 21] }],
+      "places": {
+        "south": "ayun-musa",
+        "arabia": "midian-coast"
+      },
+      "characters": [
+        "moses",
+        "pharaoh",
+        "israel"
+      ]
+    },
+    {
+      "id": "ex-song",
+      "title": "Bài ca của Môi-se",
+      "scene": "song",
+      "refs": [
+        {
+          "c": 15,
+          "v": [
+            1,
+            21
+          ]
+        }
+      ],
       "summary": "Môi-se và dân hát mừng chiến thắng; Mi-ri-am cầm trống dẫn các phụ nữ múa hát.",
-      "places": { "south": "ayun-musa", "arabia": "midian-coast" }, "characters": ["moses", "miriam"] },
-    { "id": "ex-marah-elim", "title": "Ma-ra và Ê-lim", "refs": [{ "c": 15, "v": [22, 27] }],
+      "places": {
+        "south": "ayun-musa",
+        "arabia": "midian-coast"
+      },
+      "characters": [
+        "moses",
+        "miriam"
+      ]
+    },
+    {
+      "id": "ex-marah-elim",
+      "title": "Ma-ra và Ê-lim",
+      "scene": "marah-elim",
+      "refs": [
+        {
+          "c": 15,
+          "v": [
+            22,
+            27
+          ]
+        }
+      ],
       "summary": "Ba ngày không có nước. Nước Ma-ra đắng được làm cho ngọt; rồi họ đến Ê-lim có mười hai suối và bảy mươi cây chà là.",
-      "places": { "south": "elim-south", "arabia": "elim-arabia" }, "characters": ["moses", "israel"] },
-    { "id": "ex-manna", "title": "Ma-na và chim cút", "refs": [{ "c": 16, "v": [1, 36] }],
+      "places": {
+        "south": "elim-south",
+        "arabia": "elim-arabia"
+      },
+      "characters": [
+        "moses",
+        "israel"
+      ]
+    },
+    {
+      "id": "ex-manna",
+      "title": "Ma-na và chim cút",
+      "scene": "manna",
+      "refs": [
+        {
+          "c": 16,
+          "v": [
+            1,
+            36
+          ]
+        }
+      ],
       "summary": "Trong đồng vắng Sin, dân lằm bằm vì đói. Chiều có chim cút, sáng có ma-na suốt bốn mươi năm.",
-      "places": { "south": "sin-south", "arabia": "sin-arabia" }, "characters": ["moses", "aaron", "israel"] },
-    { "id": "ex-rephidim", "title": "Nước từ hòn đá, trận A-ma-léc", "refs": [{ "c": 17, "v": [1, 16] }],
+      "places": {
+        "south": "sin-south",
+        "arabia": "sin-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "israel"
+      ]
+    },
+    {
+      "id": "ex-rephidim",
+      "title": "Nước từ hòn đá, trận A-ma-léc",
+      "scene": "rephidim",
+      "refs": [
+        {
+          "c": 17,
+          "v": [
+            1,
+            16
+          ]
+        }
+      ],
       "summary": "Môi-se đập hòn đá và nước chảy ra. Giô-suê đánh A-ma-léc trong khi A-rôn và Hu-rơ đỡ tay Môi-se.",
-      "places": { "south": "rephidim-south", "arabia": "rephidim-arabia" }, "characters": ["moses", "joshua", "aaron"] },
-    { "id": "ex-sinai", "title": "Đến núi Si-na-i, Mười Điều Răn", "refs": [{ "c": 19, "v": [1, 25] }, { "c": 20, "v": [1, 21] }],
+      "places": {
+        "south": "rephidim-south",
+        "arabia": "rephidim-arabia"
+      },
+      "characters": [
+        "moses",
+        "joshua",
+        "aaron"
+      ]
+    },
+    {
+      "id": "ex-jethro",
+      "title": "Giê-trô thăm Môi-se",
+      "refs": [
+        {
+          "c": 18,
+          "v": [
+            1,
+            27
+          ]
+        }
+      ],
+      "summary": "Giê-trô đem vợ con Môi-se đến, mừng và dâng tế lễ. Thấy Môi-se xét xử một mình từ sáng đến chiều, ông khuyên chọn người tài năng làm trưởng cai trị dân.",
+      "places": {
+        "south": "rephidim-south",
+        "arabia": "rephidim-arabia"
+      },
+      "characters": [
+        "moses",
+        "jethro",
+        "zipporah",
+        "israel"
+      ],
+      "scene": "jethro"
+    },
+    {
+      "id": "ex-sinai",
+      "title": "Đến núi Si-na-i, Mười Điều Răn",
+      "scene": "sinai",
+      "refs": [
+        {
+          "c": 19,
+          "v": [
+            1,
+            25
+          ]
+        },
+        {
+          "c": 20,
+          "v": [
+            1,
+            21
+          ]
+        }
+      ],
       "summary": "Tháng thứ ba, dân đóng trại trước núi. Đức Chúa Trời ngự xuống trong lửa và ban Mười Điều Răn.",
-      "places": { "south": "sinai-south", "arabia": "sinai-arabia" }, "characters": ["moses", "israel"] },
-    { "id": "ex-golden-calf", "title": "Bò vàng", "refs": [{ "c": 32, "v": [1, 35] }],
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "israel"
+      ]
+    },
+    {
+      "id": "ex-laws",
+      "title": "Luật pháp và sách giao ước",
+      "refs": [
+        {
+          "c": 20,
+          "v": [
+            22,
+            26
+          ]
+        },
+        {
+          "c": 21
+        },
+        {
+          "c": 22
+        },
+        {
+          "c": 23
+        }
+      ],
+      "summary": "Đức Giê-hô-va ban các luật lệ về bàn thờ, người nô lệ, bồi thường, ngày Sa-bát, ba kỳ lễ mỗi năm, và hứa sai thiên sứ đi trước dẫn dân vào xứ.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "israel"
+      ],
+      "scene": "laws"
+    },
+    {
+      "id": "ex-covenant",
+      "title": "Lập giao ước, Môi-se lên núi",
+      "refs": [
+        {
+          "c": 24
+        }
+      ],
+      "summary": "Dân hứa vâng theo mọi lời. Môi-se rảy huyết giao ước; A-rôn cùng các trưởng lão thấy Đức Chúa Trời của Y-sơ-ra-ên. Môi-se vào đám mây trên núi bốn mươi ngày bốn mươi đêm.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "israel"
+      ],
+      "scene": "covenant"
+    },
+    {
+      "id": "ex-plans",
+      "title": "Chỉ dẫn xây Đền Tạm",
+      "refs": [
+        {
+          "c": 25
+        },
+        {
+          "c": 26
+        },
+        {
+          "c": 27
+        },
+        {
+          "c": 28
+        },
+        {
+          "c": 29
+        },
+        {
+          "c": 30
+        },
+        {
+          "c": 31
+        }
+      ],
+      "summary": "Trên núi, Đức Chúa Trời chỉ mẫu hòm giao ước, bàn, chân đèn, Đền Tạm, bàn thờ, áo thầy tế lễ, và chọn Bết-sa-lê-ên làm thợ. Ngài giao hai bảng chứng cớ.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "bezalel"
+      ],
+      "scene": "plans"
+    },
+    {
+      "id": "ex-golden-calf",
+      "title": "Bò vàng",
+      "scene": "golden-calf",
+      "refs": [
+        {
+          "c": 32,
+          "v": [
+            1,
+            35
+          ]
+        }
+      ],
       "summary": "Khi Môi-se ở trên núi, dân bắt A-rôn đúc bò vàng. Môi-se đập vỡ hai bảng đá.",
-      "places": { "south": "sinai-south", "arabia": "sinai-arabia" }, "characters": ["moses", "aaron", "israel"] },
-    { "id": "ex-tabernacle", "title": "Dựng Đền Tạm", "refs": [{ "c": 40, "v": [1, 38] }],
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "israel"
+      ]
+    },
+    {
+      "id": "ex-glory",
+      "title": "Hòa giải và vinh quang Chúa",
+      "refs": [
+        {
+          "c": 33
+        },
+        {
+          "c": 34
+        }
+      ],
+      "summary": "Sau tội bò vàng, Môi-se cầu thay; Đức Giê-hô-va nói chuyện với Môi-se như bạn hữu và cho thấy sau lưng vinh quang Ngài. Ngài chép lại hai bảng đá mới; mặt Môi-se chiếu sáng.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "joshua",
+        "israel"
+      ],
+      "scene": "glory"
+    },
+    {
+      "id": "ex-build",
+      "title": "Dân dâng và làm Đền Tạm",
+      "refs": [
+        {
+          "c": 35
+        },
+        {
+          "c": 36
+        },
+        {
+          "c": 37
+        },
+        {
+          "c": 38
+        },
+        {
+          "c": 39
+        }
+      ],
+      "summary": "Dân dâng của cải hơn đủ dùng. Bết-sa-lê-ên cùng các thợ khéo làm hòm giao ước, bàn, chân đèn, bàn thờ, áo thầy tế lễ; Môi-se xem xét và chúc phước.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "bezalel",
+        "israel"
+      ],
+      "scene": "build"
+    },
+    {
+      "id": "ex-tabernacle",
+      "title": "Dựng Đền Tạm",
+      "scene": "tabernacle",
+      "refs": [
+        {
+          "c": 40,
+          "v": [
+            1,
+            38
+          ]
+        }
+      ],
       "summary": "Ngày mồng một tháng giêng năm thứ hai, Đền Tạm được dựng; sự vinh hiển của Đức Giê-hô-va đầy dẫy đền.",
-      "places": { "south": "sinai-south", "arabia": "sinai-arabia" }, "characters": ["moses", "israel"] }
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "israel"
+      ]
+    }
   ]
 }

@@ -1,8 +1,14 @@
 <script lang="ts">
 	import type { BookBundle } from '#lib/content/schema.ts';
 	import type { Journey } from '#lib/engine/journey.svelte.ts';
+	import { actRanges } from '#lib/content/resolve.ts';
 
 	let { bundle, journey }: { bundle: BookBundle; journey: Journey } = $props();
+
+	const acts = $derived(actRanges(bundle));
+	const act = $derived(acts.find((a) => journey.index >= a.from && journey.index <= a.to));
+	/** Vị trí giữa hai sự kiện liền nhau, để vạch hồi nằm giữa chứ không đè lên chấm. */
+	const edge = (i: number) => pct(i - 0.5);
 
 	let track: HTMLDivElement;
 	let dragging = $state(false);
@@ -53,8 +59,29 @@
 		</button>
 	</div>
 
-	<span class="count" aria-live="off">{journey.index + 1}<small>/{bundle.events.length}</small></span>
+	<span class="count" aria-live="off">
+		{journey.index + 1}<small>/{bundle.events.length}</small>
+		{#if act && acts.length > 1}<em>{act.act.title} · {journey.index - act.from + 1}/{act.to - act.from + 1}</em>{/if}
+	</span>
 
+	<div class="wrap">
+	{#if acts.length > 1}
+		<div class="acts">
+			{#each acts as a (a.act.id)}
+				<button
+					class="act"
+					class:on={a === act}
+					style:left="{a.from ? edge(a.from) : 0}%"
+					style:width="{(a.to === journey.max ? 100 : edge(a.to + 1)) - (a.from ? edge(a.from) : 0)}%"
+					onclick={() => journey.goto(a.from)}
+					title="{a.act.title} ({a.to - a.from + 1} sự kiện)"
+					aria-label="Đến hồi {a.act.title}"
+				>
+					<span>{a.act.title}</span>
+				</button>
+			{/each}
+		</div>
+	{/if}
 	<div
 		class="track"
 		bind:this={track}
@@ -82,7 +109,11 @@
 				title={e.title}
 			></span>
 		{/each}
+		{#each acts.slice(1) as a (a.act.id)}
+			<span class="divider" style:left="{edge(a.from)}%"></span>
+		{/each}
 		<span class="flame" style:left="{pct(journey.progress)}%"></span>
+	</div>
 	</div>
 
 	<button class="rate" onclick={() => journey.cycleRate()} aria-label="Tốc độ phát: {journey.rate} lần" title="Tốc độ phát">
@@ -91,13 +122,16 @@
 </div>
 
 <style>
+	/* Chân trang của cuốn sách: hai vạch nhũ phía trên, nền giấy hơi sẫm hơn. */
 	.timeline {
+		position: relative;
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
-		padding: 0.625rem 1rem;
-		background: var(--panel);
-		border-top: 1px solid var(--line);
+		padding: 0.625rem 1.25rem 0.75rem;
+		background: color-mix(in srgb, var(--chip) 70%, var(--panel)) var(--grain);
+		border-top: 1px solid var(--gold-soft);
+		box-shadow: inset 0 3px 0 -2px var(--gold-soft);
 	}
 	.controls {
 		display: flex;
@@ -133,37 +167,106 @@
 		width: 36px;
 		height: 36px;
 	}
+	/* Nút phát như con dấu sáp đỏ. */
 	.play {
 		width: 44px;
 		height: 44px;
-		background: var(--tekhelet);
-		color: var(--on-tekhelet);
+		background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--rubric) 80%, white), var(--rubric) 60%);
+		color: var(--on-rubric);
+		box-shadow:
+			0 0 0 3px color-mix(in srgb, var(--rubric) 25%, transparent),
+			0 2px 4px rgb(0 0 0 / 0.3);
+	}
+	.play:hover {
+		filter: brightness(1.08);
+	}
+	.icon:hover:not(:disabled) {
+		background: var(--hover);
+	}
+	.wrap {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		margin: 0 8px;
+	}
+	.acts {
+		position: relative;
+		height: 18px;
+	}
+	.act {
+		position: absolute;
+		top: 0;
+		height: 100%;
+		min-width: 0;
+		padding: 0 4px;
+		border-radius: 4px;
+		font: italic 400 0.75rem/18px var(--serif);
+		color: var(--muted);
+		text-align: center;
+	}
+	.act span {
+		display: block;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.act:hover {
+		background: var(--hover);
+		color: var(--ink);
+	}
+	.act.on {
+		color: var(--rubric);
+		font-style: normal;
+		font-weight: 600;
+		font-variant-caps: all-small-caps;
+		letter-spacing: 0.08em;
+		font-size: 0.875rem;
+	}
+	.divider {
+		position: absolute;
+		top: 20%;
+		bottom: 20%;
+		width: 1px;
+		background: var(--line-strong);
+		pointer-events: none;
 	}
 	.count {
-		font: 600 0.875rem/1 var(--sans, inherit);
+		min-width: 7.75rem;
+	}
+	.count em {
+		display: block;
+		max-width: 9rem;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		margin-top: 2px;
+		font: italic 400 0.75rem/1.2 var(--serif);
+		color: var(--muted);
+	}
+	.count {
+		font: 600 1rem/1 var(--serif);
 		font-variant-numeric: tabular-nums;
 		color: var(--ink);
 		white-space: nowrap;
 	}
 	.count small {
 		font-weight: 400;
-		opacity: 0.6;
+		color: var(--muted);
 	}
 	.rate {
 		min-width: 44px;
 		height: 32px;
 		padding: 0 0.5rem;
 		border: 1px solid var(--line-strong);
-		font: 600 0.8125rem/1 var(--sans, inherit);
+		font: italic 500 0.875rem/1 var(--serif);
+		color: var(--ink-soft);
 		font-variant-numeric: tabular-nums;
 	}
 	.track {
 		position: relative;
-		flex: 1;
-		height: 36px;
+		height: 30px;
 		touch-action: none;
 		cursor: pointer;
-		margin: 0 8px;
 	}
 	.rail,
 	.fill-bar {
@@ -176,28 +279,29 @@
 	}
 	.rail {
 		right: 0;
-		background: var(--line);
+		background: var(--line-strong);
+		opacity: 0.6;
 	}
 	.fill-bar {
-		background: var(--tekhelet);
+		background: var(--rubric);
 	}
+	/* Mốc sự kiện hình thoi nhỏ, như dấu trang trí trong sách cổ. */
 	.tick {
 		position: absolute;
 		top: 50%;
-		width: 9px;
-		height: 9px;
-		border-radius: 50%;
+		width: 7px;
+		height: 7px;
 		background: var(--panel);
-		border: 2px solid var(--line-strong);
-		transform: translate(-50%, -50%);
+		border: 1.5px solid var(--line-strong);
+		transform: translate(-50%, -50%) rotate(45deg);
 	}
 	.tick.done {
-		border-color: var(--tekhelet);
-		background: var(--tekhelet);
+		border-color: var(--rubric);
+		background: var(--rubric);
 	}
 	.tick.current {
-		width: 13px;
-		height: 13px;
+		width: 11px;
+		height: 11px;
 	}
 	.flame {
 		position: absolute;
@@ -210,8 +314,45 @@
 		transform: translate(-50%, -50%);
 		pointer-events: none;
 	}
+	@media (max-width: 860px) {
+		.count {
+			min-width: 0;
+		}
+		.count em {
+			display: none;
+		}
+		.act {
+			font-size: 0.625rem;
+			padding: 0 1px;
+		}
+	}
+	/* Điện thoại dọc: thanh ngang quá hẹp để ghi tên từng hồi, chỉ hiện hồi đang xem cạnh bộ đếm. */
+	@media (max-width: 860px) and (orientation: portrait) {
+		.acts {
+			display: none;
+		}
+		.count em {
+			display: block;
+			max-width: none;
+		}
+		/* Hai hàng: nút điều khiển và bộ đếm ở trên, thanh tiến trình trải hết bề ngang ở dưới. */
+		.timeline {
+			flex-wrap: wrap;
+			row-gap: 0.25rem;
+			padding-top: 0.5rem;
+			padding-bottom: 0.375rem;
+		}
+		.count {
+			flex: 1;
+		}
+		.wrap {
+			order: 1;
+			flex-basis: 100%;
+			margin: 0 6px;
+		}
+	}
 	.track:focus-visible {
-		outline: 2px solid var(--tekhelet);
+		outline: 2px solid var(--rubric);
 		outline-offset: 2px;
 		border-radius: 6px;
 	}

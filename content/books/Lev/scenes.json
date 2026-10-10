@@ -1,0 +1,1896 @@
+{
+  "scenes": {
+    "lev-burnt": {
+      "alt": "Thầy tế lễ dâng của lễ thiêu trên bàn thờ; người dâng đặt tay trên đầu con bò đem đến.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 330,
+          "y": 238,
+          "p": {
+            "w": 190,
+            "h": 105
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "sun",
+          "x": 60,
+          "y": 56,
+          "loop": "pulse"
+        },
+        {
+          "k": "tabernacle",
+          "x": 110,
+          "y": 248,
+          "s": 0.7
+        },
+        {
+          "k": "altar",
+          "x": 230,
+          "y": 262,
+          "s": 1.7
+        },
+        {
+          "k": "flame",
+          "x": 230,
+          "y": 228.0,
+          "s": 1.275,
+          "loop": "flicker"
+        },
+        {
+          "k": "cow",
+          "x": 150,
+          "y": 282,
+          "s": 1.2
+        },
+        {
+          "k": "person",
+          "x": 95,
+          "y": 284,
+          "s": 1.3,
+          "p": {
+            "pose": "kneel"
+          }
+        },
+        {
+          "k": "person",
+          "x": 300,
+          "y": 284,
+          "s": 1.3,
+          "p": {
+            "beard": true,
+            "robe": "#e2c27a",
+            "pose": "raise"
+          }
+        }
+      ]
+    },
+    "lev-grain": {
+      "alt": "Của lễ chay: bột lọc, dầu và nhũ hương được đem đến bàn thờ; thầy tế lễ lấy một nắm đốt lên.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 330,
+          "y": 238,
+          "p": {
+            "w": 190,
+            "h": 105
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "sun",
+          "x": 60,
+          "y": 56,
+          "loop": "pulse"
+        },
+        {
+          "k": "altar",
+          "x": 240,
+          "y": 262,
+          "s": 1.7
+        },
+        {
+          "k": "flame",
+          "x": 240,
+          "y": 228.0,
+          "s": 1.275,
+          "loop": "flicker"
+        },
+        {
+          "k": "manna",
+          "x": 160,
+          "y": 274,
+          "p": {
+            "w": 120,
+            "n": 50
+          }
+        },
+        {
+          "k": "person",
+          "x": 110,
+          "y": 284,
+          "s": 1.3,
+          "p": {
+            "pose": "carry"
+          }
+        },
+        {
+          "k": "person",
+          "x": 310,
+          "y": 284,
+          "s": 1.3,
+          "p": {
+            "beard": true,
+            "robe": "#e2c27a",
+            "pose": "stand"
+          }
+        }
+      ]
+    },
+    "lev-peace": {
+      "alt": "Của lễ thù ân: mỡ được đốt trên bàn thờ, người dâng và gia đình cùng ăn phần của mình.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 330,
+          "y": 238,
+          "p": {
+            "w": 190,
+            "h": 105
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 52,
+          "loop": "pulse"
+        },
+        {
+          "k": "altar",
+          "x": 120,
+          "y": 262,
+          "s": 1.5
+        },
+        {
+          "k": "flame",
+          "x": 120,
+          "y": 232.0,
+          "s": 1.125,
+          "loop": "flicker"
+        },
+        {
+          "k": "sheep",
+          "x": 200,
+          "y": 278,
+          "loop": "bob"
+        },
+        {
+          "k": "cow",
+          "x": 268,
+          "y": 280,
+          "s": 1.1
+        },
+        {
+          "k": "crowd",
+          "x": 300,
+          "y": 292,
+          "p": {
+            "n": 8,
+            "w": 110
+          },
+          "loop": "bob"
+        },
+        {
+          "k": "person",
+          "x": 70,
+          "y": 284,
+          "s": 1.3,
+          "p": {
+            "beard": true,
+            "robe": "#e2c27a",
+            "pose": "stand"
+          }
+        }
+      ]
+    },
+    "lev-sin": {
+      "alt": "Người phạm lỗi dâng bò tơ làm của lễ chuộc tội, đặt tay trên đầu con vật trước thầy tế lễ.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 330,
+          "y": 238,
+          "p": {
+            "w": 190,
+            "h": 105
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "tabernacle",
+          "x": 70,
+          "y": 246,
+          "s": 0.7
+        },
+        {
+          "k": "altar",
+          "x": 250,
+          "y": 262,
+          "s": 1.6
+        },
+        {
+          "k": "flame",
+          "x": 250,
+          "y": 230.0,
+          "s": 1.2000000000000002,
+          "loop": "flicker"
+        },
+        {
+          "k": "cow",
+          "x": 170,
+          "y": 282,
+          "s": 1.2
+        },
+        {
+          "k": "person",
+          "x": 120,
+          "y": 286,
+          "s": 1.3,
+          "p": {
+            "pose": "kneel",
+            "robe": "#8c6f8e"
+          }
+        },
+        {
+          "k": "person",
+          "x": 310,
+          "y": 284,
+          "s": 1.3,
+          "p": {
+            "beard": true,
+            "robe": "#e2c27a",
+            "pose": "raise"
+          }
+        }
+      ]
+    },
+    "lev-guilt": {
+      "alt": "Một người đem trả lại của đã gian lận, cộng thêm một phần năm, và dâng chiên đực làm của lễ chuộc sự mắc lỗi.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 330,
+          "y": 238,
+          "p": {
+            "w": 190,
+            "h": 105
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "altar",
+          "x": 300,
+          "y": 262,
+          "s": 1.5
+        },
+        {
+          "k": "flame",
+          "x": 300,
+          "y": 232.0,
+          "s": 1.125,
+          "loop": "flicker"
+        },
+        {
+          "k": "sheep",
+          "x": 210,
+          "y": 280,
+          "s": 1.2,
+          "loop": "bob"
+        },
+        {
+          "k": "person",
+          "x": 150,
+          "y": 286,
+          "s": 1.3,
+          "p": {
+            "pose": "carry",
+            "robe": "#a68a5b"
+          }
+        },
+        {
+          "k": "person",
+          "x": 90,
+          "y": 284,
+          "s": 1.2,
+          "p": {
+            "robe": "#7d8fa0"
+          }
+        },
+        {
+          "k": "person",
+          "x": 350,
+          "y": 284,
+          "s": 1.3,
+          "p": {
+            "beard": true,
+            "robe": "#e2c27a",
+            "pose": "stand"
+          }
+        }
+      ]
+    },
+    "lev-priest-rules": {
+      "alt": "Lửa trên bàn thờ cháy không tắt; thầy tế lễ chăm lửa và nhận phần của lễ theo luật.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 330,
+          "y": 238,
+          "p": {
+            "w": 190,
+            "h": 105
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "tabernacle",
+          "x": 100,
+          "y": 246,
+          "s": 0.8
+        },
+        {
+          "k": "altar",
+          "x": 250,
+          "y": 262,
+          "s": 2.0
+        },
+        {
+          "k": "flame",
+          "x": 250,
+          "y": 222.0,
+          "s": 1.5,
+          "loop": "flicker"
+        },
+        {
+          "k": "bricks",
+          "x": 330,
+          "y": 268,
+          "p": {
+            "rows": 4
+          },
+          "s": 1.2
+        },
+        {
+          "k": "person",
+          "x": 190,
+          "y": 286,
+          "s": 1.3,
+          "p": {
+            "beard": true,
+            "robe": "#e2c27a",
+            "pose": "stand"
+          }
+        },
+        {
+          "k": "person",
+          "x": 300,
+          "y": 288,
+          "s": 1.2,
+          "p": {
+            "robe": "#e2c27a",
+            "pose": "carry"
+          }
+        }
+      ]
+    },
+    "lev-ordination": {
+      "alt": "Môi-se rửa, mặc áo và xức dầu cho A-rôn cùng các con trai trước cửa hội mạc.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 330,
+          "y": 238,
+          "p": {
+            "w": 190,
+            "h": 105
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "tabernacle",
+          "x": 300,
+          "y": 246,
+          "s": 0.9
+        },
+        {
+          "k": "altar",
+          "x": 110,
+          "y": 262,
+          "s": 1.4
+        },
+        {
+          "k": "flame",
+          "x": 110,
+          "y": 234.0,
+          "s": 1.0499999999999998,
+          "loop": "flicker"
+        },
+        {
+          "k": "person",
+          "x": 180,
+          "y": 286,
+          "s": 1.45,
+          "p": {
+            "beard": true,
+            "pose": "raise"
+          }
+        },
+        {
+          "k": "person",
+          "x": 240,
+          "y": 286,
+          "s": 1.3,
+          "p": {
+            "beard": true,
+            "robe": "#e2c27a",
+            "pose": "kneel"
+          }
+        },
+        {
+          "k": "person",
+          "x": 205,
+          "y": 292,
+          "s": 1.1,
+          "p": {
+            "robe": "#e2c27a"
+          }
+        },
+        {
+          "k": "person",
+          "x": 270,
+          "y": 292,
+          "s": 1.1,
+          "p": {
+            "robe": "#e2c27a"
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 200,
+          "y": 298,
+          "s": 0.7,
+          "p": {
+            "n": 10,
+            "w": 150
+          },
+          "loop": "bob"
+        }
+      ]
+    },
+    "lev-first-offerings": {
+      "alt": "Lửa từ Đức Giê-hô-va giáng xuống thiêu của lễ trên bàn thờ; cả dân reo mừng và sấp mặt xuống.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 330,
+          "y": 238,
+          "p": {
+            "w": 190,
+            "h": 105
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "cloud",
+          "x": 200,
+          "y": 78,
+          "s": 1.6,
+          "p": {
+            "w": 110,
+            "storm": true
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "altar",
+          "x": 200,
+          "y": 262,
+          "s": 1.9
+        },
+        {
+          "k": "flame",
+          "x": 200,
+          "y": 224.0,
+          "s": 1.4249999999999998,
+          "loop": "flicker"
+        },
+        {
+          "k": "flame",
+          "x": 200,
+          "y": 150,
+          "from": {
+            "y": -90,
+            "o": -1
+          },
+          "s": 3.2,
+          "loop": "flicker"
+        },
+        {
+          "k": "lightning",
+          "x": 160,
+          "y": 95,
+          "s": 0.8,
+          "loop": "flash",
+          "d": 0.6
+        },
+        {
+          "k": "person",
+          "x": 300,
+          "y": 286,
+          "s": 1.3,
+          "p": {
+            "beard": true,
+            "robe": "#e2c27a",
+            "pose": "raise"
+          }
+        },
+        {
+          "k": "person",
+          "x": 100,
+          "y": 286,
+          "s": 1.35,
+          "p": {
+            "beard": true,
+            "pose": "stand"
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 200,
+          "y": 297,
+          "p": {
+            "n": 14,
+            "w": 280
+          },
+          "loop": "bob"
+        }
+      ]
+    },
+    "lev-nadab": {
+      "alt": "Na-đáp và A-bi-hu cầm lư hương dâng lửa lạ trước bàn thờ; lửa từ Đức Giê-hô-va thiêu họ, A-rôn đứng lặng.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 330,
+          "y": 238,
+          "p": {
+            "w": 190,
+            "h": 105
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "cloud",
+          "x": 200,
+          "y": 78,
+          "s": 1.5,
+          "p": {
+            "w": 100,
+            "storm": true
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "altar",
+          "x": 210,
+          "y": 262,
+          "s": 1.7
+        },
+        {
+          "k": "flame",
+          "x": 210,
+          "y": 228.0,
+          "s": 1.275,
+          "loop": "flicker"
+        },
+        {
+          "k": "lightning",
+          "x": 200,
+          "y": 100,
+          "s": 1.0,
+          "loop": "flash",
+          "d": 0.5
+        },
+        {
+          "k": "person",
+          "x": 150,
+          "y": 286,
+          "s": 1.2,
+          "p": {
+            "pose": "kneel",
+            "robe": "#8c6f8e"
+          }
+        },
+        {
+          "k": "person",
+          "x": 270,
+          "y": 286,
+          "s": 1.2,
+          "p": {
+            "pose": "kneel",
+            "robe": "#a68a5b"
+          }
+        },
+        {
+          "k": "person",
+          "x": 330,
+          "y": 288,
+          "s": 1.35,
+          "p": {
+            "beard": true,
+            "robe": "#e2c27a",
+            "pose": "stand"
+          }
+        },
+        {
+          "k": "person",
+          "x": 70,
+          "y": 288,
+          "s": 1.35,
+          "p": {
+            "beard": true,
+            "pose": "raise"
+          }
+        }
+      ]
+    },
+    "lev-clean-food": {
+      "alt": "Môi-se và A-rôn chỉ cho dân những loài được ăn (bò, chiên, chim) và loài không được ăn (ếch, côn trùng).",
+      "items": [
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238
+        },
+        {
+          "k": "sun",
+          "x": 60,
+          "y": 56,
+          "loop": "pulse"
+        },
+        {
+          "k": "birds",
+          "x": 110,
+          "y": 80,
+          "p": {
+            "n": 4
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "cow",
+          "x": 90,
+          "y": 268,
+          "s": 1.1
+        },
+        {
+          "k": "sheep",
+          "x": 150,
+          "y": 280,
+          "loop": "bob"
+        },
+        {
+          "k": "frog",
+          "x": 270,
+          "y": 272,
+          "loop": "hop"
+        },
+        {
+          "k": "frog",
+          "x": 300,
+          "y": 282,
+          "s": 1.2,
+          "loop": "hop",
+          "d": 0.6
+        },
+        {
+          "k": "swarm",
+          "x": 340,
+          "y": 250,
+          "p": {
+            "kind": "locust",
+            "w": 90,
+            "h": 60,
+            "n": 12
+          },
+          "loop": "buzz"
+        },
+        {
+          "k": "person",
+          "x": 205,
+          "y": 288,
+          "s": 1.45,
+          "p": {
+            "beard": true,
+            "pose": "staff"
+          }
+        }
+      ]
+    },
+    "lev-childbirth": {
+      "alt": "Người mẹ sau khi sinh con ở yên theo luật; về sau đem chiên con và chim câu đến dâng cho thầy tế lễ.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 330,
+          "y": 238,
+          "p": {
+            "w": 190,
+            "h": 105
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "tent",
+          "x": 100,
+          "y": 254,
+          "s": 1.5
+        },
+        {
+          "k": "person",
+          "x": 150,
+          "y": 286,
+          "s": 1.3,
+          "p": {
+            "robe": "#8c6f8e"
+          }
+        },
+        {
+          "k": "basket",
+          "x": 190,
+          "y": 280,
+          "s": 0.9
+        },
+        {
+          "k": "birds",
+          "x": 250,
+          "y": 200,
+          "p": {
+            "n": 2
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "sheep",
+          "x": 270,
+          "y": 282,
+          "s": 0.9,
+          "loop": "bob"
+        },
+        {
+          "k": "person",
+          "x": 330,
+          "y": 286,
+          "s": 1.3,
+          "p": {
+            "beard": true,
+            "robe": "#e2c27a",
+            "pose": "stand"
+          }
+        }
+      ]
+    },
+    "lev-skin": {
+      "alt": "Thầy tế lễ khám vít trên da; người bị bệnh phải ở ngoài trại, xa các lều.",
+      "items": [
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238
+        },
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 58,
+          "loop": "pulse"
+        },
+        {
+          "k": "tent",
+          "x": 300,
+          "y": 244
+        },
+        {
+          "k": "tent",
+          "x": 345,
+          "y": 252,
+          "s": 0.8
+        },
+        {
+          "k": "tent",
+          "x": 262,
+          "y": 254,
+          "s": 0.7
+        },
+        {
+          "k": "rock",
+          "x": 200,
+          "y": 262,
+          "s": 0.6
+        },
+        {
+          "k": "person",
+          "x": 80,
+          "y": 288,
+          "s": 1.3,
+          "p": {
+            "spots": true,
+            "pose": "kneel"
+          }
+        },
+        {
+          "k": "person",
+          "x": 150,
+          "y": 286,
+          "s": 1.3,
+          "p": {
+            "beard": true,
+            "robe": "#e2c27a",
+            "pose": "staff"
+          }
+        }
+      ]
+    },
+    "lev-cleansing": {
+      "alt": "Người bệnh được lành: thầy tế lễ lấy hai con chim sống, nước và nhành kinh giới để làm lễ cho người được sạch.",
+      "items": [
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238
+        },
+        {
+          "k": "sun",
+          "x": 60,
+          "y": 56,
+          "loop": "pulse"
+        },
+        {
+          "k": "birds",
+          "x": 200,
+          "y": 90,
+          "p": {
+            "n": 2
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "pool",
+          "x": 260,
+          "y": 262,
+          "p": {
+            "w": 100,
+            "h": 18
+          }
+        },
+        {
+          "k": "person",
+          "x": 190,
+          "y": 286,
+          "s": 1.4,
+          "p": {
+            "beard": true,
+            "robe": "#e2c27a",
+            "pose": "raise"
+          }
+        },
+        {
+          "k": "person",
+          "x": 100,
+          "y": 288,
+          "s": 1.3,
+          "p": {}
+        },
+        {
+          "k": "tent",
+          "x": 330,
+          "y": 246
+        },
+        {
+          "k": "tent",
+          "x": 364,
+          "y": 254,
+          "s": 0.8
+        }
+      ]
+    },
+    "lev-discharge": {
+      "alt": "Luật về sự ô uế của thân thể: người ô uế tắm rửa bằng nước và đợi đến chiều mới được sạch.",
+      "items": [
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238
+        },
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 56,
+          "loop": "pulse"
+        },
+        {
+          "k": "tent",
+          "x": 70,
+          "y": 246,
+          "s": 1.2
+        },
+        {
+          "k": "pool",
+          "x": 230,
+          "y": 262,
+          "p": {
+            "w": 130,
+            "h": 20
+          }
+        },
+        {
+          "k": "person",
+          "x": 180,
+          "y": 288,
+          "s": 1.3,
+          "p": {
+            "pose": "kneel",
+            "robe": "#7d8fa0"
+          }
+        },
+        {
+          "k": "person",
+          "x": 280,
+          "y": 286,
+          "s": 1.2,
+          "p": {
+            "robe": "#8c6f8e"
+          }
+        },
+        {
+          "k": "person",
+          "x": 130,
+          "y": 288,
+          "s": 1.35,
+          "p": {
+            "beard": true,
+            "pose": "stand"
+          }
+        }
+      ]
+    },
+    "lev-atonement": {
+      "alt": "Ngày chuộc tội: A-rôn mặc áo vải gai trắng vào nơi thánh; một con dê dâng lên bàn thờ, con kia bị đuổi vào đồng vắng.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 330,
+          "y": 238,
+          "p": {
+            "w": 190,
+            "h": 105
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "tabernacle",
+          "x": 90,
+          "y": 244,
+          "s": 0.9
+        },
+        {
+          "k": "altar",
+          "x": 200,
+          "y": 262,
+          "s": 1.5
+        },
+        {
+          "k": "flame",
+          "x": 200,
+          "y": 232.0,
+          "s": 1.125,
+          "loop": "flicker"
+        },
+        {
+          "k": "person",
+          "x": 160,
+          "y": 286,
+          "s": 1.35,
+          "p": {
+            "beard": true,
+            "robe": "#f1ebdc",
+            "pose": "raise"
+          }
+        },
+        {
+          "k": "sheep",
+          "x": 250,
+          "y": 280,
+          "s": 1.2,
+          "flip": true
+        },
+        {
+          "k": "sheep",
+          "x": 330,
+          "y": 278,
+          "from": {
+            "x": -100
+          },
+          "s": 1.1,
+          "loop": "bob"
+        },
+        {
+          "k": "cloud",
+          "x": 95,
+          "y": 150,
+          "p": {
+            "w": 60
+          },
+          "loop": "drift"
+        }
+      ]
+    },
+    "lev-blood": {
+      "alt": "Dân đem của lễ đến cửa hội mạc thay vì dâng tùy tiện; huyết rưới trên bàn thờ để chuộc tội.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 330,
+          "y": 238,
+          "p": {
+            "w": 190,
+            "h": 105
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "tabernacle",
+          "x": 80,
+          "y": 246,
+          "s": 0.9
+        },
+        {
+          "k": "altar",
+          "x": 220,
+          "y": 262,
+          "s": 1.6
+        },
+        {
+          "k": "flame",
+          "x": 220,
+          "y": 230.0,
+          "s": 1.2000000000000002,
+          "loop": "flicker"
+        },
+        {
+          "k": "cow",
+          "x": 300,
+          "y": 282,
+          "s": 1.1
+        },
+        {
+          "k": "person",
+          "x": 340,
+          "y": 286,
+          "s": 1.2,
+          "p": {
+            "robe": "#a68a5b",
+            "pose": "carry"
+          }
+        },
+        {
+          "k": "person",
+          "x": 160,
+          "y": 286,
+          "s": 1.3,
+          "p": {
+            "beard": true,
+            "robe": "#e2c27a",
+            "pose": "stand"
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 260,
+          "y": 296,
+          "s": 0.7,
+          "p": {
+            "n": 8,
+            "w": 100
+          },
+          "loop": "bob"
+        }
+      ]
+    },
+    "lev-conduct": {
+      "alt": "Dân Y-sơ-ra-ên đứng giữa hai nơi: sau lưng là Ai Cập với kim tự tháp, phía trước là xứ Ca-na-an; Môi-se truyền không làm theo tập tục của hai nơi ấy.",
+      "items": [
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238
+        },
+        {
+          "k": "pyramid",
+          "x": 60,
+          "y": 206,
+          "s": 0.75
+        },
+        {
+          "k": "palm",
+          "x": 350,
+          "y": 244,
+          "s": 1.1,
+          "loop": "sway"
+        },
+        {
+          "k": "palm",
+          "x": 320,
+          "y": 248,
+          "s": 0.9,
+          "loop": "sway",
+          "d": 0.4
+        },
+        {
+          "k": "person",
+          "x": 205,
+          "y": 288,
+          "s": 1.45,
+          "p": {
+            "beard": true,
+            "pose": "raise"
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 205,
+          "y": 298,
+          "s": 0.8,
+          "p": {
+            "n": 12,
+            "w": 150
+          },
+          "loop": "bob"
+        }
+      ]
+    },
+    "lev-holy": {
+      "alt": "Hãy nên thánh: dân để lại bông lúa cho người nghèo, đối xử công bình, và yêu thương kẻ lân cận như mình.",
+      "items": [
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238
+        },
+        {
+          "k": "sun",
+          "x": 60,
+          "y": 56,
+          "loop": "pulse"
+        },
+        {
+          "k": "birds",
+          "x": 130,
+          "y": 70,
+          "loop": "drift"
+        },
+        {
+          "k": "manna",
+          "x": 250,
+          "y": 274,
+          "p": {
+            "w": 150,
+            "n": 40
+          }
+        },
+        {
+          "k": "person",
+          "x": 240,
+          "y": 288,
+          "s": 1.2,
+          "p": {
+            "pose": "kneel",
+            "robe": "#a68a5b"
+          }
+        },
+        {
+          "k": "person",
+          "x": 300,
+          "y": 286,
+          "s": 1.2,
+          "p": {
+            "robe": "#7d8fa0"
+          }
+        },
+        {
+          "k": "sheep",
+          "x": 340,
+          "y": 282,
+          "loop": "bob"
+        },
+        {
+          "k": "person",
+          "x": 130,
+          "y": 288,
+          "s": 1.45,
+          "p": {
+            "beard": true,
+            "pose": "raise"
+          }
+        },
+        {
+          "k": "palm",
+          "x": 60,
+          "y": 240,
+          "s": 1,
+          "loop": "sway"
+        }
+      ]
+    },
+    "lev-penalties": {
+      "alt": "Môi-se truyền các hình phạt cho tội nặng và dặn dân biệt riêng khỏi các dân khác để hưởng xứ đượm sữa và mật.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 330,
+          "y": 238,
+          "p": {
+            "w": 190,
+            "h": 105
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "person",
+          "x": 200,
+          "y": 288,
+          "s": 1.5,
+          "p": {
+            "beard": true,
+            "pose": "raise"
+          }
+        },
+        {
+          "k": "rock",
+          "x": 110,
+          "y": 270,
+          "s": 0.8
+        },
+        {
+          "k": "rock",
+          "x": 300,
+          "y": 272,
+          "s": 0.7
+        },
+        {
+          "k": "crowd",
+          "x": 210,
+          "y": 298,
+          "s": 0.8,
+          "p": {
+            "n": 12,
+            "w": 200
+          },
+          "loop": "bob"
+        }
+      ]
+    },
+    "lev-priests": {
+      "alt": "Các thầy tế lễ mặc áo thánh đứng quanh Đền Tạm; chỉ con vật không tì vít mới được dâng.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 330,
+          "y": 238,
+          "p": {
+            "w": 190,
+            "h": 105
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "tabernacle",
+          "x": 110,
+          "y": 246,
+          "s": 1.0
+        },
+        {
+          "k": "altar",
+          "x": 260,
+          "y": 262,
+          "s": 1.5
+        },
+        {
+          "k": "flame",
+          "x": 260,
+          "y": 232.0,
+          "s": 1.125,
+          "loop": "flicker"
+        },
+        {
+          "k": "cow",
+          "x": 320,
+          "y": 282,
+          "s": 1.1
+        },
+        {
+          "k": "person",
+          "x": 190,
+          "y": 286,
+          "s": 1.35,
+          "p": {
+            "beard": true,
+            "robe": "#e2c27a",
+            "pose": "stand"
+          }
+        },
+        {
+          "k": "person",
+          "x": 225,
+          "y": 292,
+          "s": 1.1,
+          "p": {
+            "robe": "#e2c27a"
+          }
+        },
+        {
+          "k": "person",
+          "x": 160,
+          "y": 292,
+          "s": 1.1,
+          "p": {
+            "robe": "#e2c27a"
+          }
+        }
+      ]
+    },
+    "lev-feasts": {
+      "alt": "Dân dựng lều bằng nhành chà là để giữ lễ lều tạm; các kỳ lễ hằng năm có tiếng kèn và hội thánh.",
+      "items": [
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238
+        },
+        {
+          "k": "moon",
+          "x": 330,
+          "y": 56
+        },
+        {
+          "k": "birds",
+          "x": 90,
+          "y": 70,
+          "p": {
+            "n": 3
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "tent",
+          "x": 70,
+          "y": 250,
+          "s": 1.2
+        },
+        {
+          "k": "tent",
+          "x": 340,
+          "y": 252,
+          "s": 1.1
+        },
+        {
+          "k": "palm",
+          "x": 110,
+          "y": 240,
+          "s": 1.1,
+          "loop": "sway"
+        },
+        {
+          "k": "palm",
+          "x": 300,
+          "y": 244,
+          "s": 1,
+          "loop": "sway",
+          "d": 0.5
+        },
+        {
+          "k": "person",
+          "x": 170,
+          "y": 288,
+          "s": 1.2,
+          "p": {
+            "pose": "dance",
+            "robe": "#6f8a63"
+          }
+        },
+        {
+          "k": "person",
+          "x": 230,
+          "y": 284,
+          "s": 1.25,
+          "p": {
+            "pose": "dance",
+            "robe": "#8c6f8e"
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 200,
+          "y": 298,
+          "s": 0.7,
+          "p": {
+            "n": 10,
+            "w": 180
+          },
+          "loop": "bob"
+        }
+      ]
+    },
+    "lev-lamp": {
+      "alt": "Chân đèn vàng cháy luôn và mười hai ổ bánh bày trên bàn trong hội mạc.",
+      "items": [
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238
+        },
+        {
+          "k": "menorah",
+          "x": 150,
+          "y": 248,
+          "s": 2.4,
+          "loop": "flicker"
+        },
+        {
+          "k": "bricks",
+          "x": 270,
+          "y": 262,
+          "p": {
+            "rows": 3
+          },
+          "s": 1.6
+        },
+        {
+          "k": "person",
+          "x": 335,
+          "y": 288,
+          "s": 1.35,
+          "p": {
+            "beard": true,
+            "robe": "#e2c27a",
+            "pose": "stand"
+          }
+        }
+      ]
+    },
+    "lev-blasphemer": {
+      "alt": "Cả hội chúng nhóm lại ngoài trại, đặt tay trên người nói lộng ngôn trước khi xử theo lời Đức Giê-hô-va.",
+      "items": [
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238
+        },
+        {
+          "k": "tent",
+          "x": 60,
+          "y": 248
+        },
+        {
+          "k": "tent",
+          "x": 100,
+          "y": 256,
+          "s": 0.8
+        },
+        {
+          "k": "person",
+          "x": 230,
+          "y": 288,
+          "s": 1.45,
+          "p": {
+            "beard": true,
+            "pose": "staff"
+          }
+        },
+        {
+          "k": "person",
+          "x": 160,
+          "y": 288,
+          "s": 1.3,
+          "p": {
+            "pose": "kneel",
+            "robe": "#7d8fa0"
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 280,
+          "y": 296,
+          "s": 0.9,
+          "p": {
+            "n": 12,
+            "w": 150
+          },
+          "loop": "bob"
+        },
+        {
+          "k": "rock",
+          "x": 330,
+          "y": 272,
+          "s": 0.6
+        }
+      ]
+    },
+    "lev-jubilee": {
+      "alt": "Năm hân hỉ: tiếng kèn vang khắp xứ, nô lệ được tự do, đất trở về chủ cũ.",
+      "items": [
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238
+        },
+        {
+          "k": "sun",
+          "x": 200,
+          "y": 64,
+          "p": {
+            "r": 22
+          },
+          "loop": "pulse"
+        },
+        {
+          "k": "birds",
+          "x": 110,
+          "y": 100,
+          "p": {
+            "n": 6
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "birds",
+          "x": 290,
+          "y": 90,
+          "p": {
+            "n": 5
+          },
+          "loop": "drift",
+          "d": 0.5
+        },
+        {
+          "k": "palm",
+          "x": 60,
+          "y": 240,
+          "s": 1.2,
+          "loop": "sway"
+        },
+        {
+          "k": "palm",
+          "x": 350,
+          "y": 244,
+          "s": 1.1,
+          "loop": "sway",
+          "d": 0.4
+        },
+        {
+          "k": "sheep",
+          "x": 300,
+          "y": 282,
+          "loop": "bob"
+        },
+        {
+          "k": "person",
+          "x": 150,
+          "y": 286,
+          "s": 1.3,
+          "p": {
+            "pose": "raise"
+          }
+        },
+        {
+          "k": "person",
+          "x": 215,
+          "y": 284,
+          "s": 1.25,
+          "p": {
+            "pose": "dance",
+            "robe": "#6f8a63"
+          }
+        },
+        {
+          "k": "person",
+          "x": 260,
+          "y": 286,
+          "s": 1.2,
+          "p": {
+            "pose": "dance",
+            "robe": "#8c6f8e"
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 200,
+          "y": 298,
+          "from": {
+            "x": -40
+          },
+          "s": 0.7,
+          "p": {
+            "n": 8,
+            "w": 120
+          },
+          "loop": "bob"
+        }
+      ]
+    },
+    "lev-covenant": {
+      "alt": "Hai bên của giao ước: bên trái là phước (nắng ấm, mùa màng, bình an); bên phải là họa (giông bão, mưa đá) nếu không vâng lời.",
+      "items": [
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238
+        },
+        {
+          "k": "sun",
+          "x": 70,
+          "y": 62,
+          "loop": "pulse"
+        },
+        {
+          "k": "palm",
+          "x": 50,
+          "y": 242,
+          "s": 1.2,
+          "loop": "sway"
+        },
+        {
+          "k": "palm",
+          "x": 100,
+          "y": 246,
+          "s": 1,
+          "loop": "sway",
+          "d": 0.4
+        },
+        {
+          "k": "manna",
+          "x": 90,
+          "y": 272,
+          "p": {
+            "w": 120,
+            "n": 40
+          }
+        },
+        {
+          "k": "sheep",
+          "x": 150,
+          "y": 282,
+          "loop": "bob"
+        },
+        {
+          "k": "cloud",
+          "x": 320,
+          "y": 64,
+          "s": 1.5,
+          "p": {
+            "w": 110,
+            "storm": true
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "hail",
+          "x": 320,
+          "y": 170,
+          "loop": "fall"
+        },
+        {
+          "k": "lightning",
+          "x": 330,
+          "y": 90,
+          "s": 0.8,
+          "loop": "flash",
+          "d": 1.0
+        },
+        {
+          "k": "person",
+          "x": 205,
+          "y": 288,
+          "s": 1.45,
+          "p": {
+            "beard": true,
+            "pose": "raise"
+          }
+        }
+      ]
+    },
+    "lev-vows": {
+      "alt": "Dân đem người, súc vật, nhà ruộng và một phần mười hoa lợi đã hứa nguyện đến cho thầy tế lễ định giá.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 330,
+          "y": 238,
+          "p": {
+            "w": 190,
+            "h": 105
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 238,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "tabernacle",
+          "x": 300,
+          "y": 246,
+          "s": 0.8
+        },
+        {
+          "k": "altar",
+          "x": 190,
+          "y": 262,
+          "s": 1.4
+        },
+        {
+          "k": "flame",
+          "x": 190,
+          "y": 234.0,
+          "s": 1.0499999999999998,
+          "loop": "flicker"
+        },
+        {
+          "k": "manna",
+          "x": 120,
+          "y": 274,
+          "p": {
+            "w": 110,
+            "n": 40
+          }
+        },
+        {
+          "k": "person",
+          "x": 90,
+          "y": 286,
+          "s": 1.3,
+          "p": {
+            "pose": "carry"
+          }
+        },
+        {
+          "k": "sheep",
+          "x": 150,
+          "y": 284,
+          "s": 1.1,
+          "loop": "bob"
+        },
+        {
+          "k": "house",
+          "x": 260,
+          "y": 262,
+          "s": 0.8
+        },
+        {
+          "k": "person",
+          "x": 240,
+          "y": 288,
+          "s": 1.3,
+          "p": {
+            "beard": true,
+            "robe": "#e2c27a",
+            "pose": "stand"
+          }
+        }
+      ]
+    }
+  }
+}

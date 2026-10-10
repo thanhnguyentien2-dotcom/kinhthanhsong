@@ -1,0 +1,2902 @@
+{
+  "scenes": {
+    "burning-bush": {
+      "alt": "Môi-se quỳ trước bụi gai đang cháy dưới chân núi Hô-rếp, bầy chiên gần đó.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 62,
+          "loop": "pulse"
+        },
+        {
+          "k": "cloud",
+          "x": 95,
+          "y": 78,
+          "p": {
+            "w": 70
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "birds",
+          "x": 150,
+          "y": 60,
+          "loop": "drift"
+        },
+        {
+          "k": "mountain",
+          "x": 262,
+          "y": 222,
+          "p": {
+            "w": 290,
+            "h": 165
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 222,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "bush",
+          "x": 252,
+          "y": 224,
+          "s": 1.6,
+          "loop": "sway"
+        },
+        {
+          "k": "flame",
+          "x": 252,
+          "y": 206,
+          "s": 1.5,
+          "p": {
+            "h": 34
+          },
+          "loop": "flicker"
+        },
+        {
+          "k": "flame",
+          "x": 238,
+          "y": 212,
+          "s": 0.8,
+          "loop": "flicker",
+          "d": 1.4
+        },
+        {
+          "k": "person",
+          "x": 165,
+          "y": 262,
+          "s": 1.5,
+          "p": {
+            "pose": "kneel",
+            "beard": true
+          },
+          "from": {
+            "x": -50,
+            "o": -1
+          }
+        },
+        {
+          "k": "sheep",
+          "x": 62,
+          "y": 252,
+          "s": 1.2,
+          "loop": "bob"
+        },
+        {
+          "k": "sheep",
+          "x": 98,
+          "y": 266,
+          "s": 1.4,
+          "flip": true
+        }
+      ]
+    },
+    "pillar": {
+      "time": "night",
+      "alt": "Ban đêm, trụ lửa đứng trước trại dân Y-sơ-ra-ên; Môi-se cầm gậy dẫn đoàn người.",
+      "items": [
+        {
+          "k": "stars",
+          "x": 200,
+          "y": 120,
+          "p": {
+            "n": 24
+          }
+        },
+        {
+          "k": "moon",
+          "x": 70,
+          "y": 55,
+          "loop": "pulse"
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 230,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "tent",
+          "x": 80,
+          "y": 236
+        },
+        {
+          "k": "tent",
+          "x": 128,
+          "y": 243,
+          "s": 0.8
+        },
+        {
+          "k": "tent",
+          "x": 330,
+          "y": 240,
+          "s": 1.1
+        },
+        {
+          "k": "pillarFire",
+          "x": 262,
+          "y": 234,
+          "p": {
+            "h": 180
+          },
+          "loop": "flicker",
+          "from": {
+            "y": 30,
+            "o": -1
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 190,
+          "y": 258,
+          "p": {
+            "n": 16,
+            "w": 240
+          },
+          "loop": "bob",
+          "from": {
+            "x": -60,
+            "o": -0.7
+          }
+        },
+        {
+          "k": "person",
+          "x": 214,
+          "y": 286,
+          "s": 1.15,
+          "p": {
+            "pose": "staff",
+            "beard": true
+          },
+          "from": {
+            "x": -40
+          }
+        }
+      ]
+    },
+    "red-sea": {
+      "time": "night",
+      "alt": "Môi-se giơ gậy, nước Biển Đỏ rẽ thành hai bức tường; dân sự đi trên đất khô giữa biển.",
+      "items": [
+        {
+          "k": "stars",
+          "x": 200,
+          "y": 100,
+          "p": {
+            "n": 20,
+            "w": 400
+          }
+        },
+        {
+          "k": "moon",
+          "x": 340,
+          "y": 45
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 175
+        },
+        {
+          "k": "pillarFire",
+          "x": 200,
+          "y": 172,
+          "s": 0.5,
+          "loop": "flicker"
+        },
+        {
+          "k": "crowd",
+          "x": 200,
+          "y": 192,
+          "s": 0.55,
+          "p": {
+            "n": 12,
+            "w": 60
+          },
+          "loop": "bob",
+          "from": {
+            "y": 55,
+            "s": 0.6,
+            "o": -1
+          }
+        },
+        {
+          "k": "waveWall",
+          "x": 150,
+          "y": 302,
+          "p": {
+            "h": 232,
+            "w": 240
+          },
+          "from": {
+            "x": 50
+          }
+        },
+        {
+          "k": "waveWall",
+          "x": 250,
+          "y": 302,
+          "flip": true,
+          "p": {
+            "h": 232,
+            "w": 240
+          },
+          "from": {
+            "x": -50
+          }
+        },
+        {
+          "k": "person",
+          "x": 200,
+          "y": 300,
+          "s": 1.3,
+          "p": {
+            "pose": "raise",
+            "staff": true,
+            "beard": true
+          }
+        }
+      ]
+    },
+    "sinai": {
+      "alt": "Núi Si-na-i bị mây dày bao phủ, sấm chớp; Môi-se cầm hai bảng đá, dân sự đứng dưới chân núi.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 205,
+          "y": 240,
+          "p": {
+            "w": 330,
+            "h": 175
+          }
+        },
+        {
+          "k": "flame",
+          "x": 205,
+          "y": 78,
+          "s": 1.6,
+          "p": {
+            "h": 34
+          },
+          "loop": "flicker"
+        },
+        {
+          "k": "cloud",
+          "x": 205,
+          "y": 92,
+          "s": 1.6,
+          "p": {
+            "w": 110,
+            "storm": true
+          },
+          "loop": "drift",
+          "from": {
+            "y": -40,
+            "o": -1
+          }
+        },
+        {
+          "k": "lightning",
+          "x": 178,
+          "y": 90,
+          "loop": "flash",
+          "d": 0.6
+        },
+        {
+          "k": "lightning",
+          "x": 240,
+          "y": 86,
+          "s": 0.8,
+          "loop": "flash",
+          "d": 2.1
+        },
+        {
+          "k": "person",
+          "x": 228,
+          "y": 150,
+          "s": 0.6,
+          "p": {
+            "pose": "tablets",
+            "beard": true
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 240,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "tent",
+          "x": 52,
+          "y": 252
+        },
+        {
+          "k": "tent",
+          "x": 92,
+          "y": 262,
+          "s": 0.8
+        },
+        {
+          "k": "tent",
+          "x": 350,
+          "y": 256,
+          "s": 1.1
+        },
+        {
+          "k": "crowd",
+          "x": 200,
+          "y": 272,
+          "p": {
+            "n": 20,
+            "w": 290
+          },
+          "loop": "bob"
+        }
+      ]
+    },
+    "oppression": {
+      "alt": "Dân Y-sơ-ra-ên khiêng gạch xây thành cho Pha-ra-ôn dưới roi của đốc công; kim tự tháp và đền đài Ai Cập phía sau.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 60,
+          "y": 58,
+          "loop": "pulse"
+        },
+        {
+          "k": "birds",
+          "x": 130,
+          "y": 70,
+          "loop": "drift"
+        },
+        {
+          "k": "pyramid",
+          "x": 300,
+          "y": 212,
+          "p": {
+            "w": 150,
+            "h": 100
+          }
+        },
+        {
+          "k": "pyramid",
+          "x": 215,
+          "y": 214,
+          "s": 0.6
+        },
+        {
+          "k": "temple",
+          "x": 92,
+          "y": 222,
+          "p": {
+            "w": 100,
+            "h": 62
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 222
+        },
+        {
+          "k": "bricks",
+          "x": 255,
+          "y": 262,
+          "s": 1.2
+        },
+        {
+          "k": "person",
+          "x": 150,
+          "y": 264,
+          "s": 1.1,
+          "p": {
+            "pose": "carry"
+          },
+          "from": {
+            "x": -40
+          }
+        },
+        {
+          "k": "person",
+          "x": 198,
+          "y": 270,
+          "s": 1.15,
+          "p": {
+            "pose": "carry",
+            "robe": "#7d8fa0"
+          },
+          "from": {
+            "x": -40
+          }
+        },
+        {
+          "k": "person",
+          "x": 110,
+          "y": 272,
+          "s": 1.2,
+          "p": {
+            "pose": "carry",
+            "robe": "#a68a5b"
+          },
+          "from": {
+            "x": -40
+          }
+        },
+        {
+          "k": "person",
+          "x": 318,
+          "y": 274,
+          "s": 1.3,
+          "p": {
+            "pose": "staff",
+            "robe": "#3f5a7a"
+          }
+        }
+      ]
+    },
+    "passover": {
+      "time": "night",
+      "alt": "Đêm Vượt Qua: huyết chiên con trên cột và mày cửa; cả nhà đứng sẵn, tay cầm gậy, rồi dân sự lên đường.",
+      "items": [
+        {
+          "k": "stars",
+          "x": 200,
+          "y": 110,
+          "p": {
+            "n": 22
+          }
+        },
+        {
+          "k": "moon",
+          "x": 330,
+          "y": 50,
+          "loop": "pulse"
+        },
+        {
+          "k": "pyramid",
+          "x": 60,
+          "y": 200,
+          "s": 0.5
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 205
+        },
+        {
+          "k": "house",
+          "x": 165,
+          "y": 252,
+          "s": 1.7,
+          "p": {
+            "blood": true
+          }
+        },
+        {
+          "k": "house",
+          "x": 300,
+          "y": 232,
+          "p": {
+            "blood": true
+          }
+        },
+        {
+          "k": "sheep",
+          "x": 250,
+          "y": 264,
+          "s": 0.9
+        },
+        {
+          "k": "person",
+          "x": 80,
+          "y": 268,
+          "s": 1.25,
+          "p": {
+            "pose": "staff",
+            "beard": true
+          }
+        },
+        {
+          "k": "person",
+          "x": 52,
+          "y": 272,
+          "s": 1.0,
+          "p": {
+            "robe": "#8c6f8e"
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 335,
+          "y": 272,
+          "p": {
+            "n": 8,
+            "w": 100
+          },
+          "loop": "bob",
+          "from": {
+            "x": -70,
+            "o": -1
+          }
+        }
+      ]
+    },
+    "song": {
+      "alt": "Bên bờ biển, Mi-ri-am cầm trống cơm, các phụ nữ nhảy múa ca ngợi; Môi-se giơ tay.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 55,
+          "loop": "pulse"
+        },
+        {
+          "k": "birds",
+          "x": 120,
+          "y": 60,
+          "p": {
+            "n": 4
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "river",
+          "x": 200,
+          "y": 192,
+          "p": {
+            "h": 38
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 212
+        },
+        {
+          "k": "crowd",
+          "x": 95,
+          "y": 282,
+          "p": {
+            "n": 8,
+            "w": 130
+          }
+        },
+        {
+          "k": "person",
+          "x": 140,
+          "y": 268,
+          "s": 1.1,
+          "flip": true,
+          "p": {
+            "pose": "dance",
+            "robe": "#6f8a63"
+          },
+          "loop": "bob",
+          "d": 0.3
+        },
+        {
+          "k": "person",
+          "x": 192,
+          "y": 264,
+          "s": 1.4,
+          "p": {
+            "pose": "dance",
+            "robe": "#8c6f8e"
+          },
+          "loop": "bob"
+        },
+        {
+          "k": "person",
+          "x": 246,
+          "y": 270,
+          "s": 1.15,
+          "p": {
+            "pose": "dance",
+            "robe": "#a68a5b"
+          },
+          "loop": "bob",
+          "d": 0.6
+        },
+        {
+          "k": "person",
+          "x": 322,
+          "y": 272,
+          "s": 1.3,
+          "p": {
+            "pose": "raise",
+            "beard": true
+          }
+        }
+      ]
+    },
+    "marah-elim": {
+      "alt": "Ở Ma-ra, Môi-se ném cây xuống nước đắng làm nước ngọt lại; xa xa là ốc đảo Ê-lim với mạch nước và cây chà là.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 60,
+          "y": 60,
+          "loop": "pulse"
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 222,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "pool",
+          "x": 320,
+          "y": 250,
+          "p": {
+            "w": 80,
+            "h": 16
+          }
+        },
+        {
+          "k": "palm",
+          "x": 280,
+          "y": 240,
+          "s": 1.1,
+          "loop": "sway"
+        },
+        {
+          "k": "palm",
+          "x": 308,
+          "y": 236,
+          "s": 1.3,
+          "loop": "sway",
+          "d": 0.4
+        },
+        {
+          "k": "palm",
+          "x": 345,
+          "y": 234,
+          "s": 0.9,
+          "loop": "sway",
+          "d": 0.8
+        },
+        {
+          "k": "palm",
+          "x": 372,
+          "y": 242,
+          "s": 1.15,
+          "loop": "sway",
+          "d": 0.2
+        },
+        {
+          "k": "pool",
+          "x": 150,
+          "y": 256,
+          "p": {
+            "w": 130,
+            "h": 22
+          }
+        },
+        {
+          "k": "person",
+          "x": 80,
+          "y": 266,
+          "s": 1.3,
+          "p": {
+            "pose": "throw",
+            "beard": true
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 205,
+          "y": 286,
+          "p": {
+            "n": 10,
+            "w": 150
+          },
+          "loop": "bob"
+        }
+      ]
+    },
+    "manna": {
+      "alt": "Buổi sáng, ma-na như hạt trắng phủ mặt đất, dân sự cúi lượm; chim cút bay đến trại.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 62,
+          "y": 72,
+          "p": {
+            "r": 20
+          },
+          "loop": "pulse"
+        },
+        {
+          "k": "birds",
+          "x": 160,
+          "y": 62,
+          "p": {
+            "n": 7
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "birds",
+          "x": 250,
+          "y": 92,
+          "p": {
+            "n": 5
+          },
+          "loop": "drift",
+          "d": 0.5
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 215
+        },
+        {
+          "k": "tent",
+          "x": 48,
+          "y": 224,
+          "s": 0.8
+        },
+        {
+          "k": "tent",
+          "x": 352,
+          "y": 228
+        },
+        {
+          "k": "manna",
+          "x": 200,
+          "y": 252,
+          "p": {
+            "w": 380,
+            "n": 80
+          }
+        },
+        {
+          "k": "person",
+          "x": 150,
+          "y": 270,
+          "s": 1.2,
+          "p": {
+            "pose": "kneel",
+            "robe": "#7d8fa0"
+          }
+        },
+        {
+          "k": "person",
+          "x": 252,
+          "y": 274,
+          "s": 1.3,
+          "flip": true,
+          "p": {
+            "pose": "kneel"
+          }
+        },
+        {
+          "k": "person",
+          "x": 310,
+          "y": 266,
+          "s": 1.1,
+          "p": {
+            "robe": "#6f8a63"
+          }
+        }
+      ]
+    },
+    "rephidim": {
+      "alt": "Tại Rê-phi-đim, Môi-se đập hòn đá và nước chảy ra cho dân uống; trên đồi, A-rôn và Hu-rơ đỡ tay Môi-se trong trận A-ma-léc.",
+      "items": [
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 225,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "mountain",
+          "x": 300,
+          "y": 228,
+          "p": {
+            "w": 160,
+            "h": 72
+          }
+        },
+        {
+          "k": "person",
+          "x": 286,
+          "y": 160,
+          "s": 0.62,
+          "p": {
+            "robe": "#f1ebdc"
+          }
+        },
+        {
+          "k": "person",
+          "x": 314,
+          "y": 160,
+          "s": 0.62,
+          "p": {
+            "robe": "#7d8fa0"
+          }
+        },
+        {
+          "k": "person",
+          "x": 300,
+          "y": 158,
+          "s": 0.7,
+          "p": {
+            "pose": "raise",
+            "staff": true,
+            "beard": true
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 330,
+          "y": 240,
+          "s": 0.6,
+          "p": {
+            "n": 12,
+            "w": 160
+          },
+          "loop": "bob"
+        },
+        {
+          "k": "rock",
+          "x": 115,
+          "y": 256,
+          "s": 1.4,
+          "p": {
+            "water": true
+          }
+        },
+        {
+          "k": "person",
+          "x": 70,
+          "y": 264,
+          "s": 1.3,
+          "p": {
+            "pose": "strike",
+            "beard": true
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 200,
+          "y": 284,
+          "p": {
+            "n": 9,
+            "w": 120
+          }
+        }
+      ]
+    },
+    "golden-calf": {
+      "alt": "Dưới chân núi, dân sự nhảy múa quanh bò vàng trên bệ thờ; trên núi, Môi-se đi xuống với hai bảng đá.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 320,
+          "y": 226,
+          "p": {
+            "w": 210,
+            "h": 145
+          }
+        },
+        {
+          "k": "person",
+          "x": 304,
+          "y": 150,
+          "s": 0.55,
+          "p": {
+            "pose": "tablets",
+            "beard": true
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 226
+        },
+        {
+          "k": "calf",
+          "x": 165,
+          "y": 250,
+          "s": 1.5,
+          "loop": "pulse"
+        },
+        {
+          "k": "altar",
+          "x": 235,
+          "y": 256,
+          "s": 1.1
+        },
+        {
+          "k": "flame",
+          "x": 235,
+          "y": 234,
+          "s": 0.9,
+          "loop": "flicker"
+        },
+        {
+          "k": "person",
+          "x": 255,
+          "y": 272,
+          "s": 1.2,
+          "p": {
+            "robe": "#f1ebdc"
+          }
+        },
+        {
+          "k": "person",
+          "x": 88,
+          "y": 270,
+          "s": 1.1,
+          "p": {
+            "pose": "dance"
+          },
+          "loop": "bob"
+        },
+        {
+          "k": "person",
+          "x": 118,
+          "y": 278,
+          "s": 1.2,
+          "flip": true,
+          "p": {
+            "pose": "dance",
+            "robe": "#7d8fa0"
+          },
+          "loop": "bob",
+          "d": 0.4
+        },
+        {
+          "k": "crowd",
+          "x": 200,
+          "y": 288,
+          "p": {
+            "n": 12,
+            "w": 280
+          },
+          "loop": "bob"
+        }
+      ]
+    },
+    "tabernacle": {
+      "alt": "Đền Tạm dựng giữa trại với sân có hàng rào; trụ mây đứng trên Đền Tạm.",
+      "items": [
+        {
+          "k": "cloud",
+          "x": 90,
+          "y": 70,
+          "p": {
+            "w": 60
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 230
+        },
+        {
+          "k": "pillarFire",
+          "x": 210,
+          "y": 192,
+          "p": {
+            "cloud": true,
+            "h": 110
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "tent",
+          "x": 48,
+          "y": 240
+        },
+        {
+          "k": "tent",
+          "x": 88,
+          "y": 252,
+          "s": 0.8
+        },
+        {
+          "k": "tent",
+          "x": 330,
+          "y": 244
+        },
+        {
+          "k": "tent",
+          "x": 366,
+          "y": 256,
+          "s": 0.8
+        },
+        {
+          "k": "tabernacle",
+          "x": 210,
+          "y": 252,
+          "s": 1.3
+        },
+        {
+          "k": "crowd",
+          "x": 210,
+          "y": 288,
+          "p": {
+            "n": 14,
+            "w": 300
+          },
+          "loop": "bob"
+        }
+      ]
+    },
+    "plague-blood": {
+      "alt": "A-rôn giơ gậy trên sông Nin, nước hóa thành huyết trước mặt Pha-ra-ôn.",
+      "items": [
+        {
+          "k": "pyramid",
+          "x": 330,
+          "y": 200,
+          "s": 0.75
+        },
+        {
+          "k": "temple",
+          "x": 250,
+          "y": 205,
+          "s": 0.7,
+          "p": {
+            "w": 90,
+            "h": 60
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 205
+        },
+        {
+          "k": "river",
+          "x": 200,
+          "y": 232,
+          "p": {
+            "h": 30
+          }
+        },
+        {
+          "k": "river",
+          "x": 200,
+          "y": 232,
+          "from": {
+            "o": -1
+          },
+          "p": {
+            "h": 30,
+            "color": "#9b2d2a"
+          }
+        },
+        {
+          "k": "person",
+          "x": 100,
+          "y": 282,
+          "s": 1.35,
+          "p": {
+            "pose": "staff",
+            "beard": true
+          }
+        },
+        {
+          "k": "person",
+          "x": 150,
+          "y": 272,
+          "s": 1.25,
+          "p": {
+            "pose": "raise",
+            "beard": true,
+            "robe": "#7d8fa0"
+          }
+        },
+        {
+          "k": "person",
+          "x": 318,
+          "y": 284,
+          "s": 1.4,
+          "p": {
+            "crown": true,
+            "robe": "#f1ebdc"
+          }
+        },
+        {
+          "k": "person",
+          "x": 356,
+          "y": 280,
+          "s": 1.1,
+          "p": {
+            "robe": "#3a3a4a"
+          }
+        }
+      ]
+    },
+    "plague-frogs": {
+      "alt": "Ếch nhái từ sông Nin bò lên khắp nơi, vào cả nhà của người Ê-díp-tô.",
+      "items": [
+        {
+          "k": "pyramid",
+          "x": 330,
+          "y": 200,
+          "s": 0.75
+        },
+        {
+          "k": "temple",
+          "x": 250,
+          "y": 205,
+          "s": 0.7,
+          "p": {
+            "w": 90,
+            "h": 60
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 205
+        },
+        {
+          "k": "river",
+          "x": 200,
+          "y": 232,
+          "p": {
+            "h": 30
+          }
+        },
+        {
+          "k": "house",
+          "x": 250,
+          "y": 258,
+          "s": 1.1
+        },
+        {
+          "k": "frog",
+          "x": 150,
+          "y": 262,
+          "loop": "hop"
+        },
+        {
+          "k": "frog",
+          "x": 185,
+          "y": 275,
+          "s": 1.2,
+          "flip": true,
+          "loop": "hop",
+          "d": 0.3
+        },
+        {
+          "k": "frog",
+          "x": 215,
+          "y": 262,
+          "s": 0.9,
+          "loop": "hop",
+          "d": 0.7
+        },
+        {
+          "k": "frog",
+          "x": 252,
+          "y": 268,
+          "s": 1.1,
+          "loop": "hop",
+          "d": 0.2
+        },
+        {
+          "k": "frog",
+          "x": 280,
+          "y": 282,
+          "s": 1.3,
+          "flip": true,
+          "loop": "hop",
+          "d": 0.9
+        },
+        {
+          "k": "frog",
+          "x": 232,
+          "y": 288,
+          "loop": "hop",
+          "d": 0.5
+        },
+        {
+          "k": "frog",
+          "x": 120,
+          "y": 286,
+          "s": 1.1,
+          "loop": "hop",
+          "d": 1.2
+        },
+        {
+          "k": "person",
+          "x": 70,
+          "y": 282,
+          "s": 1.35,
+          "p": {
+            "pose": "staff",
+            "beard": true
+          }
+        },
+        {
+          "k": "person",
+          "x": 345,
+          "y": 286,
+          "s": 1.3,
+          "p": {
+            "crown": true,
+            "robe": "#f1ebdc"
+          }
+        }
+      ]
+    },
+    "plague-gnats": {
+      "alt": "A-rôn đập gậy xuống bụi đất, bụi hóa thành muỗi bay khắp nơi; các thuật sĩ đứng bất lực.",
+      "items": [
+        {
+          "k": "pyramid",
+          "x": 330,
+          "y": 200,
+          "s": 0.75
+        },
+        {
+          "k": "temple",
+          "x": 250,
+          "y": 205,
+          "s": 0.7,
+          "p": {
+            "w": 90,
+            "h": 60
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 205
+        },
+        {
+          "k": "person",
+          "x": 110,
+          "y": 272,
+          "s": 1.3,
+          "p": {
+            "pose": "strike",
+            "beard": true,
+            "robe": "#7d8fa0"
+          }
+        },
+        {
+          "k": "swarm",
+          "x": 230,
+          "y": 250,
+          "from": {
+            "o": -1,
+            "y": 30
+          },
+          "p": {
+            "kind": "gnat",
+            "w": 260,
+            "h": 130,
+            "n": 110
+          },
+          "loop": "buzz"
+        },
+        {
+          "k": "swarm",
+          "x": 160,
+          "y": 262,
+          "p": {
+            "kind": "gnat",
+            "w": 90,
+            "h": 40,
+            "n": 40
+          },
+          "loop": "buzz",
+          "d": 0.2
+        },
+        {
+          "k": "person",
+          "x": 292,
+          "y": 282,
+          "s": 1.25,
+          "p": {
+            "robe": "#3a3a4a",
+            "pose": "raise"
+          }
+        },
+        {
+          "k": "person",
+          "x": 340,
+          "y": 280,
+          "s": 1.2,
+          "p": {
+            "robe": "#4a3a4a"
+          }
+        }
+      ]
+    },
+    "plague-flies": {
+      "alt": "Ruồi mòng bu đầy nhà người Ê-díp-tô; xứ Gô-sen của dân Y-sơ-ra-ên bên phải thì yên.",
+      "items": [
+        {
+          "k": "pyramid",
+          "x": 70,
+          "y": 200,
+          "s": 0.75
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 205
+        },
+        {
+          "k": "house",
+          "x": 110,
+          "y": 252,
+          "s": 1.3
+        },
+        {
+          "k": "house",
+          "x": 170,
+          "y": 242,
+          "s": 0.9
+        },
+        {
+          "k": "swarm",
+          "x": 130,
+          "y": 225,
+          "from": {
+            "o": -1
+          },
+          "p": {
+            "kind": "fly",
+            "w": 190,
+            "h": 120,
+            "n": 46
+          },
+          "loop": "buzz"
+        },
+        {
+          "k": "tent",
+          "x": 290,
+          "y": 240
+        },
+        {
+          "k": "tent",
+          "x": 340,
+          "y": 250,
+          "s": 1.1
+        },
+        {
+          "k": "sheep",
+          "x": 310,
+          "y": 262
+        },
+        {
+          "k": "person",
+          "x": 200,
+          "y": 282,
+          "s": 1.35,
+          "p": {
+            "pose": "staff",
+            "beard": true
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 320,
+          "y": 286,
+          "p": {
+            "n": 7,
+            "w": 90
+          }
+        }
+      ]
+    },
+    "plague-livestock": {
+      "alt": "Súc vật của người Ê-díp-tô ngã chết ngoài đồng; bò chiên của dân Y-sơ-ra-ên vẫn khỏe mạnh.",
+      "items": [
+        {
+          "k": "pyramid",
+          "x": 70,
+          "y": 198,
+          "s": 0.7
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 205
+        },
+        {
+          "k": "cow",
+          "x": 80,
+          "y": 262,
+          "from": {
+            "r": -20
+          },
+          "s": 1.2,
+          "p": {
+            "down": true
+          }
+        },
+        {
+          "k": "cow",
+          "x": 150,
+          "y": 276,
+          "s": 1.3,
+          "flip": true,
+          "p": {
+            "down": true,
+            "color": "#8a6a4a"
+          }
+        },
+        {
+          "k": "cow",
+          "x": 110,
+          "y": 240,
+          "s": 0.8,
+          "p": {
+            "down": true
+          }
+        },
+        {
+          "k": "tent",
+          "x": 300,
+          "y": 230,
+          "s": 0.9
+        },
+        {
+          "k": "cow",
+          "x": 270,
+          "y": 268,
+          "s": 1.2
+        },
+        {
+          "k": "cow",
+          "x": 340,
+          "y": 258,
+          "s": 1.1,
+          "flip": true,
+          "p": {
+            "color": "#8a6a4a"
+          },
+          "loop": "bob"
+        },
+        {
+          "k": "sheep",
+          "x": 300,
+          "y": 286,
+          "s": 1.2,
+          "loop": "bob",
+          "d": 0.4
+        },
+        {
+          "k": "sheep",
+          "x": 360,
+          "y": 282,
+          "flip": true
+        },
+        {
+          "k": "birds",
+          "x": 110,
+          "y": 90,
+          "p": {
+            "n": 3
+          },
+          "loop": "drift"
+        }
+      ]
+    },
+    "plague-boils": {
+      "alt": "Môi-se vãi tro lên trời; ghẻ chốc nổi trên người Ê-díp-tô, các thuật sĩ không đứng nổi.",
+      "items": [
+        {
+          "k": "pyramid",
+          "x": 330,
+          "y": 200,
+          "s": 0.75
+        },
+        {
+          "k": "temple",
+          "x": 250,
+          "y": 205,
+          "s": 0.7,
+          "p": {
+            "w": 90,
+            "h": 60
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 205
+        },
+        {
+          "k": "person",
+          "x": 110,
+          "y": 280,
+          "s": 1.35,
+          "p": {
+            "pose": "raise",
+            "beard": true
+          }
+        },
+        {
+          "k": "swarm",
+          "x": 130,
+          "y": 170,
+          "from": {
+            "y": 60,
+            "o": -1
+          },
+          "p": {
+            "kind": "gnat",
+            "w": 140,
+            "h": 90,
+            "n": 80,
+            "color": "#7a7068"
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "person",
+          "x": 250,
+          "y": 280,
+          "s": 1.2,
+          "p": {
+            "spots": true,
+            "robe": "#a68a5b"
+          }
+        },
+        {
+          "k": "person",
+          "x": 300,
+          "y": 276,
+          "s": 1.25,
+          "p": {
+            "pose": "kneel",
+            "spots": true,
+            "robe": "#3a3a4a"
+          }
+        },
+        {
+          "k": "person",
+          "x": 345,
+          "y": 282,
+          "s": 1.3,
+          "p": {
+            "spots": true,
+            "crown": true,
+            "robe": "#f1ebdc"
+          }
+        }
+      ]
+    },
+    "plague-hail": {
+      "alt": "Mưa đá lẫn lửa và sấm sét giáng xuống đồng ruộng Ê-díp-tô; cây cối gãy đổ.",
+      "items": [
+        {
+          "k": "cloud",
+          "x": 140,
+          "y": 60,
+          "s": 1.6,
+          "p": {
+            "w": 120,
+            "storm": true
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "cloud",
+          "x": 290,
+          "y": 52,
+          "s": 1.3,
+          "p": {
+            "w": 110,
+            "storm": true
+          },
+          "loop": "drift",
+          "d": 0.4
+        },
+        {
+          "k": "hail",
+          "x": 140,
+          "y": 170,
+          "s": 1.2,
+          "loop": "fall"
+        },
+        {
+          "k": "hail",
+          "x": 290,
+          "y": 160,
+          "loop": "fall",
+          "d": 0.5
+        },
+        {
+          "k": "hail",
+          "x": 210,
+          "y": 190,
+          "s": 0.9,
+          "loop": "fall",
+          "d": 0.3
+        },
+        {
+          "k": "lightning",
+          "x": 200,
+          "y": 70,
+          "loop": "flash",
+          "d": 0.8
+        },
+        {
+          "k": "lightning",
+          "x": 320,
+          "y": 80,
+          "s": 0.8,
+          "loop": "flash",
+          "d": 2.2
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 215
+        },
+        {
+          "k": "palm",
+          "x": 330,
+          "y": 232,
+          "s": 1.1,
+          "loop": "sway"
+        },
+        {
+          "k": "palm",
+          "x": 70,
+          "y": 236,
+          "from": {
+            "r": 0
+          },
+          "s": 0.9,
+          "loop": "sway",
+          "d": 0.3
+        },
+        {
+          "k": "flame",
+          "x": 170,
+          "y": 250,
+          "loop": "flicker"
+        },
+        {
+          "k": "flame",
+          "x": 250,
+          "y": 262,
+          "s": 1.2,
+          "loop": "flicker",
+          "d": 0.6
+        },
+        {
+          "k": "flame",
+          "x": 120,
+          "y": 270,
+          "s": 0.8,
+          "loop": "flicker",
+          "d": 1.0
+        },
+        {
+          "k": "cow",
+          "x": 290,
+          "y": 280,
+          "s": 1.1,
+          "p": {
+            "down": true
+          }
+        },
+        {
+          "k": "person",
+          "x": 200,
+          "y": 292,
+          "s": 1.3,
+          "p": {
+            "pose": "raise",
+            "beard": true
+          }
+        }
+      ]
+    },
+    "plague-locusts": {
+      "alt": "Gió đông thổi cào cào đến phủ kín bầu trời và mặt đất, ăn trụi cây cỏ.",
+      "items": [
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 215
+        },
+        {
+          "k": "pyramid",
+          "x": 320,
+          "y": 212,
+          "s": 0.8
+        },
+        {
+          "k": "palm",
+          "x": 90,
+          "y": 236,
+          "s": 1.2,
+          "loop": "sway"
+        },
+        {
+          "k": "palm",
+          "x": 130,
+          "y": 240,
+          "s": 0.9,
+          "loop": "sway",
+          "d": 0.3
+        },
+        {
+          "k": "swarm",
+          "x": 200,
+          "y": 140,
+          "from": {
+            "x": -200
+          },
+          "p": {
+            "kind": "locust",
+            "w": 420,
+            "h": 140,
+            "n": 60
+          },
+          "loop": "buzz"
+        },
+        {
+          "k": "swarm",
+          "x": 160,
+          "y": 250,
+          "from": {
+            "x": -200,
+            "o": -1
+          },
+          "p": {
+            "kind": "locust",
+            "w": 220,
+            "h": 40,
+            "n": 24
+          },
+          "loop": "buzz",
+          "d": 0.4
+        },
+        {
+          "k": "person",
+          "x": 230,
+          "y": 286,
+          "s": 1.35,
+          "p": {
+            "pose": "staff",
+            "beard": true
+          }
+        },
+        {
+          "k": "person",
+          "x": 300,
+          "y": 290,
+          "s": 1.3,
+          "p": {
+            "crown": true,
+            "robe": "#f1ebdc"
+          }
+        }
+      ]
+    },
+    "plague-darkness": {
+      "alt": "Tối tăm dày đặc phủ xứ Ê-díp-tô bên trái; nơi dân Y-sơ-ra-ên ở bên phải vẫn có ánh sáng.",
+      "items": [
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 215
+        },
+        {
+          "k": "pyramid",
+          "x": 70,
+          "y": 212,
+          "s": 0.8
+        },
+        {
+          "k": "house",
+          "x": 140,
+          "y": 252,
+          "s": 1.1
+        },
+        {
+          "k": "person",
+          "x": 180,
+          "y": 276,
+          "s": 1.1,
+          "p": {
+            "robe": "#a68a5b"
+          }
+        },
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 80,
+          "p": {
+            "r": 20
+          },
+          "loop": "pulse"
+        },
+        {
+          "k": "tent",
+          "x": 290,
+          "y": 240
+        },
+        {
+          "k": "tent",
+          "x": 350,
+          "y": 250,
+          "s": 1.1
+        },
+        {
+          "k": "crowd",
+          "x": 320,
+          "y": 282,
+          "p": {
+            "n": 8,
+            "w": 110
+          },
+          "loop": "bob"
+        },
+        {
+          "k": "veil",
+          "x": 120,
+          "y": 300,
+          "from": {
+            "o": -1
+          },
+          "p": {
+            "w": 260
+          }
+        }
+      ]
+    },
+    "plague-firstborn": {
+      "time": "night",
+      "alt": "Đêm khuya, Môi-se báo trước Pha-ra-ôn về tai vạ cuối cùng: con đầu lòng xứ Ê-díp-tô sẽ chết.",
+      "items": [
+        {
+          "k": "stars",
+          "x": 200,
+          "y": 110,
+          "p": {
+            "n": 18
+          }
+        },
+        {
+          "k": "moon",
+          "x": 70,
+          "y": 55
+        },
+        {
+          "k": "pyramid",
+          "x": 340,
+          "y": 205,
+          "s": 0.8
+        },
+        {
+          "k": "temple",
+          "x": 230,
+          "y": 215,
+          "p": {
+            "w": 120,
+            "h": 72
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 215
+        },
+        {
+          "k": "person",
+          "x": 130,
+          "y": 284,
+          "s": 1.4,
+          "p": {
+            "pose": "raise",
+            "beard": true
+          }
+        },
+        {
+          "k": "person",
+          "x": 280,
+          "y": 286,
+          "s": 1.4,
+          "p": {
+            "crown": true,
+            "robe": "#f1ebdc"
+          }
+        },
+        {
+          "k": "person",
+          "x": 330,
+          "y": 282,
+          "s": 1.0,
+          "p": {
+            "robe": "#8c6f8e"
+          }
+        }
+      ]
+    },
+    "moses-born": {
+      "alt": "Rương sậy chở em bé Môi-se trôi trên sông Nin; Mi-ri-am đứng xa canh, con gái Pha-ra-ôn đến tắm bên sậy.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 60,
+          "loop": "pulse"
+        },
+        {
+          "k": "birds",
+          "x": 120,
+          "y": 70,
+          "loop": "drift"
+        },
+        {
+          "k": "pyramid",
+          "x": 330,
+          "y": 198,
+          "s": 0.7
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 205
+        },
+        {
+          "k": "river",
+          "x": 200,
+          "y": 245,
+          "p": {
+            "h": 46
+          }
+        },
+        {
+          "k": "palm",
+          "x": 70,
+          "y": 236,
+          "s": 1,
+          "loop": "sway"
+        },
+        {
+          "k": "basket",
+          "x": 210,
+          "y": 252,
+          "from": {
+            "x": -70
+          },
+          "loop": "bob"
+        },
+        {
+          "k": "person",
+          "x": 325,
+          "y": 285,
+          "s": 1.35,
+          "p": {
+            "robe": "#f1ebdc",
+            "crown": true
+          }
+        },
+        {
+          "k": "person",
+          "x": 100,
+          "y": 282,
+          "s": 1.1,
+          "p": {
+            "robe": "#8c6f8e"
+          }
+        }
+      ]
+    },
+    "moses-flees": {
+      "alt": "Môi-se ngồi bên giếng ở Ma-đi-an; các con gái Giê-trô dẫn chiên đến, Môi-se múc nước giúp.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 70,
+          "y": 60,
+          "loop": "pulse"
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 222,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "pool",
+          "x": 250,
+          "y": 262,
+          "p": {
+            "w": 60,
+            "h": 14
+          }
+        },
+        {
+          "k": "rock",
+          "x": 250,
+          "y": 248,
+          "s": 0.6
+        },
+        {
+          "k": "sheep",
+          "x": 150,
+          "y": 266,
+          "loop": "bob"
+        },
+        {
+          "k": "sheep",
+          "x": 185,
+          "y": 276,
+          "s": 1.2,
+          "flip": true
+        },
+        {
+          "k": "sheep",
+          "x": 120,
+          "y": 282,
+          "s": 0.9
+        },
+        {
+          "k": "person",
+          "x": 300,
+          "y": 284,
+          "s": 1.35,
+          "p": {
+            "beard": true,
+            "pose": "staff"
+          }
+        },
+        {
+          "k": "person",
+          "x": 215,
+          "y": 274,
+          "s": 1.15,
+          "p": {
+            "robe": "#6f8a63"
+          }
+        },
+        {
+          "k": "person",
+          "x": 345,
+          "y": 276,
+          "s": 1.1,
+          "p": {
+            "robe": "#8c6f8e"
+          }
+        },
+        {
+          "k": "tent",
+          "x": 60,
+          "y": 246,
+          "s": 1.1
+        }
+      ]
+    },
+    "return": {
+      "alt": "Môi-se cùng vợ con cưỡi lừa về Ai Cập, tay cầm gậy của Đức Chúa Trời; A-rôn ra đón.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 58,
+          "loop": "pulse"
+        },
+        {
+          "k": "cloud",
+          "x": 100,
+          "y": 80,
+          "loop": "drift"
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 222,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "palm",
+          "x": 350,
+          "y": 240,
+          "s": 1,
+          "loop": "sway"
+        },
+        {
+          "k": "person",
+          "x": 120,
+          "y": 284,
+          "s": 1.35,
+          "p": {
+            "beard": true,
+            "pose": "staff"
+          }
+        },
+        {
+          "k": "person",
+          "x": 165,
+          "y": 280,
+          "s": 1.1,
+          "p": {
+            "robe": "#8c6f8e"
+          }
+        },
+        {
+          "k": "sheep",
+          "x": 210,
+          "y": 286,
+          "s": 1.1,
+          "loop": "bob"
+        },
+        {
+          "k": "person",
+          "x": 300,
+          "y": 282,
+          "s": 1.3,
+          "p": {
+            "beard": true,
+            "robe": "#7d8fa0",
+            "pose": "raise"
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 230,
+          "y": 262,
+          "s": 0.8,
+          "p": {
+            "n": 8,
+            "w": 90
+          },
+          "loop": "bob"
+        }
+      ]
+    },
+    "pharaoh-first": {
+      "alt": "Môi-se và A-rôn xin Pha-ra-ôn cho dân đi; Pha-ra-ôn từ chối, thợ làm gạch phải tự đi nhặt rơm.",
+      "items": [
+        {
+          "k": "pyramid",
+          "x": 330,
+          "y": 200,
+          "s": 0.75
+        },
+        {
+          "k": "temple",
+          "x": 250,
+          "y": 205,
+          "s": 0.7,
+          "p": {
+            "w": 90,
+            "h": 60
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 205
+        },
+        {
+          "k": "bricks",
+          "x": 70,
+          "y": 258,
+          "s": 1.2
+        },
+        {
+          "k": "bricks",
+          "x": 110,
+          "y": 270
+        },
+        {
+          "k": "person",
+          "x": 150,
+          "y": 288,
+          "s": 1.2,
+          "p": {
+            "pose": "carry"
+          }
+        },
+        {
+          "k": "person",
+          "x": 205,
+          "y": 286,
+          "s": 1.35,
+          "p": {
+            "beard": true,
+            "pose": "staff"
+          }
+        },
+        {
+          "k": "person",
+          "x": 245,
+          "y": 276,
+          "s": 1.25,
+          "p": {
+            "beard": true,
+            "robe": "#7d8fa0",
+            "pose": "staff"
+          }
+        },
+        {
+          "k": "person",
+          "x": 330,
+          "y": 288,
+          "s": 1.4,
+          "p": {
+            "crown": true,
+            "robe": "#f1ebdc",
+            "pose": "strike"
+          }
+        }
+      ]
+    },
+    "promise": {
+      "alt": "A-rôn liệng gậy trước Pha-ra-ôn, gậy hóa thành rắn nuốt gậy của các thuật sĩ.",
+      "items": [
+        {
+          "k": "pyramid",
+          "x": 330,
+          "y": 200,
+          "s": 0.75
+        },
+        {
+          "k": "temple",
+          "x": 250,
+          "y": 205,
+          "s": 0.7,
+          "p": {
+            "w": 90,
+            "h": 60
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 205
+        },
+        {
+          "k": "serpent",
+          "x": 205,
+          "y": 262,
+          "from": {
+            "o": -1
+          },
+          "s": 1.5,
+          "loop": "sway"
+        },
+        {
+          "k": "serpent",
+          "x": 250,
+          "y": 274,
+          "s": 0.9,
+          "flip": true,
+          "p": {
+            "k": 1
+          }
+        },
+        {
+          "k": "person",
+          "x": 120,
+          "y": 286,
+          "s": 1.35,
+          "p": {
+            "beard": true,
+            "pose": "staff"
+          }
+        },
+        {
+          "k": "person",
+          "x": 165,
+          "y": 276,
+          "s": 1.25,
+          "p": {
+            "beard": true,
+            "robe": "#7d8fa0",
+            "pose": "strike"
+          }
+        },
+        {
+          "k": "person",
+          "x": 330,
+          "y": 288,
+          "s": 1.4,
+          "p": {
+            "crown": true,
+            "robe": "#f1ebdc"
+          }
+        },
+        {
+          "k": "person",
+          "x": 290,
+          "y": 284,
+          "s": 1.2,
+          "p": {
+            "robe": "#3a3a4a",
+            "pose": "raise"
+          }
+        }
+      ]
+    },
+    "consecration": {
+      "alt": "Dân Y-sơ-ra-ên dâng con đầu lòng của người và súc vật cho Đức Giê-hô-va; Môi-se dặn truyền cho con cháu.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 60,
+          "loop": "pulse"
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 222,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "tent",
+          "x": 48,
+          "y": 240
+        },
+        {
+          "k": "tent",
+          "x": 352,
+          "y": 236,
+          "s": 1.1
+        },
+        {
+          "k": "altar",
+          "x": 200,
+          "y": 262,
+          "s": 1.3
+        },
+        {
+          "k": "flame",
+          "x": 200,
+          "y": 238,
+          "s": 0.9,
+          "loop": "flicker"
+        },
+        {
+          "k": "sheep",
+          "x": 120,
+          "y": 272,
+          "s": 1.2
+        },
+        {
+          "k": "cow",
+          "x": 280,
+          "y": 278,
+          "s": 1.0
+        },
+        {
+          "k": "person",
+          "x": 160,
+          "y": 288,
+          "s": 1.35,
+          "p": {
+            "beard": true,
+            "pose": "staff"
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 240,
+          "y": 290,
+          "s": 0.8,
+          "p": {
+            "n": 6,
+            "w": 70
+          },
+          "loop": "bob"
+        }
+      ]
+    },
+    "jethro": {
+      "alt": "Giê-trô đến thăm Môi-se; Môi-se ngồi xét xử dân từ sáng đến chiều, người chờ xếp hàng dài.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 320,
+          "y": 224,
+          "p": {
+            "w": 200,
+            "h": 110
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 224,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "tent",
+          "x": 60,
+          "y": 246,
+          "s": 1.1
+        },
+        {
+          "k": "rock",
+          "x": 180,
+          "y": 262,
+          "s": 0.9
+        },
+        {
+          "k": "person",
+          "x": 185,
+          "y": 262,
+          "s": 1.1,
+          "p": {
+            "beard": true,
+            "pose": "stand"
+          }
+        },
+        {
+          "k": "person",
+          "x": 250,
+          "y": 282,
+          "s": 1.3,
+          "p": {
+            "beard": true,
+            "robe": "#3f5a7a",
+            "pose": "staff"
+          }
+        },
+        {
+          "k": "person",
+          "x": 110,
+          "y": 278,
+          "s": 1.0,
+          "p": {
+            "robe": "#8c6f8e"
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 120,
+          "y": 290,
+          "p": {
+            "n": 14,
+            "w": 170
+          },
+          "loop": "bob"
+        }
+      ]
+    },
+    "laws": {
+      "alt": "Môi-se đứng trước dân dưới chân núi Si-na-i, truyền đọc các luật lệ; có bàn thờ và khung cảnh cuộn sách luật.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 210,
+          "y": 232,
+          "p": {
+            "w": 300,
+            "h": 150
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 232,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "tent",
+          "x": 50,
+          "y": 252
+        },
+        {
+          "k": "tent",
+          "x": 92,
+          "y": 262,
+          "s": 0.8
+        },
+        {
+          "k": "tent",
+          "x": 352,
+          "y": 256,
+          "s": 1.1
+        },
+        {
+          "k": "altar",
+          "x": 260,
+          "y": 262,
+          "s": 1.1
+        },
+        {
+          "k": "flame",
+          "x": 260,
+          "y": 242,
+          "s": 0.8,
+          "loop": "flicker"
+        },
+        {
+          "k": "person",
+          "x": 180,
+          "y": 284,
+          "s": 1.45,
+          "p": {
+            "beard": true,
+            "pose": "raise"
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 200,
+          "y": 292,
+          "p": {
+            "n": 16,
+            "w": 300
+          },
+          "loop": "bob"
+        }
+      ]
+    },
+    "covenant": {
+      "alt": "Môi-se xây bàn thờ dưới núi, dựng mười hai trụ đá cho mười hai chi phái, rồi lên núi vào trong đám mây.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 210,
+          "y": 232,
+          "p": {
+            "w": 300,
+            "h": 150
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 232,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "cloud",
+          "x": 210,
+          "y": 95,
+          "s": 1.7,
+          "p": {
+            "w": 120,
+            "storm": true
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "person",
+          "x": 220,
+          "y": 160,
+          "s": 0.55,
+          "p": {
+            "beard": true,
+            "pose": "stand"
+          }
+        },
+        {
+          "k": "altar",
+          "x": 150,
+          "y": 262,
+          "s": 1.2
+        },
+        {
+          "k": "flame",
+          "x": 150,
+          "y": 240,
+          "s": 0.9,
+          "loop": "flicker"
+        },
+        {
+          "k": "rock",
+          "x": 210,
+          "y": 266,
+          "s": 0.45
+        },
+        {
+          "k": "rock",
+          "x": 240,
+          "y": 264,
+          "s": 0.45
+        },
+        {
+          "k": "rock",
+          "x": 270,
+          "y": 266,
+          "s": 0.45
+        },
+        {
+          "k": "rock",
+          "x": 300,
+          "y": 264,
+          "s": 0.45
+        },
+        {
+          "k": "crowd",
+          "x": 200,
+          "y": 291,
+          "p": {
+            "n": 14,
+            "w": 260
+          },
+          "loop": "bob"
+        },
+        {
+          "k": "person",
+          "x": 95,
+          "y": 285,
+          "s": 1.15,
+          "p": {
+            "beard": true,
+            "robe": "#7d8fa0"
+          }
+        }
+      ]
+    },
+    "plans": {
+      "alt": "Trên núi trong đám mây, Môi-se nhận mẫu hòm giao ước, chân đèn vàng và Đền Tạm.",
+      "items": [
+        {
+          "k": "cloud",
+          "x": 200,
+          "y": 110,
+          "s": 2,
+          "p": {
+            "w": 150,
+            "storm": true
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "lightning",
+          "x": 160,
+          "y": 95,
+          "s": 0.8,
+          "loop": "flash",
+          "d": 0.8
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 250,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "ark",
+          "x": 110,
+          "y": 236,
+          "s": 1.5,
+          "loop": "pulse"
+        },
+        {
+          "k": "menorah",
+          "x": 215,
+          "y": 240,
+          "s": 1.5,
+          "loop": "flicker"
+        },
+        {
+          "k": "tabernacle",
+          "x": 320,
+          "y": 246,
+          "s": 0.85
+        },
+        {
+          "k": "person",
+          "x": 165,
+          "y": 284,
+          "s": 1.4,
+          "p": {
+            "beard": true,
+            "pose": "tablets"
+          }
+        }
+      ]
+    },
+    "glory": {
+      "alt": "Môi-se đứng trong khe đá, Đức Giê-hô-va đi ngang qua trong ánh sáng; Môi-se mang hai bảng đá mới, mặt chiếu sáng.",
+      "items": [
+        {
+          "k": "mountain",
+          "x": 210,
+          "y": 232,
+          "p": {
+            "w": 300,
+            "h": 150
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 232,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "sun",
+          "x": 210,
+          "y": 95,
+          "from": {
+            "o": -1
+          },
+          "p": {
+            "r": 30
+          },
+          "loop": "pulse"
+        },
+        {
+          "k": "rock",
+          "x": 110,
+          "y": 252,
+          "s": 1.6
+        },
+        {
+          "k": "person",
+          "x": 160,
+          "y": 284,
+          "s": 1.4,
+          "p": {
+            "beard": true,
+            "pose": "tablets"
+          }
+        },
+        {
+          "k": "tent",
+          "x": 330,
+          "y": 252,
+          "s": 1.1
+        },
+        {
+          "k": "tent",
+          "x": 290,
+          "y": 262,
+          "s": 0.8
+        },
+        {
+          "k": "crowd",
+          "x": 270,
+          "y": 290,
+          "p": {
+            "n": 8,
+            "w": 100
+          },
+          "loop": "bob"
+        }
+      ]
+    },
+    "build": {
+      "alt": "Dân dâng của cải; thợ khéo làm hòm giao ước, chân đèn, bàn thờ; Bết-sa-lê-ên chỉ huy.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 60,
+          "loop": "pulse"
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 226
+        },
+        {
+          "k": "tent",
+          "x": 50,
+          "y": 246
+        },
+        {
+          "k": "tent",
+          "x": 350,
+          "y": 248,
+          "s": 1.1
+        },
+        {
+          "k": "ark",
+          "x": 150,
+          "y": 262,
+          "s": 1.4
+        },
+        {
+          "k": "menorah",
+          "x": 215,
+          "y": 264,
+          "s": 1.3
+        },
+        {
+          "k": "altar",
+          "x": 275,
+          "y": 270,
+          "s": 1.1
+        },
+        {
+          "k": "flame",
+          "x": 275,
+          "y": 248,
+          "s": 0.8,
+          "loop": "flicker"
+        },
+        {
+          "k": "person",
+          "x": 100,
+          "y": 284,
+          "s": 1.25,
+          "p": {
+            "pose": "carry",
+            "robe": "#a68a5b"
+          }
+        },
+        {
+          "k": "person",
+          "x": 330,
+          "y": 288,
+          "s": 1.3,
+          "p": {
+            "beard": true,
+            "pose": "staff"
+          }
+        },
+        {
+          "k": "person",
+          "x": 190,
+          "y": 290,
+          "s": 1.2,
+          "p": {
+            "pose": "strike",
+            "robe": "#6f8a63"
+          }
+        }
+      ]
+    }
+  }
+}

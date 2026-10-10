@@ -17,7 +17,10 @@ export const MAP = {
 	rock: '#a88f6c',
 	green: '#9aa874',
 	shade: '#5a4430',
-	light: '#f3e6c8'
+	light: '#f3e6c8',
+	// Bầu trời khi nghiêng bản đồ 3D.
+	skyDay: '#8fb6cf',
+	horizon: '#e9dcc0'
 } as const;
 
 export const APP_NAME = 'Hành Trình Kinh Thánh';

@@ -1,0 +1,558 @@
+{
+  "events": [
+    {
+      "id": "lev-burnt",
+      "title": "Của lễ thiêu",
+      "refs": [
+        {
+          "c": 1
+        }
+      ],
+      "summary": "Từ hội mạc, Đức Giê-hô-va gọi Môi-se và truyền luật về của lễ thiêu: bò, chiên, dê hoặc chim. Người dâng đặt tay trên đầu con vật; thầy tế lễ rảy huyết và đốt trên bàn thờ, làm mùi thơm đẹp lòng Ngài.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "israel"
+      ],
+      "scene": "lev-burnt"
+    },
+    {
+      "id": "lev-grain",
+      "title": "Của lễ chay",
+      "refs": [
+        {
+          "c": 2
+        }
+      ],
+      "summary": "Của lễ chay bằng bột lọc chế dầu và nhũ hương, hoặc bánh nướng, bánh chiên, kèm muối của giao ước. Không dùng men hay mật; có phần dâng bông trái đầu mùa.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "israel"
+      ],
+      "scene": "lev-grain"
+    },
+    {
+      "id": "lev-peace",
+      "title": "Của lễ thù ân",
+      "refs": [
+        {
+          "c": 3
+        }
+      ],
+      "summary": "Của lễ thù ân bằng bò, chiên hoặc dê không tì vít. Mỡ được đốt trên bàn thờ; luật đời đời là không được ăn mỡ và huyết.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "israel"
+      ],
+      "scene": "lev-peace"
+    },
+    {
+      "id": "lev-sin",
+      "title": "Của lễ chuộc tội",
+      "refs": [
+        {
+          "c": 4,
+          "v": [
+            1,
+            35
+          ]
+        },
+        {
+          "c": 5,
+          "v": [
+            1,
+            13
+          ]
+        }
+      ],
+      "summary": "Của lễ chuộc tội cho người phạm lỗi vì lầm lạc, tùy là thầy tế lễ, cả hội chúng, quan trưởng hay một người dân thường. Người nghèo được phép dâng chim hoặc bột lọc.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "israel"
+      ],
+      "scene": "lev-sin"
+    },
+    {
+      "id": "lev-guilt",
+      "title": "Của lễ chuộc sự mắc lỗi",
+      "refs": [
+        {
+          "c": 5,
+          "v": [
+            14,
+            19
+          ]
+        },
+        {
+          "c": 6,
+          "v": [
+            1,
+            7
+          ]
+        }
+      ],
+      "summary": "Khi phạm đến vật thánh hay gian lận người lân cận, người đó phải bồi thường đủ cộng thêm một phần năm, rồi dâng một con chiên đực làm của lễ chuộc sự mắc lỗi.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "israel"
+      ],
+      "scene": "lev-guilt"
+    },
+    {
+      "id": "lev-priest-rules",
+      "title": "Luật cho thầy tế lễ về các của lễ",
+      "refs": [
+        {
+          "c": 6,
+          "v": [
+            8,
+            30
+          ]
+        },
+        {
+          "c": 7
+        }
+      ],
+      "summary": "Lửa trên bàn thờ không được tắt. Chỉ dẫn cho thầy tế lễ về từng của lễ, phần thuộc về họ, và nhắc lại luật cấm ăn mỡ và huyết.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron"
+      ],
+      "scene": "lev-priest-rules"
+    },
+    {
+      "id": "lev-ordination",
+      "title": "Lập chức thầy tế lễ",
+      "refs": [
+        {
+          "c": 8
+        }
+      ],
+      "summary": "Môi-se rửa, mặc áo, xức dầu cho A-rôn và các con trai, dâng của lễ chuộc tội, của lễ thiêu và của lễ phong chức. Họ ở lại cửa hội mạc bảy ngày.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "eleazar",
+        "ithamar"
+      ],
+      "scene": "lev-ordination"
+    },
+    {
+      "id": "lev-first-offerings",
+      "title": "Của lễ đầu tiên của A-rôn",
+      "refs": [
+        {
+          "c": 9
+        }
+      ],
+      "summary": "Ngày thứ tám, A-rôn dâng của lễ cho mình và cho dân rồi chúc phước. Vinh quang Đức Giê-hô-va hiện ra, lửa từ trước mặt Ngài thiêu của lễ; cả dân reo mừng và sấp mặt xuống.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "israel"
+      ],
+      "scene": "lev-first-offerings"
+    },
+    {
+      "id": "lev-nadab",
+      "title": "Na-đáp và A-bi-hu",
+      "refs": [
+        {
+          "c": 10
+        }
+      ],
+      "summary": "Na-đáp và A-bi-hu dâng lửa lạ mà Ngài không truyền, nên bị lửa từ Đức Giê-hô-va thiêu chết. Môi-se dặn A-rôn và các con còn lại không để tang, và chỉ dẫn họ về rượu cùng phần của lễ.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "nadab",
+        "abihu",
+        "eleazar",
+        "ithamar"
+      ],
+      "scene": "lev-nadab"
+    },
+    {
+      "id": "lev-clean-food",
+      "title": "Loài thú sạch và không sạch",
+      "refs": [
+        {
+          "c": 11
+        }
+      ],
+      "summary": "Phân biệt thú, cá, chim và côn trùng được ăn với loài không được ăn. Mục đích là để dân nên thánh vì Đức Giê-hô-va là thánh.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "israel"
+      ],
+      "scene": "lev-clean-food"
+    },
+    {
+      "id": "lev-childbirth",
+      "title": "Sau khi sinh con",
+      "refs": [
+        {
+          "c": 12
+        }
+      ],
+      "summary": "Người đàn bà sau khi sinh con ô uế một thời gian theo luật rồi được làm sạch bằng của lễ chiên con và chim; người nghèo dâng hai chim.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "israel"
+      ],
+      "scene": "lev-childbirth"
+    },
+    {
+      "id": "lev-skin",
+      "title": "Bệnh ngoài da và vải bị mốc",
+      "refs": [
+        {
+          "c": 13
+        }
+      ],
+      "summary": "Thầy tế lễ khám vít trên da, tuyên bố sạch hay ô uế, và cách ly khi cần. Người mắc bệnh phung ở ngoài trại; luật cũng áp dụng cho áo quần và đồ da bị mốc.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "israel"
+      ],
+      "scene": "lev-skin"
+    },
+    {
+      "id": "lev-cleansing",
+      "title": "Lễ làm sạch",
+      "refs": [
+        {
+          "c": 14
+        }
+      ],
+      "summary": "Nghi lễ khi người bệnh được lành: hai con chim, cây hương nam, nước, rồi của lễ ngày thứ tám. Nhà bị mốc cũng được khám và làm sạch.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "israel"
+      ],
+      "scene": "lev-cleansing"
+    },
+    {
+      "id": "lev-discharge",
+      "title": "Các sự ô uế khác",
+      "refs": [
+        {
+          "c": 15
+        }
+      ],
+      "summary": "Luật về sự ô uế do chảy huyết hay dịch trong thân thể, của đàn ông và đàn bà; rửa sạch, đợi qua ngày, rồi dâng của lễ. Mục đích là để Đền Tạm giữa dân không bị ô uế.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "israel"
+      ],
+      "scene": "lev-discharge"
+    },
+    {
+      "id": "lev-atonement",
+      "title": "Ngày chuộc tội",
+      "refs": [
+        {
+          "c": 16
+        }
+      ],
+      "summary": "Mỗi năm một lần A-rôn mặc áo vải gai, vào nơi chí thánh với hương và huyết. Hai con dê được bắt thăm: một con làm của lễ chuộc tội, con kia mang tội lỗi dân và bị đuổi vào đồng vắng.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "israel"
+      ],
+      "scene": "lev-atonement"
+    },
+    {
+      "id": "lev-blood",
+      "title": "Nơi dâng của lễ và huyết",
+      "refs": [
+        {
+          "c": 17
+        }
+      ],
+      "summary": "Của lễ phải đem đến cửa hội mạc, không được dâng tùy tiện. Cấm ăn huyết vì sanh mạng của xác thịt ở trong huyết, và Ngài cho huyết trên bàn thờ để làm lễ chuộc tội.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "israel"
+      ],
+      "scene": "lev-blood"
+    },
+    {
+      "id": "lev-conduct",
+      "title": "Sống khác với xứ Ai Cập và Ca-na-an",
+      "refs": [
+        {
+          "c": 18
+        }
+      ],
+      "summary": "Dân không được làm theo tập tục của Ai Cập và Ca-na-an. Luật về hôn nhân và gia đình, cấm dâng con cho thần Mô-lóc, để xứ không nhổ dân ra như nhổ các dân trước.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "israel"
+      ],
+      "scene": "lev-conduct"
+    },
+    {
+      "id": "lev-holy",
+      "title": "Hãy nên thánh",
+      "refs": [
+        {
+          "c": 19
+        }
+      ],
+      "summary": "Hãy nên thánh vì ta là thánh: kính cha mẹ, giữ ngày Sa-bát, để lại bông lúa cho người nghèo và khách lạ, nói thật, xử công bình, và yêu thương kẻ lân cận như mình.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "israel"
+      ],
+      "scene": "lev-holy"
+    },
+    {
+      "id": "lev-penalties",
+      "title": "Các hình phạt",
+      "refs": [
+        {
+          "c": 20
+        }
+      ],
+      "summary": "Hình phạt cho các tội nặng như dâng con cho Mô-lóc, bói khoa và vi phạm luật gia đình. Dân phải biệt riêng khỏi các dân khác để được xứ đượm sữa và mật.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "israel"
+      ],
+      "scene": "lev-penalties"
+    },
+    {
+      "id": "lev-priests",
+      "title": "Thầy tế lễ và của lễ thánh",
+      "refs": [
+        {
+          "c": 21
+        },
+        {
+          "c": 22
+        }
+      ],
+      "summary": "Thầy tế lễ phải giữ mình thánh sạch trong tang chế, hôn nhân và thân thể; ai có tì vít không được dâng của lễ. Của lễ phải không tì vít, và chỉ người sạch mới được ăn vật thánh.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "israel"
+      ],
+      "scene": "lev-priests"
+    },
+    {
+      "id": "lev-feasts",
+      "title": "Các kỳ lễ của Đức Giê-hô-va",
+      "refs": [
+        {
+          "c": 23
+        }
+      ],
+      "summary": "Sa-bát, lễ Vượt Qua và bánh không men, lễ đầu mùa, lễ ngũ tuần, lễ thổi kèn, ngày chuộc tội và lễ lều tạm: những kỳ lễ hằng năm dân nhóm lại thánh.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "israel"
+      ],
+      "scene": "lev-feasts"
+    },
+    {
+      "id": "lev-lamp",
+      "title": "Đèn và bánh trần thiết",
+      "refs": [
+        {
+          "c": 24,
+          "v": [
+            1,
+            9
+          ]
+        }
+      ],
+      "summary": "Dân dâng dầu ô-li-ve ép nguyên chất để đèn trong hội mạc cháy luôn. Mười hai ổ bánh bày trên bàn mỗi ngày Sa-bát, là phần thánh của A-rôn và các con.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "aaron",
+        "israel"
+      ],
+      "scene": "lev-lamp"
+    },
+    {
+      "id": "lev-blasphemer",
+      "title": "Kẻ nói phạm đến danh Chúa",
+      "refs": [
+        {
+          "c": 24,
+          "v": [
+            10,
+            23
+          ]
+        }
+      ],
+      "summary": "Một người đánh lộn trong trại rồi nói lộng ngôn danh Đức Giê-hô-va. Sau khi hỏi Ngài, người ấy bị dân ném đá. Luật được áp dụng như nhau cho khách ngoại bang và người bản xứ.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "israel"
+      ],
+      "scene": "lev-blasphemer"
+    },
+    {
+      "id": "lev-jubilee",
+      "title": "Năm Sa-bát và năm hân hỉ",
+      "refs": [
+        {
+          "c": 25
+        }
+      ],
+      "summary": "Mỗi bảy năm đất nghỉ một năm Sa-bát. Năm thứ năm mươi là năm hân hỉ: rao tự do, đất trở về chủ cũ, nô lệ được thả. Luật chuộc đất và giúp đỡ người nghèo không lấy lời.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "israel"
+      ],
+      "scene": "lev-jubilee"
+    },
+    {
+      "id": "lev-covenant",
+      "title": "Phước và họa của giao ước",
+      "refs": [
+        {
+          "c": 26
+        }
+      ],
+      "summary": "Nếu vâng theo, dân được mưa đúng mùa, mùa màng dồi dào và bình an. Nếu không vâng, họa sẽ tăng gấp bảy; nhưng khi họ ăn năn, Đức Chúa Trời nhớ lại giao ước và không bỏ họ.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "israel"
+      ],
+      "scene": "lev-covenant"
+    },
+    {
+      "id": "lev-vows",
+      "title": "Luật về lời hứa nguyện",
+      "refs": [
+        {
+          "c": 27
+        }
+      ],
+      "summary": "Cách chuộc những gì đã hứa nguyện dâng cho Đức Giê-hô-va: người, súc vật, nhà cửa, ruộng đất, và luật về một phần mười của hoa lợi.",
+      "places": {
+        "south": "sinai-south",
+        "arabia": "sinai-arabia"
+      },
+      "characters": [
+        "moses",
+        "israel"
+      ],
+      "scene": "lev-vows"
+    }
+  ]
+}

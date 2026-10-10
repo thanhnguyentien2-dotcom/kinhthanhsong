@@ -117,6 +117,7 @@ export function attachOnline(map: MLMap, cfg: OnlineMap | null): () => void {
 	const remove = () => {
 		if (!on) return;
 		on = false;
+		setTerrain(map, false);
 		for (const l of lyrs) if (map.getLayer(l.id)) map.removeLayer(l.id);
 		for (const id of Object.keys(srcs)) if (map.getSource(id)) map.removeSource(id);
 		for (const id of REPLACED) map.setLayoutProperty(id, 'visibility', 'visible');
@@ -142,4 +143,29 @@ export function attachOnline(map: MLMap, cfg: OnlineMap | null): () => void {
 		window.removeEventListener('online', add);
 		window.removeEventListener('offline', remove);
 	};
+}
+
+/**
+ * Địa hình 3D từ cùng nguồn độ cao (cần lớp trực tuyến đã gắn). Dùng nguồn riêng cho terrain
+ * như MapLibre khuyến nghị, để hillshade và lưới 3D không tranh nhau bộ đệm tile.
+ */
+export function setTerrain(map: MLMap, on: boolean) {
+	const dem = map.getSource('ol-dem') as { tiles?: string[] } | undefined;
+	if (on && dem?.tiles) {
+		if (!map.getSource('ol-terrain'))
+			map.addSource('ol-terrain', { type: 'raster-dem', tiles: dem.tiles, encoding: 'terrarium', tileSize: 256, maxzoom: 12 });
+		map.setTerrain({ source: 'ol-terrain', exaggeration: 1.8 });
+		map.setSky({
+			'sky-color': MAP.skyDay,
+			'horizon-color': MAP.horizon,
+			'fog-color': MAP.horizon,
+			'sky-horizon-blend': 0.6,
+			'horizon-fog-blend': 0.7,
+			'fog-ground-blend': 0.4,
+			'atmosphere-blend': 0.6
+		});
+	} else {
+		if (map.getTerrain()) map.setTerrain(null);
+		if (map.getSource('ol-terrain')) map.removeSource('ol-terrain');
+	}
 }
