@@ -22,6 +22,7 @@ Yêu cầu Node 22+. Văn bản và bản đồ nền đã có sẵn trong `stat
 ```bash
 npm run import:text            # nhập lại văn bản 1925 (cả 66 sách)
 npm run import:text -- Num     # hoặc chỉ một số sách (bước nhập tự sửa lỗi chữ "ỳ" của nguồn: k" → kỳ)
+npm run import:text -- kjv     # King James Version 1769 (tiếng Anh), nguồn github.com/wldeh/bible-api
 npm run build:basemap          # tạo lại bản đồ nền từ Natural Earth
 ```
 
@@ -63,19 +64,23 @@ Các bước Chi tiết dịch theo đúng thứ tự: `labels`, `card.points`, 
 - Ở ngôn ngữ khác, tên gốc tiếng Việt được giữ làm tên phụ nên tìm "Môi-se" hay "Moses" đều ra.
 - Thêm một ngôn ngữ: thêm mã vào `LOCALES`, tạo `src/lib/app/locales/<mã>.ts` và `content/locales/<mã>/`.
 
-Văn bản Kinh Thánh chọn riêng ở nút bản dịch đầu khung đọc. Bản 1925 có sẵn trong ứng dụng (đọc được
-khi mất mạng). Các bản khác lấy qua [YouVersion Platform API](https://developers.youversion.com) khi có
-khóa trong `.env` (xem `.env.example`):
+Văn bản Kinh Thánh chọn riêng ở nút bản dịch đầu khung đọc. Có hai bản đi kèm ứng dụng, phạm vi công
+cộng, không cần YouVersion: **Bản Truyền Thống 1925** (tiếng Việt, mặc định của giao diện tiếng Việt) và
+**King James Version 1769** (tiếng Anh, mặc định của giao diện tiếng Anh; `static/text/kjv/`). Hai bản có
+cùng cách chia chương/câu (31.102 câu, đã đối chiếu), nên mọi tham chiếu sự kiện dùng chung. Các bản khác
+lấy qua [YouVersion Platform API](https://developers.youversion.com) khi có khóa trong `.env` (xem `.env.example`):
 
 | Biến môi trường | Ý nghĩa |
 |---|---|
 | `VITE_YVP_APP_KEY` | khóa ứng dụng YouVersion; bỏ trống = chỉ có bản 1925 |
 
 - Trình duyệt chỉ gửi 3 yêu cầu cùng lúc, chương đang đọc tải trước, chương đã tải được giữ suốt phiên.
-  Tải lỗi (mất mạng, YouVersion giới hạn lượt gọi) thì quay về bản 1925 và **không tự tải lại**; người đọc
-  bấm *Thử lại*.
+  Tải lỗi (mất mạng, YouVersion giới hạn lượt gọi) thì dùng tạm bản có sẵn của ngôn ngữ đang chọn
+  (KJV cho tiếng Anh, 1925 cho tiếng Việt) và **không tự tải lại**; người đọc bấm *Thử lại*.
+- Bản có sẵn ngoài bản 1925 được tải như file tĩnh của site (một file mỗi sách) khi cần. Muốn đọc được
+  hoàn toàn không có mạng (cả khi mở site lần đầu) cần thêm service worker (PWA), chưa làm.
 - Danh sách bản dịch là những bản tài khoản đã được cấp phép (vào trang quản lý của YouVersion để
-  chấp nhận thêm giấy phép, ví dụ bản tiếng Việt). Giao diện tiếng Anh mặc định đọc **BSB**.
+  chấp nhận thêm giấy phép, ví dụ bản tiếng Việt).
 - Văn bản tải theo chương, giữ trong bộ nhớ của phiên, không lưu xuống máy. Dòng bản quyền của
   từng bản hiện ở cuối khung đọc.
 - Đây là site tĩnh nên trình duyệt gọi API trực tiếp và **khóa nằm trong mã JS đã build**. Trước khi

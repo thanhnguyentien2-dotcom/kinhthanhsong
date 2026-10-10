@@ -285,8 +285,8 @@
 			<p class="notice" role="status">
 				<span>
 					{bookText.error.status === 429
-						? t('translationLimited', { m: minutes(bookText.error.retryAt) })
-						: t('translationError', { t: catalog.info(bookText.error.id)?.abbr ?? 'YouVersion' })}
+						? t('translationLimited', { m: minutes(bookText.error.retryAt), f: catalog.info(bookText.shown)?.abbr ?? '' })
+						: t('translationError', { t: catalog.info(bookText.error.id)?.abbr ?? 'YouVersion', f: catalog.info(bookText.shown)?.abbr ?? '' })}
 				</span>
 				<button type="button" onclick={retryText}>{t('retry')}</button>
 			</p>

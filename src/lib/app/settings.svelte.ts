@@ -7,7 +7,7 @@ import { isLocale, type Locale } from '#lib/content/locale.ts';
 export type ThemePref = 'system' | 'light' | 'dark';
 export type ReadingFont = 'serif' | 'sans';
 export type { Locale };
-/** 'auto' = theo ngôn ngữ giao diện; 'vi1925' = bản có sẵn; 'yv:<id>' = bản dịch YouVersion. */
+/** 'auto' = theo ngôn ngữ giao diện; 'vi1925', 'kjv' = bản có sẵn; 'yv:<id>' = bản dịch YouVersion. */
 export type TranslationPref = string;
 
 const KEY = 'settings';
@@ -32,7 +32,7 @@ export class Settings {
 			if (s.font === 'sans' || s.font === 'serif') this.readingFont = s.font;
 			if (isLocale(s.locale)) this.locale = s.locale;
 			else if (navigator.language && !navigator.language.startsWith('vi')) this.locale = 'en';
-			if (typeof s.translation === 'string' && /^(auto|vi1925|yv:\d+)$/.test(s.translation)) this.translation = s.translation;
+			if (typeof s.translation === 'string' && /^(auto|[a-z0-9]+|yv:\d+)$/.test(s.translation)) this.translation = s.translation;
 		} catch {}
 		document.documentElement.lang = this.locale;
 	}
