@@ -13,7 +13,6 @@
 	import { restOf } from '#lib/scene/motion.ts';
 	import Segmented from '#lib/ui/Segmented.svelte';
 	import { t } from '#lib/app/i18n.svelte.ts';
-	import { placeOf, refLabel } from '#lib/content/resolve.ts';
 	import type { BookBundle } from '#lib/content/schema.ts';
 	import type { Journey } from '#lib/engine/journey.svelte.ts';
 	import type { Quality } from '#lib/engine/quality.svelte.ts';
@@ -31,7 +30,8 @@
 		basemap,
 		workerUrl,
 		view = $bindable('scene'),
-		compact = false
+		compact = false,
+		chrome = true
 	}: {
 		bundle: BookBundle;
 		journey: Journey;
@@ -40,10 +40,11 @@
 		workerUrl?: MapProps['workerUrl'];
 		view?: StageView;
 		compact?: boolean;
+		/** false = chỉ tranh (và ô bản đồ nhỏ), không có thanh chọn chế độ; dùng cho khung nhỏ. */
+		chrome?: boolean;
 	} = $props();
 
 	const event = $derived(bundle.events[journey.index]);
-	const place = $derived(placeOf(bundle, event, journey.hypothesis));
 	const eventId = $derived(event.id);
 	const sceneId = $derived(bundle.events[journey.index].scene);
 	const scene = $derived(sceneId ? bundle.scenes[sceneId] : undefined);
@@ -78,14 +79,7 @@
 		{ value: 'map' as const, label: t('map'), icon: 'map' as const },
 		...(explain ? [{ value: 'detail' as const, label: t('detail'), icon: 'layers' as const }] : [])
 	]);
-	const compactOptions = $derived(
-		explain && shown !== 'map'
-			? [
-					{ value: 'scene' as const, label: t('sketch') },
-					{ value: 'detail' as const, label: t('detail') }
-				]
-			: []
-	);
+
 </script>
 
 <section class="stage" class:compact aria-label={t('stageLabel')}>
@@ -129,24 +123,17 @@
 		</div>
 	{/if}
 
-	{#if compact && shown === 'scene'}
-		<div class="caption" aria-hidden="true">
-			<strong>{event.title}</strong>
-			<span>{refLabel(bundle.meta.abbr, event.refs)}{#if place} · {place.name}{/if}</span>
+	{#if chrome}
+		<div class="toolbar">
+			{#if options.length > 1}
+				<div class="glass"><Segmented label={t('stageModes')} options={options} value={shown} onchange={(v) => (view = v)} size="sm" /></div>
+			{/if}
+			<span class="spacer"></span>
+			{#if shown !== 'detail' && (!compact || shown === 'map')}
+				<RoutePicker hypotheses={bundle.meta.hypotheses} {journey} />
+			{/if}
 		</div>
 	{/if}
-
-	<div class="toolbar">
-		{#if !compact && options.length > 1}
-			<div class="glass"><Segmented label={t('stageModes')} options={options} value={shown} onchange={(v) => (view = v)} size="sm" /></div>
-		{:else if compactOptions.length}
-			<div class="glass"><Segmented label={t('sketchModes')} options={compactOptions} value={shown === 'detail' ? 'detail' : 'scene'} onchange={(v) => (view = v)} size="sm" /></div>
-		{/if}
-		<span class="spacer"></span>
-		{#if shown !== 'detail' && (!compact || shown === 'map')}
-			<RoutePicker hypotheses={bundle.meta.hypotheses} {journey} />
-		{/if}
-	</div>
 </section>
 
 <style>
@@ -226,36 +213,6 @@
 	}
 	.spacer {
 		flex: 1;
-	}
-	/* Điện thoại: tên sự kiện ở đầu khung, lấp phần trời trống phía trên tranh. */
-	.caption {
-		position: absolute;
-		left: 16px;
-		right: 16px;
-		bottom: 16px;
-		z-index: 4;
-		display: flex;
-		flex-direction: column;
-		gap: 0.125rem;
-		max-width: 26rem;
-		padding: 0.75rem 1rem;
-		border: 1px solid var(--border);
-		border-radius: var(--radius-lg);
-		background: color-mix(in srgb, var(--surface) 90%, transparent);
-		backdrop-filter: blur(10px);
-		box-shadow: var(--shadow);
-		pointer-events: none;
-	}
-	.caption strong {
-		font: 650 1.125rem/1.25 var(--font-serif);
-	}
-	.caption span {
-		font: 400 0.8125rem/1.35 var(--font-ui);
-		color: var(--text-3);
-	}
-	.compact .pane.paper :global(.sketch) {
-		top: 0;
-		height: 78%;
 	}
 	.glass {
 		border-radius: 999px;

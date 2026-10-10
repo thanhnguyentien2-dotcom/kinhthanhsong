@@ -64,7 +64,7 @@
 								</span>
 								<span class="text">
 									<span class="title">{e.title}</span>
-									<span class="ref">{refLabel(bundle.meta.abbr, e.refs)}</span>
+									<span class="ref">{i === journey.index ? t('youAreHere') : refLabel(bundle.meta.abbr, e.refs)}</span>
 								</span>
 							</button>
 						</li>

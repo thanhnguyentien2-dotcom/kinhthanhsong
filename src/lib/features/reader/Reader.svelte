@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { tick, onDestroy, untrack } from 'svelte';
 	import type { BookBundle } from '#lib/content/schema.ts';
-	import { verseIndex } from '#lib/content/resolve.ts';
+	import { actRanges, placeOf, refLabel, verseIndex } from '#lib/content/resolve.ts';
 	import { prefersReducedMotion, type Journey } from '#lib/engine/journey.svelte.ts';
 	import type { Marks } from '#lib/engine/marks.svelte.ts';
 	import { toUrl, pinLabel, type Pin } from '#lib/engine/persist.ts';
@@ -32,6 +32,27 @@
 
 	let scroller: HTMLDivElement;
 	const table = $derived(verseIndex(bundle.events, text));
+	const acts = $derived(actRanges(bundle));
+	/**
+	 * Mỗi chương chia thành các đoạn liền nhau cùng một sự kiện. Đoạn mở đầu một sự kiện có tiêu đề
+	 * sự kiện ngay trong bài, để người đọc thấy rõ mình đang ở phần nào của câu chuyện.
+	 */
+	const segments = $derived(
+		text.map((verses, ci) => {
+			const out: { ei: number; from: number; to: number; header: boolean }[] = [];
+			verses.forEach((_, vi) => {
+				const ei = table[ci][vi];
+				const last = out.at(-1);
+				if (last && last.ei === ei) last.to = vi;
+				else {
+					const r = ei >= 0 ? bundle.events[ei].refs[0] : null;
+					out.push({ ei, from: vi, to: vi, header: !!r && r.c === ci + 1 && (r.v?.[0] ?? 1) === vi + 1 });
+				}
+			});
+			return out;
+		})
+	);
+	const actOf = (i: number) => acts.find((a) => i >= a.from && i <= a.to)?.act.title;
 	const current = $derived(journey.index);
 	/** Thời điểm cuộn do code; trong khoảng này bỏ qua đồng bộ ngược từ văn bản. */
 	let programmaticUntil = 0;
@@ -52,7 +73,8 @@
 		const mine = ++revealToken;
 		await tick();
 		if (mine !== revealToken) return;
-		const el = scroller?.querySelector<HTMLElement>(`#${id}`);
+		// Đi tới đầu sự kiện thì cuộn tới tiêu đề sự kiện (nếu có) để thấy tên sự kiện.
+		const el = (!verseId && scroller?.querySelector<HTMLElement>(`#ev-${i}`)) || scroller?.querySelector<HTMLElement>(`#${id}`);
 		const section = el?.closest<HTMLElement>('.chapter');
 		if (!el || !section) return;
 		const target = () => el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 16;
@@ -364,9 +386,20 @@
 >
 	{#each text as verses, ci (ci)}
 		<section class="chapter" data-ch={ci + 1} aria-label={t('chapter', { n: ci + 1 })}>
-			<h3>{t('chapter', { n: ci + 1 })}</h3>
+			{#each segments[ci] as seg, si (seg.from)}
+				{#if seg.header}
+					{@const e = bundle.events[seg.ei]}
+					{@const pl = placeOf(bundle, e, journey.hypothesis)}
+					<header class="event-head" id="ev-{seg.ei}" class:current={seg.ei === current}>
+						<span class="eyebrow">{t('event', { n: seg.ei + 1 })}{#if actOf(seg.ei)} · {actOf(seg.ei)}{/if}</span>
+						<h2>{e.title}</h2>
+						<span class="where">{refLabel(bundle.meta.abbr, e.refs)}{#if pl} · {pl.name}{/if}</span>
+					</header>
+				{/if}
+				{#if si === 0}<h3>{t('chapter', { n: ci + 1 })}</h3>{/if}
 			<p>
-				{#each verses as verse, vi (vi)}
+				{#each verses.slice(seg.from, seg.to + 1) as verse, k (k)}
+					{@const vi = seg.from + k}
 					{@const ei = table[ci][vi]}
 					{@const inPin = pinShown && pinShown.c === ci + 1 && vi + 1 >= pinShown.a && vi + 1 <= pinShown.b}
 					<span
@@ -388,6 +421,7 @@
 					</span>
 				{/each}
 			</p>
+			{/each}
 		</section>
 	{/each}
 	<footer class="source">
@@ -457,6 +491,33 @@
 		height: 1px;
 		background: var(--border);
 	}
+	/* Tiêu đề sự kiện ngay trong bài: vạch đậm phía trên, tên sự kiện, nơi chốn. */
+	.event-head {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		margin: 2.25rem 0 0.5rem;
+		padding-top: 1rem;
+		border-top: 2px solid var(--text);
+		scroll-margin-top: 0.5rem;
+	}
+	.event-head .eyebrow {
+		font: 600 0.8125rem/1.3 var(--font-ui);
+		color: var(--accent-text);
+	}
+	.event-head h2 {
+		margin: 0;
+		font: 700 1.75rem/1.2 var(--font-serif);
+		letter-spacing: -0.01em;
+		text-wrap: balance;
+	}
+	.event-head .where {
+		font: 400 0.875rem/1.4 var(--font-ui);
+		color: var(--text-2);
+	}
+	.chapter > p + p {
+		margin-top: 0.75rem;
+	}
 	p {
 		margin: 0;
 		font: 400 var(--reading-size) / 1.8 var(--font-reading);
@@ -474,10 +535,6 @@
 	}
 	.verse.linked:hover {
 		background: var(--surface-2);
-	}
-	/* Đoạn đang đọc: một lớp màu nhấn rất nhạt. */
-	.verse.active {
-		background: var(--wash);
 	}
 	.verse.marked {
 		background-image: linear-gradient(var(--mark), var(--mark));

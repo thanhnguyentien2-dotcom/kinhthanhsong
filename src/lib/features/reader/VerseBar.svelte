@@ -33,50 +33,52 @@
 </div>
 
 <style>
+	/* Viên thuốc tối màu nổi gần câu đang chọn. */
 	.bar {
 		position: fixed;
 		z-index: 40;
 		display: flex;
 		align-items: center;
 		gap: 2px;
-		padding: 4px;
-		border: 1px solid var(--border);
+		padding: 5px;
 		border-radius: 999px;
-		background: var(--surface);
+		background: #1d1b18;
+		color: #ffffff;
 		box-shadow: var(--shadow-lg);
 		animation: pop 0.16s var(--ease);
 	}
 	.label {
-		padding: 0 0.5rem 0 0.625rem;
-		font: 600 0.75rem/1 var(--font-ui);
-		color: var(--text-3);
+		padding: 0 0.5rem 0 0.75rem;
+		font: 500 0.8125rem/1 var(--font-ui);
+		color: #d8d4cc;
 		white-space: nowrap;
 	}
 	button {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.375rem;
-		min-height: 34px;
-		padding: 0 0.75rem;
+		min-height: 40px;
+		padding: 0 0.875rem;
 		border: 0;
 		border-radius: 999px;
 		background: transparent;
-		color: var(--text);
-		font: 500 0.8125rem/1 var(--font-ui);
+		color: #ffffff;
+		font: 600 0.875rem/1 var(--font-ui);
 		white-space: nowrap;
 		cursor: pointer;
 	}
 	button:hover {
-		background: var(--surface-2);
+		background: rgb(255 255 255 / 0.12);
 	}
 	button[aria-pressed='true'] {
-		background: var(--mark);
+		background: #fbe9b7;
+		color: #1d1b18;
 	}
 	.x {
-		width: 34px;
+		width: 40px;
 		padding: 0;
 		justify-content: center;
-		color: var(--text-3);
+		color: #d8d4cc;
 	}
 	@keyframes pop {
 		from {
@@ -84,9 +86,40 @@
 			transform: translateY(4px) scale(0.97);
 		}
 	}
-	@media (max-width: 420px) {
+	/* Điện thoại: thanh cố định ở đáy, nút lớn trong tầm ngón cái. */
+	@media (max-width: 767px) {
+		.bar {
+			inset: auto 0 0 0 !important;
+			gap: 8px;
+			padding: 10px 12px calc(14px + env(safe-area-inset-bottom, 0px));
+			border-radius: 20px 20px 0 0;
+			background: var(--surface);
+			color: var(--text);
+			box-shadow: 0 -8px 24px -12px rgb(0 0 0 / 0.3);
+		}
 		.label {
 			display: none;
+		}
+		button {
+			flex: 1;
+			justify-content: center;
+			min-height: 48px;
+			border: 1px solid var(--border);
+			border-radius: 14px;
+			color: var(--text);
+		}
+		button:hover {
+			background: var(--surface-2);
+		}
+		button[aria-pressed='true'] {
+			border-color: transparent;
+		}
+		.x {
+			flex: none;
+			width: 48px;
+			border: 0;
+			background: var(--surface-2);
+			color: var(--text);
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {

@@ -1,21 +1,23 @@
 <script lang="ts">
-	import { onMount, onDestroy, untrack, type ComponentProps } from 'svelte';
+	import { onMount, onDestroy, tick, untrack, type ComponentProps } from 'svelte';
 	import MapView from '#lib/features/stage/MapView.svelte';
 	import Stage, { type StageView } from '#lib/features/stage/Stage.svelte';
-	import Player from '#lib/features/player/Player.svelte';
 	import Reader from '#lib/features/reader/Reader.svelte';
-	import EventHeader from '#lib/features/reader/EventHeader.svelte';
 	import Outline from '#lib/features/outline/Outline.svelte';
+	import StoryCard from '#lib/features/story/StoryCard.svelte';
+	import StoryNav from '#lib/features/story/StoryNav.svelte';
+	import NowReading from '#lib/features/story/NowReading.svelte';
+	import SettingsMenu from '#lib/features/shell/SettingsMenu.svelte';
+	import Segmented from '#lib/ui/Segmented.svelte';
 	import CommandPalette from '#lib/features/search/CommandPalette.svelte';
 	import { buildIndex, type LibraryBook, type SearchHit } from '#lib/features/search/search.ts';
-	import TopBar from '#lib/features/shell/TopBar.svelte';
 	import TranslationPicker from '#lib/features/translation/TranslationPicker.svelte';
 	import { BookText, catalog } from '#lib/features/translation/translations.svelte.ts';
 	import { t, bookName } from '#lib/app/i18n.svelte.ts';
 	import { settings } from '#lib/app/settings.svelte.ts';
 	import BookSwitcher from '#lib/features/shell/BookSwitcher.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
-	import Icon, { type IconName } from '#lib/ui/Icon.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { Journey } from '#lib/engine/journey.svelte.ts';
 	import { Quality } from '#lib/engine/quality.svelte.ts';
@@ -26,9 +28,10 @@
 	import type { BookBundle } from '#lib/content/schema.ts';
 
 	/**
-	 * Không gian đọc một sách. Màn hình rộng: mục lục | văn bản | tranh & bản đồ, thanh phát ở dưới.
-	 * Điện thoại: một khung tại một thời điểm, chọn bằng thanh tab dưới cùng (Đọc, Tranh, Bản đồ, Mục lục).
-	 * Mọi khung đọc cùng một Journey nên không bao giờ lệch nhau.
+	 * Không gian của một sách, hai chế độ:
+	 *  - Câu chuyện (mặc định): mỗi lần một sự kiện, tranh lớn, lời tóm tắt, nút Tiếp theo.
+	 *  - Đọc Kinh Thánh: văn bản liền mạch có tiêu đề từng sự kiện; tranh và bản đồ nhỏ đi theo.
+	 * Hành trình (danh sách sự kiện theo hồi) mở dạng ngăn kéo / tấm trượt. Mọi phần đọc cùng một Journey.
 	 */
 	type MapProps = ComponentProps<typeof MapView>;
 	let {
@@ -100,58 +103,36 @@
 	let reader = $state<Reader>();
 
 	// ---- Bố cục ----
-	type Tab = 'read' | 'scene' | 'map' | 'outline';
+	type Mode = 'story' | 'read';
+	const MODE_KEY = 'reading-mode';
+	let mode = $state<Mode>('story');
 	let mounted = $state(false);
 	/** Điện thoại (dọc hoặc ngang). */
 	let mobile = $state(false);
-	/** Đủ rộng để mục lục nằm cố định bên trái; hẹp hơn thì mục lục là ngăn kéo. */
-	let wide = $state(true);
-	let outlineOpen = $state(true);
-	let drawerOpen = $state(false);
+	let journeyOpen = $state(false);
 	let paletteOpen = $state(false);
 	let stageView = $state<StageView>('scene');
-	let tab = $state<Tab>('read');
-	const OUTLINE_KEY = 'outline-open';
 
-	function setTab(t: Tab) {
-		tab = t;
-		if (t === 'scene' && stageView === 'map') stageView = 'scene';
-		if (t === 'map') stageView = 'map';
-	}
-	// Trên điện thoại, tab Tranh/Bản đồ đi theo chế độ khung minh họa (vd bấm ô bản đồ nhỏ).
-	const activeTab = $derived<Tab>(tab === 'scene' || tab === 'map' ? (stageView === 'map' ? 'map' : 'scene') : tab);
-	const TABS = $derived<{ id: Tab; label: string; icon: IconName }[]>([
-		{ id: 'read', label: t('tabRead'), icon: 'book-open' },
-		{ id: 'scene', label: t('tabScene'), icon: 'image' },
-		{ id: 'map', label: t('tabMap'), icon: 'map' },
-		{ id: 'outline', label: t('tabOutline'), icon: 'list' }
-	]);
-
-	function toggleOutline() {
-		if (!wide) {
-			drawerOpen = !drawerOpen;
-			return;
-		}
-		outlineOpen = !outlineOpen;
+	function setMode(m: Mode) {
+		mode = m;
 		try {
-			localStorage.setItem(OUTLINE_KEY, outlineOpen ? '1' : '0');
+			localStorage.setItem(MODE_KEY, m);
 		} catch {}
 	}
+	const modes = $derived([
+		{ value: 'story' as const, label: t('modeStory'), icon: 'image' as const },
+		{ value: 'read' as const, label: mobile ? t('modeReadShort') : t('modeRead'), icon: 'book-open' as const }
+	]);
 
 	// Khôi phục sau khi mount để HTML prerender khớp lúc hydrate: URL được ưu tiên hơn lần xem trước.
 	let restored = $state(false);
 	onMount(() => {
 		const phone = matchMedia('(max-width: 767px), (max-width: 1024px) and (max-height: 520px) and (orientation: landscape)');
-		const big = matchMedia('(min-width: 1280px)');
-		const sync = () => {
-			mobile = phone.matches;
-			wide = big.matches;
-		};
+		const sync = () => (mobile = phone.matches);
 		sync();
 		phone.addEventListener('change', sync);
-		big.addEventListener('change', sync);
 		try {
-			outlineOpen = localStorage.getItem(OUTLINE_KEY) !== '0';
+			if (localStorage.getItem(MODE_KEY) === 'read') mode = 'read';
 		} catch {}
 		mounted = true;
 		quality.init();
@@ -182,10 +163,7 @@
 				}
 			});
 		});
-		return () => {
-			phone.removeEventListener('change', sync);
-			big.removeEventListener('change', sync);
-		};
+		return () => phone.removeEventListener('change', sync);
 	});
 
 	const savedEvent = $derived(current.id);
@@ -210,12 +188,14 @@
 			navigate(hit.ready ? `/${hit.book}` : '/');
 			return;
 		}
-		if (mobile) setTab('read');
-		if (hit.kind === 'verse') reader?.revealVerse(hit.c, hit.v);
-		else journey.goto(hit.event);
+		if (hit.kind === 'verse') {
+			// Tìm theo câu: mở chế độ Đọc rồi cuộn tới đúng câu.
+			setMode('read');
+			tick().then(() => reader?.revealVerse(hit.c, hit.v));
+		} else journey.goto(hit.event);
 	}
 
-	/** Phím tắt toàn trang: ⌘K tìm, Cách = phát/dừng, ←/→ = sự kiện trước/sau, Home/End, [ = mục lục. */
+	/** Phím tắt toàn trang: ⌘K tìm, Cách = tự chạy/dừng, ←/→ = sự kiện trước/sau, Home/End, [ = hành trình. */
 	function shortcuts(e: KeyboardEvent) {
 		if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
 			e.preventDefault();
@@ -227,7 +207,7 @@
 		if (t?.closest('input, textarea, select, [contenteditable], [role="slider"], dialog')) return;
 		if (e.key === ' ' && t?.closest('button, a')) return;
 		if (e.key === '/') paletteOpen = true;
-		else if (e.key === '[') toggleOutline();
+		else if (e.key === '[') journeyOpen = !journeyOpen;
 		else if (e.key === ' ') journey.toggle();
 		else if (e.key === 'ArrowRight') journey.next();
 		else if (e.key === 'ArrowLeft') journey.prev();
@@ -250,138 +230,236 @@
 	<meta name="twitter:card" content="summary" />
 </svelte:head>
 
-<div class="workspace" class:mobile class:with-outline={!mobile && wide && outlineOpen} data-tab={activeTab}>
-	<div class="top">
-		<TopBar onsearch={() => (paletteOpen = true)}>
-			{#snippet start()}
-				{#if !mobile}
-					<IconButton icon="sidebar" label={wide && outlineOpen ? t('hideOutline') : t('showOutline')} onclick={toggleOutline} pressed={wide ? outlineOpen : drawerOpen} aria-keyshortcuts="[" />
-				{/if}
-			{/snippet}
-			{#snippet center()}
-				{#if library.length}
-					<BookSwitcher current={book.meta.id} title={book.meta.title} {library} />
-				{:else}
-					<span class="book-title">{book.meta.title}</span>
-				{/if}
-			{/snippet}
-		</TopBar>
-	</div>
-
-	{#if !mobile && wide && outlineOpen}
-		<aside class="outline-col"><Outline bundle={book} {journey} /></aside>
+{#snippet stage(chrome: boolean)}
+	{#if mounted}
+		<Stage bundle={book} {journey} {quality} {basemap} {workerUrl} bind:view={stageView} compact={mobile} {chrome} />
 	{/if}
+{/snippet}
 
-	<section class="read panel" aria-label={t('readBible')}>
-		<EventHeader bundle={book} {journey}>
-			{#snippet extra()}<TranslationPicker book={bundle.meta.id} text={bookText} onretry={retryText} />{/snippet}
-		</EventHeader>
-		{#if bookText.loading}
-			<div class="loading" role="status">
-				<span class="bar" style:width="{(bookText.loading.done / bookText.loading.total) * 100}%"></span>
-				<span class="label">{t('translationLoading', { t: catalog.info(bookText.loading.id)?.abbr ?? 'YouVersion', d: bookText.loading.done, n: bookText.loading.total })}</span>
-			</div>
-		{:else if bookText.error}
-			<p class="notice" role="status">
-				<span>
-					{bookText.error.status === 429
-						? t('translationLimited', { m: minutes(bookText.error.retryAt), f: catalog.info(bookText.shown)?.abbr ?? '' })
-						: t('translationError', { t: catalog.info(bookText.error.id)?.abbr ?? 'YouVersion', f: catalog.info(bookText.shown)?.abbr ?? '' })}
-				</span>
-				<button type="button" onclick={retryText}>{t('retry')}</button>
-			</p>
-		{/if}
-		<Reader bind:this={reader} bundle={book} {journey} text={bookText.text} {marks} {pin} ready={restored} {translation} />
-	</section>
-
-	<div class="stage panel">
-		{#if mounted}
-			<Stage bundle={book} {journey} {quality} {basemap} {workerUrl} bind:view={stageView} compact={mobile} />
-		{/if}
-	</div>
-
-	{#if mobile}
-		<section class="outline-pane" aria-label={t('outline')}>
-			<Outline bundle={book} {journey} onpick={() => setTab('read')} />
-		</section>
-	{/if}
-
-	<footer class="player">
-		<Player bundle={book} {journey} compact={mobile} />
-	</footer>
-
-	{#if mobile}
-		<nav class="tabbar" aria-label={t('views')}>
-			{#each TABS as t (t.id)}
-				<button type="button" class:on={activeTab === t.id} aria-current={activeTab === t.id ? 'page' : undefined} onclick={() => setTab(t.id)}>
-					<Icon name={t.icon} size={22} stroke={activeTab === t.id ? 2 : 1.75} />
-					<span>{t.label}</span>
+<div class="workspace" class:mobile data-mode={mode}>
+	<header class="bar">
+		<div class="side start">
+			{#if library.length}
+				<a href="/" class="back" aria-label={t('backShelf')}>
+					<Icon name="chevron-left" size={20} />
+					<span>{t('shelf')}</span>
+				</a>
+				{#if !mobile}<BookSwitcher current={book.meta.id} title={book.meta.title} {library} />{/if}
+			{:else if !mobile}
+				<span class="book-title">{book.meta.title}</span>
+			{/if}
+		</div>
+		<div class="modes">
+			<Segmented label={t('modes')} options={mobile ? modes.map(({ value, label }) => ({ value, label })) : modes} value={mode} onchange={setMode} />
+		</div>
+		<div class="side end">
+			{#if mode === 'read' && !mobile}
+				<TranslationPicker book={bundle.meta.id} text={bookText} onretry={retryText} />
+			{/if}
+			{#if !mobile}
+				<button type="button" class="journey-btn" onclick={() => (journeyOpen = true)} aria-keyshortcuts="[">
+					<Icon name="list" size={18} />
+					{t('journeyTitle')}
 				</button>
-			{/each}
-		</nav>
+			{/if}
+			<IconButton icon="search" label={t('search')} onclick={() => (paletteOpen = true)} aria-keyshortcuts="Control+K Meta+K" />
+			<SettingsMenu />
+		</div>
+	</header>
+
+	{#if mode === 'story'}
+		<main class="story">
+			<section class="stage-box" aria-label={t('stageLabel')}>{@render stage(true)}</section>
+			<section class="card-box">
+				<StoryCard bundle={book} {journey} text={bookText.text} translation={translation?.abbr ?? ''} onread={() => setMode('read')} compact={mobile} />
+			</section>
+		</main>
+		<StoryNav bundle={book} {journey} compact={mobile} onjourney={() => (journeyOpen = true)} />
+	{:else}
+		<main class="read">
+			{#if mobile}
+				<div class="strip"><NowReading bundle={book} {journey} strip onstory={() => setMode('story')} /></div>
+			{/if}
+			<section class="text-box" aria-label={t('readBible')}>
+				{#if mobile}
+					<div class="m-translation"><TranslationPicker book={bundle.meta.id} text={bookText} onretry={retryText} /></div>
+				{/if}
+				{#if bookText.loading}
+					<div class="loading" role="status">
+						<span class="progress" style:width="{(bookText.loading.done / bookText.loading.total) * 100}%"></span>
+						<span>{t('translationLoading', { t: catalog.info(bookText.loading.id)?.abbr ?? 'YouVersion', d: bookText.loading.done, n: bookText.loading.total })}</span>
+					</div>
+				{:else if bookText.error}
+					<p class="notice" role="status">
+						<span>
+							{bookText.error.status === 429
+								? t('translationLimited', { m: minutes(bookText.error.retryAt), f: catalog.info(bookText.shown)?.abbr ?? '' })
+								: t('translationError', { t: catalog.info(bookText.error.id)?.abbr ?? 'YouVersion', f: catalog.info(bookText.shown)?.abbr ?? '' })}
+						</span>
+						<button type="button" onclick={retryText}>{t('retry')}</button>
+					</p>
+				{/if}
+				<Reader bind:this={reader} bundle={book} {journey} text={bookText.text} {marks} {pin} ready={restored} {translation} />
+			</section>
+			{#if !mobile}
+				<div class="aside-box">
+					<NowReading bundle={book} {journey} onstory={() => setMode('story')}>
+						{#snippet media()}{@render stage(false)}{/snippet}
+					</NowReading>
+				</div>
+			{/if}
+		</main>
 	{/if}
 </div>
 
-{#if !wide && !mobile}
-	<Sheet bind:open={drawerOpen} side="left" label={t('outline')} width={340}>
-		{#snippet children({ close })}<Outline bundle={book} {journey} onpick={close} />{/snippet}
-	</Sheet>
-{/if}
+<Sheet bind:open={journeyOpen} side={mobile ? 'bottom' : 'left'} label={t('journeyTitle')} width={380}>
+	{#snippet children({ close })}
+		<div class="journey">
+			<header>
+				<div>
+					<h2>{t('journeyTitle')}</h2>
+					<p>{t('journeyProgress', { b: book.meta.title, i: journey.index + 1, n: book.events.length })}</p>
+				</div>
+				<IconButton icon="x" label={t('close')} variant="soft" onclick={close} />
+			</header>
+			<Outline bundle={book} {journey} onpick={close} />
+		</div>
+	{/snippet}
+</Sheet>
 <CommandPalette bind:open={paletteOpen} index={searchIndex} onselect={onSearch} />
 
 <style>
-	/* Bố cục rộng: các khung là "tấm" bo góc nằm trên nền. */
 	.workspace {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		height: 100dvh;
-		grid-template-columns: minmax(380px, 0.9fr) minmax(0, 1.1fr);
-		grid-template-rows: auto minmax(0, 1fr) auto;
-		grid-template-areas:
-			'top top'
-			'read stage'
-			'player player';
-		gap: 0 12px;
-		padding: 0 12px;
 		background: var(--bg);
 	}
-	.workspace.with-outline {
-		grid-template-columns: 300px minmax(380px, 0.9fr) minmax(0, 1.1fr);
-		grid-template-areas:
-			'top top top'
-			'outline read stage'
-			'player player player';
+	/* ---- Thanh trên ---- */
+	.bar {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+		align-items: center;
+		gap: 12px;
+		padding: 10px clamp(12px, 2.5vw, 28px);
 	}
-	.top {
-		grid-area: top;
-		margin: 0 -12px;
+	.side {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+	}
+	.end {
+		justify-content: flex-end;
+	}
+	.back {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		gap: 4px;
+		min-height: 44px;
+		padding: 0 12px 0 6px;
+		border-radius: 999px;
+		color: var(--text-2);
+		font-weight: 500;
+		text-decoration: none;
+	}
+	.back:hover {
+		background: var(--surface-2);
+		color: var(--text);
 	}
 	.book-title {
-		font: 650 1rem/1.2 var(--font-serif);
+		font: 700 1.0625rem/1.2 var(--font-serif);
 	}
-	.outline-col {
-		grid-area: outline;
+	.modes :global(.seg) {
+		background: var(--surface-3);
+		padding: 4px;
+	}
+	.modes :global(.seg button) {
+		min-height: 40px;
+		padding: 0 18px;
+		font-size: 0.9375rem;
+		font-weight: 600;
+	}
+	.journey-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 16px;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		background: var(--surface);
+		color: var(--text);
+		font: 600 0.9375rem var(--font-ui);
+		cursor: pointer;
+	}
+	.journey-btn:hover {
+		background: var(--surface-2);
+	}
+
+	/* ---- Câu chuyện ---- */
+	.story {
+		display: flex;
+		flex: 1;
+		gap: 24px;
 		min-height: 0;
-		margin-right: -4px;
+		padding: 4px clamp(12px, 2.5vw, 28px) 20px;
 	}
-	.panel {
+	.stage-box {
+		position: relative;
+		flex: 1.6 1 0;
+		min-width: 0;
+		overflow: hidden;
+		border: 1px solid var(--border);
+		border-radius: 28px;
+		background: var(--paper);
+	}
+	.stage-box > :global(.stage) {
+		position: absolute;
+		inset: 0;
+	}
+	.card-box {
+		flex: 1 1 0;
+		min-width: 340px;
+		max-width: 520px;
+		overflow-y: auto;
+		border: 1px solid var(--border);
+		border-radius: 28px;
+		background: var(--surface);
+	}
+
+	/* ---- Đọc ---- */
+	.read {
+		display: flex;
+		flex: 1;
+		justify-content: center;
+		gap: 32px;
+		min-height: 0;
+		padding: 4px clamp(12px, 2.5vw, 28px) 0;
+	}
+	.text-box {
+		display: flex;
+		flex: 1 1 720px;
+		flex-direction: column;
+		max-width: 780px;
+		min-width: 0;
 		min-height: 0;
 		overflow: hidden;
 		border: 1px solid var(--border);
-		border-radius: var(--radius-xl);
+		border-bottom: 0;
+		border-radius: 28px 28px 0 0;
 		background: var(--surface);
-		box-shadow: var(--shadow-sm);
 	}
-	.read {
-		grid-area: read;
-		display: flex;
-		flex-direction: column;
-	}
-	.read :global(.reader) {
+	.text-box :global(.reader) {
 		flex: 1;
 		min-height: 0;
+		padding-inline: clamp(20px, 4vw, 48px);
 	}
-	.read :global(.event) {
-		border-bottom: 1px solid var(--border);
+	.aside-box {
+		flex: 0 0 340px;
+		overflow-y: auto;
+		padding-bottom: 24px;
 	}
 	.loading {
 		position: relative;
@@ -391,7 +469,7 @@
 		font: 500 0.75rem/1.3 var(--font-ui);
 		color: var(--text-2);
 	}
-	.loading .bar {
+	.loading .progress {
 		position: absolute;
 		left: 0;
 		bottom: -1px;
@@ -407,7 +485,7 @@
 		padding: 0.5rem 1.5rem;
 		border-bottom: 1px solid var(--border);
 		background: var(--fire-soft);
-		font: 500 0.75rem/1.4 var(--font-ui);
+		font: 500 0.8125rem/1.4 var(--font-ui);
 		color: var(--text-2);
 	}
 	.notice span {
@@ -415,126 +493,146 @@
 	}
 	.notice button {
 		flex: none;
-		padding: 0.25rem 0.75rem;
+		min-height: 36px;
+		padding: 0 0.875rem;
 		border: 1px solid var(--border-strong);
 		border-radius: 999px;
 		background: var(--surface);
 		color: var(--text);
-		font: 600 0.75rem/1.3 var(--font-ui);
+		font: 600 0.8125rem/1.3 var(--font-ui);
 		cursor: pointer;
-	}
-	.stage {
-		grid-area: stage;
-		position: relative;
-		background: var(--paper);
-	}
-	.stage > :global(.stage) {
-		position: absolute;
-		inset: 0;
-	}
-	.player {
-		grid-area: player;
-		margin: 0 -12px;
 	}
 
-	/* ---- Điện thoại: một khung tại một thời điểm ---- */
-	.workspace.mobile {
-		grid-template-columns: minmax(0, 1fr);
-		grid-template-rows: auto minmax(0, 1fr) auto auto;
-		grid-template-areas: 'top' 'main' 'player' 'tabs';
+	/* ---- Hành trình ---- */
+	.journey {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		max-height: inherit;
+	}
+	.journey header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 18px 16px 8px 20px;
+	}
+	.journey h2 {
+		margin: 0;
+		font: 700 1.375rem/1.2 var(--font-serif);
+	}
+	.journey p {
+		margin: 2px 0 0;
+		font-size: 0.8125rem;
+		color: var(--text-2);
+	}
+	.journey :global(.outline .head) {
+		display: none;
+	}
+	.journey :global(.outline) {
+		flex: 1;
+		min-height: 0;
+	}
+
+	/* ---- Màn hình vừa: tranh trên, thẻ dưới; bỏ thẻ bên cạnh khi đọc ---- */
+	@media (max-width: 1100px) {
+		.story {
+			flex-direction: column;
+			overflow-y: auto;
+		}
+		.stage-box {
+			flex: none;
+			height: 52vh;
+			min-height: 340px;
+		}
+		.card-box {
+			flex: none;
+			max-width: none;
+			min-width: 0;
+			overflow: visible;
+		}
+		.aside-box {
+			display: none;
+		}
+	}
+
+	/* ---- Điện thoại ---- */
+	.mobile .bar {
+		grid-template-columns: auto 1fr auto;
+		gap: 4px;
+		padding: 6px 6px 6px 2px;
+	}
+	.mobile .back {
+		padding: 0;
+		width: 44px;
+		justify-content: center;
+	}
+	.mobile .back span {
+		display: none;
+	}
+	.mobile .modes {
+		display: flex;
+		justify-content: center;
+	}
+	.mobile .modes :global(.seg button) {
+		min-height: 38px;
+		padding: 0 14px;
+		font-size: 0.875rem;
+	}
+	.mobile .story {
+		flex-direction: column;
 		gap: 0;
 		padding: 0;
+		overflow: hidden;
 	}
-	.mobile .top {
-		margin: 0;
-		border-bottom: 1px solid var(--border);
-		background: var(--surface);
-	}
-	.mobile .read,
-	.mobile .stage,
-	.outline-pane {
-		grid-area: main;
+	.mobile .stage-box {
+		flex: none;
+		height: clamp(220px, 38svh, 340px);
+		min-height: 0;
 		border: 0;
 		border-radius: 0;
-		box-shadow: none;
 	}
-	.outline-pane {
-		min-height: 0;
-		background: var(--surface);
-	}
-	/* Khung không được chọn vẫn giữ kích thước (để văn bản cuộn đúng chỗ), chỉ ẩn đi. */
-	.mobile .read,
-	.mobile .stage,
-	.outline-pane {
-		position: relative;
-		z-index: 1;
-	}
-	.mobile:not([data-tab='read']) .read,
-	.mobile[data-tab='read'] .stage,
-	.mobile[data-tab='outline'] .stage,
-	.mobile:not([data-tab='outline']) .outline-pane {
-		z-index: 0;
-		visibility: hidden;
-		opacity: 0;
-		pointer-events: none;
-	}
-	/* Một số phần tử của bản đồ tự đặt visibility riêng: ẩn cả chúng. */
-	.mobile[data-tab='read'] .stage :global(*),
-	.mobile[data-tab='outline'] .stage :global(*) {
-		visibility: hidden !important;
-	}
-	.mobile .player {
-		margin: 0;
-		border-top: 1px solid var(--border);
-		background: var(--surface);
-	}
-	.tabbar {
-		grid-area: tabs;
-		display: flex;
-		padding: 0 0.25rem env(safe-area-inset-bottom, 0px);
-		border-top: 1px solid var(--border);
-		background: var(--surface);
-	}
-	.tabbar button {
-		display: flex;
+	.mobile .card-box {
 		flex: 1;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.1875rem;
-		padding: 0.5rem 0 0.4375rem;
+		min-height: 0;
+		overflow-y: auto;
 		border: 0;
-		background: transparent;
-		color: var(--text-3);
-		font: 500 0.6875rem/1 var(--font-ui);
-		cursor: pointer;
+		border-radius: 0;
 	}
-	.tabbar button.on {
-		color: var(--accent);
-		font-weight: 600;
+	.mobile .read {
+		flex-direction: column;
+		gap: 8px;
+		padding: 0;
 	}
-	.tabbar button :global(.icon) {
-		transition: transform 0.2s var(--ease);
+	.mobile .strip {
+		padding: 0 12px;
 	}
-	.tabbar button.on :global(.icon) {
-		transform: translateY(-1px);
+	.mobile .text-box {
+		flex: 1;
+		max-width: none;
+		border: 0;
+		border-top: 1px solid var(--border);
+		border-radius: 0;
 	}
-	/* Điện thoại ngang: thanh tab nằm dọc bên trái cho đỡ tốn chiều cao. */
-	@media (max-width: 1024px) and (max-height: 520px) and (orientation: landscape) {
-		.workspace.mobile {
-			grid-template-columns: 72px minmax(0, 1fr);
-			grid-template-rows: auto minmax(0, 1fr) auto;
-			grid-template-areas: 'tabs top' 'tabs main' 'tabs player';
+	.mobile .text-box :global(.reader) {
+		padding-inline: 1.125rem;
+	}
+	.m-translation {
+		display: flex;
+		justify-content: flex-end;
+		padding: 8px 12px 0;
+	}
+	/* Điện thoại ngang: tranh bên trái, thẻ bên phải. */
+	@media (max-height: 520px) and (orientation: landscape) {
+		.mobile .story {
+			flex-direction: row;
 		}
-		.tabbar {
-			flex-direction: column;
-			justify-content: center;
-			padding: env(safe-area-inset-left, 0px) 0 0;
-			border-top: 0;
-			border-right: 1px solid var(--border);
+		.mobile .stage-box {
+			flex: 1 1 50%;
+			height: auto;
 		}
-		.tabbar button {
-			flex: none;
-			padding: 0.75rem 0;
+		.mobile .card-box {
+			flex: 1 1 50%;
 		}
 	}
 </style>
