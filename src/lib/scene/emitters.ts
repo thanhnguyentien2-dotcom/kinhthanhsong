@@ -20,6 +20,9 @@ export function emittersOf(scene: Scene, rest: number): Emitter[] {
 				out.push({ x: a.x, y: a.y - h * 0.55, w: 26 * a.s, type: 0 }, { x: a.x, y: a.y - h, w: 20 * a.s, type: 0 });
 				break;
 			}
+			case 'star':
+				out.push({ x: a.x, y: a.y, w: 18 * a.s, type: 3 });
+				break;
 			case 'flame':
 				out.push({ x: a.x, y: a.y - num(it.p.h, 30) * a.s * 0.6, w: 12 * a.s, type: 0 });
 				break;

@@ -1,7 +1,7 @@
 # Hành Trình Kinh Thánh
 
 Đọc Kinh Thánh cùng bản đồ và dòng thời gian: sự kiện xảy ra ở đâu, ai có mặt, đường đi qua những nơi nào.
-Ứng dụng dành cho cả Kinh Thánh; hiện có nội dung minh họa cho **Xuất Ê-díp-tô Ký** (34 sự kiện, có đường đi) và **Lê-vi Ký** (26 sự kiện về luật pháp tại núi Si-na-i, không có đường đi).
+Ứng dụng dành cho cả Kinh Thánh; hiện có nội dung minh họa cho **Xuất Ê-díp-tô Ký** (34 sự kiện, có đường đi), **Lê-vi Ký** (26 sự kiện về luật pháp tại núi Si-na-i, không có đường đi) và **Ma-thi-ơ** (41 sự kiện, hành trình của Chúa Giê-xu từ Bết-lê-hem đến Ga-li-lê và Giê-ru-sa-lem). Mọi nội dung có bản tiếng Việt và tiếng Anh.
 
 ## Chạy thử
 
@@ -86,7 +86,8 @@ khóa trong `.env` (xem `.env.example`):
 ## Cảnh vẽ phác
 
 Cảnh không dùng file ảnh: mỗi cảnh trong `scenes.json` là danh sách hình có sẵn (`k`: núi, người,
-đám đông, trụ lửa, tường nước…) đặt trong khung 400 × 300. Nét tự vẽ ra khi vào sự kiện, rung nhẹ
+đám đông, trụ lửa, tường nước…; Tân Ước có thêm thuyền, thập tự giá, mộ đá, con lừa, ngôi sao, máng cỏ, chén;
+người có `halo` (vầng sáng) và các tư thế `teach`, `spread`) đặt trong khung 400 × 300. Nét tự vẽ ra khi vào sự kiện, rung nhẹ
 như vẽ tay; `loop` cho chuyển động lặp (flicker, sway, drift, bob, flash, pulse); `from` là độ lệch
 lúc bắt đầu đoạn đường, giảm dần về 0 khi đến nơi (vd biển rẽ ra khi trụ lửa đi qua).
 

@@ -1,0 +1,937 @@
+{
+  "events": [
+    {
+      "id": "mt-genealogy",
+      "title": "Gia phả Chúa Giê-xu",
+      "scene": "mt-genealogy",
+      "refs": [
+        {
+          "c": 1,
+          "v": [
+            1,
+            17
+          ]
+        }
+      ],
+      "summary": "Từ Áp-ra-ham qua vua Đa-vít đến Giô-sép, chồng Ma-ri: mười bốn đời, mười bốn đời, rồi mười bốn đời.",
+      "places": {
+        "*": "bethlehem"
+      },
+      "characters": [
+        "jesus"
+      ]
+    },
+    {
+      "id": "mt-joseph",
+      "title": "Thiên sứ báo mộng cho Giô-sép",
+      "scene": "mt-joseph",
+      "refs": [
+        {
+          "c": 1,
+          "v": [
+            18,
+            25
+          ]
+        }
+      ],
+      "summary": "Ma-ri chịu thai bởi Đức Thánh Linh. Giô-sép định lặng lẽ từ hôn, nhưng thiên sứ bảo ông cưới nàng và đặt tên con trẻ là Giê-xu.",
+      "places": {
+        "*": "bethlehem"
+      },
+      "characters": [
+        "joseph-carpenter",
+        "mary"
+      ]
+    },
+    {
+      "id": "mt-magi",
+      "title": "Các nhà thông thái thờ lạy",
+      "scene": "mt-magi",
+      "refs": [
+        {
+          "c": 2,
+          "v": [
+            1,
+            12
+          ]
+        }
+      ],
+      "summary": "Theo ngôi sao từ phương đông, các nhà thông thái hỏi vua Hê-rốt rồi đến Bết-lê-hem, thờ lạy con trẻ và dâng vàng, nhũ hương, một dược.",
+      "places": {
+        "*": "bethlehem"
+      },
+      "characters": [
+        "magi",
+        "herod",
+        "mary",
+        "jesus"
+      ]
+    },
+    {
+      "id": "mt-egypt",
+      "title": "Trốn sang Ai Cập",
+      "scene": "mt-egypt",
+      "refs": [
+        {
+          "c": 2,
+          "v": [
+            13,
+            18
+          ]
+        }
+      ],
+      "summary": "Được báo mộng, Giô-sép đem con trẻ và mẹ Ngài trốn sang Ai Cập trong đêm. Hê-rốt giết các con trẻ ở Bết-lê-hem.",
+      "places": {
+        "*": "egypt"
+      },
+      "characters": [
+        "joseph-carpenter",
+        "mary",
+        "jesus",
+        "herod"
+      ]
+    },
+    {
+      "id": "mt-nazareth",
+      "title": "Về ở Na-xa-rét",
+      "scene": "mt-nazareth",
+      "refs": [
+        {
+          "c": 2,
+          "v": [
+            19,
+            23
+          ]
+        }
+      ],
+      "summary": "Hê-rốt chết, gia đình trở về xứ Y-sơ-ra-ên và đến ở thành Na-xa-rét thuộc Ga-li-lê.",
+      "places": {
+        "*": "nazareth"
+      },
+      "characters": [
+        "joseph-carpenter",
+        "mary",
+        "jesus"
+      ]
+    },
+    {
+      "id": "mt-john",
+      "title": "Giăng Báp-tít dọn đường",
+      "scene": "mt-john",
+      "refs": [
+        {
+          "c": 3,
+          "v": [
+            1,
+            12
+          ]
+        }
+      ],
+      "summary": "Giăng mặc áo lông lạc đà, giảng trong đồng vắng: “Hãy ăn năn, vì nước thiên đàng đã đến gần,” và làm phép báp-têm ở sông Giô-đanh.",
+      "places": {
+        "*": "jordan-baptism"
+      },
+      "characters": [
+        "john-baptist",
+        "pharisees"
+      ]
+    },
+    {
+      "id": "mt-baptism",
+      "title": "Chúa Giê-xu chịu phép báp-têm",
+      "scene": "mt-baptism",
+      "refs": [
+        {
+          "c": 3,
+          "v": [
+            13,
+            17
+          ]
+        }
+      ],
+      "summary": "Khi Chúa Giê-xu lên khỏi nước, các từng trời mở ra, Thánh Linh ngự xuống như chim bồ câu, và có tiếng phán: “Nầy là Con yêu dấu của ta.”",
+      "places": {
+        "*": "jordan-baptism"
+      },
+      "characters": [
+        "jesus",
+        "john-baptist"
+      ]
+    },
+    {
+      "id": "mt-temptation",
+      "title": "Bị cám dỗ trong đồng vắng",
+      "scene": "mt-temptation",
+      "refs": [
+        {
+          "c": 4,
+          "v": [
+            1,
+            11
+          ]
+        }
+      ],
+      "summary": "Sau bốn mươi ngày kiêng ăn, Chúa Giê-xu bị ma quỷ cám dỗ ba lần và đáp lại mỗi lần bằng lời Kinh Thánh.",
+      "places": {
+        "*": "judean-wilderness"
+      },
+      "characters": [
+        "jesus",
+        "satan"
+      ]
+    },
+    {
+      "id": "mt-capernaum",
+      "title": "Gọi các môn đồ đầu tiên",
+      "scene": "mt-capernaum",
+      "refs": [
+        {
+          "c": 4,
+          "v": [
+            12,
+            25
+          ]
+        }
+      ],
+      "summary": "Chúa Giê-xu đến ở Ca-bê-na-um, gọi Phi-e-rơ, Anh-rê, Gia-cơ và Giăng bỏ lưới theo Ngài, rồi đi khắp Ga-li-lê giảng dạy và chữa bệnh.",
+      "places": {
+        "*": "capernaum"
+      },
+      "characters": [
+        "jesus",
+        "peter",
+        "disciples"
+      ]
+    },
+    {
+      "id": "mt-beatitudes",
+      "title": "Bài giảng trên núi: Phước lành",
+      "scene": "mt-beatitudes",
+      "refs": [
+        {
+          "c": 5
+        }
+      ],
+      "summary": "Trên núi, Chúa Giê-xu dạy các phước lành, muối và ánh sáng của thế gian, và làm trọn luật pháp: yêu kẻ thù nghịch và cầu nguyện cho kẻ bắt bớ mình.",
+      "places": {
+        "*": "beatitudes"
+      },
+      "characters": [
+        "jesus",
+        "disciples"
+      ]
+    },
+    {
+      "id": "mt-prayer",
+      "title": "Bài giảng trên núi: Cầu nguyện",
+      "scene": "mt-prayer",
+      "refs": [
+        {
+          "c": 6
+        }
+      ],
+      "summary": "Bố thí, cầu nguyện, kiêng ăn cách kín giấu; Lời cầu nguyện chung; chứa của cải trên trời; đừng lo lắng, hãy tìm kiếm nước Đức Chúa Trời trước hết.",
+      "places": {
+        "*": "beatitudes"
+      },
+      "characters": [
+        "jesus",
+        "disciples"
+      ]
+    },
+    {
+      "id": "mt-two-houses",
+      "title": "Bài giảng trên núi: Nhà trên đá",
+      "scene": "mt-two-houses",
+      "refs": [
+        {
+          "c": 7
+        }
+      ],
+      "summary": "Đừng đoán xét; hãy xin, tìm, gõ; cửa hẹp; nhận biết cây bởi trái. Ai nghe và làm theo lời Ngài giống người khôn xây nhà trên vầng đá.",
+      "places": {
+        "*": "beatitudes"
+      },
+      "characters": [
+        "jesus",
+        "disciples"
+      ]
+    },
+    {
+      "id": "mt-healings",
+      "title": "Chữa lành tại Ca-bê-na-um",
+      "scene": "mt-healings",
+      "refs": [
+        {
+          "c": 8,
+          "v": [
+            1,
+            17
+          ]
+        }
+      ],
+      "summary": "Chúa Giê-xu chữa người phung, đầy tớ của thầy đội nhờ đức tin của chủ, và mẹ vợ Phi-e-rơ; chiều tối Ngài chữa nhiều người.",
+      "places": {
+        "*": "capernaum"
+      },
+      "characters": [
+        "jesus",
+        "peter"
+      ]
+    },
+    {
+      "id": "mt-storm",
+      "title": "Dẹp yên bão biển",
+      "scene": "mt-storm",
+      "refs": [
+        {
+          "c": 8,
+          "v": [
+            18,
+            34
+          ]
+        }
+      ],
+      "summary": "Trong thuyền, Chúa Giê-xu quở gió và biển, thì yên lặng như tờ. Sang bờ bên kia, Ngài đuổi quỷ khỏi hai người ở xứ Ga-đa-ra.",
+      "places": {
+        "*": "gadara"
+      },
+      "characters": [
+        "jesus",
+        "disciples"
+      ]
+    },
+    {
+      "id": "mt-matthew",
+      "title": "Gọi Ma-thi-ơ, chữa người bại",
+      "scene": "mt-matthew",
+      "refs": [
+        {
+          "c": 9
+        }
+      ],
+      "summary": "Chúa Giê-xu tha tội và chữa người bại, gọi Ma-thi-ơ người thâu thuế, làm sống lại con gái một quan cai nhà hội và chữa người mù, người câm.",
+      "places": {
+        "*": "capernaum"
+      },
+      "characters": [
+        "jesus",
+        "matthew",
+        "pharisees"
+      ]
+    },
+    {
+      "id": "mt-twelve",
+      "title": "Sai mười hai sứ đồ",
+      "scene": "mt-twelve",
+      "refs": [
+        {
+          "c": 10
+        }
+      ],
+      "summary": "Chúa Giê-xu ban quyền cho mười hai sứ đồ và sai họ đi rao giảng nước thiên đàng, dặn dò về sự bắt bớ và đừng sợ.",
+      "places": {
+        "*": "capernaum"
+      },
+      "characters": [
+        "jesus",
+        "disciples",
+        "peter",
+        "judas"
+      ]
+    },
+    {
+      "id": "mt-come-to-me",
+      "title": "“Hãy đến cùng ta”",
+      "scene": "mt-come-to-me",
+      "refs": [
+        {
+          "c": 11
+        }
+      ],
+      "summary": "Giăng sai môn đồ đến hỏi; Chúa Giê-xu khen Giăng, quở các thành không ăn năn như Cô-ra-xin, rồi mời: “Hỡi những kẻ mệt mỏi và gánh nặng, hãy đến cùng ta.”",
+      "places": {
+        "*": "korazin"
+      },
+      "characters": [
+        "jesus",
+        "john-baptist"
+      ]
+    },
+    {
+      "id": "mt-sabbath",
+      "title": "Chúa của ngày Sa-bát",
+      "scene": "mt-sabbath",
+      "refs": [
+        {
+          "c": 12
+        }
+      ],
+      "summary": "Môn đồ bứt bông lúa, Chúa Giê-xu chữa người teo tay trong ngày Sa-bát. Người Pha-ri-si bàn giết Ngài; Ngài nói ai làm theo ý Cha là anh em, chị em và mẹ Ngài.",
+      "places": {
+        "*": "capernaum"
+      },
+      "characters": [
+        "jesus",
+        "pharisees",
+        "mary"
+      ]
+    },
+    {
+      "id": "mt-parables",
+      "title": "Các ví dụ về nước thiên đàng",
+      "scene": "mt-parables",
+      "refs": [
+        {
+          "c": 13,
+          "v": [
+            1,
+            52
+          ]
+        }
+      ],
+      "summary": "Ngồi trong thuyền giảng cho đám đông trên bờ: người gieo giống, cỏ lùng, hột cải, men, của báu chôn trong ruộng, hột châu và tay lưới.",
+      "places": {
+        "*": "capernaum"
+      },
+      "characters": [
+        "jesus",
+        "disciples"
+      ]
+    },
+    {
+      "id": "mt-rejected",
+      "title": "Bị khước từ ở quê nhà",
+      "scene": "mt-rejected",
+      "refs": [
+        {
+          "c": 13,
+          "v": [
+            53,
+            58
+          ]
+        },
+        {
+          "c": 14,
+          "v": [
+            1,
+            12
+          ]
+        }
+      ],
+      "summary": "Người Na-xa-rét vấp phạm vì Ngài. Vua Hê-rốt An-ti-pa chém đầu Giăng Báp-tít trong ngục.",
+      "places": {
+        "*": "nazareth"
+      },
+      "characters": [
+        "jesus",
+        "john-baptist",
+        "herod"
+      ]
+    },
+    {
+      "id": "mt-five-thousand",
+      "title": "Hóa bánh cho năm ngàn người",
+      "scene": "mt-five-thousand",
+      "refs": [
+        {
+          "c": 14,
+          "v": [
+            13,
+            21
+          ]
+        }
+      ],
+      "summary": "Với năm cái bánh và hai con cá, Chúa Giê-xu tạ ơn rồi bẻ ra; năm ngàn người đàn ông ăn no, còn dư mười hai giỏ đầy.",
+      "places": {
+        "*": "bethsaida"
+      },
+      "characters": [
+        "jesus",
+        "disciples"
+      ]
+    },
+    {
+      "id": "mt-walk-water",
+      "title": "Đi trên mặt nước",
+      "scene": "mt-walk-water",
+      "refs": [
+        {
+          "c": 14,
+          "v": [
+            22,
+            36
+          ]
+        },
+        {
+          "c": 15,
+          "v": [
+            1,
+            20
+          ]
+        }
+      ],
+      "summary": "Lúc canh tư, Chúa Giê-xu đi bộ trên mặt biển đến với môn đồ; Phi-e-rơ bước ra rồi sợ mà chìm. Ở Ghê-nê-xa-rết Ngài dạy điều làm ô uế người là từ trong lòng ra.",
+      "places": {
+        "*": "gennesaret"
+      },
+      "characters": [
+        "jesus",
+        "peter",
+        "pharisees"
+      ]
+    },
+    {
+      "id": "mt-canaanite",
+      "title": "Đức tin của người đàn bà Ca-na-an",
+      "scene": "mt-canaanite",
+      "refs": [
+        {
+          "c": 15,
+          "v": [
+            21,
+            28
+          ]
+        }
+      ],
+      "summary": "Ở miền Ty-rơ và Si-đôn, một người đàn bà ngoại bang nài xin cho con gái: “Chó con cũng ăn những miếng bánh vụn.” Chúa Giê-xu khen đức tin lớn của bà.",
+      "places": {
+        "*": "tyre-sidon"
+      },
+      "characters": [
+        "jesus",
+        "disciples"
+      ]
+    },
+    {
+      "id": "mt-four-thousand",
+      "title": "Hóa bánh cho bốn ngàn người",
+      "scene": "mt-four-thousand",
+      "refs": [
+        {
+          "c": 15,
+          "v": [
+            29,
+            39
+          ]
+        },
+        {
+          "c": 16,
+          "v": [
+            1,
+            12
+          ]
+        }
+      ],
+      "summary": "Bên bờ biển Ga-li-lê, Ngài chữa nhiều người và hóa bảy cái bánh cho bốn ngàn người ăn, rồi đến Ma-ga-đan và dặn coi chừng men của người Pha-ri-si.",
+      "places": {
+        "*": "magadan"
+      },
+      "characters": [
+        "jesus",
+        "disciples",
+        "pharisees"
+      ]
+    },
+    {
+      "id": "mt-confession",
+      "title": "Phi-e-rơ xưng nhận Đấng Christ",
+      "scene": "mt-confession",
+      "refs": [
+        {
+          "c": 16,
+          "v": [
+            13,
+            28
+          ]
+        }
+      ],
+      "summary": "Tại Sê-sa-rê Phi-líp, Phi-e-rơ thưa: “Chúa là Đấng Christ, Con Đức Chúa Trời hằng sống.” Từ đó Chúa Giê-xu báo trước Ngài phải chịu chết và sống lại.",
+      "places": {
+        "*": "caesarea-philippi"
+      },
+      "characters": [
+        "jesus",
+        "peter",
+        "disciples"
+      ]
+    },
+    {
+      "id": "mt-transfiguration",
+      "title": "Hóa hình trên núi",
+      "scene": "mt-transfiguration",
+      "refs": [
+        {
+          "c": 17,
+          "v": [
+            1,
+            21
+          ]
+        }
+      ],
+      "summary": "Trên núi cao, mặt Chúa Giê-xu sáng như mặt trời; Môi-se và Ê-li hiện ra, và có tiếng từ đám mây. Xuống núi, Ngài chữa một đứa trẻ bị quỷ ám.",
+      "places": {
+        "*": "transfiguration"
+      },
+      "characters": [
+        "jesus",
+        "peter",
+        "disciples"
+      ]
+    },
+    {
+      "id": "mt-forgive",
+      "title": "Ai lớn hơn hết; tha thứ",
+      "scene": "mt-forgive",
+      "refs": [
+        {
+          "c": 17,
+          "v": [
+            22,
+            27
+          ]
+        },
+        {
+          "c": 18
+        }
+      ],
+      "summary": "Ở Ca-bê-na-um: đồng bạc trong miệng cá để nộp thuế đền thờ, trẻ nhỏ là lớn nhất trong nước thiên đàng, con chiên lạc, và tha thứ đến bảy mươi lần bảy.",
+      "places": {
+        "*": "capernaum"
+      },
+      "characters": [
+        "jesus",
+        "peter",
+        "disciples"
+      ]
+    },
+    {
+      "id": "mt-perea",
+      "title": "Bên kia sông Giô-đanh",
+      "scene": "mt-perea",
+      "refs": [
+        {
+          "c": 19
+        },
+        {
+          "c": 20,
+          "v": [
+            1,
+            16
+          ]
+        }
+      ],
+      "summary": "Trên đường về Giu-đê: dạy về hôn nhân, chúc phước cho trẻ con, người trẻ giàu có buồn rầu bỏ đi, và ví dụ những người làm vườn nho.",
+      "places": {
+        "*": "perea"
+      },
+      "characters": [
+        "jesus",
+        "disciples",
+        "pharisees"
+      ]
+    },
+    {
+      "id": "mt-jericho",
+      "title": "Hai người mù ở Giê-ri-cô",
+      "scene": "mt-jericho",
+      "refs": [
+        {
+          "c": 20,
+          "v": [
+            17,
+            34
+          ]
+        }
+      ],
+      "summary": "Chúa Giê-xu báo trước lần thứ ba sự chết của Ngài, dạy rằng Ngài đến để phục vụ, và mở mắt hai người mù bên đường ra khỏi Giê-ri-cô.",
+      "places": {
+        "*": "jericho"
+      },
+      "characters": [
+        "jesus",
+        "disciples"
+      ]
+    },
+    {
+      "id": "mt-entry",
+      "title": "Vào thành Giê-ru-sa-lem",
+      "scene": "mt-entry",
+      "refs": [
+        {
+          "c": 21,
+          "v": [
+            1,
+            17
+          ]
+        }
+      ],
+      "summary": "Chúa Giê-xu cưỡi lừa vào thành, dân chúng trải áo và nhành cây, tung hô “Hô-sa-na con vua Đa-vít!” Ngài đuổi những kẻ buôn bán khỏi đền thờ.",
+      "places": {
+        "*": "jerusalem"
+      },
+      "characters": [
+        "jesus",
+        "disciples"
+      ]
+    },
+    {
+      "id": "mt-temple",
+      "title": "Tranh luận trong đền thờ",
+      "scene": "mt-temple",
+      "refs": [
+        {
+          "c": 21,
+          "v": [
+            18,
+            46
+          ]
+        },
+        {
+          "c": 22
+        }
+      ],
+      "summary": "Cây vả khô héo; câu hỏi về thẩm quyền; các ví dụ về hai con trai, những kẻ trồng nho, tiệc cưới; “của Sê-sa trả lại cho Sê-sa”; và điều răn lớn hơn hết.",
+      "places": {
+        "*": "jerusalem"
+      },
+      "characters": [
+        "jesus",
+        "pharisees"
+      ]
+    },
+    {
+      "id": "mt-woes",
+      "title": "Khốn cho các thầy thông giáo",
+      "scene": "mt-woes",
+      "refs": [
+        {
+          "c": 23
+        }
+      ],
+      "summary": "Chúa Giê-xu quở trách sự giả hình của các thầy thông giáo và người Pha-ri-si, rồi than khóc cho Giê-ru-sa-lem như gà mẹ muốn túc con dưới cánh.",
+      "places": {
+        "*": "jerusalem"
+      },
+      "characters": [
+        "jesus",
+        "pharisees"
+      ]
+    },
+    {
+      "id": "mt-olivet",
+      "title": "Bài giảng trên núi Ô-li-ve",
+      "scene": "mt-olivet",
+      "refs": [
+        {
+          "c": 24
+        },
+        {
+          "c": 25
+        }
+      ],
+      "summary": "Ngồi trên núi Ô-li-ve nhìn về đền thờ, Ngài nói về sự cuối cùng và ngày Con người trở lại: mười người nữ đồng trinh, các ta-lâng, chiên và dê.",
+      "places": {
+        "*": "mount-olives"
+      },
+      "characters": [
+        "jesus",
+        "disciples"
+      ]
+    },
+    {
+      "id": "mt-anointing",
+      "title": "Xức dầu tại Bê-tha-ni",
+      "scene": "mt-anointing",
+      "refs": [
+        {
+          "c": 26,
+          "v": [
+            1,
+            16
+          ]
+        }
+      ],
+      "summary": "Các thầy tế lễ bàn mưu bắt Ngài. Ở Bê-tha-ni, một người đàn bà đổ dầu thơm quý giá trên đầu Ngài. Giu-đa nhận ba mươi miếng bạc để nộp Ngài.",
+      "places": {
+        "*": "bethany"
+      },
+      "characters": [
+        "jesus",
+        "disciples",
+        "judas",
+        "caiaphas"
+      ]
+    },
+    {
+      "id": "mt-last-supper",
+      "title": "Bữa ăn cuối cùng",
+      "scene": "mt-last-supper",
+      "refs": [
+        {
+          "c": 26,
+          "v": [
+            17,
+            35
+          ]
+        }
+      ],
+      "summary": "Trong lễ Vượt Qua, Chúa Giê-xu bẻ bánh và trao chén: “Nầy là thân ta… nầy là huyết ta, huyết của giao ước.” Ngài báo trước Phi-e-rơ sẽ chối Ngài.",
+      "places": {
+        "*": "jerusalem"
+      },
+      "characters": [
+        "jesus",
+        "disciples",
+        "judas",
+        "peter"
+      ]
+    },
+    {
+      "id": "mt-gethsemane",
+      "title": "Cầu nguyện tại Ghết-sê-ma-nê",
+      "scene": "mt-gethsemane",
+      "refs": [
+        {
+          "c": 26,
+          "v": [
+            36,
+            56
+          ]
+        }
+      ],
+      "summary": "Ngài sấp mặt cầu nguyện: “Xin ý Cha được nên.” Các môn đồ ngủ. Giu-đa đến với đám đông cầm gươm gậy và hôn Ngài; Chúa Giê-xu bị bắt.",
+      "places": {
+        "*": "mount-olives"
+      },
+      "characters": [
+        "jesus",
+        "peter",
+        "disciples",
+        "judas"
+      ]
+    },
+    {
+      "id": "mt-trial",
+      "title": "Bị xét xử",
+      "scene": "mt-trial",
+      "refs": [
+        {
+          "c": 26,
+          "v": [
+            57,
+            75
+          ]
+        },
+        {
+          "c": 27,
+          "v": [
+            1,
+            26
+          ]
+        }
+      ],
+      "summary": "Trước Cai-phe và tòa công luận, Ngài bị kết án; Phi-e-rơ chối Ngài ba lần rồi khóc. Giu-đa hối hận. Phi-lát rửa tay và giao Ngài để đóng đinh.",
+      "places": {
+        "*": "jerusalem"
+      },
+      "characters": [
+        "jesus",
+        "caiaphas",
+        "peter",
+        "judas",
+        "pilate"
+      ]
+    },
+    {
+      "id": "mt-crucifixion",
+      "title": "Chịu đóng đinh",
+      "scene": "mt-crucifixion",
+      "refs": [
+        {
+          "c": 27,
+          "v": [
+            27,
+            56
+          ]
+        }
+      ],
+      "summary": "Lính đội mão gai cho Ngài. Tại Gô-gô-tha Ngài bị đóng đinh giữa hai tên cướp; trời tối tăm, màn trong đền thờ xé làm hai, và Ngài trút linh hồn.",
+      "places": {
+        "*": "golgotha"
+      },
+      "characters": [
+        "jesus",
+        "pilate",
+        "mary-magdalene"
+      ]
+    },
+    {
+      "id": "mt-burial",
+      "title": "Được chôn trong mộ mới",
+      "scene": "mt-burial",
+      "refs": [
+        {
+          "c": 27,
+          "v": [
+            57,
+            66
+          ]
+        }
+      ],
+      "summary": "Giô-sép người A-ri-ma-thê liệm xác Ngài trong mộ mới đục trong đá và lăn hòn đá lớn chận cửa. Mộ được niêm phong và canh giữ.",
+      "places": {
+        "*": "golgotha"
+      },
+      "characters": [
+        "jesus",
+        "mary-magdalene",
+        "pilate"
+      ]
+    },
+    {
+      "id": "mt-resurrection",
+      "title": "Ngài đã sống lại",
+      "scene": "mt-resurrection",
+      "refs": [
+        {
+          "c": 28,
+          "v": [
+            1,
+            15
+          ]
+        }
+      ],
+      "summary": "Rạng sáng ngày thứ nhất, đất rúng động, thiên sứ lăn hòn đá ra: “Ngài không ở đây đâu, Ngài sống lại rồi.” Các bà gặp Chúa Giê-xu trên đường.",
+      "places": {
+        "*": "golgotha"
+      },
+      "characters": [
+        "jesus",
+        "mary-magdalene"
+      ]
+    },
+    {
+      "id": "mt-commission",
+      "title": "Đại mạng lệnh",
+      "scene": "mt-commission",
+      "refs": [
+        {
+          "c": 28,
+          "v": [
+            16,
+            20
+          ]
+        }
+      ],
+      "summary": "Trên núi ở Ga-li-lê, Chúa Giê-xu sai các môn đồ: “Hãy đi dạy dỗ muôn dân… Ta thường ở cùng các ngươi luôn cho đến tận thế.”",
+      "places": {
+        "*": "galilee-mountain"
+      },
+      "characters": [
+        "jesus",
+        "disciples"
+      ]
+    }
+  ]
+}

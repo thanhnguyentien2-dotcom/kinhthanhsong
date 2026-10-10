@@ -1,0 +1,15 @@
+{
+  "title": "Matthew",
+  "shortTitle": "Matthew",
+  "abbr": "Matt",
+  "intro": "The Gospel of Matthew: from Bethlehem to Galilee, from Jerusalem to the empty tomb.",
+  "hypotheses": {},
+  "acts": {
+    "birth": "Birth and childhood",
+    "preparation": "Preparing the way",
+    "galilee": "Ministry in Galilee",
+    "journey": "The road to Jerusalem",
+    "week": "The last week",
+    "passion": "Death and resurrection"
+  }
+}

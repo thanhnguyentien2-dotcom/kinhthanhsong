@@ -49,7 +49,9 @@ export const SCENE_KINDS = [
 	'swarm', 'cow', 'veil', 'basket', 'serpent', 'ark', 'menorah',
 	// Hình chi tiết cho phần giải thích nghi thức
 	'drops', 'censer', 'bread', 'jar', 'scroll', 'scales', 'horn', 'ephod', 'plan', 'wheel', 'years',
-	'field', 'sheaf', 'laver', 'dove', 'cloth', 'fish', 'mark', 'goat', 'curtain', 'table', 'coins'
+	'field', 'sheaf', 'laver', 'dove', 'cloth', 'fish', 'mark', 'goat', 'curtain', 'table', 'coins',
+	// Tân Ước
+	'boat', 'cross', 'tomb', 'donkey', 'star', 'manger', 'cup'
 ] as const;
 /** Chuyển động lặp lại khi dừng ở sự kiện. */
 export const SCENE_LOOPS = ['flicker', 'sway', 'drift', 'bob', 'flash', 'pulse', 'fall', 'hop', 'buzz'] as const;

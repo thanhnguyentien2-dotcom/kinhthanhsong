@@ -1,19 +1,148 @@
 {
   "characters": {
-    "moses": { "name": "Moses", "summary": "Called by God to lead Israel out of Egypt." },
-    "aaron": { "name": "Aaron", "summary": "Moses’ brother, his spokesman, and the first high priest." },
-    "miriam": { "name": "Miriam", "summary": "Moses’ sister, a prophetess who led the song after the sea crossing." },
-    "pharaoh": { "name": "Pharaoh", "summary": "The king of Egypt who hardened his heart and would not let the people go." },
-    "joshua": { "name": "Joshua", "summary": "Moses’ assistant, who led the battle against the Amalekites." },
-    "jethro": { "name": "Jethro", "summary": "Moses’ father-in-law, a priest of Midian." },
-    "israel": { "name": "The Israelites", "aliases": ["Israel"], "summary": "Descendants of Jacob, the people God rescued." },
-    "zipporah": { "name": "Zipporah", "summary": "Jethro’s daughter and Moses’ wife." },
-    "pharaoh-daughter": { "name": "Pharaoh’s daughter", "aliases": ["Egyptian princess"], "summary": "The princess who drew Moses out of the Nile and raised him as her son." },
-    "bezalel": { "name": "Bezalel", "summary": "A craftsman filled with the Spirit of God, who made the furnishings of the Tabernacle." },
-    "hur": { "name": "Hur", "summary": "Held up Moses’ hands with Aaron during the battle against Amalek." },
-    "nadab": { "name": "Nadab", "summary": "Aaron’s eldest son, a priest; died for offering unauthorized fire before the Lord." },
-    "abihu": { "name": "Abihu", "summary": "Aaron’s second son, a priest; died with Nadab for offering unauthorized fire." },
-    "eleazar": { "name": "Eleazar", "summary": "Aaron’s son, who later succeeded him as high priest." },
-    "ithamar": { "name": "Ithamar", "summary": "Aaron’s youngest son, a priest." }
+    "moses": {
+      "name": "Moses",
+      "summary": "Called by God to lead Israel out of Egypt."
+    },
+    "aaron": {
+      "name": "Aaron",
+      "summary": "Moses’ brother, his spokesman, and the first high priest."
+    },
+    "miriam": {
+      "name": "Miriam",
+      "summary": "Moses’ sister, a prophetess who led the song after the sea crossing."
+    },
+    "pharaoh": {
+      "name": "Pharaoh",
+      "summary": "The king of Egypt who hardened his heart and would not let the people go."
+    },
+    "joshua": {
+      "name": "Joshua",
+      "summary": "Moses’ assistant, who led the battle against the Amalekites."
+    },
+    "jethro": {
+      "name": "Jethro",
+      "summary": "Moses’ father-in-law, a priest of Midian."
+    },
+    "israel": {
+      "name": "The Israelites",
+      "aliases": [
+        "Israel"
+      ],
+      "summary": "Descendants of Jacob, the people God rescued."
+    },
+    "zipporah": {
+      "name": "Zipporah",
+      "summary": "Jethro’s daughter and Moses’ wife."
+    },
+    "pharaoh-daughter": {
+      "name": "Pharaoh’s daughter",
+      "aliases": [
+        "Egyptian princess"
+      ],
+      "summary": "The princess who drew Moses out of the Nile and raised him as her son."
+    },
+    "bezalel": {
+      "name": "Bezalel",
+      "summary": "A craftsman filled with the Spirit of God, who made the furnishings of the Tabernacle."
+    },
+    "hur": {
+      "name": "Hur",
+      "summary": "Held up Moses’ hands with Aaron during the battle against Amalek."
+    },
+    "nadab": {
+      "name": "Nadab",
+      "summary": "Aaron’s eldest son, a priest; died for offering unauthorized fire before the Lord."
+    },
+    "abihu": {
+      "name": "Abihu",
+      "summary": "Aaron’s second son, a priest; died with Nadab for offering unauthorized fire."
+    },
+    "eleazar": {
+      "name": "Eleazar",
+      "summary": "Aaron’s son, who later succeeded him as high priest."
+    },
+    "ithamar": {
+      "name": "Ithamar",
+      "summary": "Aaron’s youngest son, a priest."
+    },
+    "jesus": {
+      "name": "Jesus",
+      "summary": "The Christ, the Son of God, born in Bethlehem and raised in Nazareth."
+    },
+    "mary": {
+      "name": "Mary",
+      "summary": "The mother of Jesus."
+    },
+    "joseph-carpenter": {
+      "name": "Joseph",
+      "summary": "Mary’s husband, a righteous man, warned in dreams to protect the child."
+    },
+    "magi": {
+      "name": "The Magi",
+      "aliases": [
+        "Wise men"
+      ],
+      "summary": "Men from the east who followed the star to worship the child."
+    },
+    "herod": {
+      "name": "Herod",
+      "summary": "King of Judea who ordered the killing of the boys in Bethlehem."
+    },
+    "john-baptist": {
+      "name": "John the Baptist",
+      "summary": "The one who prepared the way for the Lord, preaching repentance and baptizing in the Jordan."
+    },
+    "satan": {
+      "name": "The devil",
+      "aliases": [
+        "Satan"
+      ],
+      "summary": "The tempter who tested Jesus in the wilderness."
+    },
+    "peter": {
+      "name": "Peter",
+      "aliases": [
+        "Simon"
+      ],
+      "summary": "A fisherman among the first called; confessed Jesus as the Christ, then denied him three times."
+    },
+    "disciples": {
+      "name": "The disciples",
+      "aliases": [
+        "The Twelve"
+      ],
+      "summary": "The twelve Jesus chose to follow him and sent out to preach."
+    },
+    "matthew": {
+      "name": "Matthew",
+      "aliases": [
+        "Levi"
+      ],
+      "summary": "A tax collector called to be a disciple (Matthew 9:9)."
+    },
+    "pharisees": {
+      "name": "The Pharisees",
+      "summary": "A strict party of the law who often challenged Jesus."
+    },
+    "judas": {
+      "name": "Judas Iscariot",
+      "summary": "The disciple who betrayed Jesus for thirty pieces of silver."
+    },
+    "caiaphas": {
+      "name": "Caiaphas",
+      "summary": "The high priest who tried Jesus."
+    },
+    "pilate": {
+      "name": "Pilate",
+      "aliases": [
+        "Pontius Pilate"
+      ],
+      "summary": "The Roman governor who ordered Jesus’ crucifixion."
+    },
+    "mary-magdalene": {
+      "name": "Mary Magdalene",
+      "summary": "Stood near the cross and was among the first to find the empty tomb."
+    }
   }
 }

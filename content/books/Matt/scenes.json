@@ -1,0 +1,3225 @@
+{
+ "scenes": {
+  "mt-genealogy": {
+   "alt": "Cuộn gia phả mở ra trên trời Bết-lê-hem; một đoàn người nối tiếp nhau qua các thế hệ, từ Áp-ra-ham đến Đa-vít rồi đến Giô-sép.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224,
+     "p": {
+      "hills": true
+     }
+    },
+    {
+     "k": "house",
+     "x": 300,
+     "y": 236,
+     "s": 0.9
+    },
+    {
+     "k": "house",
+     "x": 348,
+     "y": 242,
+     "s": 0.75
+    },
+    {
+     "k": "scroll",
+     "x": 190,
+     "y": 140,
+     "s": 2.2,
+     "loop": "bob"
+    },
+    {
+     "k": "crowd",
+     "x": 120,
+     "y": 266,
+     "p": {
+      "n": 14,
+      "w": 160
+     },
+     "loop": "bob",
+     "from": {
+      "x": -70
+     }
+    }
+   ]
+  },
+  "mt-joseph": {
+   "time": "night",
+   "alt": "Ban đêm, thiên sứ hiện đến trong giấc mộng của Giô-sép bên ngôi nhà nhỏ ở Bết-lê-hem.",
+   "items": [
+    {
+     "k": "stars",
+     "x": 200,
+     "y": 100,
+     "p": {
+      "n": 20,
+      "w": 400
+     }
+    },
+    {
+     "k": "moon",
+     "x": 340,
+     "y": 45
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224
+    },
+    {
+     "k": "house",
+     "x": 275,
+     "y": 232,
+     "s": 1.1
+    },
+    {
+     "k": "cloud",
+     "x": 120,
+     "y": 205,
+     "p": {
+      "w": 70
+     },
+     "loop": "drift"
+    },
+    {
+     "k": "person",
+     "x": 120,
+     "y": 196,
+     "s": 1.1,
+     "p": {
+      "robe": "#ffffff",
+      "pose": "raise"
+     },
+     "loop": "bob"
+    },
+    {
+     "k": "person",
+     "x": 185,
+     "y": 284,
+     "s": 1.2,
+     "p": {
+      "robe": "#a68a5b",
+      "pose": "kneel",
+      "beard": true
+     }
+    }
+   ]
+  },
+  "mt-magi": {
+   "time": "night",
+   "alt": "Ngôi sao dừng trên ngôi nhà ở Bết-lê-hem; ba nhà thông thái đội mũ miện quỳ lạy con trẻ trong tay Ma-ri và dâng lễ vật.",
+   "items": [
+    {
+     "k": "stars",
+     "x": 200,
+     "y": 100,
+     "p": {
+      "n": 16,
+      "w": 400
+     }
+    },
+    {
+     "k": "moon",
+     "x": 340,
+     "y": 45
+    },
+    {
+     "k": "star",
+     "x": 255,
+     "y": 60,
+     "s": 1.3,
+     "loop": "pulse"
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224,
+     "p": {
+      "hills": true
+     }
+    },
+    {
+     "k": "house",
+     "x": 265,
+     "y": 234,
+     "s": 1.1
+    },
+    {
+     "k": "person",
+     "x": 232,
+     "y": 278,
+     "s": 1.15,
+     "p": {
+      "robe": "#4f6f9f",
+      "pose": "stand"
+     }
+    },
+    {
+     "k": "person",
+     "x": 250,
+     "y": 282,
+     "s": 0.45,
+     "p": {
+      "robe": "#f1ebdc",
+      "pose": "stand"
+     }
+    },
+    {
+     "k": "person",
+     "x": 85,
+     "y": 286,
+     "s": 1.1,
+     "p": {
+      "robe": "#8c3a6a",
+      "pose": "stand",
+      "crown": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 125,
+     "y": 288,
+     "s": 1.1,
+     "p": {
+      "robe": "#2f5f7f",
+      "pose": "stand",
+      "crown": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 170,
+     "y": 290,
+     "s": 1.1,
+     "p": {
+      "robe": "#7a5a2a",
+      "pose": "kneel",
+      "crown": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "coins",
+     "x": 200,
+     "y": 292,
+     "p": {
+      "n": 3
+     }
+    },
+    {
+     "k": "jar",
+     "x": 150,
+     "y": 294,
+     "s": 0.6,
+     "p": {
+      "color": "#d9b44a"
+     }
+    }
+   ]
+  },
+  "mt-egypt": {
+   "time": "night",
+   "alt": "Ban đêm, Giô-sép dắt con lừa chở Ma-ri và con trẻ đi về phương nam; xa xa là kim tự tháp và cây chà là của Ai Cập.",
+   "items": [
+    {
+     "k": "stars",
+     "x": 200,
+     "y": 100,
+     "p": {
+      "n": 20,
+      "w": 400
+     }
+    },
+    {
+     "k": "moon",
+     "x": 340,
+     "y": 45
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224
+    },
+    {
+     "k": "pyramid",
+     "x": 330,
+     "y": 224,
+     "s": 0.8
+    },
+    {
+     "k": "palm",
+     "x": 280,
+     "y": 228
+    },
+    {
+     "k": "donkey",
+     "x": 190,
+     "y": 284,
+     "s": 1.4,
+     "from": {
+      "x": -140
+     }
+    },
+    {
+     "k": "person",
+     "x": 190,
+     "y": 262,
+     "s": 0.8,
+     "p": {
+      "robe": "#4f6f9f",
+      "pose": "stand"
+     },
+     "from": {
+      "x": -140
+     }
+    },
+    {
+     "k": "person",
+     "x": 232,
+     "y": 288,
+     "s": 1.15,
+     "p": {
+      "robe": "#a68a5b",
+      "pose": "staff",
+      "beard": true
+     },
+     "from": {
+      "x": -140
+     }
+    }
+   ]
+  },
+  "mt-nazareth": {
+   "alt": "Gia đình trở về ngôi làng Na-xa-rét trên đồi xứ Ga-li-lê; cậu bé Giê-xu đi giữa Giô-sép và Ma-ri.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224,
+     "p": {
+      "hills": true,
+      "color": "#c9c08a"
+     }
+    },
+    {
+     "k": "house",
+     "x": 250,
+     "y": 220,
+     "s": 0.85
+    },
+    {
+     "k": "house",
+     "x": 298,
+     "y": 214,
+     "s": 0.75
+    },
+    {
+     "k": "house",
+     "x": 344,
+     "y": 222,
+     "s": 0.9
+    },
+    {
+     "k": "bush",
+     "x": 205,
+     "y": 226
+    },
+    {
+     "k": "bush",
+     "x": 375,
+     "y": 230
+    },
+    {
+     "k": "person",
+     "x": 115,
+     "y": 284,
+     "s": 1.1,
+     "p": {
+      "robe": "#4f6f9f",
+      "pose": "stand"
+     },
+     "from": {
+      "x": -90
+     }
+    },
+    {
+     "k": "person",
+     "x": 150,
+     "y": 288,
+     "s": 0.65,
+     "p": {
+      "robe": "#f1ebdc",
+      "pose": "stand"
+     },
+     "from": {
+      "x": -90
+     }
+    },
+    {
+     "k": "person",
+     "x": 185,
+     "y": 286,
+     "s": 1.15,
+     "p": {
+      "robe": "#a68a5b",
+      "pose": "staff",
+      "beard": true
+     },
+     "from": {
+      "x": -90
+     }
+    }
+   ]
+  },
+  "mt-john": {
+   "alt": "Bên sông Giô-đanh, Giăng Báp-tít mặc áo lông lạc đà giảng sự ăn năn cho đám đông; vài người Pha-ri-si đứng nhìn.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224
+    },
+    {
+     "k": "river",
+     "x": 200,
+     "y": 252,
+     "p": {
+      "h": 30
+     }
+    },
+    {
+     "k": "crowd",
+     "x": 95,
+     "y": 262,
+     "p": {
+      "n": 11,
+      "w": 130
+     },
+     "loop": "bob"
+    },
+    {
+     "k": "person",
+     "x": 205,
+     "y": 280,
+     "s": 1.3,
+     "p": {
+      "robe": "#8a6a3a",
+      "pose": "raise",
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 320,
+     "y": 280,
+     "s": 1.1,
+     "p": {
+      "robe": "#3a3a4a",
+      "pose": "stand",
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 350,
+     "y": 284,
+     "s": 1.05,
+     "p": {
+      "robe": "#3a3a4a",
+      "pose": "teach",
+      "beard": true
+     }
+    }
+   ]
+  },
+  "mt-baptism": {
+   "alt": "Chúa Giê-xu đứng trong sông Giô-đanh; các từng trời mở ra và Thánh Linh ngự xuống như chim bồ câu.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "cloud",
+     "x": 200,
+     "y": 45,
+     "p": {
+      "w": 110
+     }
+    },
+    {
+     "k": "dove",
+     "x": 200,
+     "y": 100,
+     "s": 1.6,
+     "loop": "bob",
+     "from": {
+      "y": -60,
+      "o": -1
+     }
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224
+    },
+    {
+     "k": "crowd",
+     "x": 80,
+     "y": 232,
+     "p": {
+      "n": 8,
+      "w": 110
+     }
+    },
+    {
+     "k": "river",
+     "x": 200,
+     "y": 266,
+     "p": {
+      "h": 36
+     }
+    },
+    {
+     "k": "person",
+     "x": 195,
+     "y": 280,
+     "s": 1.3,
+     "p": {
+      "pose": "stand",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 250,
+     "y": 284,
+     "s": 1.2,
+     "p": {
+      "robe": "#8a6a3a",
+      "pose": "raise",
+      "beard": true
+     }
+    }
+   ]
+  },
+  "mt-temptation": {
+   "alt": "Trong đồng vắng khô cằn, ma quỷ chỉ vào hòn đá bảo hóa thành bánh; Chúa Giê-xu đứng vững và trả lời bằng lời Kinh Thánh.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55,
+     "p": {
+      "r": 22
+     }
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224,
+     "p": {
+      "color": "#d8b77c"
+     }
+    },
+    {
+     "k": "mountain",
+     "x": 90,
+     "y": 224,
+     "p": {
+      "w": 220,
+      "h": 150
+     }
+    },
+    {
+     "k": "rock",
+     "x": 310,
+     "y": 232
+    },
+    {
+     "k": "person",
+     "x": 170,
+     "y": 282,
+     "s": 1.3,
+     "p": {
+      "pose": "stand",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "rock",
+     "x": 225,
+     "y": 292,
+     "s": 0.35
+    },
+    {
+     "k": "person",
+     "x": 275,
+     "y": 284,
+     "s": 1.2,
+     "p": {
+      "robe": "#2a2a2a",
+      "pose": "teach"
+     }
+    }
+   ]
+  },
+  "mt-capernaum": {
+   "alt": "Bên bờ biển Ga-li-lê, Chúa Giê-xu gọi hai anh em đánh cá; họ bỏ thuyền và lưới để theo Ngài.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224
+    },
+    {
+     "k": "river",
+     "x": 200,
+     "y": 234,
+     "p": {
+      "h": 44
+     }
+    },
+    {
+     "k": "boat",
+     "x": 120,
+     "y": 236,
+     "s": 1.1,
+     "p": {
+      "sail": false
+     },
+     "loop": "sway"
+    },
+    {
+     "k": "person",
+     "x": 115,
+     "y": 226,
+     "s": 0.8,
+     "p": {
+      "robe": "#7d8fa0",
+      "pose": "throw"
+     }
+    },
+    {
+     "k": "house",
+     "x": 345,
+     "y": 232
+    },
+    {
+     "k": "person",
+     "x": 275,
+     "y": 284,
+     "s": 1.25,
+     "p": {
+      "pose": "teach",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 210,
+     "y": 286,
+     "s": 1.15,
+     "p": {
+      "robe": "#6f8a63",
+      "pose": "stand",
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 235,
+     "y": 290,
+     "s": 1.1,
+     "p": {
+      "robe": "#7d8fa0",
+      "pose": "stand"
+     }
+    }
+   ]
+  },
+  "mt-beatitudes": {
+   "alt": "Chúa Giê-xu ngồi trên sườn đồi xanh giảng dạy; đám đông ngồi kín bên dưới lắng nghe.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "birds",
+     "x": 320,
+     "y": 70,
+     "p": {
+      "n": 4
+     }
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224,
+     "p": {
+      "hills": true,
+      "color": "#b9b97a"
+     }
+    },
+    {
+     "k": "mountain",
+     "x": 200,
+     "y": 240,
+     "p": {
+      "w": 320,
+      "h": 80,
+      "color": "#9aa874"
+     }
+    },
+    {
+     "k": "person",
+     "x": 200,
+     "y": 172,
+     "s": 1.0,
+     "p": {
+      "pose": "teach",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "bush",
+     "x": 60,
+     "y": 236
+    },
+    {
+     "k": "crowd",
+     "x": 200,
+     "y": 286,
+     "p": {
+      "n": 24,
+      "w": 320
+     },
+     "loop": "bob"
+    }
+   ]
+  },
+  "mt-prayer": {
+   "alt": "Chúa Giê-xu quỳ cầu nguyện; chim trời bay trên cao và hoa huệ ngoài đồng nhắc các môn đồ đừng lo lắng.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "birds",
+     "x": 250,
+     "y": 60,
+     "p": {
+      "n": 5
+     },
+     "loop": "drift"
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224,
+     "p": {
+      "hills": true
+     }
+    },
+    {
+     "k": "field",
+     "x": 95,
+     "y": 250,
+     "p": {
+      "w": 170
+     }
+    },
+    {
+     "k": "bush",
+     "x": 330,
+     "y": 232
+    },
+    {
+     "k": "person",
+     "x": 205,
+     "y": 286,
+     "s": 1.25,
+     "p": {
+      "pose": "kneel",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "crowd",
+     "x": 320,
+     "y": 280,
+     "p": {
+      "n": 7,
+      "w": 90
+     }
+    }
+   ]
+  },
+  "mt-two-houses": {
+   "alt": "Ngôi nhà xây trên vầng đá đứng vững; bên kia, nhà xây trên cát bị mưa bão và nước lũ cuốn.",
+   "items": [
+    {
+     "k": "cloud",
+     "x": 300,
+     "y": 55,
+     "p": {
+      "w": 130,
+      "storm": true
+     }
+    },
+    {
+     "k": "lightning",
+     "x": 300,
+     "y": 75,
+     "loop": "flash"
+    },
+    {
+     "k": "hail",
+     "x": 300,
+     "y": 100,
+     "loop": "fall"
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224
+    },
+    {
+     "k": "rock",
+     "x": 110,
+     "y": 252,
+     "p": {
+      "w": 130,
+      "h": 50
+     }
+    },
+    {
+     "k": "house",
+     "x": 110,
+     "y": 204,
+     "s": 0.9
+    },
+    {
+     "k": "house",
+     "x": 300,
+     "y": 252,
+     "s": 0.9,
+     "from": {
+      "r": 0
+     }
+    },
+    {
+     "k": "river",
+     "x": 300,
+     "y": 262,
+     "p": {
+      "h": 18,
+      "w": 200
+     }
+    },
+    {
+     "k": "person",
+     "x": 40,
+     "y": 286,
+     "s": 1.0,
+     "p": {
+      "pose": "teach",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    }
+   ]
+  },
+  "mt-healings": {
+   "alt": "Tại Ca-bê-na-um, một người phung quỳ xin; thầy đội La Mã đến cầu cho đầy tớ mình, và Chúa Giê-xu giơ tay chữa lành.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224
+    },
+    {
+     "k": "house",
+     "x": 335,
+     "y": 232
+    },
+    {
+     "k": "crowd",
+     "x": 300,
+     "y": 262,
+     "p": {
+      "n": 8,
+      "w": 100
+     }
+    },
+    {
+     "k": "person",
+     "x": 125,
+     "y": 288,
+     "s": 1.2,
+     "p": {
+      "robe": "#b5a58a",
+      "pose": "kneel",
+      "spots": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 190,
+     "y": 282,
+     "s": 1.25,
+     "p": {
+      "pose": "raise",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 260,
+     "y": 286,
+     "s": 1.2,
+     "p": {
+      "robe": "#9b2d2a",
+      "pose": "stand"
+     }
+    }
+   ]
+  },
+  "mt-storm": {
+   "time": "night",
+   "alt": "Giữa cơn bão trên biển Ga-li-lê, Chúa Giê-xu đứng dậy trong thuyền quở gió và sóng; các môn đồ hoảng sợ.",
+   "items": [
+    {
+     "k": "cloud",
+     "x": 110,
+     "y": 50,
+     "p": {
+      "w": 130,
+      "storm": true
+     }
+    },
+    {
+     "k": "cloud",
+     "x": 300,
+     "y": 40,
+     "p": {
+      "w": 150,
+      "storm": true
+     }
+    },
+    {
+     "k": "lightning",
+     "x": 220,
+     "y": 60,
+     "loop": "flash"
+    },
+    {
+     "k": "river",
+     "x": 200,
+     "y": 262,
+     "p": {
+      "h": 90,
+      "color": "#3f6f8f"
+     }
+    },
+    {
+     "k": "boat",
+     "x": 200,
+     "y": 236,
+     "s": 1.7,
+     "p": {
+      "sail": false
+     },
+     "loop": "sway"
+    },
+    {
+     "k": "person",
+     "x": 165,
+     "y": 220,
+     "s": 0.75,
+     "p": {
+      "robe": "#6f8a63",
+      "pose": "kneel"
+     }
+    },
+    {
+     "k": "person",
+     "x": 200,
+     "y": 218,
+     "s": 0.9,
+     "p": {
+      "pose": "raise",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     },
+     "loop": "sway"
+    },
+    {
+     "k": "person",
+     "x": 238,
+     "y": 220,
+     "s": 0.75,
+     "p": {
+      "robe": "#7d8fa0",
+      "pose": "kneel"
+     }
+    },
+    {
+     "k": "hail",
+     "x": 90,
+     "y": 120,
+     "loop": "fall"
+    },
+    {
+     "k": "hail",
+     "x": 310,
+     "y": 110,
+     "loop": "fall"
+    }
+   ]
+  },
+  "mt-matthew": {
+   "alt": "Ma-thi-ơ ngồi ở bàn thâu thuế với đống bạc; Chúa Giê-xu gọi “Hãy theo ta.” Gần đó người bại đứng dậy vác giường đi.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224
+    },
+    {
+     "k": "house",
+     "x": 335,
+     "y": 232
+    },
+    {
+     "k": "table",
+     "x": 255,
+     "y": 276,
+     "p": {
+      "w": 60
+     }
+    },
+    {
+     "k": "coins",
+     "x": 255,
+     "y": 256,
+     "p": {
+      "n": 6
+     }
+    },
+    {
+     "k": "person",
+     "x": 290,
+     "y": 284,
+     "s": 1.15,
+     "p": {
+      "robe": "#e2c27a",
+      "pose": "stand"
+     }
+    },
+    {
+     "k": "person",
+     "x": 175,
+     "y": 284,
+     "s": 1.25,
+     "p": {
+      "pose": "teach",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "cloth",
+     "x": 85,
+     "y": 292,
+     "p": {
+      "w": 44,
+      "h": 10,
+      "color": "#c9b48a"
+     }
+    },
+    {
+     "k": "person",
+     "x": 90,
+     "y": 286,
+     "s": 1.05,
+     "p": {
+      "robe": "#b5a58a",
+      "pose": "raise"
+     }
+    },
+    {
+     "k": "person",
+     "x": 370,
+     "y": 286,
+     "s": 1.05,
+     "p": {
+      "robe": "#3a3a4a",
+      "pose": "stand",
+      "beard": true
+     }
+    }
+   ]
+  },
+  "mt-twelve": {
+   "alt": "Chúa Giê-xu đưa tay sai mười hai sứ đồ; họ chia nhau đi từng nhóm về các làng.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224,
+     "p": {
+      "hills": true
+     }
+    },
+    {
+     "k": "house",
+     "x": 40,
+     "y": 226,
+     "s": 0.6
+    },
+    {
+     "k": "house",
+     "x": 365,
+     "y": 226,
+     "s": 0.6
+    },
+    {
+     "k": "person",
+     "x": 200,
+     "y": 276,
+     "s": 1.25,
+     "p": {
+      "pose": "raise",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "crowd",
+     "x": 105,
+     "y": 288,
+     "s": 1.5,
+     "p": {
+      "n": 6,
+      "w": 60
+     },
+     "from": {
+      "x": 40
+     }
+    },
+    {
+     "k": "crowd",
+     "x": 295,
+     "y": 288,
+     "s": 1.5,
+     "p": {
+      "n": 6,
+      "w": 60
+     },
+     "from": {
+      "x": -40
+     }
+    }
+   ]
+  },
+  "mt-come-to-me": {
+   "alt": "Người mệt mỏi và mang gánh nặng đến với Chúa Giê-xu; xa xa là thành Cô-ra-xin trên đồi.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224,
+     "p": {
+      "hills": true
+     }
+    },
+    {
+     "k": "house",
+     "x": 320,
+     "y": 220,
+     "s": 0.8
+    },
+    {
+     "k": "house",
+     "x": 362,
+     "y": 224,
+     "s": 0.7
+    },
+    {
+     "k": "crowd",
+     "x": 90,
+     "y": 262,
+     "p": {
+      "n": 6,
+      "w": 80
+     }
+    },
+    {
+     "k": "person",
+     "x": 115,
+     "y": 286,
+     "s": 1.1,
+     "p": {
+      "robe": "#7d8fa0",
+      "pose": "carry"
+     }
+    },
+    {
+     "k": "person",
+     "x": 185,
+     "y": 280,
+     "s": 1.25,
+     "p": {
+      "pose": "raise",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 245,
+     "y": 290,
+     "s": 1.05,
+     "p": {
+      "robe": "#8c6f8e",
+      "pose": "kneel"
+     }
+    }
+   ]
+  },
+  "mt-sabbath": {
+   "alt": "Ngày Sa-bát, các môn đồ bứt bông lúa ăn; người Pha-ri-si bắt bẻ, và Chúa Giê-xu trả lời họ.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224
+    },
+    {
+     "k": "field",
+     "x": 110,
+     "y": 244,
+     "p": {
+      "w": 210
+     }
+    },
+    {
+     "k": "sheaf",
+     "x": 45,
+     "y": 240
+    },
+    {
+     "k": "person",
+     "x": 90,
+     "y": 272,
+     "s": 1.0,
+     "p": {
+      "robe": "#6f8a63",
+      "pose": "stand"
+     }
+    },
+    {
+     "k": "person",
+     "x": 140,
+     "y": 274,
+     "s": 1.0,
+     "p": {
+      "robe": "#7d8fa0",
+      "pose": "stand"
+     }
+    },
+    {
+     "k": "person",
+     "x": 215,
+     "y": 282,
+     "s": 1.25,
+     "p": {
+      "pose": "teach",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 300,
+     "y": 282,
+     "s": 1.15,
+     "p": {
+      "robe": "#3a3a4a",
+      "pose": "teach",
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 332,
+     "y": 286,
+     "s": 1.1,
+     "p": {
+      "robe": "#3a3a4a",
+      "pose": "stand",
+      "beard": true
+     }
+    }
+   ]
+  },
+  "mt-parables": {
+   "alt": "Chúa Giê-xu ngồi trong thuyền giảng cho đám đông trên bờ; trên đồi xa, một người gieo giống vãi hột.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 206,
+     "p": {
+      "hills": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 350,
+     "y": 200,
+     "s": 0.6,
+     "p": {
+      "robe": "#a68a5b",
+      "pose": "throw"
+     }
+    },
+    {
+     "k": "birds",
+     "x": 330,
+     "y": 120,
+     "p": {
+      "n": 4
+     }
+    },
+    {
+     "k": "river",
+     "x": 200,
+     "y": 228,
+     "p": {
+      "h": 46
+     }
+    },
+    {
+     "k": "boat",
+     "x": 200,
+     "y": 240,
+     "s": 1.4,
+     "p": {
+      "sail": false
+     },
+     "loop": "sway"
+    },
+    {
+     "k": "person",
+     "x": 200,
+     "y": 228,
+     "s": 0.9,
+     "p": {
+      "pose": "teach",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "crowd",
+     "x": 200,
+     "y": 294,
+     "p": {
+      "n": 22,
+      "w": 340
+     },
+     "loop": "bob"
+    }
+   ]
+  },
+  "mt-rejected": {
+   "alt": "Ở hội đường Na-xa-rét, dân làng xì xào: “Có phải con người thợ mộc chăng?” Chúa Giê-xu lặng lẽ rời đi.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224,
+     "p": {
+      "hills": true,
+      "color": "#c9c08a"
+     }
+    },
+    {
+     "k": "temple",
+     "x": 150,
+     "y": 228,
+     "p": {
+      "w": 80,
+      "h": 50
+     }
+    },
+    {
+     "k": "house",
+     "x": 260,
+     "y": 220,
+     "s": 0.8
+    },
+    {
+     "k": "house",
+     "x": 320,
+     "y": 222,
+     "s": 0.85
+    },
+    {
+     "k": "crowd",
+     "x": 250,
+     "y": 284,
+     "p": {
+      "n": 10,
+      "w": 150
+     }
+    },
+    {
+     "k": "person",
+     "x": 90,
+     "y": 284,
+     "s": 1.2,
+     "p": {
+      "pose": "stand",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     },
+     "from": {
+      "x": 40
+     }
+    }
+   ]
+  },
+  "mt-five-thousand": {
+   "alt": "Trên sườn đồi cỏ xanh, đám đông ngồi thành nhóm; Chúa Giê-xu tạ ơn năm cái bánh và hai con cá, các giỏ đầy bánh dư.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224,
+     "p": {
+      "hills": true,
+      "color": "#9aa874"
+     }
+    },
+    {
+     "k": "crowd",
+     "x": 105,
+     "y": 262,
+     "p": {
+      "n": 18,
+      "w": 180
+     }
+    },
+    {
+     "k": "crowd",
+     "x": 295,
+     "y": 262,
+     "p": {
+      "n": 18,
+      "w": 180
+     }
+    },
+    {
+     "k": "person",
+     "x": 200,
+     "y": 278,
+     "s": 1.25,
+     "p": {
+      "pose": "raise",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "bread",
+     "x": 185,
+     "y": 296,
+     "p": {
+      "r": 7,
+      "stack": 2
+     }
+    },
+    {
+     "k": "fish",
+     "x": 222,
+     "y": 298
+    },
+    {
+     "k": "basket",
+     "x": 140,
+     "y": 294
+    },
+    {
+     "k": "basket",
+     "x": 262,
+     "y": 294
+    }
+   ]
+  },
+  "mt-walk-water": {
+   "time": "night",
+   "alt": "Đêm khuya, Chúa Giê-xu đi trên mặt biển đến thuyền; Phi-e-rơ bước ra rồi sợ hãi và bắt đầu chìm.",
+   "items": [
+    {
+     "k": "stars",
+     "x": 200,
+     "y": 100,
+     "p": {
+      "n": 20,
+      "w": 400
+     }
+    },
+    {
+     "k": "moon",
+     "x": 340,
+     "y": 45
+    },
+    {
+     "k": "river",
+     "x": 200,
+     "y": 262,
+     "p": {
+      "h": 100,
+      "color": "#35607f"
+     }
+    },
+    {
+     "k": "boat",
+     "x": 300,
+     "y": 236,
+     "s": 1.3,
+     "p": {
+      "sail": false
+     },
+     "loop": "sway"
+    },
+    {
+     "k": "crowd",
+     "x": 300,
+     "y": 224,
+     "s": 0.75,
+     "p": {
+      "n": 5,
+      "w": 60
+     }
+    },
+    {
+     "k": "person",
+     "x": 140,
+     "y": 254,
+     "s": 1.2,
+     "p": {
+      "pose": "stand",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     },
+     "from": {
+      "x": -70
+     }
+    },
+    {
+     "k": "person",
+     "x": 210,
+     "y": 268,
+     "s": 1.0,
+     "p": {
+      "robe": "#6f8a63",
+      "pose": "raise"
+     },
+     "loop": "bob"
+    }
+   ]
+  },
+  "mt-canaanite": {
+   "alt": "Ở miền Ty-rơ và Si-đôn, người đàn bà Ca-na-an quỳ nài xin cho con gái; Chúa Giê-xu khen đức tin của bà.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224
+    },
+    {
+     "k": "river",
+     "x": 60,
+     "y": 236,
+     "p": {
+      "w": 140,
+      "h": 30
+     }
+    },
+    {
+     "k": "palm",
+     "x": 110,
+     "y": 228
+    },
+    {
+     "k": "house",
+     "x": 330,
+     "y": 224
+    },
+    {
+     "k": "house",
+     "x": 372,
+     "y": 228,
+     "s": 0.8
+    },
+    {
+     "k": "person",
+     "x": 140,
+     "y": 288,
+     "s": 1.15,
+     "p": {
+      "robe": "#8c6f8e",
+      "pose": "kneel"
+     }
+    },
+    {
+     "k": "bread",
+     "x": 105,
+     "y": 296,
+     "p": {
+      "r": 3
+     }
+    },
+    {
+     "k": "person",
+     "x": 205,
+     "y": 282,
+     "s": 1.25,
+     "p": {
+      "pose": "teach",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 260,
+     "y": 286,
+     "s": 1.1,
+     "p": {
+      "robe": "#7d8fa0",
+      "pose": "stand"
+     }
+    }
+   ]
+  },
+  "mt-four-thousand": {
+   "alt": "Bên bờ biển Ga-li-lê, bốn ngàn người ăn no từ bảy cái bánh; bảy giỏ bánh dư xếp thành hàng.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "river",
+     "x": 200,
+     "y": 214,
+     "p": {
+      "h": 34
+     }
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 236
+    },
+    {
+     "k": "crowd",
+     "x": 100,
+     "y": 268,
+     "p": {
+      "n": 16,
+      "w": 170
+     }
+    },
+    {
+     "k": "crowd",
+     "x": 300,
+     "y": 268,
+     "p": {
+      "n": 16,
+      "w": 170
+     }
+    },
+    {
+     "k": "person",
+     "x": 200,
+     "y": 280,
+     "s": 1.25,
+     "p": {
+      "pose": "raise",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "basket",
+     "x": 80,
+     "y": 298,
+     "s": 0.8
+    },
+    {
+     "k": "basket",
+     "x": 120,
+     "y": 298,
+     "s": 0.8
+    },
+    {
+     "k": "basket",
+     "x": 160,
+     "y": 298,
+     "s": 0.8
+    },
+    {
+     "k": "basket",
+     "x": 200,
+     "y": 298,
+     "s": 0.8
+    },
+    {
+     "k": "basket",
+     "x": 240,
+     "y": 298,
+     "s": 0.8
+    },
+    {
+     "k": "basket",
+     "x": 280,
+     "y": 298,
+     "s": 0.8
+    },
+    {
+     "k": "basket",
+     "x": 320,
+     "y": 298,
+     "s": 0.8
+    }
+   ]
+  },
+  "mt-confession": {
+   "alt": "Dưới chân núi Hẹt-môn tại Sê-sa-rê Phi-líp, Phi-e-rơ tuyên xưng: “Chúa là Đấng Christ, Con Đức Chúa Trời hằng sống.”",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "mountain",
+     "x": 290,
+     "y": 214,
+     "p": {
+      "w": 280,
+      "h": 170,
+      "color": "#c7cbc4"
+     }
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224
+    },
+    {
+     "k": "rock",
+     "x": 345,
+     "y": 246,
+     "p": {
+      "w": 110,
+      "h": 60
+     }
+    },
+    {
+     "k": "river",
+     "x": 110,
+     "y": 254,
+     "p": {
+      "w": 200,
+      "h": 16
+     }
+    },
+    {
+     "k": "person",
+     "x": 180,
+     "y": 284,
+     "s": 1.25,
+     "p": {
+      "pose": "teach",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 240,
+     "y": 286,
+     "s": 1.15,
+     "p": {
+      "robe": "#6f8a63",
+      "pose": "raise",
+      "beard": true
+     }
+    },
+    {
+     "k": "crowd",
+     "x": 305,
+     "y": 290,
+     "p": {
+      "n": 6,
+      "w": 80
+     }
+    }
+   ]
+  },
+  "mt-transfiguration": {
+   "alt": "Trên đỉnh núi cao, Chúa Giê-xu sáng rực; Môi-se và Ê-li đứng hai bên, ba môn đồ sấp mặt dưới chân núi.",
+   "items": [
+    {
+     "k": "cloud",
+     "x": 200,
+     "y": 58,
+     "p": {
+      "w": 170
+     }
+    },
+    {
+     "k": "mountain",
+     "x": 200,
+     "y": 300,
+     "p": {
+      "w": 420,
+      "h": 230,
+      "color": "#a99377"
+     }
+    },
+    {
+     "k": "person",
+     "x": 200,
+     "y": 112,
+     "s": 1.15,
+     "p": {
+      "pose": "stand",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     },
+     "loop": "pulse"
+    },
+    {
+     "k": "person",
+     "x": 150,
+     "y": 120,
+     "s": 1.0,
+     "p": {
+      "robe": "#7d8fa0",
+      "pose": "tablets",
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 250,
+     "y": 120,
+     "s": 1.0,
+     "p": {
+      "robe": "#a05a3a",
+      "pose": "stand",
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 165,
+     "y": 292,
+     "s": 1.0,
+     "p": {
+      "robe": "#6f8a63",
+      "pose": "kneel"
+     }
+    },
+    {
+     "k": "person",
+     "x": 205,
+     "y": 294,
+     "s": 1.0,
+     "p": {
+      "robe": "#4f6f9f",
+      "pose": "kneel"
+     }
+    },
+    {
+     "k": "person",
+     "x": 245,
+     "y": 292,
+     "s": 1.0,
+     "p": {
+      "robe": "#8c6f8e",
+      "pose": "kneel"
+     }
+    }
+   ]
+  },
+  "mt-forgive": {
+   "alt": "Chúa Giê-xu đặt một em nhỏ giữa các môn đồ; Phi-e-rơ hỏi phải tha thứ mấy lần. Bên cạnh là con cá có đồng bạc và con chiên lạc.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224
+    },
+    {
+     "k": "house",
+     "x": 330,
+     "y": 230
+    },
+    {
+     "k": "sheep",
+     "x": 50,
+     "y": 290
+    },
+    {
+     "k": "fish",
+     "x": 95,
+     "y": 288
+    },
+    {
+     "k": "coins",
+     "x": 108,
+     "y": 282,
+     "p": {
+      "n": 1
+     }
+    },
+    {
+     "k": "person",
+     "x": 165,
+     "y": 288,
+     "s": 0.55,
+     "p": {
+      "robe": "#f1ebdc",
+      "pose": "stand"
+     }
+    },
+    {
+     "k": "person",
+     "x": 205,
+     "y": 282,
+     "s": 1.25,
+     "p": {
+      "pose": "teach",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 258,
+     "y": 286,
+     "s": 1.15,
+     "p": {
+      "robe": "#6f8a63",
+      "pose": "teach",
+      "beard": true
+     }
+    }
+   ]
+  },
+  "mt-perea": {
+   "alt": "Bên kia sông Giô-đanh, Chúa Giê-xu chúc phước cho các em nhỏ; người trẻ giàu có buồn rầu bỏ đi.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "river",
+     "x": 200,
+     "y": 232,
+     "p": {
+      "h": 24
+     }
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 244,
+     "p": {
+      "hills": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 135,
+     "y": 290,
+     "s": 0.55,
+     "p": {
+      "robe": "#e2a07a",
+      "pose": "stand"
+     }
+    },
+    {
+     "k": "person",
+     "x": 160,
+     "y": 292,
+     "s": 0.5,
+     "p": {
+      "robe": "#7fa0c0",
+      "pose": "stand"
+     }
+    },
+    {
+     "k": "person",
+     "x": 105,
+     "y": 288,
+     "s": 1.05,
+     "p": {
+      "robe": "#4f6f9f",
+      "pose": "stand"
+     }
+    },
+    {
+     "k": "person",
+     "x": 200,
+     "y": 284,
+     "s": 1.25,
+     "p": {
+      "pose": "raise",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 325,
+     "y": 286,
+     "s": 1.1,
+     "p": {
+      "robe": "#e2c27a",
+      "pose": "stand"
+     },
+     "from": {
+      "x": -50
+     }
+    },
+    {
+     "k": "coins",
+     "x": 345,
+     "y": 270,
+     "p": {
+      "n": 2
+     },
+     "from": {
+      "x": -50
+     }
+    }
+   ]
+  },
+  "mt-jericho": {
+   "alt": "Ra khỏi Giê-ri-cô, hai người mù ngồi bên đường kêu xin; Chúa Giê-xu dừng lại và mở mắt cho họ.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224
+    },
+    {
+     "k": "palm",
+     "x": 50,
+     "y": 228
+    },
+    {
+     "k": "palm",
+     "x": 100,
+     "y": 232
+    },
+    {
+     "k": "house",
+     "x": 335,
+     "y": 224
+    },
+    {
+     "k": "house",
+     "x": 372,
+     "y": 228,
+     "s": 0.8
+    },
+    {
+     "k": "crowd",
+     "x": 125,
+     "y": 264,
+     "p": {
+      "n": 10,
+      "w": 140
+     }
+    },
+    {
+     "k": "person",
+     "x": 185,
+     "y": 284,
+     "s": 1.25,
+     "p": {
+      "pose": "raise",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 245,
+     "y": 290,
+     "s": 1.1,
+     "p": {
+      "robe": "#7d8fa0",
+      "pose": "kneel"
+     }
+    },
+    {
+     "k": "person",
+     "x": 280,
+     "y": 292,
+     "s": 1.1,
+     "p": {
+      "robe": "#a68a5b",
+      "pose": "kneel",
+      "beard": true
+     }
+    }
+   ]
+  },
+  "mt-entry": {
+   "alt": "Chúa Giê-xu cưỡi lừa vào Giê-ru-sa-lem; dân chúng trải áo trên đường và tung hô; đền thờ hiện ở phía xa.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "temple",
+     "x": 320,
+     "y": 196,
+     "p": {
+      "w": 110,
+      "h": 70
+     }
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224,
+     "p": {
+      "hills": true
+     }
+    },
+    {
+     "k": "palm",
+     "x": 50,
+     "y": 228
+    },
+    {
+     "k": "crowd",
+     "x": 90,
+     "y": 268,
+     "p": {
+      "n": 12,
+      "w": 140
+     },
+     "loop": "bob"
+    },
+    {
+     "k": "crowd",
+     "x": 320,
+     "y": 268,
+     "p": {
+      "n": 12,
+      "w": 140
+     },
+     "loop": "bob"
+    },
+    {
+     "k": "cloth",
+     "x": 145,
+     "y": 294,
+     "p": {
+      "w": 40,
+      "h": 8,
+      "color": "#8c6f8e"
+     }
+    },
+    {
+     "k": "cloth",
+     "x": 255,
+     "y": 294,
+     "p": {
+      "w": 40,
+      "h": 8,
+      "color": "#6f8a63"
+     }
+    },
+    {
+     "k": "donkey",
+     "x": 200,
+     "y": 288,
+     "s": 1.3,
+     "from": {
+      "x": -80
+     }
+    },
+    {
+     "k": "person",
+     "x": 200,
+     "y": 262,
+     "s": 0.9,
+     "p": {
+      "pose": "stand",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     },
+     "from": {
+      "x": -80
+     }
+    }
+   ]
+  },
+  "mt-temple": {
+   "alt": "Trong sân đền thờ, người Pha-ri-si đưa đồng bạc hỏi về thuế cho Sê-sa; Chúa Giê-xu trả lời trước đám đông.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224
+    },
+    {
+     "k": "temple",
+     "x": 200,
+     "y": 232,
+     "p": {
+      "w": 230,
+      "h": 125
+     }
+    },
+    {
+     "k": "person",
+     "x": 145,
+     "y": 284,
+     "s": 1.25,
+     "p": {
+      "pose": "teach",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "coins",
+     "x": 205,
+     "y": 268,
+     "p": {
+      "n": 1
+     }
+    },
+    {
+     "k": "person",
+     "x": 230,
+     "y": 284,
+     "s": 1.15,
+     "p": {
+      "robe": "#3a3a4a",
+      "pose": "teach",
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 262,
+     "y": 288,
+     "s": 1.1,
+     "p": {
+      "robe": "#3a3a4a",
+      "pose": "stand",
+      "beard": true
+     }
+    },
+    {
+     "k": "crowd",
+     "x": 340,
+     "y": 290,
+     "p": {
+      "n": 6,
+      "w": 70
+     }
+    }
+   ]
+  },
+  "mt-woes": {
+   "alt": "Chúa Giê-xu đứng trước đền thờ quở trách sự giả hình, rồi than khóc cho thành Giê-ru-sa-lem.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224
+    },
+    {
+     "k": "temple",
+     "x": 300,
+     "y": 232,
+     "p": {
+      "w": 170,
+      "h": 105
+     }
+    },
+    {
+     "k": "house",
+     "x": 60,
+     "y": 228,
+     "s": 0.8
+    },
+    {
+     "k": "house",
+     "x": 110,
+     "y": 232,
+     "s": 0.7
+    },
+    {
+     "k": "person",
+     "x": 160,
+     "y": 284,
+     "s": 1.25,
+     "p": {
+      "pose": "raise",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 245,
+     "y": 286,
+     "s": 1.15,
+     "p": {
+      "robe": "#3a3a4a",
+      "pose": "stand",
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 278,
+     "y": 290,
+     "s": 1.1,
+     "p": {
+      "robe": "#3a3a4a",
+      "pose": "stand",
+      "beard": true
+     }
+    }
+   ]
+  },
+  "mt-olivet": {
+   "alt": "Trên núi Ô-li-ve giữa những cây ô-li-ve, Chúa Giê-xu ngồi nói về ngày cuối cùng; bên kia thung lũng là đền thờ.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 80,
+     "y": 70
+    },
+    {
+     "k": "temple",
+     "x": 285,
+     "y": 178,
+     "p": {
+      "w": 120,
+      "h": 70
+     }
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224,
+     "p": {
+      "hills": true
+     }
+    },
+    {
+     "k": "bush",
+     "x": 55,
+     "y": 240
+    },
+    {
+     "k": "bush",
+     "x": 110,
+     "y": 246
+    },
+    {
+     "k": "bush",
+     "x": 355,
+     "y": 242
+    },
+    {
+     "k": "person",
+     "x": 165,
+     "y": 284,
+     "s": 1.2,
+     "p": {
+      "pose": "teach",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 220,
+     "y": 290,
+     "s": 1.05,
+     "p": {
+      "robe": "#6f8a63",
+      "pose": "kneel"
+     }
+    },
+    {
+     "k": "person",
+     "x": 255,
+     "y": 290,
+     "s": 1.05,
+     "p": {
+      "robe": "#7d8fa0",
+      "pose": "kneel"
+     }
+    }
+   ]
+  },
+  "mt-anointing": {
+   "alt": "Tại Bê-tha-ni, một người đàn bà đổ bình dầu thơm trên đầu Chúa Giê-xu; Giu-đa đứng riêng với túi bạc.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224,
+     "p": {
+      "color": "#c9a77a"
+     }
+    },
+    {
+     "k": "house",
+     "x": 280,
+     "y": 232,
+     "p": {
+      "w": 150,
+      "h": 80
+     }
+    },
+    {
+     "k": "table",
+     "x": 190,
+     "y": 284,
+     "p": {
+      "w": 80
+     }
+    },
+    {
+     "k": "person",
+     "x": 160,
+     "y": 278,
+     "s": 1.2,
+     "p": {
+      "pose": "stand",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 215,
+     "y": 280,
+     "s": 1.1,
+     "p": {
+      "robe": "#8c6f8e",
+      "pose": "stand"
+     }
+    },
+    {
+     "k": "jar",
+     "x": 222,
+     "y": 252,
+     "s": 0.7
+    },
+    {
+     "k": "person",
+     "x": 345,
+     "y": 286,
+     "s": 1.1,
+     "p": {
+      "robe": "#6a6a3a",
+      "pose": "stand",
+      "beard": true
+     }
+    },
+    {
+     "k": "coins",
+     "x": 365,
+     "y": 272,
+     "p": {
+      "n": 3
+     }
+    }
+   ]
+  },
+  "mt-last-supper": {
+   "time": "night",
+   "alt": "Đêm lễ Vượt Qua, Chúa Giê-xu bẻ bánh và nâng chén giữa các môn đồ; Giu-đa lặng lẽ bỏ đi.",
+   "items": [
+    {
+     "k": "moon",
+     "x": 340,
+     "y": 45
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 236,
+     "p": {
+      "color": "#c9a77a"
+     }
+    },
+    {
+     "k": "crowd",
+     "x": 110,
+     "y": 258,
+     "p": {
+      "n": 5,
+      "w": 90
+     }
+    },
+    {
+     "k": "crowd",
+     "x": 290,
+     "y": 258,
+     "p": {
+      "n": 5,
+      "w": 90
+     }
+    },
+    {
+     "k": "person",
+     "x": 200,
+     "y": 252,
+     "s": 1.05,
+     "p": {
+      "pose": "raise",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "table",
+     "x": 200,
+     "y": 280,
+     "p": {
+      "w": 200
+     }
+    },
+    {
+     "k": "bread",
+     "x": 175,
+     "y": 262,
+     "p": {
+      "r": 7
+     }
+    },
+    {
+     "k": "cup",
+     "x": 225,
+     "y": 264,
+     "p": {
+      "wine": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 372,
+     "y": 288,
+     "s": 1.0,
+     "p": {
+      "robe": "#6a6a3a",
+      "pose": "stand"
+     },
+     "from": {
+      "x": -60,
+      "o": -1
+     }
+    }
+   ]
+  },
+  "mt-gethsemane": {
+   "time": "night",
+   "alt": "Trong vườn Ghết-sê-ma-nê giữa đêm, Chúa Giê-xu quỳ cầu nguyện bên tảng đá; các môn đồ ngủ, đám đông cầm đuốc kéo đến.",
+   "items": [
+    {
+     "k": "stars",
+     "x": 200,
+     "y": 100,
+     "p": {
+      "n": 12,
+      "w": 400
+     }
+    },
+    {
+     "k": "moon",
+     "x": 340,
+     "y": 45
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224
+    },
+    {
+     "k": "bush",
+     "x": 60,
+     "y": 236
+    },
+    {
+     "k": "bush",
+     "x": 345,
+     "y": 232
+    },
+    {
+     "k": "rock",
+     "x": 200,
+     "y": 262,
+     "p": {
+      "w": 80,
+      "h": 32
+     }
+    },
+    {
+     "k": "person",
+     "x": 185,
+     "y": 272,
+     "s": 1.15,
+     "p": {
+      "pose": "kneel",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 80,
+     "y": 292,
+     "s": 0.95,
+     "p": {
+      "robe": "#6f8a63",
+      "pose": "kneel"
+     }
+    },
+    {
+     "k": "person",
+     "x": 115,
+     "y": 294,
+     "s": 0.95,
+     "p": {
+      "robe": "#7d8fa0",
+      "pose": "kneel"
+     }
+    },
+    {
+     "k": "crowd",
+     "x": 320,
+     "y": 272,
+     "p": {
+      "n": 8,
+      "w": 100
+     },
+     "from": {
+      "x": 70
+     }
+    },
+    {
+     "k": "flame",
+     "x": 300,
+     "y": 238,
+     "p": {
+      "h": 14
+     },
+     "loop": "flicker",
+     "from": {
+      "x": 70
+     }
+    },
+    {
+     "k": "person",
+     "x": 265,
+     "y": 282,
+     "s": 1.1,
+     "p": {
+      "robe": "#6a6a3a",
+      "pose": "stand"
+     },
+     "from": {
+      "x": 50
+     }
+    }
+   ]
+  },
+  "mt-trial": {
+   "alt": "Trước dinh tổng đốc, Phi-lát rửa tay trong chậu; đám đông la lớn, còn Chúa Giê-xu đứng im lặng. Xa xa Phi-e-rơ ngồi bên đống lửa.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224
+    },
+    {
+     "k": "temple",
+     "x": 265,
+     "y": 230,
+     "p": {
+      "w": 170,
+      "h": 110
+     }
+    },
+    {
+     "k": "flame",
+     "x": 30,
+     "y": 252,
+     "p": {
+      "h": 16
+     },
+     "loop": "flicker"
+    },
+    {
+     "k": "person",
+     "x": 50,
+     "y": 262,
+     "s": 0.7,
+     "p": {
+      "robe": "#6f8a63",
+      "pose": "kneel"
+     }
+    },
+    {
+     "k": "crowd",
+     "x": 95,
+     "y": 274,
+     "p": {
+      "n": 14,
+      "w": 150
+     },
+     "loop": "bob"
+    },
+    {
+     "k": "person",
+     "x": 195,
+     "y": 284,
+     "s": 1.25,
+     "p": {
+      "pose": "stand",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 275,
+     "y": 284,
+     "s": 1.2,
+     "p": {
+      "robe": "#e2c27a",
+      "pose": "stand"
+     }
+    },
+    {
+     "k": "laver",
+     "x": 312,
+     "y": 288,
+     "s": 0.8
+    }
+   ]
+  },
+  "mt-crucifixion": {
+   "time": "night",
+   "alt": "Giữa trưa trời tối tăm; Chúa Giê-xu bị đóng đinh trên thập tự giá giữa hai thập tự giá khác tại Gô-gô-tha. Các bà đứng xa nhìn.",
+   "items": [
+    {
+     "k": "cloud",
+     "x": 200,
+     "y": 45,
+     "p": {
+      "w": 220,
+      "storm": true
+     }
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224,
+     "p": {
+      "hills": true,
+      "color": "#a99377"
+     }
+    },
+    {
+     "k": "cross",
+     "x": 110,
+     "y": 236,
+     "p": {
+      "h": 100
+     }
+    },
+    {
+     "k": "cross",
+     "x": 290,
+     "y": 236,
+     "p": {
+      "h": 100
+     }
+    },
+    {
+     "k": "cross",
+     "x": 200,
+     "y": 232,
+     "p": {
+      "h": 140
+     }
+    },
+    {
+     "k": "person",
+     "x": 200,
+     "y": 168,
+     "s": 0.9,
+     "p": {
+      "pose": "spread",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 80,
+     "y": 288,
+     "s": 1.1,
+     "p": {
+      "robe": "#9b2d2a",
+      "pose": "staff"
+     }
+    },
+    {
+     "k": "person",
+     "x": 325,
+     "y": 290,
+     "s": 1.05,
+     "p": {
+      "robe": "#8c6f8e",
+      "pose": "kneel"
+     }
+    },
+    {
+     "k": "person",
+     "x": 358,
+     "y": 292,
+     "s": 1.05,
+     "p": {
+      "robe": "#4f6f9f",
+      "pose": "kneel"
+     }
+    }
+   ]
+  },
+  "mt-burial": {
+   "alt": "Lúc chiều tối, Giô-sép người A-ri-ma-thê đặt xác Chúa trong mộ mới đục trong đá; hòn đá lớn chặn cửa và lính canh giữ.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 80,
+     "y": 120,
+     "p": {
+      "r": 18
+     }
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224
+    },
+    {
+     "k": "tomb",
+     "x": 230,
+     "y": 244,
+     "p": {
+      "w": 170,
+      "h": 105
+     }
+    },
+    {
+     "k": "person",
+     "x": 80,
+     "y": 288,
+     "s": 1.05,
+     "p": {
+      "robe": "#8c6f8e",
+      "pose": "kneel"
+     }
+    },
+    {
+     "k": "person",
+     "x": 125,
+     "y": 286,
+     "s": 1.15,
+     "p": {
+      "robe": "#7d8fa0",
+      "pose": "stand",
+      "beard": true
+     }
+    },
+    {
+     "k": "cloth",
+     "x": 155,
+     "y": 294,
+     "p": {
+      "w": 44,
+      "h": 10,
+      "color": "#ffffff"
+     }
+    },
+    {
+     "k": "person",
+     "x": 330,
+     "y": 288,
+     "s": 1.15,
+     "p": {
+      "robe": "#9b2d2a",
+      "pose": "staff"
+     }
+    },
+    {
+     "k": "person",
+     "x": 362,
+     "y": 290,
+     "s": 1.1,
+     "p": {
+      "robe": "#9b2d2a",
+      "pose": "staff"
+     }
+    }
+   ]
+  },
+  "mt-resurrection": {
+   "alt": "Rạng sáng, hòn đá đã lăn khỏi cửa mộ; thiên sứ ngồi trên đá, lính canh ngã rạp, các bà vui mừng gặp Chúa Giê-xu sống lại.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 320,
+     "y": 125,
+     "p": {
+      "r": 24
+     },
+     "from": {
+      "y": 60
+     }
+    },
+    {
+     "k": "ground",
+     "x": 200,
+     "y": 224
+    },
+    {
+     "k": "tomb",
+     "x": 215,
+     "y": 244,
+     "p": {
+      "w": 170,
+      "h": 105,
+      "open": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 252,
+     "y": 210,
+     "s": 0.9,
+     "p": {
+      "robe": "#ffffff",
+      "pose": "raise"
+     },
+     "loop": "pulse"
+    },
+    {
+     "k": "person",
+     "x": 345,
+     "y": 292,
+     "s": 1.05,
+     "p": {
+      "robe": "#9b2d2a",
+      "pose": "kneel"
+     }
+    },
+    {
+     "k": "person",
+     "x": 60,
+     "y": 284,
+     "s": 1.2,
+     "p": {
+      "pose": "raise",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 110,
+     "y": 288,
+     "s": 1.05,
+     "p": {
+      "robe": "#8c6f8e",
+      "pose": "kneel"
+     }
+    },
+    {
+     "k": "person",
+     "x": 140,
+     "y": 288,
+     "s": 1.1,
+     "p": {
+      "robe": "#4f6f9f",
+      "pose": "stand"
+     }
+    }
+   ]
+  },
+  "mt-commission": {
+   "alt": "Trên núi ở Ga-li-lê, Chúa Giê-xu phục sinh sai các môn đồ đi khắp muôn dân; họ quỳ xung quanh Ngài.",
+   "items": [
+    {
+     "k": "sun",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "k": "cloud",
+     "x": 90,
+     "y": 60,
+     "p": {
+      "w": 80
+     },
+     "loop": "drift"
+    },
+    {
+     "k": "birds",
+     "x": 320,
+     "y": 80,
+     "p": {
+      "n": 4
+     }
+    },
+    {
+     "k": "mountain",
+     "x": 200,
+     "y": 300,
+     "p": {
+      "w": 420,
+      "h": 170,
+      "color": "#9aa874"
+     }
+    },
+    {
+     "k": "person",
+     "x": 200,
+     "y": 136,
+     "s": 1.15,
+     "p": {
+      "pose": "raise",
+      "robe": "#f1ebdc",
+      "halo": true,
+      "beard": true
+     }
+    },
+    {
+     "k": "person",
+     "x": 120,
+     "y": 292,
+     "s": 1.0,
+     "p": {
+      "robe": "#6f8a63",
+      "pose": "kneel"
+     }
+    },
+    {
+     "k": "person",
+     "x": 160,
+     "y": 294,
+     "s": 1.0,
+     "p": {
+      "robe": "#7d8fa0",
+      "pose": "kneel"
+     }
+    },
+    {
+     "k": "person",
+     "x": 240,
+     "y": 294,
+     "s": 1.0,
+     "p": {
+      "robe": "#8c6f8e",
+      "pose": "kneel"
+     }
+    },
+    {
+     "k": "person",
+     "x": 280,
+     "y": 292,
+     "s": 1.0,
+     "p": {
+      "robe": "#8a6a3a",
+      "pose": "kneel"
+     }
+    }
+   ]
+  }
+ }
+}

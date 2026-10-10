@@ -244,6 +244,344 @@
       "certainty": "region",
       "labelSide": "right",
       "note": "Vùng phía đông vịnh A-ca-ba, tây bắc bán đảo Ả Rập; nơi Môi-se ẩn náu 40 năm."
+    },
+    {
+      "id": "bethlehem",
+      "name": "Bết-lê-hem",
+      "aliases": [
+        "Bêlem",
+        "Bethlehem"
+      ],
+      "coords": [
+        35.2007,
+        31.7054
+      ],
+      "certainty": "high",
+      "labelSide": "right",
+      "note": "Thành của Đa-vít, phía nam Giê-ru-sa-lem."
+    },
+    {
+      "id": "jerusalem",
+      "name": "Giê-ru-sa-lem",
+      "aliases": [
+        "Giêrusalem",
+        "Jerusalem"
+      ],
+      "coords": [
+        35.2354,
+        31.7781
+      ],
+      "certainty": "high",
+      "labelSide": "right",
+      "note": "Thành thánh; đền thờ trên núi Mô-ri-a."
+    },
+    {
+      "id": "egypt",
+      "name": "Ai Cập",
+      "aliases": [
+        "Ê-díp-tô",
+        "Egypt"
+      ],
+      "coords": [
+        31.25,
+        30.3
+      ],
+      "certainty": "region",
+      "labelSide": "right",
+      "note": "Nơi Giô-sép đưa con trẻ và mẹ Ngài lánh nạn; không rõ nơi nào trong xứ."
+    },
+    {
+      "id": "nazareth",
+      "name": "Na-xa-rét",
+      "aliases": [
+        "Nadarét",
+        "Nazareth"
+      ],
+      "coords": [
+        35.3035,
+        32.7019
+      ],
+      "certainty": "high",
+      "labelSide": "left",
+      "note": "Làng nhỏ ở Ga-li-lê, quê nhà của Chúa Giê-xu."
+    },
+    {
+      "id": "jordan-baptism",
+      "name": "Sông Giô-đanh",
+      "aliases": [
+        "Giođan",
+        "Jordan",
+        "Bê-tha-ni bên kia sông Giô-đanh"
+      ],
+      "coords": [
+        35.5528,
+        31.8375
+      ],
+      "certainty": "medium",
+      "labelSide": "right",
+      "note": "Ứng viên truyền thống: Qasr al-Yahud / Al-Maghtas, gần Giê-ri-cô."
+    },
+    {
+      "id": "judean-wilderness",
+      "name": "Đồng vắng Giu-đê",
+      "aliases": [
+        "Hoang địa Giuđê"
+      ],
+      "coords": [
+        35.38,
+        31.64
+      ],
+      "certainty": "region",
+      "labelSide": "left",
+      "note": "Vùng đồi đá khô giữa Giê-ru-sa-lem và Biển Chết."
+    },
+    {
+      "id": "capernaum",
+      "name": "Ca-bê-na-um",
+      "aliases": [
+        "Capharnaum",
+        "Capernaum"
+      ],
+      "coords": [
+        35.5751,
+        32.8807
+      ],
+      "certainty": "high",
+      "labelSide": "right",
+      "note": "Làng chài bờ bắc biển Ga-li-lê; nơi Chúa Giê-xu ở khi giảng đạo."
+    },
+    {
+      "id": "beatitudes",
+      "name": "Núi Phước Lành",
+      "aliases": [
+        "Núi Bát Phúc",
+        "Mount of Beatitudes"
+      ],
+      "coords": [
+        35.553,
+        32.881
+      ],
+      "certainty": "low",
+      "labelSide": "left",
+      "note": "Nơi truyền thống của Bài giảng trên núi, trên đồi gần Ca-bê-na-um."
+    },
+    {
+      "id": "gadara",
+      "name": "Xứ Ga-đa-ra",
+      "aliases": [
+        "Ghê-ra-sa",
+        "Gadara",
+        "Kursi"
+      ],
+      "coords": [
+        35.651,
+        32.826
+      ],
+      "certainty": "medium",
+      "labelSide": "right",
+      "note": "Bờ đông biển Ga-li-lê; ứng viên: Kursi."
+    },
+    {
+      "id": "korazin",
+      "name": "Cô-ra-xin",
+      "aliases": [
+        "Chorazin",
+        "Khoradin"
+      ],
+      "coords": [
+        35.564,
+        32.911
+      ],
+      "certainty": "high",
+      "labelSide": "left",
+      "note": "Thành trên đồi phía bắc Ca-bê-na-um (Ma-thi-ơ 11:21)."
+    },
+    {
+      "id": "bethsaida",
+      "name": "Gần Bết-sai-đa",
+      "aliases": [
+        "Bếtsaiđa",
+        "Bethsaida"
+      ],
+      "coords": [
+        35.63,
+        32.91
+      ],
+      "certainty": "medium",
+      "labelSide": "right",
+      "note": "Ma-thi-ơ chỉ nói “nơi vắng vẻ”; Lu-ca 9:10 đặt gần Bết-sai-đa."
+    },
+    {
+      "id": "gennesaret",
+      "name": "Ghê-nê-xa-rết",
+      "aliases": [
+        "Giênêxarét",
+        "Gennesaret"
+      ],
+      "coords": [
+        35.53,
+        32.865
+      ],
+      "certainty": "high",
+      "labelSide": "left",
+      "note": "Đồng bằng màu mỡ ở bờ tây biển Ga-li-lê."
+    },
+    {
+      "id": "tyre-sidon",
+      "name": "Miền Ty-rơ và Si-đôn",
+      "aliases": [
+        "Tia và Xiđôn",
+        "Tyre",
+        "Sidon"
+      ],
+      "coords": [
+        35.22,
+        33.27
+      ],
+      "certainty": "region",
+      "labelSide": "right",
+      "note": "Vùng duyên hải ngoại bang phía bắc Ga-li-lê (Li-ban ngày nay)."
+    },
+    {
+      "id": "magadan",
+      "name": "Ma-ga-đan",
+      "aliases": [
+        "Mácđala",
+        "Magdala",
+        "Magadan"
+      ],
+      "coords": [
+        35.517,
+        32.825
+      ],
+      "certainty": "medium",
+      "labelSide": "left",
+      "note": "Thường đồng nhất với Ma-đơ-la, bờ tây biển Ga-li-lê."
+    },
+    {
+      "id": "caesarea-philippi",
+      "name": "Sê-sa-rê Phi-líp",
+      "aliases": [
+        "Xêdarê Philípphê",
+        "Caesarea Philippi",
+        "Banias"
+      ],
+      "coords": [
+        35.6943,
+        33.248
+      ],
+      "certainty": "high",
+      "labelSide": "right",
+      "note": "Dưới chân núi Hẹt-môn, nơi có nguồn sông Giô-đanh (Banias ngày nay)."
+    },
+    {
+      "id": "transfiguration",
+      "name": "Núi Hóa Hình",
+      "aliases": [
+        "Núi Tha-bô",
+        "Núi Hẹt-môn",
+        "Mount Tabor"
+      ],
+      "coords": [
+        35.3907,
+        32.6869
+      ],
+      "certainty": "low",
+      "labelSide": "right",
+      "note": "Ma-thi-ơ chỉ nói “núi cao”; truyền thống chọn núi Tha-bô, có người cho là núi Hẹt-môn."
+    },
+    {
+      "id": "perea",
+      "name": "Giu-đê bên kia sông Giô-đanh",
+      "aliases": [
+        "Phê-rê",
+        "Perea"
+      ],
+      "coords": [
+        35.62,
+        32.1
+      ],
+      "certainty": "region",
+      "labelSide": "right",
+      "note": "Vùng phía đông sông Giô-đanh trên đường từ Ga-li-lê lên Giê-ru-sa-lem."
+    },
+    {
+      "id": "jericho",
+      "name": "Giê-ri-cô",
+      "aliases": [
+        "Giêricô",
+        "Jericho"
+      ],
+      "coords": [
+        35.444,
+        31.871
+      ],
+      "certainty": "high",
+      "labelSide": "right",
+      "note": "Thành ốc đảo gần sông Giô-đanh, chặng cuối trước khi lên Giê-ru-sa-lem."
+    },
+    {
+      "id": "bethany",
+      "name": "Bê-tha-ni",
+      "aliases": [
+        "Bêtania",
+        "Bethany"
+      ],
+      "coords": [
+        35.261,
+        31.771
+      ],
+      "certainty": "high",
+      "labelSide": "right",
+      "note": "Làng trên sườn đông núi Ô-li-ve, cách Giê-ru-sa-lem khoảng 3 km."
+    },
+    {
+      "id": "mount-olives",
+      "name": "Núi Ô-li-ve",
+      "aliases": [
+        "Núi Cây Dầu",
+        "Ghết-sê-ma-nê",
+        "Mount of Olives",
+        "Gethsemane"
+      ],
+      "coords": [
+        35.244,
+        31.779
+      ],
+      "certainty": "high",
+      "labelSide": "right",
+      "note": "Đồi phía đông đền thờ; vườn Ghết-sê-ma-nê ở chân núi."
+    },
+    {
+      "id": "golgotha",
+      "name": "Gô-gô-tha",
+      "aliases": [
+        "Đồi Sọ",
+        "Calvary",
+        "Golgotha"
+      ],
+      "coords": [
+        35.2296,
+        31.7784
+      ],
+      "certainty": "medium",
+      "labelSide": "left",
+      "note": "“Chỗ cái Sọ”, ngoài tường thành; ứng viên truyền thống: Nhà thờ Mộ Thánh. Ngôi mộ mới của Giô-sép người A-ri-ma-thê ở gần đó."
+    },
+    {
+      "id": "galilee-mountain",
+      "name": "Núi ở Ga-li-lê",
+      "aliases": [
+        "Núi Át-bên",
+        "Mount Arbel"
+      ],
+      "coords": [
+        35.49,
+        32.82
+      ],
+      "certainty": "low",
+      "labelSide": "left",
+      "note": "Ma-thi-ơ 28:16 không nói tên núi; vị trí trên bản đồ chỉ để minh họa."
     }
   ]
 }

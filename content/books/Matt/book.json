@@ -1,0 +1,54 @@
+{
+  "id": "Matt",
+  "title": "Ma-thi-ơ",
+  "shortTitle": "Ma-thi-ơ",
+  "abbr": "Mat",
+  "intro": "Tin Lành theo Ma-thi-ơ: từ Bết-lê-hem đến Ga-li-lê, từ Giê-ru-sa-lem đến ngôi mộ trống.",
+  "translation": "vi1925",
+  "view": {
+    "bounds": [
+      [
+        34.7,
+        31.3
+      ],
+      [
+        36.0,
+        33.4
+      ]
+    ]
+  },
+  "hypotheses": [],
+  "coverage": "full",
+  "acts": [
+    {
+      "id": "birth",
+      "title": "Giáng sinh và thời thơ ấu",
+      "start": "mt-genealogy"
+    },
+    {
+      "id": "preparation",
+      "title": "Chuẩn bị chức vụ",
+      "start": "mt-john"
+    },
+    {
+      "id": "galilee",
+      "title": "Chức vụ tại Ga-li-lê",
+      "start": "mt-capernaum"
+    },
+    {
+      "id": "journey",
+      "title": "Lên đường về Giê-ru-sa-lem",
+      "start": "mt-confession"
+    },
+    {
+      "id": "week",
+      "title": "Tuần lễ cuối",
+      "start": "mt-entry"
+    },
+    {
+      "id": "passion",
+      "title": "Khổ nạn và phục sinh",
+      "start": "mt-anointing"
+    }
+  ]
+}

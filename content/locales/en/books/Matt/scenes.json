@@ -1,0 +1,127 @@
+{
+ "scenes": {
+  "mt-genealogy": {
+   "alt": "A genealogy scroll unrolls above Bethlehem; a line of people walks on through the generations, from Abraham to David to Joseph."
+  },
+  "mt-joseph": {
+   "alt": "At night an angel appears to Joseph in a dream beside a small house in Bethlehem."
+  },
+  "mt-magi": {
+   "alt": "The star stops over the house in Bethlehem; three crowned Magi kneel before the child in Mary’s arms and offer their gifts."
+  },
+  "mt-egypt": {
+   "alt": "By night Joseph leads a donkey carrying Mary and the child south; Egypt’s pyramids and palms lie in the distance."
+  },
+  "mt-nazareth": {
+   "alt": "The family returns to the hill village of Nazareth in Galilee; the boy Jesus walks between Joseph and Mary."
+  },
+  "mt-john": {
+   "alt": "By the Jordan, John the Baptist in camel’s hair preaches repentance to the crowd while a few Pharisees look on."
+  },
+  "mt-baptism": {
+   "alt": "Jesus stands in the Jordan; heaven opens and the Spirit descends like a dove."
+  },
+  "mt-temptation": {
+   "alt": "In the barren wilderness the devil points to a stone and says to turn it into bread; Jesus stands firm and answers with Scripture."
+  },
+  "mt-capernaum": {
+   "alt": "On the shore of the Sea of Galilee Jesus calls two fishermen; they leave their boat and nets to follow him."
+  },
+  "mt-beatitudes": {
+   "alt": "Jesus sits on a green hillside teaching; a great crowd sits below to listen."
+  },
+  "mt-prayer": {
+   "alt": "Jesus kneels in prayer; birds fly overhead and lilies of the field remind the disciples not to worry."
+  },
+  "mt-two-houses": {
+   "alt": "The house built on the rock stands firm; across from it, the house on sand is struck by storm and flood."
+  },
+  "mt-healings": {
+   "alt": "In Capernaum a man with leprosy kneels to ask for healing; a Roman centurion comes for his servant, and Jesus reaches out to heal."
+  },
+  "mt-storm": {
+   "alt": "In a storm on the Sea of Galilee, Jesus stands up in the boat and rebukes the wind and waves while the disciples cower."
+  },
+  "mt-matthew": {
+   "alt": "Matthew sits at his tax booth with piles of coins; Jesus calls, “Follow me.” Nearby the paralyzed man gets up and carries his mat."
+  },
+  "mt-twelve": {
+   "alt": "Jesus raises his hands and sends out the twelve apostles; they set off in groups toward the villages."
+  },
+  "mt-come-to-me": {
+   "alt": "The weary and burdened come to Jesus; the town of Chorazin sits on the hill behind."
+  },
+  "mt-sabbath": {
+   "alt": "On the Sabbath the disciples pick heads of grain; the Pharisees object, and Jesus answers them."
+  },
+  "mt-parables": {
+   "alt": "Jesus sits in a boat teaching the crowd on the shore; on a far hill a sower scatters seed."
+  },
+  "mt-rejected": {
+   "alt": "In the Nazareth synagogue the villagers mutter, “Isn’t this the carpenter’s son?” Jesus quietly leaves."
+  },
+  "mt-five-thousand": {
+   "alt": "On a grassy hillside the crowd sits in groups; Jesus gives thanks for five loaves and two fish, and the baskets fill with leftovers."
+  },
+  "mt-walk-water": {
+   "alt": "Late at night Jesus walks on the sea toward the boat; Peter steps out, then grows afraid and begins to sink."
+  },
+  "mt-canaanite": {
+   "alt": "In the region of Tyre and Sidon a Canaanite woman kneels, pleading for her daughter; Jesus praises her faith."
+  },
+  "mt-four-thousand": {
+   "alt": "By the Sea of Galilee four thousand people eat their fill from seven loaves; seven baskets of leftovers stand in a row."
+  },
+  "mt-confession": {
+   "alt": "At the foot of Mount Hermon in Caesarea Philippi, Peter declares, “You are the Christ, the Son of the living God.”"
+  },
+  "mt-transfiguration": {
+   "alt": "On a high mountaintop Jesus shines with light; Moses and Elijah stand beside him, and three disciples fall facedown below."
+  },
+  "mt-forgive": {
+   "alt": "Jesus places a child among the disciples; Peter asks how many times to forgive. Nearby are the fish with the coin and the lost sheep."
+  },
+  "mt-perea": {
+   "alt": "Beyond the Jordan Jesus blesses the little children; the rich young man goes away sad."
+  },
+  "mt-jericho": {
+   "alt": "Leaving Jericho, two blind men by the road cry out; Jesus stops and opens their eyes."
+  },
+  "mt-entry": {
+   "alt": "Jesus rides a donkey into Jerusalem; the people spread their cloaks on the road and cheer, with the temple in the distance."
+  },
+  "mt-temple": {
+   "alt": "In the temple courts the Pharisees hold up a coin and ask about taxes to Caesar; Jesus answers before the crowd."
+  },
+  "mt-woes": {
+   "alt": "Jesus stands before the temple denouncing hypocrisy, then weeps over the city of Jerusalem."
+  },
+  "mt-olivet": {
+   "alt": "On the Mount of Olives among the olive trees, Jesus sits speaking of the end; the temple stands across the valley."
+  },
+  "mt-anointing": {
+   "alt": "At Bethany a woman pours a jar of perfume on Jesus’ head; Judas stands apart with his silver."
+  },
+  "mt-last-supper": {
+   "alt": "On Passover night Jesus breaks the bread and lifts the cup among his disciples; Judas slips away."
+  },
+  "mt-gethsemane": {
+   "alt": "In the garden of Gethsemane at night, Jesus kneels in prayer by a rock; the disciples sleep as a crowd with torches approaches."
+  },
+  "mt-trial": {
+   "alt": "Before the governor’s palace Pilate washes his hands in a basin; the crowd shouts while Jesus stands silent. In the distance Peter sits by a fire."
+  },
+  "mt-crucifixion": {
+   "alt": "Darkness falls at midday; Jesus is crucified between two other crosses at Golgotha. The women watch from a distance."
+  },
+  "mt-burial": {
+   "alt": "Toward evening Joseph of Arimathea lays the body in a new tomb cut in the rock; a great stone seals the door and soldiers stand guard."
+  },
+  "mt-resurrection": {
+   "alt": "At dawn the stone has been rolled away; an angel sits on it, the guards fall to the ground, and the women joyfully meet the risen Jesus."
+  },
+  "mt-commission": {
+   "alt": "On a mountain in Galilee the risen Jesus sends the disciples to all nations; they kneel around him."
+  }
+ }
+}

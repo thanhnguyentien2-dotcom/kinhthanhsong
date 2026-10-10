@@ -188,6 +188,12 @@ function person(pen: Pen, p: Params): Shape {
 		{ d: robe, c: String(p.robe ?? COLOR.robe), o: 0.75 },
 		{ d: head, c: COLOR.skin, o: 0.8 }
 	];
+	// Vầng sáng sau đầu: đánh dấu Chúa Giê-xu giữa đám đông.
+	if (p.halo) {
+		const h = pen.ellipse(0, hy - 1, 10, 10, 0.3, 0, 10);
+		lines.unshift(h);
+		wash.unshift({ d: h, c: COLOR.sun, o: 0.55 });
+	}
 	if (p.beard) lines.push(pen.curve([[-4, hy + 3], [0, hy + 11], [4, hy + 3]], 0.3));
 	if (p.spots)
 		for (const [x, y] of [[-3, hy - 1], [2.5, hy + 2], [-4, sy + 8], [3, sy + 14], [-6, sy + 24], [5, sy + 30]] as Pt[]) {
@@ -241,6 +247,15 @@ function person(pen: Pen, p: Params): Shape {
 		arm(L);
 		lines.push(pen.curve([[17, sy - 6], [26, sy - 13], [36, sy - 16]], 0.4));
 		for (const x of [24, 30, 35]) lines.push(pen.ellipse(x, sy - 16 + (x - 24) * -0.2, 2.5, 1.5, 0.2, 0, 6));
+	} else if (pose === 'spread') {
+		// Hai tay dang ngang.
+		const out: Pt[] = [[5, sy + 1], [15, sy + 1], [25, sy - 1]];
+		arm(out);
+		arm(mirror(out));
+	} else if (pose === 'teach') {
+		// Một tay đưa ra phía trước, như đang giảng.
+		arm(L);
+		arm([[5, sy + 1], [13, sy + 1], [21, sy - 5]]);
 	} else if (pose === 'strike') {
 		arm(L);
 		arm([[5, sy + 1], [11, sy + 6], [15, sy + 9]]);
@@ -991,6 +1006,103 @@ function coins(pen: Pen, p: Params): Shape {
 	return { lines, wash };
 }
 
+// ---- Hình cho Tân Ước ----
+
+/** Thuyền đánh cá trên biển Ga-li-lê; p.sail = false: không có buồm. */
+function boat(pen: Pen, p: Params): Shape {
+	const w = num(p, 'w', 90);
+	const hull = pen.curve([[-w / 2, -14], [-w * 0.36, -2], [0, 0], [w * 0.36, -2], [w / 2, -14], [w * 0.3, -10], [-w * 0.3, -10]], 0.6, true);
+	const lines = [hull, pen.curve([[-w * 0.42, -8], [0, -6], [w * 0.42, -8]], 0.4)];
+	const wash: Wash[] = [{ d: hull, c: '#8a5a3a', o: 0.85 }];
+	if (p.sail !== false) {
+		const sail = pen.curve([[2, -64], [24, -40], [3, -16]], 0.6, true);
+		lines.push(pen.poly([[0, -10], [0, -70]], 0.4), sail);
+		wash.push({ d: sail, c: COLOR.wool, o: 0.9 });
+	}
+	return { lines, wash };
+}
+
+/** Thập tự giá bằng gỗ. */
+function cross(pen: Pen, p: Params): Shape {
+	const h = num(p, 'h', 110);
+	const w = h * 0.52;
+	const y = -h * 0.74;
+	const post = pen.poly([[-3.5, 0], [-3.5, -h], [3.5, -h], [3.5, 0]], 0.5, true);
+	const beam = pen.poly([[-w / 2, y], [w / 2, y], [w / 2, y - 7], [-w / 2, y - 7]], 0.5, true);
+	return { lines: [post, beam], wash: [{ d: post, c: '#7b5a3c', o: 0.85 }, { d: beam, c: '#7b5a3c', o: 0.85 }] };
+}
+
+/** Mộ đục trong đá với hòn đá tròn chặn cửa; p.open: đá đã lăn sang bên. */
+function tomb(pen: Pen, p: Params): Shape {
+	const w = num(p, 'w', 130);
+	const h = num(p, 'h', 80);
+	const hill = pen.curve([[-w / 2, 0], [-w * 0.45, -h * 0.7], [-w * 0.1, -h], [w * 0.3, -h * 0.9], [w / 2, -h * 0.4], [w / 2, 0]], 1.5, true);
+	const door = pen.curve([[-12, 0], [-12, -22], [0, -32], [12, -22], [12, 0]], 0.4, true);
+	const sx = p.open ? 34 : 0;
+	const stone = pen.ellipse(sx, -18, 18, 18, 0.5, 0.04, 10);
+	const lines = [hill, door, stone, pen.ellipse(sx, -18, 7, 7, 0.3, 0, 8)];
+	const wash: Wash[] = [
+		{ d: hill, c: COLOR.rock, o: 0.75 },
+		{ d: door, c: '#2a2420', o: p.open ? 0.9 : 0.6 },
+		{ d: stone, c: COLOR.stone, o: 0.95 }
+	];
+	return { lines, wash };
+}
+
+/** Con lừa (Ma-thi-ơ 21). */
+function donkey(pen: Pen): Shape {
+	const body = pen.ellipse(0, -22, 17, 9, 0.5, 0.06, 10);
+	const head = pen.curve([[12, -27], [17, -38], [25, -41], [28, -35], [20, -29]], 0.4, true);
+	const lines = [body, head, pen.curve([[19, -40], [17, -50]], 0.3), pen.curve([[22, -41], [23, -51]], 0.3), pen.curve([[-17, -24], [-23, -16]], 0.4)];
+	for (const x of [-11, -6, 7, 12]) lines.push(pen.curve([[x, -15], [x + pen.j(1), 0]], 0.3));
+	return { lines, wash: [{ d: body, c: '#8d8478', o: 0.8 }, { d: head, c: '#8d8478', o: 0.8 }] };
+}
+
+/** Ngôi sao lớn có đuôi sáng (Ma-thi-ơ 2:9). */
+function star(pen: Pen, p: Params): Shape {
+	const r = num(p, 'r', 13);
+	const pts: Pt[] = [];
+	for (let i = 0; i < 16; i++) {
+		const a = (i / 16) * Math.PI * 2 - Math.PI / 2;
+		const k = i % 2 ? 0.32 : i % 4 ? 0.7 : 1;
+		pts.push([Math.cos(a) * r * k, Math.sin(a) * r * k]);
+	}
+	const body = pen.poly(pts, 0.3, true);
+	const tail = pen.curve([[0, r * 0.4], [-3, r * 2.5], [0, r * 4.5]], 0.4);
+	return { lines: [body, tail], wash: [{ d: body, c: '#ffe9a0', o: 0.95 }], ink: COLOR.moon };
+}
+
+/** Máng cỏ có em bé quấn khăn. */
+function manger(pen: Pen): Shape {
+	const trough = pen.poly([[-22, -22], [22, -22], [16, -8], [-16, -8]], 0.4, true);
+	const lines = [trough, pen.poly([[-16, -8], [-22, 0]], 0.3), pen.poly([[16, -8], [22, 0]], 0.3), pen.poly([[-12, -8], [-6, 0]], 0.3), pen.poly([[12, -8], [6, 0]], 0.3)];
+	const straw = pen.curve([[-20, -22], [-12, -27], [-2, -24], [8, -28], [20, -22]], 0.6);
+	const baby = pen.ellipse(-1, -27, 11, 5, 0.3, 0, 10);
+	const face = pen.ellipse(10, -28, 3.5, 3.5, 0.2, 0, 8);
+	lines.push(straw, baby, face);
+	return {
+		lines,
+		wash: [
+			{ d: trough, c: '#a07a50', o: 0.85 },
+			{ d: baby, c: COLOR.wool, o: 0.95 },
+			{ d: face, c: COLOR.skin, o: 0.9 }
+		]
+	};
+}
+
+/** Chén; p.wine: có rượu (Ma-thi-ơ 26:27). */
+function cup(pen: Pen, p: Params): Shape {
+	const bowl = pen.curve([[-9, -22], [-7, -13], [0, -10], [7, -13], [9, -22]], 0.3, true);
+	const lines = [bowl, pen.poly([[0, -10], [0, -3]], 0.2), pen.ellipse(0, -2, 7, 2, 0.2, 0, 8)];
+	const wash: Wash[] = [{ d: bowl, c: '#d9b44a', o: 0.9 }];
+	if (p.wine) {
+		const wine = pen.ellipse(0, -21, 8, 2, 0.2, 0, 8);
+		lines.push(wine);
+		wash.push({ d: wine, c: '#7a1f2b', o: 0.95 });
+	}
+	return { lines, wash };
+}
+
 // 22 hình bổ sung dành cho phần giải thích chi tiết
 
 export const PRIMS: Record<SceneKind, (pen: Pen, p: Params) => Shape> = {
@@ -1052,5 +1164,12 @@ export const PRIMS: Record<SceneKind, (pen: Pen, p: Params) => Shape> = {
 	goat,
 	curtain,
 	table,
-	coins
+	coins,
+	boat,
+	cross,
+	tomb,
+	donkey,
+	star,
+	manger,
+	cup
 };

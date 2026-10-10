@@ -139,6 +139,7 @@
 				map = m;
 				ready = true;
 			});
+			m.on('move', scheduleDeclutter);
 		})();
 		// Khung đổi cỡ (ô nhỏ ↔ cả trang, xoay máy) → vẽ lại và đóng khung lại sự kiện khi đã ổn định.
 		let settle = 0;
@@ -150,6 +151,7 @@
 		ro.observe(container);
 		return () => {
 			cancelled = true;
+			cancelAnimationFrame(declutterFrame);
 			ro.disconnect();
 			clearTimeout(settle);
 			detach();
@@ -168,6 +170,38 @@
 			el.textContent = p.name;
 			el.title = p.note ?? '';
 			labels.set(p.id, new ml.Marker({ element: el, ...(p.labelSide === 'left' ? { anchor: 'right' as const, offset: [-9, 0] as [number, number] } : { anchor: 'left' as const, offset: [9, 0] as [number, number] }) }).setLngLat(p.coords).addTo(map!));
+		}
+		scheduleDeclutter();
+	}
+
+	/**
+	 * Nhãn là phần tử DOM nên MapLibre không tự tránh chồng chữ. Ẩn nhãn đè lên nhãn quan trọng hơn:
+	 * nơi đang xảy ra sự kiện trước, rồi các nơi gần đó (vd cụm địa danh quanh biển Ga-li-lê).
+	 */
+	let declutterFrame = 0;
+	function scheduleDeclutter() {
+		if (declutterFrame || typeof requestAnimationFrame === 'undefined') return;
+		declutterFrame = requestAnimationFrame(() => {
+			declutterFrame = 0;
+			declutter();
+		});
+	}
+	function declutter() {
+		const here = currentPlace?.coords;
+		const dist = (id: string) => {
+			const c = visiblePlaces.get(id)?.coords;
+			return here && c ? (c[0] - here[0]) ** 2 + (c[1] - here[1]) ** 2 : Infinity;
+		};
+		const order = [...labels.entries()].sort(([a], [b]) =>
+			a === currentPlace?.id ? -1 : b === currentPlace?.id ? 1 : dist(a) - dist(b)
+		);
+		const kept: DOMRect[] = [];
+		for (const [, m] of order) {
+			const el = m.getElement();
+			const r = el.getBoundingClientRect();
+			const hit = kept.some((k) => r.left < k.right + 4 && r.right > k.left - 4 && r.top < k.bottom + 2 && r.bottom > k.top - 2);
+			el.classList.toggle('hidden', hit);
+			if (!hit && r.width) kept.push(r);
 		}
 	}
 
@@ -200,6 +234,7 @@
 			}))
 		});
 		for (const [id, m] of labels) m.getElement().classList.toggle('active', id === currentPlace?.id);
+		scheduleDeclutter();
 		untrack(frame);
 	});
 
@@ -226,7 +261,8 @@
 			const lats = cs.map((c) => c[1]);
 			const cam = map.cameraForBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], {
 				padding: { top: v, bottom: v, left: s, right: s },
-				maxZoom: 7.5
+				// Đoạn đường ngắn (vd băng qua biển Ga-li-lê) được phóng sâu hơn.
+				maxZoom: 9
 			});
 			if (cam) map.easeTo({ ...cam, zoom: (cam.zoom ?? 6) - (tilt ? 0.4 : 0), pitch: tilt, bearing: 0, duration });
 		} else if (currentPlace) {
@@ -271,6 +307,9 @@
 	}
 	.map :global(.place-label[data-certainty='low']) {
 		font-style: italic;
+	}
+	.map :global(.place-label.hidden) {
+		visibility: hidden;
 	}
 	.map :global(.place-label.active) {
 		font-weight: 700;

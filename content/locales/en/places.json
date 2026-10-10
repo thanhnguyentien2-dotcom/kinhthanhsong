@@ -1,22 +1,238 @@
 {
   "places": {
-    "goshen": { "name": "Land of Goshen", "aliases": ["Goshen"], "note": "The eastern Nile Delta." },
-    "rameses": { "name": "Rameses", "aliases": ["Ramses", "Pi-Ramesses"], "note": "Usually identified with Pi-Ramesses near modern Qantir." },
-    "sukkot": { "name": "Succoth", "aliases": ["Sukkot"], "note": "Candidate: Tell el-Maskhuta." },
-    "etham": { "name": "Etham", "note": "“On the edge of the wilderness” (Exodus 13:20); location unknown." },
-    "pihahiroth-south": { "name": "Pi-hahiroth", "note": "Following the view that Israel crossed at the head of the Gulf of Suez." },
-    "ayun-musa": { "name": "East shore of the Gulf of Suez", "aliases": ["Ayun Musa", "Wilderness of Shur"], "note": "Landing place under the southern route." },
-    "marah-south": { "name": "Marah", "note": "Traditional candidate: Ain Hawarah." },
-    "elim-south": { "name": "Elim", "note": "Traditional candidate: Wadi Gharandel." },
-    "sin-south": { "name": "Wilderness of Sin", "note": "Coastal plain in the southwest of the Sinai Peninsula." },
-    "rephidim-south": { "name": "Rephidim", "note": "Candidate: Wadi Feiran." },
-    "sinai-south": { "name": "Mount Sinai", "aliases": ["Horeb", "Jebel Musa"], "note": "Traditional site since the 4th century (Jebel Musa)." },
-    "nuweiba": { "name": "Nuweiba", "aliases": ["Pi-hahiroth"], "note": "Crossing point under the Arabian route (Gulf of Aqaba)." },
-    "midian-coast": { "name": "Coast of Midian", "aliases": ["Midian"], "note": "Landing place under the Arabian route." },
-    "elim-arabia": { "name": "Elim", "aliases": ["al-Bad'"], "note": "Under the Arabian route; Marah is also placed nearby." },
-    "sin-arabia": { "name": "Wilderness of Sin", "note": "Under the Arabian route." },
-    "rephidim-arabia": { "name": "Rephidim", "note": "Under the Arabian route." },
-    "sinai-arabia": { "name": "Mount Sinai", "aliases": ["Horeb", "Jabal al-Lawz"], "note": "The Jabal al-Lawz view (northwestern Saudi Arabia)." },
-    "midian": { "name": "Land of Midian", "aliases": ["Midian"], "note": "East of the Gulf of Aqaba, in the northwest of the Arabian Peninsula; where Moses lived for 40 years." }
+    "goshen": {
+      "name": "Land of Goshen",
+      "aliases": [
+        "Goshen"
+      ],
+      "note": "The eastern Nile Delta."
+    },
+    "rameses": {
+      "name": "Rameses",
+      "aliases": [
+        "Ramses",
+        "Pi-Ramesses"
+      ],
+      "note": "Usually identified with Pi-Ramesses near modern Qantir."
+    },
+    "sukkot": {
+      "name": "Succoth",
+      "aliases": [
+        "Sukkot"
+      ],
+      "note": "Candidate: Tell el-Maskhuta."
+    },
+    "etham": {
+      "name": "Etham",
+      "note": "“On the edge of the wilderness” (Exodus 13:20); location unknown."
+    },
+    "pihahiroth-south": {
+      "name": "Pi-hahiroth",
+      "note": "Following the view that Israel crossed at the head of the Gulf of Suez."
+    },
+    "ayun-musa": {
+      "name": "East shore of the Gulf of Suez",
+      "aliases": [
+        "Ayun Musa",
+        "Wilderness of Shur"
+      ],
+      "note": "Landing place under the southern route."
+    },
+    "marah-south": {
+      "name": "Marah",
+      "note": "Traditional candidate: Ain Hawarah."
+    },
+    "elim-south": {
+      "name": "Elim",
+      "note": "Traditional candidate: Wadi Gharandel."
+    },
+    "sin-south": {
+      "name": "Wilderness of Sin",
+      "note": "Coastal plain in the southwest of the Sinai Peninsula."
+    },
+    "rephidim-south": {
+      "name": "Rephidim",
+      "note": "Candidate: Wadi Feiran."
+    },
+    "sinai-south": {
+      "name": "Mount Sinai",
+      "aliases": [
+        "Horeb",
+        "Jebel Musa"
+      ],
+      "note": "Traditional site since the 4th century (Jebel Musa)."
+    },
+    "nuweiba": {
+      "name": "Nuweiba",
+      "aliases": [
+        "Pi-hahiroth"
+      ],
+      "note": "Crossing point under the Arabian route (Gulf of Aqaba)."
+    },
+    "midian-coast": {
+      "name": "Coast of Midian",
+      "aliases": [
+        "Midian"
+      ],
+      "note": "Landing place under the Arabian route."
+    },
+    "elim-arabia": {
+      "name": "Elim",
+      "aliases": [
+        "al-Bad'"
+      ],
+      "note": "Under the Arabian route; Marah is also placed nearby."
+    },
+    "sin-arabia": {
+      "name": "Wilderness of Sin",
+      "note": "Under the Arabian route."
+    },
+    "rephidim-arabia": {
+      "name": "Rephidim",
+      "note": "Under the Arabian route."
+    },
+    "sinai-arabia": {
+      "name": "Mount Sinai",
+      "aliases": [
+        "Horeb",
+        "Jabal al-Lawz"
+      ],
+      "note": "The Jabal al-Lawz view (northwestern Saudi Arabia)."
+    },
+    "midian": {
+      "name": "Land of Midian",
+      "aliases": [
+        "Midian"
+      ],
+      "note": "East of the Gulf of Aqaba, in the northwest of the Arabian Peninsula; where Moses lived for 40 years."
+    },
+    "bethlehem": {
+      "name": "Bethlehem",
+      "note": "The town of David, south of Jerusalem."
+    },
+    "jerusalem": {
+      "name": "Jerusalem",
+      "note": "The holy city; the temple stood on Mount Moriah."
+    },
+    "egypt": {
+      "name": "Egypt",
+      "note": "Where Joseph took the child and his mother to hide; the exact place is unknown."
+    },
+    "nazareth": {
+      "name": "Nazareth",
+      "note": "A small village in Galilee, Jesus’ hometown."
+    },
+    "jordan-baptism": {
+      "name": "Jordan River",
+      "aliases": [
+        "Bethany beyond the Jordan"
+      ],
+      "note": "Traditional site: Qasr al-Yahud / Al-Maghtas, near Jericho."
+    },
+    "judean-wilderness": {
+      "name": "Judean Wilderness",
+      "note": "Dry, rocky hills between Jerusalem and the Dead Sea."
+    },
+    "capernaum": {
+      "name": "Capernaum",
+      "note": "A fishing village on the north shore of the Sea of Galilee; Jesus’ base during his ministry."
+    },
+    "beatitudes": {
+      "name": "Mount of Beatitudes",
+      "note": "Traditional site of the Sermon on the Mount, on a hill near Capernaum."
+    },
+    "gadara": {
+      "name": "Region of the Gadarenes",
+      "aliases": [
+        "Gerasa",
+        "Kursi"
+      ],
+      "note": "East shore of the Sea of Galilee; candidate: Kursi."
+    },
+    "korazin": {
+      "name": "Chorazin",
+      "aliases": [
+        "Korazin"
+      ],
+      "note": "A town in the hills north of Capernaum (Matthew 11:21)."
+    },
+    "bethsaida": {
+      "name": "Near Bethsaida",
+      "aliases": [
+        "Bethsaida"
+      ],
+      "note": "Matthew says only “a solitary place”; Luke 9:10 places it near Bethsaida."
+    },
+    "gennesaret": {
+      "name": "Gennesaret",
+      "note": "A fertile plain on the west shore of the Sea of Galilee."
+    },
+    "tyre-sidon": {
+      "name": "Region of Tyre and Sidon",
+      "aliases": [
+        "Tyre",
+        "Sidon"
+      ],
+      "note": "Gentile coastland north of Galilee (modern Lebanon)."
+    },
+    "magadan": {
+      "name": "Magadan",
+      "aliases": [
+        "Magdala"
+      ],
+      "note": "Usually identified with Magdala, on the west shore of the Sea of Galilee."
+    },
+    "caesarea-philippi": {
+      "name": "Caesarea Philippi",
+      "aliases": [
+        "Banias"
+      ],
+      "note": "At the foot of Mount Hermon by a source of the Jordan (modern Banias)."
+    },
+    "transfiguration": {
+      "name": "Mount of Transfiguration",
+      "aliases": [
+        "Mount Tabor",
+        "Mount Hermon"
+      ],
+      "note": "Matthew says only “a high mountain”; tradition names Mount Tabor, others Mount Hermon."
+    },
+    "perea": {
+      "name": "Judea beyond the Jordan",
+      "aliases": [
+        "Perea"
+      ],
+      "note": "The region east of the Jordan on the road from Galilee to Jerusalem."
+    },
+    "jericho": {
+      "name": "Jericho",
+      "note": "An oasis city near the Jordan, the last stop before going up to Jerusalem."
+    },
+    "bethany": {
+      "name": "Bethany",
+      "note": "A village on the east slope of the Mount of Olives, about 3 km from Jerusalem."
+    },
+    "mount-olives": {
+      "name": "Mount of Olives",
+      "aliases": [
+        "Gethsemane"
+      ],
+      "note": "The ridge east of the temple; the garden of Gethsemane lies at its foot."
+    },
+    "golgotha": {
+      "name": "Golgotha",
+      "aliases": [
+        "Calvary",
+        "Place of the Skull"
+      ],
+      "note": "“The place of the skull”, outside the city wall; traditional site: the Church of the Holy Sepulchre. Joseph of Arimathea’s new tomb was nearby."
+    },
+    "galilee-mountain": {
+      "name": "Mountain in Galilee",
+      "aliases": [
+        "Mount Arbel"
+      ],
+      "note": "Matthew 28:16 does not name the mountain; the map position is only illustrative."
+    }
   }
 }

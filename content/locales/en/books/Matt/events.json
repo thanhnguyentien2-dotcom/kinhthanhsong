@@ -1,0 +1,168 @@
+{
+  "events": {
+    "mt-genealogy": {
+      "title": "The genealogy of Jesus",
+      "summary": "From Abraham through King David to Joseph, the husband of Mary: fourteen generations, three times over."
+    },
+    "mt-joseph": {
+      "title": "An angel appears to Joseph",
+      "summary": "Mary is with child by the Holy Spirit. Joseph plans to divorce her quietly, but an angel tells him to take her as his wife and name the child Jesus."
+    },
+    "mt-magi": {
+      "title": "The Magi worship the child",
+      "summary": "Following a star from the east, the Magi ask King Herod, then come to Bethlehem, worship the child and offer gold, frankincense and myrrh."
+    },
+    "mt-egypt": {
+      "title": "Escape to Egypt",
+      "summary": "Warned in a dream, Joseph takes the child and his mother to Egypt by night. Herod kills the boys of Bethlehem."
+    },
+    "mt-nazareth": {
+      "title": "Home to Nazareth",
+      "summary": "After Herod dies, the family returns to the land of Israel and settles in Nazareth in Galilee."
+    },
+    "mt-john": {
+      "title": "John the Baptist prepares the way",
+      "summary": "Dressed in camel’s hair, John preaches in the wilderness, “Repent, for the kingdom of heaven has come near,” and baptizes in the Jordan."
+    },
+    "mt-baptism": {
+      "title": "The baptism of Jesus",
+      "summary": "As Jesus comes up out of the water, heaven opens, the Spirit descends like a dove, and a voice says, “This is my beloved Son.”"
+    },
+    "mt-temptation": {
+      "title": "Temptation in the wilderness",
+      "summary": "After fasting forty days, Jesus is tempted three times by the devil and answers each time with Scripture."
+    },
+    "mt-capernaum": {
+      "title": "Calling the first disciples",
+      "summary": "Jesus settles in Capernaum, calls Peter, Andrew, James and John to leave their nets and follow him, then travels through Galilee teaching and healing."
+    },
+    "mt-beatitudes": {
+      "title": "Sermon on the Mount: the Beatitudes",
+      "summary": "On the mountain Jesus teaches the Beatitudes, the salt and light of the world, and the fulfilling of the law: love your enemies and pray for those who persecute you."
+    },
+    "mt-prayer": {
+      "title": "Sermon on the Mount: prayer",
+      "summary": "Give, pray and fast in secret; the Lord’s Prayer; treasure in heaven; do not worry, but seek first the kingdom of God."
+    },
+    "mt-two-houses": {
+      "title": "Sermon on the Mount: the house on the rock",
+      "summary": "Do not judge; ask, seek, knock; the narrow gate; a tree is known by its fruit. Whoever hears and does these words is like a wise man who built his house on the rock."
+    },
+    "mt-healings": {
+      "title": "Healings in Capernaum",
+      "summary": "Jesus heals a man with leprosy, a centurion’s servant through his master’s faith, and Peter’s mother-in-law; in the evening he heals many."
+    },
+    "mt-storm": {
+      "title": "Calming the storm",
+      "summary": "In the boat Jesus rebukes the wind and the sea, and it becomes completely calm. On the other shore he drives demons out of two men in the region of the Gadarenes."
+    },
+    "mt-matthew": {
+      "title": "Calling Matthew; healing the paralyzed man",
+      "summary": "Jesus forgives and heals a paralyzed man, calls Matthew the tax collector, raises a synagogue leader’s daughter, and heals the blind and the mute."
+    },
+    "mt-twelve": {
+      "title": "Sending out the Twelve",
+      "summary": "Jesus gives the twelve apostles authority and sends them to proclaim the kingdom of heaven, warning them of persecution and telling them not to be afraid."
+    },
+    "mt-come-to-me": {
+      "title": "“Come to me”",
+      "summary": "John sends disciples with a question; Jesus praises John, rebukes unrepentant towns like Chorazin, and invites, “Come to me, all who are weary and burdened.”"
+    },
+    "mt-sabbath": {
+      "title": "Lord of the Sabbath",
+      "summary": "The disciples pick grain and Jesus heals a man’s withered hand on the Sabbath. The Pharisees plot to kill him; he says whoever does the Father’s will is his brother, sister and mother."
+    },
+    "mt-parables": {
+      "title": "Parables of the kingdom",
+      "summary": "Sitting in a boat, Jesus teaches the crowd on the shore: the sower, the weeds, the mustard seed, the yeast, the hidden treasure, the pearl and the net."
+    },
+    "mt-rejected": {
+      "title": "Rejected in his hometown",
+      "summary": "The people of Nazareth take offense at him. Herod Antipas has John the Baptist beheaded in prison."
+    },
+    "mt-five-thousand": {
+      "title": "Feeding the five thousand",
+      "summary": "With five loaves and two fish, Jesus gives thanks and breaks them; five thousand men eat their fill, and twelve baskets are left over."
+    },
+    "mt-walk-water": {
+      "title": "Walking on the water",
+      "summary": "In the fourth watch of the night Jesus walks on the sea to the disciples; Peter steps out, then fears and begins to sink. At Gennesaret Jesus teaches that what defiles a person comes from the heart."
+    },
+    "mt-canaanite": {
+      "title": "The faith of a Canaanite woman",
+      "summary": "In the region of Tyre and Sidon, a Gentile woman pleads for her daughter: “Even the dogs eat the crumbs.” Jesus praises her great faith."
+    },
+    "mt-four-thousand": {
+      "title": "Feeding the four thousand",
+      "summary": "By the Sea of Galilee he heals many and feeds four thousand with seven loaves, then goes to Magadan and warns against the yeast of the Pharisees."
+    },
+    "mt-confession": {
+      "title": "Peter declares Jesus the Christ",
+      "summary": "At Caesarea Philippi Peter says, “You are the Christ, the Son of the living God.” From then on Jesus foretells his death and resurrection."
+    },
+    "mt-transfiguration": {
+      "title": "The Transfiguration",
+      "summary": "On a high mountain Jesus’ face shines like the sun; Moses and Elijah appear, and a voice speaks from the cloud. Coming down, he heals a demon-possessed boy."
+    },
+    "mt-forgive": {
+      "title": "Who is the greatest; forgiveness",
+      "summary": "In Capernaum: a coin in a fish’s mouth for the temple tax, the child who is greatest in the kingdom, the lost sheep, and forgiving seventy times seven."
+    },
+    "mt-perea": {
+      "title": "Beyond the Jordan",
+      "summary": "On the way to Judea: teaching on marriage, blessing the children, the rich young man who goes away sad, and the parable of the vineyard workers."
+    },
+    "mt-jericho": {
+      "title": "Two blind men at Jericho",
+      "summary": "Jesus foretells his death a third time, teaches that he came to serve, and opens the eyes of two blind men by the road out of Jericho."
+    },
+    "mt-entry": {
+      "title": "Entering Jerusalem",
+      "summary": "Jesus rides into the city on a donkey as crowds spread cloaks and branches, shouting “Hosanna to the Son of David!” He drives the traders out of the temple."
+    },
+    "mt-temple": {
+      "title": "Debates in the temple",
+      "summary": "The withered fig tree; the question of authority; the parables of the two sons, the tenants and the wedding banquet; “give to Caesar what is Caesar’s”; and the greatest commandment."
+    },
+    "mt-woes": {
+      "title": "Woes to the teachers of the law",
+      "summary": "Jesus denounces the hypocrisy of the teachers of the law and the Pharisees, then laments over Jerusalem like a hen longing to gather her chicks."
+    },
+    "mt-olivet": {
+      "title": "The Olivet discourse",
+      "summary": "Sitting on the Mount of Olives facing the temple, he speaks of the end and the return of the Son of Man: the ten virgins, the talents, the sheep and the goats."
+    },
+    "mt-anointing": {
+      "title": "Anointed at Bethany",
+      "summary": "The chief priests plot to arrest him. At Bethany a woman pours costly perfume on his head. Judas agrees to hand him over for thirty pieces of silver."
+    },
+    "mt-last-supper": {
+      "title": "The Last Supper",
+      "summary": "At the Passover Jesus breaks bread and gives the cup: “This is my body… this is my blood of the covenant.” He foretells Peter’s denial."
+    },
+    "mt-gethsemane": {
+      "title": "Prayer in Gethsemane",
+      "summary": "He falls on his face and prays, “Your will be done.” The disciples sleep. Judas arrives with a crowd armed with swords and clubs and kisses him; Jesus is arrested."
+    },
+    "mt-trial": {
+      "title": "On trial",
+      "summary": "Before Caiaphas and the council he is condemned; Peter denies him three times and weeps. Judas is seized with remorse. Pilate washes his hands and hands him over to be crucified."
+    },
+    "mt-crucifixion": {
+      "title": "The crucifixion",
+      "summary": "Soldiers put a crown of thorns on him. At Golgotha he is crucified between two robbers; darkness covers the land, the temple curtain is torn in two, and he gives up his spirit."
+    },
+    "mt-burial": {
+      "title": "Buried in a new tomb",
+      "summary": "Joseph of Arimathea wraps the body and lays it in his new tomb cut in the rock, rolling a great stone across the entrance. The tomb is sealed and guarded."
+    },
+    "mt-resurrection": {
+      "title": "He is risen",
+      "summary": "At dawn on the first day, the earth quakes and an angel rolls back the stone: “He is not here; he has risen.” The women meet Jesus on the way."
+    },
+    "mt-commission": {
+      "title": "The Great Commission",
+      "summary": "On a mountain in Galilee Jesus sends the disciples: “Go and make disciples of all nations… I am with you always, to the end of the age.”"
+    }
+  }
+}

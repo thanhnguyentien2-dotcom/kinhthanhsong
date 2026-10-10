@@ -129,6 +129,148 @@
         "Ithamar"
       ],
       "summary": "Con trai út của A-rôn, thầy tế lễ."
+    },
+    {
+      "id": "jesus",
+      "name": "Giê-xu",
+      "aliases": [
+        "Jêsus",
+        "Giêsu",
+        "Jesus"
+      ],
+      "summary": "Đấng Christ, Con Đức Chúa Trời, sanh tại Bết-lê-hem và lớn lên ở Na-xa-rét."
+    },
+    {
+      "id": "mary",
+      "name": "Ma-ri",
+      "aliases": [
+        "Maria",
+        "Mary"
+      ],
+      "summary": "Mẹ của Chúa Giê-xu."
+    },
+    {
+      "id": "joseph-carpenter",
+      "name": "Giô-sép",
+      "aliases": [
+        "Giuse",
+        "Joseph"
+      ],
+      "summary": "Chồng của Ma-ri, người công bình; được báo mộng để che chở con trẻ."
+    },
+    {
+      "id": "magi",
+      "name": "Các nhà thông thái",
+      "aliases": [
+        "Bác sĩ",
+        "Ba vua",
+        "Magi",
+        "Wise men"
+      ],
+      "summary": "Những người ở phương đông theo ngôi sao đến thờ lạy con trẻ."
+    },
+    {
+      "id": "herod",
+      "name": "Hê-rốt",
+      "aliases": [
+        "Hêrôđê",
+        "Herod"
+      ],
+      "summary": "Vua Giu-đê; ra lệnh giết các con trẻ ở Bết-lê-hem."
+    },
+    {
+      "id": "john-baptist",
+      "name": "Giăng Báp-tít",
+      "aliases": [
+        "Gioan Tẩy Giả",
+        "John the Baptist"
+      ],
+      "summary": "Người dọn đường cho Chúa, giảng sự ăn năn và làm phép báp-têm ở sông Giô-đanh."
+    },
+    {
+      "id": "satan",
+      "name": "Ma quỷ",
+      "aliases": [
+        "Sa-tan",
+        "Satan",
+        "The devil"
+      ],
+      "summary": "Kẻ cám dỗ Chúa Giê-xu trong đồng vắng."
+    },
+    {
+      "id": "peter",
+      "name": "Phi-e-rơ",
+      "aliases": [
+        "Si-môn",
+        "Phêrô",
+        "Peter"
+      ],
+      "summary": "Người đánh cá được gọi đầu tiên; xưng nhận Chúa Giê-xu là Đấng Christ, rồi chối Ngài ba lần."
+    },
+    {
+      "id": "disciples",
+      "name": "Các môn đồ",
+      "aliases": [
+        "Mười hai sứ đồ",
+        "The Twelve",
+        "Disciples"
+      ],
+      "summary": "Mười hai người Chúa Giê-xu chọn để theo Ngài và sai đi rao giảng."
+    },
+    {
+      "id": "matthew",
+      "name": "Ma-thi-ơ",
+      "aliases": [
+        "Lê-vi",
+        "Mátthêu",
+        "Matthew"
+      ],
+      "summary": "Người thâu thuế được gọi làm môn đồ (Ma-thi-ơ 9:9)."
+    },
+    {
+      "id": "pharisees",
+      "name": "Người Pha-ri-si",
+      "aliases": [
+        "Biệt phái",
+        "Pharisees"
+      ],
+      "summary": "Nhóm giữ luật nghiêm ngặt, thường chất vấn Chúa Giê-xu."
+    },
+    {
+      "id": "judas",
+      "name": "Giu-đa Ích-ca-ri-ốt",
+      "aliases": [
+        "Giuđa",
+        "Judas Iscariot"
+      ],
+      "summary": "Môn đồ phản Chúa Giê-xu để lấy ba mươi miếng bạc."
+    },
+    {
+      "id": "caiaphas",
+      "name": "Cai-phe",
+      "aliases": [
+        "Caipha",
+        "Caiaphas"
+      ],
+      "summary": "Thầy tế lễ thượng phẩm xét xử Chúa Giê-xu."
+    },
+    {
+      "id": "pilate",
+      "name": "Phi-lát",
+      "aliases": [
+        "Philatô",
+        "Pontius Pilate"
+      ],
+      "summary": "Quan tổng đốc La Mã ra lệnh đóng đinh Chúa Giê-xu."
+    },
+    {
+      "id": "mary-magdalene",
+      "name": "Ma-ri Ma-đơ-len",
+      "aliases": [
+        "Maria Mađalêna",
+        "Mary Magdalene"
+      ],
+      "summary": "Người đứng gần thập tự giá và là một trong những người đầu tiên thấy mộ trống."
     }
   ]
 }
