@@ -9,6 +9,7 @@
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # xuất site tĩnh ra ./build (prerender, nén br/gz)
+npm run build:compact  # bản ít file cho hosting giới hạn số file (mặc định ≤ 1000, xem dưới)
 npm run preview
 npm run check      # kiểm tra kiểu TypeScript/Svelte
 npm test           # test đơn vị (tìm kiếm, tách văn bản YouVersion), chạy bằng node:test
@@ -87,6 +88,18 @@ lấy qua [YouVersion Platform API](https://developers.youversion.com) khi có k
   phát hành công khai, nên đặt một proxy nhỏ (vd Cloudflare Worker) giữ khóa ở phía máy chủ.
 - Đánh số câu theo từng bản dịch; sự kiện vẫn tham chiếu theo đánh số của bản 1925 (với Xuất Ê-díp-tô Ký
   và Lê-vi Ký hai cách đánh số trùng nhau).
+
+## Build cho hosting giới hạn số file
+
+`npm run build:compact` cho bản build tối đa 1000 file (hiện khoảng 320):
+
+- không sinh file nén sẵn `.br`/`.gz` (hosting tự nén khi trả về);
+- chỉ giữ văn bản của các sách đã có nội dung (`static/text` có đủ 66 sách × 2 bản dịch);
+- bỏ trang chỉ dùng khi phát triển (`/scenes`, `/models`) và file rác (`.DS_Store`);
+- đếm lại và **báo lỗi nếu vượt giới hạn**, kèm thống kê theo thư mục. Đổi giới hạn:
+  `BUILD_MAX_FILES=500 npm run build:compact`.
+
+Mỗi sự kiện mới thêm 2 file (trang HTML và dữ liệu của nó), mỗi sách thêm 2 file văn bản.
 
 ## Cài như ứng dụng và đọc khi không có mạng (PWA)
 
