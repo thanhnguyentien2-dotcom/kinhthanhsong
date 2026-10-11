@@ -196,5 +196,8 @@ export const vi = {
 	seeAll: 'Xem cả 66 sách',
 	statusReading: 'Đang đọc',
 	statusNew: 'Chưa đọc',
+	detailOpen: 'Xem chi tiết',
+	detailHint: 'Sự kiện này có phần giải thích chi tiết từng bước.',
+	backToText: 'Quay lại đoạn Kinh Thánh',
 };
 export type MessageKey = keyof typeof vi;

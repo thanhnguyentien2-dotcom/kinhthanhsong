@@ -14,11 +14,27 @@
 		journey,
 		onstory,
 		strip = false,
-		media
-	}: { bundle: BookBundle; journey: Journey; onstory: () => void; strip?: boolean; media?: Snippet } = $props();
+		media,
+		map,
+		ondetail,
+		detailOpen = false
+	}: {
+		bundle: BookBundle;
+		journey: Journey;
+		onstory: () => void;
+		strip?: boolean;
+		/** Khung tranh. */
+		media?: Snippet;
+		/** Khung bản đồ, hiện thành ô chữ nhật riêng bên dưới thẻ. */
+		map?: Snippet;
+		/** Có thì hiện nút mở phần Chi tiết (khi sự kiện có). */
+		ondetail?: () => void;
+		detailOpen?: boolean;
+	} = $props();
 
 	const event = $derived(bundle.events[journey.index]);
 	const scene = $derived(event.scene ? bundle.scenes[event.scene] : undefined);
+	const hasDetail = $derived(!!bundle.explain[event.id]);
 </script>
 
 {#if strip}
@@ -39,10 +55,16 @@
 			<div class="body">
 				<small>{t('nowReading')}</small>
 				<strong>{event.title}</strong>
+				{#if hasDetail && ondetail}
+					<button type="button" class="detail" class:on={detailOpen} aria-pressed={detailOpen} onclick={ondetail}>
+						{detailOpen ? t('backToText') : t('detailOpen')}
+					</button>
+				{/if}
 				<button type="button" onclick={onstory}>{t('viewStory')}</button>
 			</div>
 		</div>
-		<p>{t('readAside')}</p>
+		{#if map}<div class="map">{@render map()}</div>{/if}
+		<p>{hasDetail ? `${t('detailHint')} ` : ''}{t('readAside')}</p>
 	</aside>
 {/if}
 
@@ -60,8 +82,17 @@
 	}
 	.media {
 		position: relative;
-		height: 300px;
+		height: 220px;
 		background: var(--paper);
+	}
+	/* Bản đồ: ô chữ nhật riêng dưới thẻ. */
+	.map {
+		position: relative;
+		height: 220px;
+		overflow: hidden;
+		border: 1px solid var(--border);
+		border-radius: 24px;
+		background: #2e5266;
 	}
 	.media > :global(.stage) {
 		position: absolute;
@@ -92,6 +123,20 @@
 	}
 	.body button:hover {
 		background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+	}
+	.body .detail {
+		background: #1d1b18;
+		color: #ffffff;
+	}
+	.body .detail:hover {
+		background: #33302b;
+	}
+	.body .detail.on {
+		background: var(--surface-2);
+		color: var(--text);
+	}
+	.body .detail + button {
+		margin-top: 0;
 	}
 	p {
 		margin: 0;

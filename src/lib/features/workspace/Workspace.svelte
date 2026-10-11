@@ -113,6 +113,13 @@
 	let paletteOpen = $state(false);
 	let stageView = $state<StageView>('scene');
 
+	/** Chế độ Đọc (màn hình rộng): phần Chi tiết hiện tại chỗ văn bản. */
+	let detailOpen = $state(false);
+	const hasDetail = $derived(!!book.explain[current.id]);
+	$effect(() => {
+		if (!hasDetail || mode !== 'read' || mobile) detailOpen = false;
+	});
+
 	function setMode(m: Mode) {
 		mode = m;
 		try {
@@ -281,6 +288,20 @@
 				<div class="strip"><NowReading bundle={book} {journey} strip onstory={() => setMode('story')} /></div>
 			{/if}
 			<section class="text-box" aria-label={t('readBible')}>
+				{#if detailOpen}
+					<div class="detail-view">
+						<div class="detail-bar">
+							<button type="button" onclick={() => (detailOpen = false)}>
+								<Icon name="chevron-left" size={18} />
+								{t('backToText')}
+							</button>
+							<span>{current.title}</span>
+						</div>
+						<div class="detail-stage">
+							<Stage bundle={book} {journey} {quality} {basemap} {workerUrl} view="detail" chrome={false} pip={false} />
+						</div>
+					</div>
+				{/if}
 				{#if mobile}
 					<div class="m-translation"><TranslationPicker book={bundle.meta.id} text={bookText} onretry={retryText} /></div>
 				{/if}
@@ -303,8 +324,13 @@
 			</section>
 			{#if !mobile}
 				<div class="aside-box">
-					<NowReading bundle={book} {journey} onstory={() => setMode('story')}>
-						{#snippet media()}{@render stage(false)}{/snippet}
+					<NowReading bundle={book} {journey} onstory={() => setMode('story')} ondetail={() => (detailOpen = !detailOpen)} {detailOpen}>
+						{#snippet media()}
+							{#if mounted}<Stage bundle={book} {journey} {quality} {basemap} {workerUrl} view="scene" chrome={false} pip={false} />{/if}
+						{/snippet}
+						{#snippet map()}
+							{#if mounted}<MapView bundle={book} {journey} {basemap} {workerUrl} compact />{/if}
+						{/snippet}
 					</NowReading>
 				</div>
 			{/if}
@@ -439,6 +465,7 @@
 		padding: 4px clamp(12px, 2.5vw, 28px) 0;
 	}
 	.text-box {
+		position: relative;
 		display: flex;
 		flex: 1 1 720px;
 		flex-direction: column;
@@ -450,6 +477,56 @@
 		border-bottom: 0;
 		border-radius: 28px 28px 0 0;
 		background: var(--surface);
+	}
+	/* Chi tiết phủ lên chỗ văn bản; văn bản vẫn giữ bên dưới để không mất vị trí đang đọc. */
+	.detail-view {
+		position: absolute;
+		inset: 0;
+		z-index: 5;
+		display: flex;
+		flex-direction: column;
+		background: #12100d;
+	}
+	.detail-bar {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 10px 12px;
+		color: #efe6d2;
+	}
+	.detail-bar button {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		min-height: 40px;
+		padding: 0 14px 0 8px;
+		border: 1px solid rgb(255 255 255 / 0.22);
+		border-radius: 999px;
+		background: transparent;
+		color: inherit;
+		font: 600 0.875rem var(--font-ui);
+		cursor: pointer;
+	}
+	.detail-bar button:hover {
+		background: rgb(255 255 255 / 0.08);
+	}
+	.detail-bar span {
+		overflow: hidden;
+		font: 600 0.9375rem var(--font-serif);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.detail-stage {
+		position: relative;
+		flex: 1;
+		min-height: 0;
+	}
+	.detail-stage > :global(.stage) {
+		position: absolute;
+		inset: 0;
+	}
+	.detail-stage :global(.detail .explain) {
+		padding-top: 0.875rem;
 	}
 	.text-box :global(.reader) {
 		flex: 1;

@@ -31,7 +31,8 @@
 		workerUrl,
 		view = $bindable('scene'),
 		compact = false,
-		chrome = true
+		chrome = true,
+		pip: pipEnabled = true
 	}: {
 		bundle: BookBundle;
 		journey: Journey;
@@ -42,6 +43,8 @@
 		compact?: boolean;
 		/** false = chỉ tranh (và ô bản đồ nhỏ), không có thanh chọn chế độ; dùng cho khung nhỏ. */
 		chrome?: boolean;
+		/** false = không hiện ô xem nhỏ của chế độ còn lại (vd khi bản đồ đã có khung riêng). */
+		pip?: boolean;
 	} = $props();
 
 	const event = $derived(bundle.events[journey.index]);
@@ -59,7 +62,7 @@
 		step = 0;
 	});
 
-	const pip = $derived(compact || shown === 'detail' ? null : shown === 'scene' ? 'map' : 'scene');
+	const pip = $derived(!pipEnabled || compact || shown === 'detail' ? null : shown === 'scene' ? 'map' : 'scene');
 	const mapVisible = $derived(shown === 'map' || pip === 'map');
 	const sceneVisible = $derived(!!scene && (shown === 'scene' || pip === 'scene'));
 	// Bản đồ (WebGL) chỉ tải khi cần thấy lần đầu.

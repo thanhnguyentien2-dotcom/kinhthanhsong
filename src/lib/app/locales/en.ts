@@ -195,4 +195,7 @@ export const en: Record<MessageKey, string> = {
 	seeAll: 'See all 66 books',
 	statusReading: 'Reading',
 	statusNew: 'Not started',
+	detailOpen: 'Open the detail view',
+	detailHint: 'This event has a step-by-step explanation.',
+	backToText: 'Back to the passage',
 };
