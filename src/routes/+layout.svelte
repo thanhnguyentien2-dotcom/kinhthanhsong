@@ -9,9 +9,11 @@
 	import '../app.css';
 	import { onMount } from 'svelte';
 	import { settings } from '#lib/app/settings.svelte.ts';
+	import PwaStatus from '#lib/app/PwaStatus.svelte';
 
 	let { children } = $props();
 	onMount(() => settings.init());
 </script>
 
 {@render children()}
+<PwaStatus />

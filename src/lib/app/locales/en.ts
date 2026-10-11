@@ -175,4 +175,9 @@ export const en: Record<MessageKey, string> = {
 	detailOpen: 'Open the detail view',
 	detailHint: 'This event has a step-by-step explanation.',
 	backToText: 'Back to the passage',
+	offlineReady: 'Ready to read offline.',
+	offlineNow: 'You are offline. Saved books and pages are still available.',
+	backOnline: 'Back online.',
+	updateReady: 'A new version of the app is available.',
+	reloadNow: 'Reload',
 };

@@ -176,5 +176,10 @@ export const vi = {
 	detailOpen: 'Xem chi tiết',
 	detailHint: 'Sự kiện này có phần giải thích chi tiết từng bước.',
 	backToText: 'Quay lại đoạn Kinh Thánh',
+	offlineReady: 'Đã sẵn sàng đọc khi không có mạng.',
+	offlineNow: 'Bạn đang ngoại tuyến. Sách và trang đã mở vẫn đọc được.',
+	backOnline: 'Đã có mạng trở lại.',
+	updateReady: 'Có phiên bản mới của ứng dụng.',
+	reloadNow: 'Tải lại',
 };
 export type MessageKey = keyof typeof vi;

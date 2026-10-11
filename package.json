@@ -13,7 +13,8 @@
     "import:text": "node scripts/import-text.mjs",
     "build:basemap": "node scripts/build-basemap.mjs",
     "build:demo": "vite build --config demo/vite.worker.config.ts && vite build --config demo/vite.config.ts",
-    "fetch:images": "node scripts/fetch-images.mjs"
+    "fetch:images": "node scripts/fetch-images.mjs",
+    "build:icons": "node scripts/make-icons.mjs"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^4.0.0",

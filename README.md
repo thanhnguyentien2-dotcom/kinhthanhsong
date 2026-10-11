@@ -88,6 +88,22 @@ lấy qua [YouVersion Platform API](https://developers.youversion.com) khi có k
 - Đánh số câu theo từng bản dịch; sự kiện vẫn tham chiếu theo đánh số của bản 1925 (với Xuất Ê-díp-tô Ký
   và Lê-vi Ký hai cách đánh số trùng nhau).
 
+## Cài như ứng dụng và đọc khi không có mạng (PWA)
+
+App cài được lên màn hình chính (Chrome/Edge: nút Cài đặt trên thanh địa chỉ; iOS Safari: Chia sẻ › Thêm vào
+MH chính). `static/manifest.webmanifest` khai báo tên, màu, biểu tượng (`npm run build:icons` tạo lại từ logo).
+
+`src/service-worker.ts` (SvelteKit tự đăng ký, chỉ chạy ở bản build, không can thiệp khi `npm run dev`):
+
+- **Lưu sẵn khi cài**: khung ứng dụng (JS, CSS, font Latin/tiếng Việt), trang chủ, trang các sách đã có nội
+  dung cùng dữ liệu, bản đồ nền, biểu tượng, văn bản có sẵn (1925 và KJV) của các sách đó. Khoảng 7 MB.
+- **Lưu khi mở**: trang từng sự kiện, ảnh phần Chi tiết, văn bản các sách khác.
+- Offline, trang sự kiện chưa từng mở chuyển về trang của sách (app tự quay về chỗ đang đọc).
+- Tile bản đồ trực tuyến và YouVersion không qua service worker (đã có đường lùi offline riêng).
+- Mỗi bản build là một phiên bản cache; bản mới chờ người dùng bấm **Tải lại** trên thông báo
+  "Có phiên bản mới" rồi mới thay, cache cũ bị xóa. Thông báo khác: đã sẵn sàng offline (lần đầu), mất/có mạng.
+- Kiểm thử: `npm run build && npx vite preview`, mở trang một lần, rồi tắt máy chủ và tải lại.
+
 ## Cảnh vẽ phác
 
 Cảnh không dùng file ảnh: mỗi cảnh trong `scenes.json` là danh sách hình có sẵn (`k`: núi, người,
