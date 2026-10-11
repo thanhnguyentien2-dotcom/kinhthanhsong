@@ -150,6 +150,8 @@
 		const link = syncUrl ? persist.parsePin(location.search, text) : null;
 		if (link) {
 			pin = link;
+			// Liên kết chia sẻ một câu: mở chế độ Đọc để thấy câu đó (không ghi đè chế độ đã chọn).
+			mode = 'read';
 			// Liên kết tới một câu: mở đúng sự kiện chứa câu đó.
 			const ei = persist.eventOfVerse(bundle, link.c, link.a);
 			if (ei >= 0 && !initialEvent) s.e = bundle.events[ei].id;

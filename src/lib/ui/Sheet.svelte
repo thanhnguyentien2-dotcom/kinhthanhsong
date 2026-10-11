@@ -50,6 +50,16 @@
 		color: var(--text);
 		box-shadow: var(--shadow-lg);
 	}
+	/* Nội dung xếp dọc và tự cuộn bên trong (chỉ khi mở: dialog đóng phải giữ display: none). */
+	.sheet[open] {
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+	}
+	.sheet[open] > :global(*) {
+		flex: 1;
+		min-height: 0;
+	}
 	.sheet::backdrop {
 		background: var(--overlay);
 		backdrop-filter: blur(2px);
@@ -74,6 +84,7 @@
 	.bottom {
 		inset: auto 0 0 0;
 		width: 100%;
+		height: min(85svh, 760px);
 		max-height: 88svh;
 		border-radius: var(--radius-xl) var(--radius-xl) 0 0;
 		padding-bottom: env(safe-area-inset-bottom, 0px);
