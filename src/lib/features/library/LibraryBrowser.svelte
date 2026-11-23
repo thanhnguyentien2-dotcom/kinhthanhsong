@@ -8,7 +8,7 @@
 	type Group = { id: string; name: string; testament: 'OT' | 'NT'; books: Book[] };
 
 	/** Toàn bộ 66 sách theo nhóm, lọc theo Cựu/Tân Ước và theo tên (không phân biệt dấu). */
-	let { groups }: { groups: Group[] } = $props();
+	let { groups, navigate }: { groups: Group[]; navigate?: (url: string) => void } = $props();
 
 	let filter = $state<'all' | 'OT' | 'NT'>('all');
 	let query = $state('');
@@ -56,7 +56,7 @@
 					{#each g.books as b (b.id)}
 						<li>
 							{#if b.ready}
-								<a class="book ready" href="/{b.id}">
+								<a class="book ready" href="/{b.id}" onclick={(e) => { if (navigate && !e.metaKey && !e.ctrlKey) { e.preventDefault(); navigate(`/${b.id}`); } }}>
 									<span class="name">{bookName(b.id, b.name)}</span>
 									<span class="dot" title={t('bookReady')}><Icon name="map" size={13} /></span>
 								</a>

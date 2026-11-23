@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { tick, onDestroy, untrack } from 'svelte';
+	import { tick, onDestroy, untrack, type Snippet } from 'svelte';
 	import type { BookBundle } from '#lib/content/schema.ts';
 	import { actRanges, placeOf, refLabel, verseIndex } from '#lib/content/resolve.ts';
 	import { prefersReducedMotion, type Journey } from '#lib/engine/journey.svelte.ts';
@@ -16,7 +16,10 @@
 		marks,
 		pin = null,
 		ready = true,
-		translation = builtIn
+		translation = builtIn,
+		eventOnly = false,
+		intro,
+		onprogress
 	}: {
 		bundle: BookBundle;
 		journey: Journey;
@@ -28,6 +31,9 @@
 		ready?: boolean;
 		/** Bản dịch đang hiển thị, để ghi nguồn và bản quyền. */
 		translation?: TranslationInfo;
+		eventOnly?: boolean;
+		intro?: Snippet;
+		onprogress?: (progress: number) => void;
 	} = $props();
 
 	let scroller: HTMLDivElement;
@@ -67,6 +73,11 @@
 	let revealToken = 0;
 	let revealed = false;
 	async function reveal(i: number, smooth: boolean, verseId?: string) {
+		if (eventOnly && !verseId) {
+			await tick();
+			scroller?.scrollTo({ top: 0, behavior: 'auto' });
+			return;
+		}
 		const r = bundle.events[i].refs[0];
 		const id = verseId ?? `c${r.c}v${r.v?.[0] ?? 1}`;
 		// Lần cuộn mới thay thế lần cũ đang dở (đổi sự kiện liên tục, liên kết trỏ tới câu cụ thể…).
@@ -174,6 +185,11 @@
 		pendingScene = -1;
 	}
 	function onScroll() {
+		if (eventOnly) {
+			onprogress?.(Math.min(1, scroller.scrollTop / Math.max(1, scroller.scrollHeight - scroller.clientHeight)));
+			if (bar) placeBar();
+			return;
+		}
 		// Người đọc cuộn thì thanh của cú chạm biến mất; còn cuộn do code (thẻ đổi chiều cao…) thì thanh bám theo câu.
 		if (bar) {
 			if (bar.via === 'click' && performance.now() >= programmaticUntil) bar = null;
@@ -384,10 +400,12 @@
 	aria-label={t('bibleText')}
 	tabindex="0"
 >
+	{@render intro?.()}
 	{#each text as verses, ci (ci)}
+		{#if !eventOnly || segments[ci].some((seg) => seg.ei === current)}
 		<section class="chapter" data-ch={ci + 1} aria-label={t('chapter', { n: ci + 1 })}>
-			{#each segments[ci] as seg, si (seg.from)}
-				{#if seg.header}
+			{#each segments[ci].filter((seg) => !eventOnly || seg.ei === current) as seg, si (seg.from)}
+				{#if seg.header && !eventOnly}
 					{@const e = bundle.events[seg.ei]}
 					{@const pl = placeOf(bundle, e, journey.hypothesis)}
 					<header class="event-head" id="ev-{seg.ei}" class:current={seg.ei === current}>
@@ -423,6 +441,7 @@
 			</p>
 			{/each}
 		</section>
+		{/if}
 	{/each}
 	<footer class="source">
 		<strong>{translation.title}</strong>

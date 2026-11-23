@@ -98,6 +98,9 @@ export function resolveTranslation(pref: string, locale: Locale): string {
 
 /** Văn bản của bản có sẵn, theo sách; giữ suốt phiên. */
 const localTexts = new Map<string, Promise<string[][]>>();
+export function seedLocalText(id: string, book: string, text: string[][]) {
+	localTexts.set(`${id}:${book}`, Promise.resolve(text));
+}
 function loadLocal(id: string, book: string): Promise<string[][]> {
 	const key = `${id}:${book}`;
 	let p = localTexts.get(key);

@@ -4,18 +4,13 @@
 	import Stage, { type StageView } from '#lib/features/stage/Stage.svelte';
 	import Reader from '#lib/features/reader/Reader.svelte';
 	import Outline from '#lib/features/outline/Outline.svelte';
-	import StoryCard from '#lib/features/story/StoryCard.svelte';
-	import StoryNav from '#lib/features/story/StoryNav.svelte';
-	import NowReading from '#lib/features/story/NowReading.svelte';
 	import SettingsMenu from '#lib/features/shell/SettingsMenu.svelte';
-	import Segmented from '#lib/ui/Segmented.svelte';
 	import CommandPalette from '#lib/features/search/CommandPalette.svelte';
 	import { buildIndex, type LibraryBook, type SearchHit } from '#lib/features/search/search.ts';
 	import TranslationPicker from '#lib/features/translation/TranslationPicker.svelte';
 	import { BookText, catalog } from '#lib/features/translation/translations.svelte.ts';
 	import { t, bookName } from '#lib/app/i18n.svelte.ts';
 	import { settings } from '#lib/app/settings.svelte.ts';
-	import BookSwitcher from '#lib/features/shell/BookSwitcher.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
@@ -23,16 +18,11 @@
 	import { Quality } from '#lib/engine/quality.svelte.ts';
 	import * as persist from '#lib/engine/persist.ts';
 	import { Marks } from '#lib/engine/marks.svelte.ts';
-	import { refLabel } from '#lib/content/resolve.ts';
+	import RoutePicker from '#lib/features/stage/RoutePicker.svelte';
+	import { actRanges, placeOf, refLabel } from '#lib/content/resolve.ts';
 	import { localize } from '#lib/content/localize.ts';
 	import type { BookBundle } from '#lib/content/schema.ts';
 
-	/**
-	 * Không gian của một sách, hai chế độ:
-	 *  - Câu chuyện (mặc định): mỗi lần một sự kiện, tranh lớn, lời tóm tắt, nút Tiếp theo.
-	 *  - Đọc Kinh Thánh: văn bản liền mạch có tiêu đề từng sự kiện; tranh và bản đồ nhỏ đi theo.
-	 * Hành trình (danh sách sự kiện theo hồi) mở dạng ngăn kéo / tấm trượt. Mọi phần đọc cùng một Journey.
-	 */
 	type MapProps = ComponentProps<typeof MapView>;
 	let {
 		bundle,
@@ -103,9 +93,9 @@
 	let reader = $state<Reader>();
 
 	// ---- Bố cục ----
-	type Mode = 'story' | 'read';
-	const MODE_KEY = 'reading-mode';
-	let mode = $state<Mode>('story');
+	type Mode = 'journey' | 'story' | 'read';
+	// svelte-ignore state_referenced_locally
+	let mode = $state<Mode>(initialEvent ? 'story' : 'journey');
 	let mounted = $state(false);
 	/** Điện thoại (dọc hoặc ngang). */
 	let mobile = $state(false);
@@ -113,23 +103,26 @@
 	let paletteOpen = $state(false);
 	let stageView = $state<StageView>('scene');
 
-	/** Chế độ Đọc (màn hình rộng): phần Chi tiết hiện tại chỗ văn bản. */
-	let detailOpen = $state(false);
-	const hasDetail = $derived(!!book.explain[current.id]);
-	$effect(() => {
-		if (!hasDetail || mode !== 'read' || mobile) detailOpen = false;
-	});
-
-	function setMode(m: Mode) {
-		mode = m;
-		try {
-			localStorage.setItem(MODE_KEY, m);
-		} catch {}
+	const en = $derived(settings.locale === 'en');
+	const acts = $derived(actRanges(book));
+	const here = $derived(placeOf(book, current, journey.hypothesis));
+	const people = $derived(current.characters.map((id) => book.characters[id]?.name).filter(Boolean));
+	let stopQuery = $state('');
+	let replay = $state(0);
+	let readingProgress = $state(1);
+	function setMode(m: Mode) { journey.stop(); mode = m; }
+	function pickStop(i: number) {
+		journey.goto(i, true);
+		mode = 'story';
+		stageView = 'scene';
+		journeyOpen = false;
+		readingProgress = 1;
 	}
-	const modes = $derived([
-		{ value: 'story' as const, label: t('modeStory'), icon: 'image' as const },
-		{ value: 'read' as const, label: mobile ? t('modeReadShort') : t('modeRead'), icon: 'book-open' as const }
-	]);
+	function replayScene() {
+		replay++;
+		journey.goto(journey.index, true);
+	}
+	onDestroy(() => journey.stop());
 
 	// Khôi phục sau khi mount để HTML prerender khớp lúc hydrate: URL được ưu tiên hơn lần xem trước.
 	let restored = $state(false);
@@ -138,9 +131,6 @@
 		const sync = () => (mobile = phone.matches);
 		sync();
 		phone.addEventListener('change', sync);
-		try {
-			if (localStorage.getItem(MODE_KEY) === 'read') mode = 'read';
-		} catch {}
 		mounted = true;
 		quality.init();
 		marks.init();
@@ -201,7 +191,7 @@
 			// Tìm theo câu: mở chế độ Đọc rồi cuộn tới đúng câu.
 			setMode('read');
 			tick().then(() => reader?.revealVerse(hit.c, hit.v));
-		} else journey.goto(hit.event);
+		} else pickStop(hit.event);
 	}
 
 	/** Phím tắt toàn trang: ⌘K tìm, Cách = tự chạy/dừng, ←/→ = sự kiện trước/sau, Home/End, [ = hành trình. */
@@ -239,479 +229,175 @@
 	<meta name="twitter:card" content="summary" />
 </svelte:head>
 
-{#snippet stage(chrome: boolean)}
-	{#if mounted}
-		<Stage bundle={book} {journey} {quality} {basemap} {workerUrl} bind:view={stageView} compact={mobile} {chrome} />
-	{/if}
+{#snippet stops()}
+	<div class="stop-list">
+		<label class="stop-search"><Icon name="search" size={18} /><input bind:value={stopQuery} placeholder={en ? 'Find a story…' : 'Tìm câu chuyện…'} /></label>
+		{#each acts as a (a.act.id)}
+			{@const events = book.events.slice(a.from, a.to + 1).map((e, k) => ({ e, i: a.from + k })).filter(({e}) => !stopQuery || e.title.toLocaleLowerCase().includes(stopQuery.toLocaleLowerCase()))}
+			{#if events.length}
+				<section class="act"><h3>{a.act.title}</h3>
+					{#each events as { e, i } (e.id)}
+						<button class="stop" class:current={journey.index === i} onclick={() => pickStop(i)} aria-current={journey.index === i ? 'step' : undefined}>
+							<span class="number" class:passed={i < journey.index}>{#if i < journey.index}<Icon name="check" size={18} />{:else}{i + 1}{/if}</span>
+							<span class="stop-copy"><strong>{e.title}</strong><small>{refLabel(book.meta.abbr, e.refs)}</small></span><Icon name="chevron-right" size={17} />
+						</button>
+					{/each}
+				</section>
+			{/if}
+		{/each}
+		{#if stopQuery && !book.events.some((e) => e.title.toLocaleLowerCase().includes(stopQuery.toLocaleLowerCase()))}<p class="empty">{en ? 'No stories found. Try another name.' : 'Chưa tìm thấy câu chuyện. Thử tên khác nhé.'}</p>{/if}
+	</div>
 {/snippet}
 
-<div class="workspace" class:mobile data-mode={mode}>
+<div class="workspace" data-mode={mode}>
 	<header class="bar">
-		<div class="side start">
-			{#if library.length}
-				<a href="/" class="back" aria-label={t('backShelf')}>
-					<Icon name="chevron-left" size={20} />
-					<span>{t('shelf')}</span>
-				</a>
-				{#if !mobile}<BookSwitcher current={book.meta.id} title={book.meta.title} {library} />{/if}
-			{:else if !mobile}
-				<span class="book-title">{book.meta.title}</span>
-			{/if}
+		<div class="identity">
+			{#if library.length}<a class="home" href="/" onclick={(e) => { if (!e.metaKey && !e.ctrlKey) { e.preventDefault(); navigate('/'); } }} aria-label={t('home')}><Icon name="home" size={21} /></a>{:else}<span class="home"><Icon name="route" size={21} /></span>{/if}
+			<div><span class="brand">Bible Journey</span><span class="book-title">{book.meta.shortTitle}</span></div>
 		</div>
-		<div class="modes">
-			<Segmented label={t('modes')} options={mobile ? modes.map(({ value, label }) => ({ value, label })) : modes} value={mode} onchange={setMode} />
-		</div>
-		<div class="side end">
-			{#if mode === 'read' && !mobile}
-				<TranslationPicker book={bundle.meta.id} text={bookText} onretry={retryText} />
-			{/if}
-			{#if !mobile}
-				<button type="button" class="journey-btn" onclick={() => (journeyOpen = true)} aria-keyshortcuts="[">
-					<Icon name="list" size={18} />
-					{t('journeyTitle')}
-				</button>
-			{/if}
-			<IconButton icon="search" label={t('search')} onclick={() => (paletteOpen = true)} aria-keyshortcuts="Control+K Meta+K" />
-			<SettingsMenu />
-		</div>
+		<nav class="desktop-tabs" aria-label={t('modes')}>
+			<button class:active={mode === 'journey'} aria-pressed={mode === 'journey'} onclick={() => setMode('journey')}><Icon name="route" size={19} />{en ? 'Journey' : 'Hành trình'}</button>
+			<button class:active={mode === 'story'} aria-pressed={mode === 'story'} onclick={() => setMode('story')}><Icon name="sparkle" size={19} />{t('modeStory')}</button>
+			<button class:active={mode === 'read'} aria-pressed={mode === 'read'} onclick={() => setMode('read')}><Icon name="book-open" size={19} />{en ? 'Read' : 'Đọc'}</button>
+		</nav>
+		<div class="tools"><IconButton icon="search" label={t('search')} onclick={() => (paletteOpen = true)} /><SettingsMenu /></div>
 	</header>
 
-	{#if mode === 'story'}
-		<main class="story">
-			<section class="stage-box" aria-label={t('stageLabel')}>{@render stage(true)}</section>
-			<section class="card-box">
-				<StoryCard bundle={book} {journey} text={bookText.text} translation={translation?.abbr ?? ''} onread={() => setMode('read')} compact={mobile} />
-			</section>
-		</main>
-		<StoryNav bundle={book} {journey} compact={mobile} onjourney={() => (journeyOpen = true)} />
-	{:else}
-		<main class="read">
-			{#if mobile}
-				<div class="strip"><NowReading bundle={book} {journey} strip onstory={() => setMode('story')} /></div>
-			{/if}
-			<section class="text-box" aria-label={t('readBible')}>
-				{#if detailOpen}
-					<div class="detail-view">
-						<div class="detail-bar">
-							<button type="button" onclick={() => (detailOpen = false)}>
-								<Icon name="chevron-left" size={18} />
-								{t('backToText')}
-							</button>
-							<span>{current.title}</span>
-						</div>
-						<div class="detail-stage">
-							<Stage bundle={book} {journey} {quality} {basemap} {workerUrl} view="detail" chrome={false} pip={false} />
-						</div>
-					</div>
-				{/if}
-				{#if mobile}
-					<div class="m-translation"><TranslationPicker book={bundle.meta.id} text={bookText} onretry={retryText} /></div>
-				{/if}
-				{#if bookText.loading}
-					<div class="loading" role="status">
-						<span class="progress" style:width="{(bookText.loading.done / bookText.loading.total) * 100}%"></span>
-						<span>{t('translationLoading', { t: catalog.info(bookText.loading.id)?.abbr ?? 'YouVersion', d: bookText.loading.done, n: bookText.loading.total })}</span>
-					</div>
-				{:else if bookText.error}
-					<p class="notice" role="status">
-						<span>
-							{bookText.error.status === 429
-								? t('translationLimited', { m: minutes(bookText.error.retryAt), f: catalog.info(bookText.shown)?.abbr ?? '' })
-								: t('translationError', { t: catalog.info(bookText.error.id)?.abbr ?? 'YouVersion', f: catalog.info(bookText.shown)?.abbr ?? '' })}
-						</span>
-						<button type="button" onclick={retryText}>{t('retry')}</button>
-					</p>
-				{/if}
-				<Reader bind:this={reader} bundle={book} {journey} text={bookText.text} {marks} {pin} ready={restored} {translation} />
-			</section>
-			{#if !mobile}
-				<div class="aside-box">
-					<NowReading bundle={book} {journey} onstory={() => setMode('story')} ondetail={() => (detailOpen = !detailOpen)} {detailOpen}>
-						{#snippet media()}
-							{#if mounted}<Stage bundle={book} {journey} {quality} {basemap} {workerUrl} view="scene" chrome={false} pip={false} />{/if}
-						{/snippet}
-						{#snippet map()}
-							{#if mounted}<MapView bundle={book} {journey} {basemap} {workerUrl} compact />{/if}
-						{/snippet}
-					</NowReading>
+	<main class="journey-world">
+		<section class="world" aria-label={t('stageLabel')}>
+			{#if mode === 'journey'}
+				{#if mounted}<MapView bundle={book} {journey} {basemap} {workerUrl} overview onpick={pickStop} />{/if}
+				<div class="map-heading"><span class="eyebrow"><Icon name="map" size={16} />{en ? 'THE JOURNEY MAP' : 'BẢN ĐỒ HÀNH TRÌNH'}</span><h1>{book.meta.title}</h1><p>{en ? 'Choose a place or a story to begin.' : 'Chọn một địa điểm hoặc câu chuyện để bắt đầu.'}</p></div>
+				<div class="map-route"><RoutePicker hypotheses={book.meta.hypotheses} {journey} /></div>
+			{:else}
+				{#if mounted}{#key replay}<Stage bundle={book} {journey} {quality} {basemap} {workerUrl} bind:view={stageView} compact={mobile} chrome={false} pip={false} sceneT={journey.playing ? journey.legT : readingProgress} />{/key}{/if}
+				<div class="scene-tools">
+					<button class:active={stageView === 'scene'} onclick={() => (stageView = 'scene')} aria-pressed={stageView === 'scene'}><Icon name="sparkle" size={17} />{en ? 'Illustration' : 'Minh họa'}</button>
+					<button class:active={stageView === 'map'} onclick={() => (stageView = 'map')} aria-pressed={stageView === 'map'}><Icon name="map" size={17} />{t('map')}</button>
+					{#if book.explain[current.id]}<button class:active={stageView === 'detail'} aria-pressed={stageView === 'detail'} onclick={() => (stageView = 'detail')}><Icon name="layers" size={17} />{t('detail')}</button>{/if}
 				</div>
+				<button class="replay" onclick={replayScene} aria-label={en ? 'Replay illustration' : 'Phát lại minh họa'}><Icon name="play" size={18} /></button>
+				{#if mode === 'story'}<div class="scene-caption"><span>{en ? 'STORY' : 'CÂU CHUYỆN'} {journey.index + 1}</span><strong>{current.title}</strong>{#if here}<small><Icon name="pin" size={14} />{here.name}</small>{/if}</div>{/if}
 			{/if}
-		</main>
-	{/if}
-</div>
+		</section>
 
-<Sheet bind:open={journeyOpen} side={mobile ? 'bottom' : 'left'} label={t('journeyTitle')} width={380}>
-	{#snippet children({ close })}
-		<div class="journey">
-			<header>
-				<div>
-					<h2>{t('journeyTitle')}</h2>
-					<p>{t('journeyProgress', { b: book.meta.title, i: journey.index + 1, n: book.events.length })}</p>
-				</div>
-				<IconButton icon="x" label={t('close')} variant="soft" onclick={close} />
-			</header>
-			<Outline bundle={book} {journey} onpick={close} />
-		</div>
-	{/snippet}
+		<section class="reading-panel" aria-label={mode === 'journey' ? t('journeyTitle') : t('bibleText')}>
+			{#if mode === 'journey'}
+				<div class="panel-heading"><span class="eyebrow">{book.events.length} {en ? 'STORIES TO EXPLORE' : 'CÂU CHUYỆN ĐỂ KHÁM PHÁ'}</span><h2>{en ? 'Every stop, a story' : 'Mỗi trạm, một câu chuyện'}</h2><p>{book.meta.intro}</p><button class="continue" onclick={() => pickStop(journey.index)}><Icon name="play" size={16} fill stroke={0} />{journey.index > 0 ? t('continue') : (en ? 'Start the journey' : 'Bắt đầu hành trình')}<Icon name="arrow-right" size={18} /></button></div>
+				<div class="stops-scroll">{@render stops()}</div>
+			{:else}
+				<div class="reading-toolbar"><button class="all-stops" onclick={() => (journeyOpen = true)}><Icon name="list" size={18} /><span>{en ? 'Stops' : 'Các trạm'}</span><small>{journey.index + 1}/{book.events.length}</small></button><TranslationPicker book={bundle.meta.id} text={bookText} onretry={retryText} /></div>
+				{#if bookText.loading}<div class="notice" role="status">{t('translationLoading', { t: catalog.info(bookText.loading.id)?.abbr ?? '', d: bookText.loading.done, n: bookText.loading.total })}</div>{:else if bookText.error}<div class="notice" role="status"><span>{t('translationError', {t: catalog.info(bookText.error.id)?.abbr ?? '', f: translation?.abbr ?? ''})}</span><button onclick={retryText}>{t('retry')}</button></div>{/if}
+				<Reader bind:this={reader} bundle={book} {journey} text={bookText.text} {marks} {pin} ready={restored} {translation} eventOnly={mode === 'story'} onprogress={(p) => (readingProgress = .3 + p * .7)}>
+					{#snippet intro()}
+						{#if mode === 'story'}<article class="story-intro"><span class="eyebrow">{acts.find((a) => journey.index >= a.from && journey.index <= a.to)?.act.title}</span><h1>{current.title}</h1><p class="passage">{refLabel(book.meta.abbr, current.refs)}</p><div class="context">{#if here}<button onclick={() => (stageView = 'map')}><Icon name="pin" size={14} />{here.name}</button>{/if}{#each people as person}<span><Icon name="user" size={14} />{person}</span>{/each}</div><div class="summary"><span><Icon name="sparkle" size={17} />{en ? 'The story so far' : 'Câu chuyện hôm nay'}</span><p>{current.summary}</p></div><h2 class="text-label">{en ? 'READ THE SCRIPTURE' : 'CÙNG ĐỌC KINH THÁNH'}</h2></article>{/if}
+					{/snippet}
+				</Reader>
+				<div class="travel"><button class="previous" onclick={() => journey.prev()} disabled={journey.index === 0} aria-label={en ? 'Previous story' : 'Câu chuyện trước'}><Icon name="chevron-left" size={21} /></button><button class="autoplay" onclick={() => journey.toggle()} aria-label={journey.playing ? (en ? 'Pause journey' : 'Dừng hành trình') : (en ? 'Play journey' : 'Phát hành trình')}><Icon name={journey.playing ? 'pause' : 'play'} size={17} /></button><span>{journey.index + 1} / {book.events.length}</span>{#if journey.index < journey.max}<button class="next" onclick={() => journey.next()}>{en ? 'Next stop' : 'Trạm tiếp theo'}<Icon name="arrow-right" size={18} /></button>{:else}<button class="next" onclick={() => setMode('journey')}><Icon name="check" size={18} />{en ? 'Journey complete' : 'Đã đến cuối hành trình'}</button>{/if}</div>
+			{/if}
+		</section>
+	</main>
+	<nav class="mobile-tabs" aria-label={t('modes')}>
+		<button class:active={mode === 'journey'} aria-pressed={mode === 'journey'} onclick={() => setMode('journey')}><Icon name="route" size={22} />{en ? 'Journey' : 'Hành trình'}</button>
+		<button class:active={mode === 'story'} aria-pressed={mode === 'story'} onclick={() => setMode('story')}><Icon name="sparkle" size={22} />{t('modeStory')}</button>
+		<button class:active={mode === 'read'} aria-pressed={mode === 'read'} onclick={() => setMode('read')}><Icon name="book-open" size={22} />{en ? 'Read' : 'Đọc'}</button>
+	</nav>
+</div>
+<Sheet bind:open={journeyOpen} side={mobile ? 'bottom' : 'left'} label={t('journeyTitle')} width={400}>
+	{#snippet children({ close })}<div class="sheet-stops"><header><h2>{t('journeyTitle')}</h2><IconButton icon="x" label={t('close')} onclick={close} /></header>{@render stops()}</div>{/snippet}
 </Sheet>
 <CommandPalette bind:open={paletteOpen} index={searchIndex} onselect={onSearch} />
 
 <style>
-	.workspace {
-		display: flex;
-		flex-direction: column;
-		height: 100dvh;
-		background: var(--bg);
+	.workspace { height:100dvh; display:flex; flex-direction:column; overflow:hidden; background:var(--bg); }
+	.bar { height:76px; flex:none; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 24px; background:var(--surface); border-bottom:1px solid var(--border); z-index:10; }
+	.identity,.tools { display:flex; align-items:center; gap:12px; }
+	.identity > div { display:flex; flex-direction:column; }
+	.home { width:44px; height:44px; display:grid; place-items:center; border-radius:16px; background:var(--accent-soft); color:var(--accent-text); text-decoration:none; }
+	.brand { font:800 20px/1.1 var(--f-display); letter-spacing:-.5px; }
+	.book-title { font-size:12px; color:var(--text-2); margin-top:4px; }
+	.desktop-tabs { display:flex; gap:5px; padding:5px; border-radius:18px; background:var(--surface-2); }
+	.desktop-tabs button,.mobile-tabs button { display:flex; align-items:center; justify-content:center; gap:8px; border:0; background:transparent; color:var(--text-2); font:700 14px var(--font-ui); min-height:44px; padding:0 20px; border-radius:13px; cursor:pointer; }
+	.desktop-tabs button.active,.mobile-tabs button.active { color:var(--accent-text); background:var(--surface); box-shadow:0 2px 8px #1d174714; }
+	.journey-world { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(370px,420px); flex:1; min-height:0; padding:16px; gap:16px; }
+	.world { position:relative; overflow:hidden; border-radius:28px; background:var(--paper); min-width:0; box-shadow:inset 0 0 0 1px var(--border); }
+	.world > :global(.stage) { position:absolute; inset:0; }
+	.reading-panel { min-height:0; display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--border); border-radius:26px; background:var(--surface); box-shadow:0 8px 30px #1d174708; }
+	[data-mode='read'] .journey-world { grid-template-columns:minmax(260px,.7fr) minmax(420px,1fr); }
+	.map-heading { position:absolute; top:20px; left:20px; max-width:calc(100% - 40px); padding:20px 24px; border:1px solid var(--border); border-radius:20px; background:color-mix(in srgb,var(--surface) 95%,transparent); box-shadow:0 6px 22px #1d174712; pointer-events:none; }
+	h1,h2,h3,p { margin:0; }
+	.map-heading h1 { font:800 clamp(24px,3vw,38px)/1.2 var(--f-display); margin-top:8px; }
+	.map-heading p { font-size:13px; color:var(--text-2); margin-top:4px; }
+	.eyebrow { display:flex; align-items:center; gap:6px; color:var(--accent-text); font:800 11px/1.4 var(--font-ui); letter-spacing:.08em; }
+	.map-route { position:absolute; bottom:42px; right:16px; z-index:4; }
+	.panel-heading { padding:24px; border-bottom:1px solid var(--border); }
+	.panel-heading h2 { font:800 27px/1.15 var(--f-display); margin:8px 0; }
+	.panel-heading p { color:var(--text-2); font-size:14px; line-height:1.6; }
+	.continue { width:100%; display:flex; align-items:center; justify-content:center; gap:10px; margin-top:18px; min-height:48px; border:2px solid #bc870b; border-radius:16px; background:linear-gradient(#ffe978,#ffcc35); color:#3c2b10; box-shadow:0 3px 0 #bc870b; font:800 15px var(--font-ui); cursor:pointer; }
+	.stops-scroll { overflow-y:auto; flex:1; min-height:0; }
+	.stop-list { padding:16px; }
+	.stop-search { display:flex; align-items:center; gap:8px; padding:0 12px; height:44px; background:var(--surface-2); border:1px solid var(--border); border-radius:14px; color:var(--text-2); }
+	.stop-search input { min-width:0; width:100%; border:0; background:transparent; color:var(--text); font:inherit; outline:none; }
+	.stop-search:focus-within { outline:2px solid var(--accent); }
+	.act h3 { font:800 12px var(--font-ui); text-transform:uppercase; color:var(--text-2); letter-spacing:.04em; margin:24px 8px 10px; }
+	.stop { width:100%; position:relative; display:flex; align-items:center; gap:12px; text-align:left; border:1px solid transparent; background:transparent; color:var(--text); padding:12px 10px; border-radius:16px; cursor:pointer; }
+	.stop + .stop:before { content:''; position:absolute; width:2px; height:12px; top:-7px; left:29px; background:var(--border); }
+	.stop:hover { background:var(--surface-2); }
+	.stop.current { background:var(--accent-soft); border-color:color-mix(in srgb,var(--accent) 25%,transparent); }
+	.number { display:grid; place-items:center; flex:none; width:38px; height:38px; background:linear-gradient(#fff,var(--accent-soft)); border:2px solid var(--accent); border-radius:50%; font:800 15px var(--font-ui); color:var(--accent-text); box-shadow:0 3px 0 color-mix(in srgb,var(--accent) 40%,var(--outline)); }
+	.number.passed { background:#def5d9; color:#388237; border-color:#73b76c; }
+	.stop-copy { flex:1; display:flex; flex-direction:column; min-width:0; gap:4px; }
+	.stop-copy strong { font-size:14px; line-height:1.3; }
+	.stop-copy small { font-size:11px; color:var(--text-2); }
+	.scene-tools { position:absolute; z-index:7; top:16px; left:16px; display:flex; gap:5px; padding:5px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 3px 15px #1d174714; }
+	.scene-tools button { display:flex; align-items:center; gap:6px; padding:9px 12px; min-height:40px; border:0; border-radius:11px; background:transparent; color:var(--text-2); font:700 12px var(--font-ui); cursor:pointer; }
+	.scene-tools button.active { background:var(--accent-soft); color:var(--accent-text); }
+	.replay { position:absolute; right:16px; bottom:20px; z-index:7; display:grid; place-items:center; width:44px; height:44px; border:1px solid var(--border); border-radius:50%; background:var(--surface); color:var(--accent-text); cursor:pointer; }
+	.scene-caption { position:absolute; left:24px; bottom:24px; pointer-events:none; display:flex; flex-direction:column; gap:5px; background:color-mix(in srgb,var(--surface) 92%,transparent); border:1px solid var(--border); border-radius:18px; padding:14px 20px; max-width:calc(100% - 95px); }
+	.scene-caption span { font:800 10px var(--font-ui); color:var(--accent-text); letter-spacing:.1em; }
+	.scene-caption strong { font:800 25px/1.15 var(--f-display); }
+	.scene-caption small { display:flex; align-items:center; gap:4px; color:var(--text-2); font-size:12px; }
+	.reading-toolbar { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:12px 16px; border-bottom:1px solid var(--border); }
+	.all-stops { display:flex; align-items:center; gap:6px; min-height:38px; border:0; color:var(--text-2); background:transparent; font:700 12px var(--font-ui); cursor:pointer; }
+	.all-stops small { background:var(--accent-soft); border-radius:8px; padding:3px 5px; color:var(--accent-text); }
+	.reading-panel :global(.reader) { flex:1; min-height:0; padding:0 24px 32px; }
+	.story-intro { padding-top:24px; }
+	.story-intro h1 { font:800 32px/1.15 var(--f-display); margin-top:8px; text-wrap:balance; }
+	.passage { color:var(--text-2); font-size:13px; margin-top:8px; }
+	.context { display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 20px; }
+	.context span,.context button { display:flex; align-items:center; gap:4px; padding:6px 8px; border:1px solid var(--border); border-radius:9px; font:600 11px var(--font-ui); color:var(--text-2); background:var(--surface-2); }
+	.context button { cursor:pointer; }
+	.summary { background:var(--accent-soft); border:1px solid color-mix(in srgb,var(--accent) 15%,transparent); border-radius:18px; padding:16px; }
+	.summary > span { display:flex; align-items:center; gap:6px; font:800 12px var(--font-ui); color:var(--accent-text); }
+	.summary p { font:500 15px/1.7 var(--font-ui); margin-top:8px; color:var(--text); }
+	.text-label { font:800 11px var(--font-ui); letter-spacing:.08em; color:var(--text-2); margin:24px 0 -8px; }
+	.travel { flex:none; display:flex; align-items:center; gap:8px; padding:12px 16px; border-top:1px solid var(--border); background:var(--surface); }
+	.travel button { display:flex; align-items:center; justify-content:center; min-height:44px; border:1px solid var(--border); border-radius:13px; background:var(--surface-2); color:var(--text); cursor:pointer; }
+	.travel button:disabled { opacity:.35; cursor:default; }
+	.previous,.autoplay { width:40px; }
+	.travel > span { font:700 12px var(--font-ui); color:var(--text-2); flex:1; }
+	.travel .next { gap:8px; padding:0 14px; background:var(--accent); color:var(--on-accent); border-color:transparent; font:800 13px var(--font-ui); }
+	.notice { padding:8px 16px; font-size:12px; display:flex; align-items:center; gap:8px; background:var(--fire-soft); }
+	.notice button { min-height:36px; border:0; border-radius:8px; padding:6px; color:var(--text); background:var(--surface); }
+	.mobile-tabs { display:none; }
+	.sheet-stops { height:100%; overflow-y:auto; }
+	.sheet-stops > header { display:flex; align-items:center; justify-content:space-between; padding:16px 20px 0; }
+	.sheet-stops h2 { font:800 25px var(--f-display); }
+	.empty { padding:24px 8px; color:var(--text-2); }
+	@media (max-width:1000px) { .journey-world { grid-template-columns:minmax(0,1fr) 360px; padding:10px; gap:10px; } .bar { padding:0 16px; } .desktop-tabs button { padding:0 12px; } }
+	@media (max-width:767px) {
+		.bar { height:60px; padding:0 12px; gap:6px; }
+		.brand { font-size:18px; } .home { width:38px; height:38px; border-radius:12px; } .identity { gap:8px; } .tools { gap:0; } .desktop-tabs { display:none; }
+		.journey-world,[data-mode='read'] .journey-world { display:flex; flex-direction:column; gap:0; padding:0; }
+		.world { flex:none; height:31svh; min-height:190px; border-radius:0; }
+		[data-mode='journey'] .world { height:34svh; min-height:210px; }
+		[data-mode='read'] .world { height:135px; min-height:135px; }
+		.reading-panel { flex:1; border:0; border-radius:24px 24px 0 0; margin-top:-16px; z-index:8; position:relative; box-shadow:0 -4px 16px #1d17470a; }
+		.panel-heading { padding:18px 20px 14px; } .panel-heading h2 { font-size:24px; } .panel-heading p { display:none; } .continue { margin-top:12px; min-height:44px; }
+		.map-heading { top:12px; left:12px; padding:12px 16px; } .map-heading h1 { font-size:23px; margin-top:4px; } .map-heading p { display:none; } .map-heading .eyebrow { font-size:9px; }
+		.map-route { bottom:30px; right:10px; } .scene-tools { top:10px; left:10px; padding:3px; border-radius:13px; } .scene-tools button { min-height:36px; padding:7px 9px; font-size:11px; } .scene-caption { display:none; } .replay { bottom:28px; right:12px; width:36px; height:36px; }
+		.reading-toolbar { padding:8px 14px; } .reading-panel :global(.reader) { padding-inline:20px; } .story-intro { padding-top:20px; } .story-intro h1 { font-size:29px; } .summary p { font-size:14px; }
+		.travel { padding:8px 14px; } .travel button { min-height:40px; } .mobile-tabs { display:flex; flex:none; justify-content:space-around; background:var(--surface); padding:6px 10px calc(6px + env(safe-area-inset-bottom)); border-top:1px solid var(--border); z-index:10; } .mobile-tabs button { flex:1; flex-direction:column; gap:3px; font-size:11px; padding:6px; min-height:48px; } .mobile-tabs button.active { background:var(--accent-soft); box-shadow:none; }
 	}
-	/* ---- Thanh trên ---- */
-	.bar {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-		align-items: center;
-		gap: 12px;
-		padding: 10px clamp(12px, 2.5vw, 28px);
-	}
-	.side {
-		display: flex;
-		align-items: center;
-		gap: 6px;
-		min-width: 0;
-	}
-	.end {
-		justify-content: flex-end;
-	}
-	.back {
-		display: inline-flex;
-		flex: none;
-		align-items: center;
-		gap: 4px;
-		min-height: 44px;
-		padding: 0 12px 0 6px;
-		border-radius: 999px;
-		color: var(--text-2);
-		font-weight: 500;
-		text-decoration: none;
-	}
-	.back:hover {
-		background: var(--surface-2);
-		color: var(--text);
-	}
-	.book-title {
-		font: 700 1.0625rem/1.2 var(--font-serif);
-	}
-	.modes :global(.seg) {
-		background: var(--surface-3);
-		padding: 4px;
-	}
-	.modes :global(.seg button) {
-		min-height: 40px;
-		padding: 0 18px;
-		font-size: 0.9375rem;
-		font-weight: 600;
-	}
-	.journey-btn {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		min-height: 44px;
-		padding: 0 16px;
-		border: 1px solid var(--border);
-		border-radius: 999px;
-		background: var(--surface);
-		color: var(--text);
-		font: 600 0.9375rem var(--font-ui);
-		cursor: pointer;
-	}
-	.journey-btn:hover {
-		background: var(--surface-2);
-	}
-
-	/* ---- Câu chuyện ---- */
-	.story {
-		display: flex;
-		flex: 1;
-		gap: 24px;
-		min-height: 0;
-		padding: 4px clamp(12px, 2.5vw, 28px) 20px;
-	}
-	.stage-box {
-		position: relative;
-		flex: 1.6 1 0;
-		min-width: 0;
-		overflow: hidden;
-		border: 1px solid var(--border);
-		border-radius: 28px;
-		background: var(--paper);
-	}
-	.stage-box > :global(.stage) {
-		position: absolute;
-		inset: 0;
-	}
-	.card-box {
-		flex: 1 1 0;
-		min-width: 340px;
-		max-width: 520px;
-		overflow-y: auto;
-		border: 1px solid var(--border);
-		border-radius: 28px;
-		background: var(--surface);
-	}
-
-	/* ---- Đọc ---- */
-	.read {
-		display: flex;
-		flex: 1;
-		justify-content: center;
-		gap: 32px;
-		min-height: 0;
-		padding: 4px clamp(12px, 2.5vw, 28px) 0;
-	}
-	.text-box {
-		position: relative;
-		display: flex;
-		flex: 1 1 720px;
-		flex-direction: column;
-		max-width: 780px;
-		min-width: 0;
-		min-height: 0;
-		overflow: hidden;
-		border: 1px solid var(--border);
-		border-bottom: 0;
-		border-radius: 28px 28px 0 0;
-		background: var(--surface);
-	}
-	/* Chi tiết phủ lên chỗ văn bản; văn bản vẫn giữ bên dưới để không mất vị trí đang đọc. */
-	.detail-view {
-		position: absolute;
-		inset: 0;
-		z-index: 5;
-		display: flex;
-		flex-direction: column;
-		background: #12100d;
-	}
-	.detail-bar {
-		display: flex;
-		align-items: center;
-		gap: 12px;
-		padding: 10px 12px;
-		color: #efe6d2;
-	}
-	.detail-bar button {
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		min-height: 40px;
-		padding: 0 14px 0 8px;
-		border: 1px solid rgb(255 255 255 / 0.22);
-		border-radius: 999px;
-		background: transparent;
-		color: inherit;
-		font: 600 0.875rem var(--font-ui);
-		cursor: pointer;
-	}
-	.detail-bar button:hover {
-		background: rgb(255 255 255 / 0.08);
-	}
-	.detail-bar span {
-		overflow: hidden;
-		font: 600 0.9375rem var(--font-serif);
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-	.detail-stage {
-		position: relative;
-		flex: 1;
-		min-height: 0;
-	}
-	.detail-stage > :global(.stage) {
-		position: absolute;
-		inset: 0;
-	}
-	.detail-stage :global(.detail .explain) {
-		padding-top: 0.875rem;
-	}
-	.text-box :global(.reader) {
-		flex: 1;
-		min-height: 0;
-		padding-inline: clamp(20px, 4vw, 48px);
-	}
-	.aside-box {
-		flex: 0 0 340px;
-		overflow-y: auto;
-		padding-bottom: 24px;
-	}
-	.loading {
-		position: relative;
-		padding: 0.5rem 1.5rem;
-		border-bottom: 1px solid var(--border);
-		background: var(--surface-2);
-		font: 500 0.75rem/1.3 var(--font-ui);
-		color: var(--text-2);
-	}
-	.loading .progress {
-		position: absolute;
-		left: 0;
-		bottom: -1px;
-		height: 2px;
-		background: var(--accent);
-		transition: width 0.2s;
-	}
-	.notice {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		margin: 0;
-		padding: 0.5rem 1.5rem;
-		border-bottom: 1px solid var(--border);
-		background: var(--fire-soft);
-		font: 500 0.8125rem/1.4 var(--font-ui);
-		color: var(--text-2);
-	}
-	.notice span {
-		flex: 1;
-	}
-	.notice button {
-		flex: none;
-		min-height: 36px;
-		padding: 0 0.875rem;
-		border: 1px solid var(--border-strong);
-		border-radius: 999px;
-		background: var(--surface);
-		color: var(--text);
-		font: 600 0.8125rem/1.3 var(--font-ui);
-		cursor: pointer;
-	}
-
-	/* ---- Hành trình ---- */
-	.journey {
-		display: flex;
-		flex-direction: column;
-		height: 100%;
-		max-height: inherit;
-	}
-	.journey header {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 12px;
-		padding: 18px 16px 8px 20px;
-	}
-	.journey h2 {
-		margin: 0;
-		font: 700 1.375rem/1.2 var(--font-serif);
-	}
-	.journey p {
-		margin: 2px 0 0;
-		font-size: 0.8125rem;
-		color: var(--text-2);
-	}
-	.journey :global(.outline .head) {
-		display: none;
-	}
-	.journey :global(.outline) {
-		flex: 1;
-		min-height: 0;
-	}
-
-	/* ---- Màn hình vừa: tranh trên, thẻ dưới; bỏ thẻ bên cạnh khi đọc ---- */
-	@media (max-width: 1100px) {
-		.story {
-			flex-direction: column;
-			overflow-y: auto;
-		}
-		.stage-box {
-			flex: none;
-			height: 52vh;
-			min-height: 340px;
-		}
-		.card-box {
-			flex: none;
-			max-width: none;
-			min-width: 0;
-			overflow: visible;
-		}
-		.aside-box {
-			display: none;
-		}
-	}
-
-	/* ---- Điện thoại ---- */
-	.mobile .bar {
-		grid-template-columns: auto 1fr auto;
-		gap: 4px;
-		padding: 6px 6px 6px 2px;
-	}
-	.mobile .back {
-		padding: 0;
-		width: 44px;
-		justify-content: center;
-	}
-	.mobile .back span {
-		display: none;
-	}
-	.mobile .modes {
-		display: flex;
-		justify-content: center;
-	}
-	.mobile .modes :global(.seg button) {
-		min-height: 38px;
-		padding: 0 14px;
-		font-size: 0.875rem;
-	}
-	.mobile .story {
-		flex-direction: column;
-		gap: 0;
-		padding: 0;
-		overflow: hidden;
-	}
-	.mobile .stage-box {
-		flex: none;
-		height: clamp(220px, 38svh, 340px);
-		min-height: 0;
-		border: 0;
-		border-radius: 0;
-	}
-	.mobile .card-box {
-		flex: 1;
-		min-height: 0;
-		overflow-y: auto;
-		border: 0;
-		border-radius: 0;
-	}
-	.mobile .read {
-		flex-direction: column;
-		gap: 8px;
-		padding: 0;
-	}
-	.mobile .strip {
-		padding: 0 12px;
-	}
-	.mobile .text-box {
-		flex: 1;
-		max-width: none;
-		border: 0;
-		border-top: 1px solid var(--border);
-		border-radius: 0;
-	}
-	.mobile .text-box :global(.reader) {
-		padding-inline: 1.125rem;
-	}
-	.m-translation {
-		display: flex;
-		justify-content: flex-end;
-		padding: 8px 12px 0;
-	}
-	/* Điện thoại ngang: tranh bên trái, thẻ bên phải. */
-	@media (max-height: 520px) and (orientation: landscape) {
-		.mobile .story {
-			flex-direction: row;
-		}
-		.mobile .stage-box {
-			flex: 1 1 50%;
-			height: auto;
-		}
-		.mobile .card-box {
-			flex: 1 1 50%;
-		}
-	}
+	@media (max-height:520px) and (orientation:landscape) { .bar { height:48px; } .journey-world,[data-mode='read'] .journey-world { display:grid; grid-template-columns:1fr 1fr; } .world,[data-mode='read'] .world,[data-mode='journey'] .world { height:100%; min-height:0; } .reading-panel { margin:0; border-radius:0; } .mobile-tabs { position:absolute; bottom:8px; left:8px; padding:4px; border-radius:14px; width:calc(50% - 16px); } .mobile-tabs button { flex-direction:row; min-height:36px; } .panel-heading { padding:12px; } .scene-tools button { padding:4px 8px; } }
 </style>

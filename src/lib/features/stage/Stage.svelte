@@ -6,7 +6,7 @@
 	import type { ComponentProps } from 'svelte';
 	import MapView from './MapView.svelte';
 	import RoutePicker from './RoutePicker.svelte';
-	import Sketch from '#lib/scene/Sketch.svelte';
+	import ToyScene from '#lib/toy/ToyScene.svelte';
 	import Particles from '#lib/scene/Particles.svelte';
 	import Explain from '#lib/scene/Explain.svelte';
 	import { emittersOf } from '#lib/scene/emitters.ts';
@@ -32,7 +32,8 @@
 		view = $bindable('scene'),
 		compact = false,
 		chrome = true,
-		pip: pipEnabled = true
+		pip: pipEnabled = true,
+		sceneT
 	}: {
 		bundle: BookBundle;
 		journey: Journey;
@@ -45,6 +46,7 @@
 		chrome?: boolean;
 		/** false = không hiện ô xem nhỏ của chế độ còn lại (vd khi bản đồ đã có khung riêng). */
 		pip?: boolean;
+		sceneT?: number;
 	} = $props();
 
 	const event = $derived(bundle.events[journey.index]);
@@ -72,7 +74,7 @@
 	});
 
 	const preset = $derived(quality.preset);
-	const emitters = $derived(scene ? emittersOf(scene, restOf(journey.legT)) : []);
+	const emitters = $derived(scene ? emittersOf(scene, restOf(sceneT ?? journey.legT)) : []);
 	const particles = $derived(
 		compact ? Math.min(preset.particles, 400) : pip === 'scene' ? Math.round(preset.particles / 6) : preset.particles
 	);
@@ -89,7 +91,7 @@
 	{#if scene && sceneId}
 		<div class="pane paper" class:pip={pip === 'scene'} class:hidden={!sceneVisible}>
 			{#if sceneVisible}
-				{#key sceneId}<Sketch {scene} id={sceneId} t={journey.legT} boilFps={compact ? 0 : preset.boilFps} />{/key}
+				{#key sceneId}<ToyScene {scene} id={sceneId} t={sceneT ?? journey.legT} motion={preset.boilFps > 0} dpr={compact ? 1 : preset.dpr} shadows={quality.level === 'high'} />{/key}
 				{#if particles && emitters.length}
 					{#key `${quality.level}-${pip}`}
 						<Particles {emitters} max={particles} dpr={compact ? 1 : preset.dpr} />

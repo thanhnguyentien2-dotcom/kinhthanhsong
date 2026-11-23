@@ -27,7 +27,9 @@
 		compact = false,
 		active = true,
 		terrain = false,
-		pitch = 0
+		pitch = 0,
+		overview = false,
+		onpick
 	}: {
 		bundle: BookBundle;
 		journey: Journey;
@@ -40,11 +42,14 @@
 		terrain?: boolean;
 		/** Góc nghiêng camera khi theo sự kiện, độ. */
 		pitch?: number;
+		overview?: boolean;
+		onpick?: (index: number) => void;
 	} = $props();
 
 	let container: HTMLDivElement;
 	let map: MLMap | undefined = $state();
 	let ready = $state(false);
+	let failed = $state(false);
 	let labels = new Map<string, Marker>();
 
 	const EMPTY = { type: 'FeatureCollection' as const, features: [] };
@@ -98,6 +103,7 @@
 						land: { type: 'geojson', data: basemap.land },
 						lakes: { type: 'geojson', data: basemap.lakes },
 						rivers: { type: 'geojson', data: basemap.rivers },
+						planned: { type: 'geojson', data: EMPTY },
 						traveled: { type: 'geojson', data: EMPTY },
 						current: { type: 'geojson', data: EMPTY, lineMetrics: true },
 						places: { type: 'geojson', data: EMPTY },
@@ -109,6 +115,7 @@
 						{ id: 'land-edge', type: 'line', source: 'land', paint: { 'line-color': MAP.landEdge, 'line-width': 1.2 } },
 						{ id: 'lakes', type: 'fill', source: 'lakes', paint: { 'fill-color': MAP.sea } },
 						{ id: 'rivers', type: 'line', source: 'rivers', paint: { 'line-color': MAP.river, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 1, 8, 2.5] } },
+						{ id: 'planned', type: 'line', source: 'planned', paint: { 'line-color': MAP.route, 'line-width': 3, 'line-opacity': .4, 'line-dasharray': [2, 2] } },
 						{ id: 'traveled', type: 'line', source: 'traveled', layout: { 'line-cap': 'round', 'line-join': 'round' },
 							paint: { 'line-color': MAP.routePast, 'line-width': 3, 'line-opacity': 0.55, 'line-dasharray': [1.5, 1.5] } },
 						{ id: 'current-halo', type: 'line', source: 'current', layout: { 'line-cap': 'round', 'line-join': 'round' },
@@ -138,9 +145,10 @@
 				detach = attachOnline(m, online);
 				map = m;
 				ready = true;
+				frame();
 			});
 			m.on('move', scheduleDeclutter);
-		})();
+		})().catch(() => { if (!cancelled) failed = true; });
 		// Khung đổi cỡ (ô nhỏ ↔ cả trang, xoay máy) → vẽ lại và đóng khung lại sự kiện khi đã ổn định.
 		let settle = 0;
 		const ro = new ResizeObserver(() => {
@@ -164,12 +172,18 @@
 		for (const l of labels.values()) l.remove();
 		labels.clear();
 		for (const p of visiblePlaces.values()) {
-			const el = document.createElement('div');
+			const el = document.createElement(onpick || overview ? 'button' : 'div');
 			el.className = p.id === currentPlace?.id ? 'place-label active' : 'place-label';
 			el.dataset.certainty = p.certainty;
-			el.textContent = p.name;
+			const events = bundle.events.map((e, i) => ({ e, i })).filter(({e}) => placeOf(bundle, e, h)?.id === p.id);
+			el.textContent = overview ? `${events[0]?.i !== undefined ? events[0].i + 1 : ''} · ${p.name}` : p.name;
+			if (el instanceof HTMLButtonElement) {
+				el.type = 'button';
+				el.setAttribute('aria-label', `${p.name}: ${events.length} ${t('modeStory')}`);
+				el.onclick = () => { const at = events.find(({i}) => i === journey.index)?.i ?? events[0]?.i; if (at !== undefined) onpick ? onpick(at) : journey.goto(at); };
+			}
 			el.title = p.note ?? '';
-			labels.set(p.id, new ml.Marker({ element: el, ...(p.labelSide === 'left' ? { anchor: 'right' as const, offset: [-9, 0] as [number, number] } : { anchor: 'left' as const, offset: [9, 0] as [number, number] }) }).setLngLat(p.coords).addTo(map!));
+			labels.set(p.id, new ml.Marker({ element: el, ...(overview ? { anchor: 'bottom' as const, offset: [0,-8] as [number,number] } : p.labelSide === 'left' ? { anchor: 'right' as const, offset: [-9, 0] as [number, number] } : { anchor: 'left' as const, offset: [9, 0] as [number, number] }) }).setLngLat(p.coords).addTo(map!));
 		}
 		scheduleDeclutter();
 	}
@@ -209,6 +223,7 @@
 	$effect(() => {
 		if (!ready || !map || !active) return;
 		void visiblePlaces;
+		void overview;
 		let cancelled = false;
 		import('maplibre-gl').then((ml) => {
 			if (!cancelled) buildLabels(ml);
@@ -219,6 +234,7 @@
 	// Đổi sự kiện → cập nhật các đoạn đã đi, đoạn hiện tại, điểm, camera.
 	$effect(() => {
 		if (!ready || !map || !active) return;
+		(map.getSource('planned') as GeoJSONSource).setData({ type: 'FeatureCollection', features: bundle.events.map((e) => routeOf(bundle,e,h)).filter((r) => r !== undefined) });
 		const past = bundle.events
 			.slice(0, idx)
 			.map((e) => routeOf(bundle, e, h))
@@ -242,6 +258,7 @@
 	$effect(() => {
 		if (!ready || !map || !active) return;
 		setTerrain(map, terrain);
+		void overview;
 		untrack(frame);
 	});
 
@@ -255,7 +272,9 @@
 		const v = Math.min(70, h * 0.14);
 		const s = Math.min(60, w * 0.12);
 		const tilt = compact ? 0 : pitch;
-		if (currentRoute) {
+		if (overview) {
+			map.fitBounds(bundle.meta.view.bounds as LngLatBoundsLike, { padding: { top: Math.min(160,h*.35), bottom: 70, left: s, right: s }, duration, maxZoom: 7 });
+		} else if (currentRoute) {
 			const cs = currentRoute.geometry.coordinates;
 			const lons = cs.map((c) => c[0]);
 			const lats = cs.map((c) => c[1]);
@@ -286,7 +305,9 @@
 	});
 </script>
 
-<div class="map" class:compact bind:this={container} role="region" aria-label={t('journeyMap')}></div>
+<div class="map" class:compact class:overview bind:this={container} role="region" aria-label={t('journeyMap')}>
+	{#if failed}<div class="map-status" role="status">{t('map')}<small>Không thể mở bản đồ 3D. Bạn vẫn có thể chọn câu chuyện trong danh sách các trạm.</small></div>{:else if !ready}<div class="map-status" role="status">{t('map')}<small>Đang mở bản đồ…</small></div>{/if}
+</div>
 
 <style>
 	.map {
@@ -295,16 +316,14 @@
 		background: #2e5266;
 	}
 	.map :global(.place-label) {
-		font: 500 0.8125rem/1.2 var(--ui);
-		color: #2a2119;
-		text-shadow:
-			0 0 3px #e8dcc4,
-			0 0 3px #e8dcc4,
-			0 0 6px #e8dcc4;
-		white-space: nowrap;
-		pointer-events: auto;
-		cursor: default;
+		font:700 12px/1.2 var(--ui); color:#342f55; white-space:nowrap; pointer-events:auto;
+		border:2px solid #47406b; border-radius:14px; padding:8px 11px; background:linear-gradient(#ffffff,#f3edff);
+		box-shadow:0 3px 0 #47406b; cursor:pointer;
 	}
+	.map.overview :global(.place-label) { min-height:44px; }
+	.map :global(.place-label:focus-visible) { outline:3px solid #ffcc35; outline-offset:4px; }
+	.map-status { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:8px; background:var(--accent-soft); color:var(--accent-text); font:800 24px var(--f-display); padding:32px; text-align:center; }
+	.map-status small { font:500 14px/1.5 var(--font-ui); max-width:300px; }
 	.map :global(.place-label[data-certainty='low']) {
 		font-style: italic;
 	}

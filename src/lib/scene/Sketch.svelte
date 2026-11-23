@@ -1,7 +1,8 @@
 <script lang="ts">
 	
 	import type { Scene } from '#lib/content/schema.ts';
-	import { Pen, PRIMS } from './prims.ts';
+	import { Paint } from '#lib/toy/paint.ts';
+	import { toyShape } from '#lib/toy/prims.ts';
 	import { VIEW, place, restOf, hash } from './motion.ts';
 
 	let {
@@ -14,27 +15,24 @@
 		id: string;
 		/** Tiến độ đoạn đường của sự kiện (journey.legT). */
 		t?: number;
-		/** Số lần đổi nét rung mỗi giây; 0 = tắt. */
+		/** Giữ tương thích với cấu hình đồ họa: 0 = tắt chuyển động cảnh. */
 		boilFps?: number;
 	} = $props();
 
 	const uid = $props.id();
-	const shapes = $derived(scene.items.map((it, i) => PRIMS[it.k](new Pen(hash(id) + i * 977), it.p)));
+	// Build geometry and definitions together; journey updates only change placement.
+	const drawing = $derived.by(() => {
+		const paint = new Paint(uid);
+		const shapes = scene.items.map((it, i) => toyShape(it.k, paint, it.p, hash(id) + i * 977));
+		return { shapes, defs: paint.defs() };
+	});
 	const rest = $derived(restOf(t));
 	const night = $derived(scene.time === 'night');
 
-	// Rung nhẹ bằng transform, tránh raster hóa lại bộ lọc nhiễu trên toàn cảnh.
-	let boil = $state(0);
-	$effect(() => {
-		if (!boilFps || typeof document === 'undefined') return;
-		const h = setInterval(() => {
-			if (!document.hidden) boil = (boil + 1) % 3;
-		}, 1000 / boilFps);
-		return () => clearInterval(h);
-	});
 </script>
 
-<svg class="sketch" class:night viewBox="0 0 {VIEW.w} {VIEW.h}" preserveAspectRatio="xMidYMax meet" role="img" aria-label={scene.alt}>
+<svg class="sketch" class:night class:still={boilFps === 0} viewBox="0 0 {VIEW.w} {VIEW.h}" preserveAspectRatio="xMidYMax meet" role="img" aria-label={scene.alt}>
+	{@html drawing.defs}
 	<defs>
 		<linearGradient id="{uid}-sky" x1="0" y1="0" x2="0" y2="1">
 			{#if night}
@@ -47,24 +45,16 @@
 		</linearGradient>
 	</defs>
 	<rect x="-800" y="-600" width="2000" height="1000" fill="url(#{uid}-sky)" />
-	<g transform={boilFps ? `translate(${[0, 0.35, -0.35][boil]} ${[0, -0.25, 0.25][boil]})` : undefined}>
+	<g>
 		{#each scene.items as it, i (i)}
 			{@const at = place(it, rest)}
-			{@const sh = shapes[i]}
+			{@const shape = drawing.shapes[i]}
 			<g transform="translate({at.x} {at.y}) rotate({at.r}) scale({it.flip ? -at.s : at.s} {at.s})" opacity={at.o}>
 				<g
 					class="item {it.loop ? `loop-${it.loop}` : ''}"
 					style:--d="{it.d ?? i * 0.18}s"
-					style:--sw={1.5 / it.s}
-					style:--ink={sh.ink}
 				>
-					{#each sh.wash as w, k (k)}
-						<path class="wash" d={w.d} fill={w.c} fill-opacity={w.o ?? 0.6} />
-					{/each}
-					{#each sh.lines as d, k (k)}
-						<path class="ghost" {d} />
-						<path class="ln" {d} pathLength="1" style:--k={k} />
-					{/each}
+					{@html shape}
 				</g>
 			</g>
 		{/each}
@@ -79,48 +69,6 @@
 		height: var(--scene-height, 100%);
 		display: block;
 	}
-	.ln,
-	.ghost {
-		fill: none;
-		stroke: var(--ink, var(--sketch-ink));
-		stroke-linecap: round;
-		stroke-linejoin: round;
-	}
-	.ln {
-		stroke-width: var(--sw);
-		stroke-dasharray: 1;
-		stroke-dashoffset: 0;
-		animation: draw 0.9s cubic-bezier(0.5, 0, 0.3, 1) forwards;
-		animation-delay: calc(var(--d) + var(--k) * 0.06s);
-	}
-	/* Nét thứ hai lệch nhẹ, mảnh hơn: cảm giác phác lại hai lần. */
-	.ghost {
-		stroke-width: calc(var(--sw) * 0.6);
-		transform: translate(0.7px, 0.5px);
-		opacity: 0.35;
-		animation: fade 0.6s forwards;
-		animation-delay: calc(var(--d) + 0.5s);
-		--to: 0.35;
-	}
-	.wash {
-		opacity: 1;
-		animation: fade 0.8s forwards;
-		animation-delay: calc(var(--d) + 0.35s);
-		--to: 1;
-	}
-	@keyframes draw {
-		from { stroke-dashoffset: 1; }
-		to {
-			stroke-dashoffset: 0;
-		}
-	}
-	@keyframes fade {
-		from { opacity: 0; }
-		to {
-			opacity: var(--to);
-		}
-	}
-
 	.item {
 		transform-box: fill-box;
 		transform-origin: 50% 100%;
@@ -250,21 +198,48 @@
 		}
 	}
 
+	/* Raw SVG children need global selectors scoped to this component's root. */
+	.sketch :global(.tb), .sketch :global(.bob) {
+		transform-box: fill-box;
+		transform-origin: center bottom;
+		animation: bob 2.4s ease-in-out infinite alternate;
+	}
+	.sketch :global(.te) {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: blink 4.8s infinite;
+	}
+	.sketch :global(.tfl) {
+		transform-box: fill-box;
+		transform-origin: center bottom;
+		animation: flicker .9s ease-in-out infinite;
+	}
+	.sketch :global(.tfl.b) { animation-delay: -.45s; }
+	.sketch :global(.tsw), .sketch :global(.tgz) {
+		transform-box: fill-box;
+		transform-origin: center bottom;
+		animation: sway 3.6s ease-in-out infinite alternate;
+	}
+	.sketch :global(.tsl) { animation: drift 5s ease-in-out infinite alternate; }
+	.sketch :global(.tpu) {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: pulse 3s ease-in-out infinite alternate;
+	}
+	.sketch :global(.ttw) { animation: twinkle 2.6s ease-in-out infinite alternate; }
+	.sketch :global(.tspin) {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: spin 40s linear infinite;
+	}
+	@keyframes blink {
+		0%, 92%, 96%, 100% { transform: scaleY(1); }
+		94% { transform: scaleY(.08); }
+	}
+	@keyframes twinkle { to { opacity: .35; } }
+	@keyframes spin { to { transform: rotate(360deg); } }
+	.sketch.still :global(*) { animation: none !important; }
 	@media (prefers-reduced-motion: reduce) {
-		.ln,
-		.ghost,
-		.wash,
-		.item {
-			animation: none !important;
-		}
-		.ln {
-			stroke-dashoffset: 0;
-		}
-		.ghost {
-			opacity: 0.35;
-		}
-		.wash {
-			opacity: 1;
-		}
+		.sketch :global(*) { animation: none !important; }
 	}
 </style>

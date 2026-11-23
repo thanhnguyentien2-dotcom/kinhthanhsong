@@ -34,7 +34,7 @@
 			<h1>Thư viện cảnh</h1>
 			<input type="search" placeholder="Tìm theo tên sự kiện hoặc id cảnh…" bind:value={query} aria-label="Tìm cảnh" />
 			<label>Cỡ <input type="range" min="200" max="560" step="20" bind:value={width} /></label>
-			<label><input type="checkbox" bind:checked={boil} /> Nét rung</label>
+			<label><input type="checkbox" bind:checked={boil} /> Chuyển động</label>
 			<label><input type="checkbox" bind:checked={particles} /> Hạt (rê chuột)</label>
 			<label><input type="checkbox" bind:checked={onlyMissing} /> Chỉ chưa có cảnh</label>
 		</header>

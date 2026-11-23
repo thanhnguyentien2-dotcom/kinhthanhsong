@@ -1,62 +1,109 @@
+@import '@fontsource/nunito/latin-400.css';
+@import '@fontsource/nunito/vietnamese-400.css';
+@import '@fontsource/nunito/latin-700.css';
+@import '@fontsource/nunito/vietnamese-700.css';
+@import '@fontsource/nunito/latin-800.css';
+@import '@fontsource/nunito/vietnamese-800.css';
+@import '@fontsource/baloo-2/latin-800.css';
+@import '@fontsource/baloo-2/vietnamese-800.css';
 /*
- * Design tokens. Giao diện: nền trắng ngà ấm, bề mặt trắng, bo góc mềm, bóng nhẹ nhiều lớp.
- * Màu nhấn xanh tekhelet (màu chỉ trên áo tua, Dân 15:38) cũng là màu đường đi trên bản đồ;
- * màu trụ lửa đánh dấu vị trí hiện tại. Giao diện chọn qua <html data-theme> (xem app/settings).
+ * Design tokens: chất liệu "đồ chơi bóng" (kiểu Mario trên Switch) cho bản thiếu nhi.
+ * Mọi khối tương tác là nhựa bóng: gradient sáng trên tối dưới, viền đậm, vệt bóng trắng, cạnh dưới dày
+ * để bấm lún xuống. Giao diện ngày/đêm chính là giờ trong ngày của thế giới (<html data-theme>).
+ * Màu tekhelet (màu chỉ trên áo tua, Dân 15:38) vẫn là màu con đường; màu lửa đánh dấu chặng đã đi.
  */
 :root {
-	--font-ui: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
-	--font-serif: 'Literata Variable', 'Noto Serif', Georgia, serif;
-	/* Tên cũ vẫn dùng trong các cảnh vẽ. */
-	--ui: var(--font-ui);
-	--serif: var(--font-serif);
-	--font-reading: var(--font-serif);
+	--f-display: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+	--f-ui: 'Nunito', system-ui, sans-serif;
+	--f-read: 'Literata Variable', 'Noto Serif', Georgia, serif;
+	--font-reading: var(--f-read);
+	--reading-size: 1.1875rem;
 
-	--radius-sm: 8px;
-	--radius: 12px;
-	--radius-lg: 18px;
-	--radius-xl: 24px;
-	--ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-
-	/* Cỡ chữ đọc: 5 mức, đổi trong Cài đặt. */
-	--reading-size: 1.0625rem;
-
-	--bg: #f6f5f1;
-	--surface: #ffffff;
-	--surface-2: #f2f0eb;
-	--surface-3: #e9e6df;
-	--border: #e5e1d8;
-	--border-strong: #d3cdc1;
-	--text: #1d1b18;
-	--text-2: #57524b;
-	--text-3: #8a847a;
-	--accent: #3552c4;
-	--accent-hover: #2a45ad;
+	--ink: #1d1747;
+	--ink-2: #5e5486;
+	--ink-3: #8c84ad;
+	--outline: #1d1747;
+	--bg: #f5f3fa;
+	--panel: #fffdf9;
+	--panel-2: #f2eff8;
+	--line: #e8e3f0;
+	--accent: #7962c9;
+	--accent-2: #6045b1;
+	--accent-soft: #eee7fb;
 	--on-accent: #ffffff;
-	--accent-soft: #e8ecfb;
-	--accent-text: #2c47b0;
-	--fire: #e59a2f;
-	--fire-soft: #fdf0dc;
-	--success: #2f8a5b;
-	--wash: rgb(53 82 196 / 0.07);
-	--mark: #fbe9b7;
-	--mark-line: #e0b43f;
-	--overlay: rgb(20 18 14 / 0.4);
-	--shadow-sm: 0 1px 2px rgb(30 25 15 / 0.06), 0 1px 1px rgb(30 25 15 / 0.04);
-	--shadow: 0 1px 2px rgb(30 25 15 / 0.05), 0 6px 16px -4px rgb(30 25 15 / 0.1);
-	--shadow-lg: 0 2px 4px rgb(30 25 15 / 0.05), 0 18px 40px -10px rgb(30 25 15 / 0.22);
+	--fire: #ff5436;
+	--fire-2: #c22a12;
+	--gold: #ffcc1a;
+	--gold-2: #d18f00;
+	--mint: #3fcf5a;
+	--mint-2: #23962f;
+	--sea: #1fb0ff;
+	--sea-2: #0a7fd6;
+	--sea-3: #9fe4ff;
+	--land: #ffd97a;
+	--land-side: #d9822b;
+	--land-hi: #fff7d1;
+	--river: #4cc3e6;
+	--mark: rgb(255 204 26 / 0.45);
+	--mark-line: #d18f00;
+	--sh-rgb: 43 31 102;
+	--deco-filter: none;
+	--scrim: rgb(20 12 60 / 0.45);
+	--gloss: linear-gradient(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0));
+	--r-sm: 14px;
+	--r: 22px;
+	--r-lg: 30px;
+	--spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+	--ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+	--panel-w: 420px;
+	--sheet: 0px;
 
-	/* Giấy cho tranh phác (dùng trong scene/). */
-	--paper: #f6f1e5;
-	--paper-dot: #e2d9c5;
+	/* Tên cũ, giữ cho các thành phần còn dùng (Chi tiết, mô hình 3D, thanh thao tác câu). */
+	--font-ui: var(--f-ui);
+	--font-serif: var(--f-read);
+	--ui: var(--f-ui);
+	--serif: var(--f-read);
+	--radius-sm: 10px;
+	--radius: 16px;
+	--radius-lg: 22px;
+	--radius-xl: 28px;
+	--surface: var(--panel);
+	--surface-2: var(--panel-2);
+	--surface-3: var(--line);
+	--border: var(--line);
+	--border-strong: #cfc4e0;
+	--text: var(--ink);
+	--text-2: var(--ink-2);
+	--text-3: var(--ink-3);
+	--accent-hover: var(--accent-2);
+	--accent-text: var(--accent-2);
+	--fire-soft: #ffe4dc;
+	--success: var(--mint-2);
+	--wash: rgb(47 107 255 / 0.07);
+	--overlay: var(--scrim);
+	--shadow-sm: 0 2px 0 var(--outline);
+	--shadow: 0 4px 0 var(--outline), 0 12px 20px -10px rgb(var(--sh-rgb) / 0.5);
+	--shadow-lg: 0 6px 0 var(--outline), 0 24px 44px -16px rgb(var(--sh-rgb) / 0.55);
+	--paper: #fff6dc;
+	--paper-dot: #f0dfb4;
 	--paper-edge: #fffaf0;
 	--sketch-ink: #3d2b1c;
-
-	/* Tên cũ, giữ cho các thành phần cảnh vẽ. */
-	--ink: var(--text);
-	--ink-soft: var(--text-2);
-	--muted: var(--text-3);
-	--panel: var(--surface);
-	--line: var(--border);
+	/* Bầu trời nền, con đường và kệ gỗ. */
+	--sky-top: #6cc8ff;
+	--sky-mid: #bfeaff;
+	--sky-low: #fff3d0;
+	--cloud: #ffffff;
+	--cloud-o: 0.9;
+	--star-o: 0;
+	--orb: radial-gradient(circle at 35% 30%, #fffbe0, #ffd84a 55%, #ffae1a);
+	--orb-halo: rgb(255 226 110 / 0.22);
+	--trail: #fff7df;
+	--on-sky: #1d1747;
+	--on-sky-2: #3d3a7a;
+	--wood: #c98a4b;
+	--wood-2: #96602c;
+	--ink-soft: var(--ink-2);
+	--muted: var(--ink-3);
 	--line-strong: var(--border-strong);
 	--tekhelet: var(--accent);
 	--on-tekhelet: var(--on-accent);
@@ -64,73 +111,101 @@
 	color-scheme: light;
 	box-sizing: border-box;
 }
-:root[data-reading-size='0'] { --reading-size: 0.9375rem; }
-:root[data-reading-size='2'] { --reading-size: 1.1875rem; }
-:root[data-reading-size='3'] { --reading-size: 1.3125rem; }
-:root[data-reading-size='4'] { --reading-size: 1.5rem; }
-:root[data-reading-font='sans'] { --font-reading: var(--font-ui); }
+:root[data-reading-size='0'] { --reading-size: 1rem; }
+:root[data-reading-size='2'] { --reading-size: 1.3125rem; }
+:root[data-reading-size='3'] { --reading-size: 1.4375rem; }
+:root[data-reading-size='4'] { --reading-size: 1.625rem; }
+:root[data-reading-font='sans'] { --font-reading: var(--f-ui); }
 
-/* Tối: hai khối giống hệt nhau, một cho "theo hệ thống", một cho chọn tay. */
+/* Ban đêm: hai khối giống hệt nhau, một cho "theo hệ thống", một cho chọn tay. */
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme='light']) {
-		--bg: #121214;
-		--surface: #1b1b1e;
-		--surface-2: #232327;
-		--surface-3: #2c2c31;
-		--border: #2f2f35;
-		--border-strong: #43434a;
-		--text: #edebe7;
-		--text-2: #b7b2aa;
-		--text-3: #85807a;
-		--accent: #8ea3f4;
-		--accent-hover: #a7b7f7;
-		--on-accent: #10121a;
-		--accent-soft: rgb(142 163 244 / 0.14);
-		--accent-text: #a9b9f7;
-		--fire-soft: rgb(229 154 47 / 0.14);
-		--success: #6cc495;
-		--wash: rgb(142 163 244 / 0.09);
-		--mark: rgb(240 196 80 / 0.22);
-		--mark-line: #c99a2e;
-		--overlay: rgb(0 0 0 / 0.55);
-		--shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-		--shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 20px -6px rgb(0 0 0 / 0.5);
-		--shadow-lg: 0 2px 4px rgb(0 0 0 / 0.4), 0 22px 48px -12px rgb(0 0 0 / 0.7);
-		--paper: #23201b;
-		--paper-dot: #383228;
-		--paper-edge: #3a3329;
+		--ink: #f4f0ff;
+		--ink-2: #cbc2f0;
+		--ink-3: #9d93cc;
+		--outline: #0b0726;
+		--bg: #140f3e;
+		--panel: #221a56;
+		--panel-2: #2d2370;
+		--line: #3b3186;
+		--accent: #8f9cff;
+		--accent-2: #5d69e0;
+		--accent-soft: #312a7e;
+		--on-accent: #120d40;
+		--sea: #1d3f8a;
+		--sea-2: #142e6a;
+		--sea-3: #3d63bd;
+		--land: #8c7ac6;
+		--land-side: #4b3d8c;
+		--land-hi: #b9abec;
+		--river: #6a90ea;
+		--mark: rgb(255 204 26 / 0.28);
+		--sh-rgb: 4 2 26;
+		--deco-filter: brightness(0.72) saturate(0.85) hue-rotate(-12deg);
+		--border-strong: #4d43a0;
+		--fire-soft: rgb(255 84 54 / 0.18);
+		--paper: #2a2266;
+		--paper-dot: #3b3186;
+		--paper-edge: #322a75;
 		--sketch-ink: #eadfc8;
+		--sky-top: #0e0930;
+		--sky-mid: #251d6b;
+		--sky-low: #4a3c9c;
+		--cloud: #5548b4;
+		--cloud-o: 0.5;
+		--star-o: 1;
+		--orb: radial-gradient(circle at 35% 30%, #ffffff, #ece9ff 55%, #b7b0ee);
+		--orb-halo: rgb(200 196 255 / 0.12);
+		--trail: #4a3f9c;
+		--on-sky: #f4f0ff;
+		--on-sky-2: #cbc2f0;
+		--wood: #6a4a8c;
+		--wood-2: #3d2a63;
 		color-scheme: dark;
 	}
 }
 :root[data-theme='dark'] {
-	--bg: #121214;
-	--surface: #1b1b1e;
-	--surface-2: #232327;
-	--surface-3: #2c2c31;
-	--border: #2f2f35;
-	--border-strong: #43434a;
-	--text: #edebe7;
-	--text-2: #b7b2aa;
-	--text-3: #85807a;
-	--accent: #8ea3f4;
-	--accent-hover: #a7b7f7;
-	--on-accent: #10121a;
-	--accent-soft: rgb(142 163 244 / 0.14);
-	--accent-text: #a9b9f7;
-	--fire-soft: rgb(229 154 47 / 0.14);
-	--success: #6cc495;
-	--wash: rgb(142 163 244 / 0.09);
-	--mark: rgb(240 196 80 / 0.22);
-	--mark-line: #c99a2e;
-	--overlay: rgb(0 0 0 / 0.55);
-	--shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-	--shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 20px -6px rgb(0 0 0 / 0.5);
-	--shadow-lg: 0 2px 4px rgb(0 0 0 / 0.4), 0 22px 48px -12px rgb(0 0 0 / 0.7);
-	--paper: #23201b;
-	--paper-dot: #383228;
-	--paper-edge: #3a3329;
+	--ink: #f4f0ff;
+	--ink-2: #cbc2f0;
+	--ink-3: #9d93cc;
+	--outline: #0b0726;
+	--bg: #140f3e;
+	--panel: #221a56;
+	--panel-2: #2d2370;
+	--line: #3b3186;
+	--accent: #8f9cff;
+	--accent-2: #5d69e0;
+	--accent-soft: #312a7e;
+	--on-accent: #120d40;
+	--sea: #1d3f8a;
+	--sea-2: #142e6a;
+	--sea-3: #3d63bd;
+	--land: #8c7ac6;
+	--land-side: #4b3d8c;
+	--land-hi: #b9abec;
+	--river: #6a90ea;
+	--mark: rgb(255 204 26 / 0.28);
+	--sh-rgb: 4 2 26;
+	--deco-filter: brightness(0.72) saturate(0.85) hue-rotate(-12deg);
+	--border-strong: #4d43a0;
+	--fire-soft: rgb(255 84 54 / 0.18);
+	--paper: #2a2266;
+	--paper-dot: #3b3186;
+	--paper-edge: #322a75;
 	--sketch-ink: #eadfc8;
+		--sky-top: #0e0930;
+		--sky-mid: #251d6b;
+		--sky-low: #4a3c9c;
+		--cloud: #5548b4;
+		--cloud-o: 0.5;
+		--star-o: 1;
+		--orb: radial-gradient(circle at 35% 30%, #ffffff, #ece9ff 55%, #b7b0ee);
+		--orb-halo: rgb(200 196 255 / 0.12);
+		--trail: #4a3f9c;
+		--on-sky: #f4f0ff;
+		--on-sky-2: #cbc2f0;
+		--wood: #6a4a8c;
+		--wood-2: #3d2a63;
 	color-scheme: dark;
 }
 
@@ -145,9 +220,10 @@ body {
 	margin: 0;
 }
 body {
+	overflow: hidden;
 	background: var(--bg);
-	color: var(--text);
-	font: 400 0.9375rem/1.5 var(--font-ui);
+	color: var(--ink);
+	font: 400 1rem/1.5 var(--f-ui);
 	-webkit-font-smoothing: antialiased;
 	-webkit-tap-highlight-color: transparent;
 }
@@ -157,12 +233,15 @@ select {
 	font: inherit;
 	color: inherit;
 }
+button {
+	cursor: pointer;
+}
 :focus-visible {
-	outline: 2px solid var(--accent);
-	outline-offset: 2px;
+	outline: 3px solid var(--gold);
+	outline-offset: 3px;
 }
 ::selection {
-	background: color-mix(in srgb, var(--accent) 22%, transparent);
+	background: color-mix(in srgb, var(--gold) 50%, transparent);
 }
 .sr-only {
 	position: absolute;
@@ -172,10 +251,138 @@ select {
 	clip-path: inset(50%);
 	white-space: nowrap;
 }
+
+/* ---------- Nút nhựa bóng ---------- */
+.btn,
+.rb,
+.chip {
+	position: relative;
+	isolation: isolate;
+}
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-height: 56px;
+	padding: 0 26px;
+	border: 3px solid var(--outline);
+	border-radius: 999px;
+	background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 60%, #fff) 0%, var(--accent) 48%, var(--accent-2) 100%);
+	color: #fff;
+	font: 800 1.125rem/1.1 var(--f-display);
+	text-decoration: none;
+	text-shadow: 0 2px 0 rgb(0 0 0 / 0.3);
+	box-shadow: inset 0 -5px 0 rgb(0 0 0 / 0.18), 0 6px 0 var(--outline), 0 16px 22px -10px rgb(var(--sh-rgb) / 0.6);
+	transition: transform 0.25s var(--spring), box-shadow 0.15s;
+}
+.btn:hover {
+	transform: translateY(-2px) scale(1.03);
+}
+.btn:active {
+	transform: translateY(5px);
+	box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.18), 0 1px 0 var(--outline);
+}
+.btn.gold {
+	background: linear-gradient(180deg, #fff27a 0%, var(--gold) 50%, var(--gold-2) 100%);
+	color: #3b2600;
+	text-shadow: 0 1px 0 rgb(255 255 255 / 0.5);
+}
+.btn.soft {
+	background: linear-gradient(180deg, #fff, #fff3dc);
+	color: #1d1747;
+	text-shadow: none;
+}
+.btn.small {
+	min-height: 44px;
+	padding: 0 18px;
+	font-size: 1rem;
+}
+.btn::before,
+.rb::before {
+	content: '';
+	position: absolute;
+	left: 14%;
+	right: 14%;
+	top: 4px;
+	height: 38%;
+	border-radius: 999px;
+	background: var(--gloss);
+	pointer-events: none;
+	z-index: -1;
+}
+.btn svg {
+	flex: none;
+}
+.rb {
+	display: grid;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	padding: 0;
+	border: 3px solid var(--outline);
+	border-radius: 50%;
+	background: linear-gradient(180deg, #ffffff 0%, #f1f4ff 55%, #cdd6ff 100%);
+	color: #1d1747;
+	box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.1), 0 5px 0 var(--outline), 0 12px 18px -8px rgb(var(--sh-rgb) / 0.55);
+	transition: transform 0.25s var(--spring), box-shadow 0.15s;
+}
+.rb:hover {
+	transform: translateY(-2px) scale(1.05);
+}
+.rb:active {
+	transform: translateY(4px);
+	box-shadow: 0 1px 0 var(--outline);
+}
+.chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 38px;
+	padding: 0 14px;
+	border: 3px solid var(--outline);
+	border-radius: 999px;
+	background: #fff;
+	color: #1d1747;
+	font: 800 0.9375rem/1 var(--f-ui);
+	text-decoration: none;
+	box-shadow: 0 3px 0 var(--outline);
+	transition: transform 0.25s var(--spring);
+}
+button.chip:hover,
+a.chip:hover {
+	transform: translateY(-1px) scale(1.04);
+}
+.chip.on {
+	background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 60%, #fff), var(--accent));
+	color: #fff;
+}
+.title-pop {
+	color: var(--gold);
+	text-shadow:
+		3px 0 0 var(--outline),
+		-3px 0 0 var(--outline),
+		0 3px 0 var(--outline),
+		0 -3px 0 var(--outline),
+		2px 2px 0 var(--outline),
+		-2px 2px 0 var(--outline),
+		2px -2px 0 var(--outline),
+		-2px -2px 0 var(--outline),
+		0 7px 0 var(--outline);
+}
+.card {
+	border: 3px solid var(--outline);
+	border-radius: var(--r-lg);
+	background: var(--panel);
+	box-shadow: 0 7px 0 var(--outline), 0 26px 50px -16px rgb(0 0 0 / 0.5);
+}
+
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
 	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;
 	}
 }

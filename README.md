@@ -16,7 +16,7 @@ npm test           # test đơn vị (tìm kiếm, tách văn bản YouVersion),
 npm run validate   # kiểm tra nội dung (liên kết, hồi, cảnh, độ phủ câu) không cần chạy Vite
 ```
 
-Khi `npm run dev`, mở `/scenes` để xem nhanh mọi cảnh vẽ phác của mọi sách (rê chuột để thấy hạt, bấm để vẽ lại).
+Khi `npm run dev`, mở `/scenes` để xem nhanh mọi cảnh minh họa của mọi sách (rê chuột để thấy hạt, bấm để phát lại chuyển động).
 
 Yêu cầu Node 22+. Văn bản và bản đồ nền đã có sẵn trong `static/`; chỉ chạy lại script khi cần:
 
@@ -121,8 +121,8 @@ MH chính). `static/manifest.webmanifest` khai báo tên, màu, biểu tượng 
 
 Cảnh không dùng file ảnh: mỗi cảnh trong `scenes.json` là danh sách hình có sẵn (`k`: núi, người,
 đám đông, trụ lửa, tường nước…; Tân Ước có thêm thuyền, thập tự giá, mộ đá, con lừa, ngôi sao, máng cỏ, chén;
-người có `halo` (vầng sáng) và các tư thế `teach`, `spread`) đặt trong khung 400 × 300. Nét tự vẽ ra khi vào sự kiện, rung nhẹ
-như vẽ tay; `loop` cho chuyển động lặp (flicker, sway, drift, bob, flash, pulse); `from` là độ lệch
+người có `halo` (vầng sáng) và các tư thế `teach`, `spread`) đặt trong khung 400 × 300. Hình được tô khối theo phong cách đồ chơi bóng bằng gradient SVG, vệt sáng và bóng đổ mềm
+(`src/lib/toy/`); các hình chưa vẽ lại dùng hình phác cũ với cùng chất liệu. `loop` cho chuyển động lặp (flicker, sway, drift, bob, flash, pulse); `from` là độ lệch
 lúc bắt đầu đoạn đường, giảm dần về 0 khi đến nơi (vd biển rẽ ra khi trụ lửa đi qua).
 
 Chế độ **Chi tiết** (bộ chuyển ở đầu khung minh họa) thay tranh phác một khung bằng bản giải thích nhiều
@@ -138,8 +138,7 @@ bảng ghi công đầy đủ ở `static/img/CREDITS.md`. Cần cài `sharp` (�
 giới hạn tốc độ tải nên script nghỉ giữa các ảnh và chạy lại thì tiếp tục chỗ dang dở.
 
 Đồ họa được chọn tự động theo GPU, số nhân CPU, RAM, tùy chọn tiết kiệm dữ liệu và
-“giảm chuyển động” của hệ thống. Thiết bị phù hợp dùng tới 1.500 hạt WebGL2 và nét rung
-8 khung/giây; thiết bị yếu hoặc bật giảm chuyển động/tiết kiệm dữ liệu tắt hạt và nét rung.
+“giảm chuyển động” của hệ thống. Thiết bị phù hợp dùng tới 1.500 hạt WebGL2 và chuyển động SVG; thiết bị yếu hoặc bật giảm chuyển động/tiết kiệm dữ liệu tắt hạt và chuyển động cảnh.
 Hành trình, lớp hạt và mô hình 3D cập nhật tối đa 30 khung/giây; khi đứng yên, mô hình
 3D chỉ vẽ khi cần. Lớp hạt tự giảm số lượng khi khung hình chậm. Không cần chọn mức đồ họa thủ công.
 
