@@ -35,6 +35,9 @@
 <style>
 	/* Viên thuốc tối màu nổi gần câu đang chọn. */
 	.bar {
+		--bar-bg: var(--text);
+		--bar-ink: var(--surface);
+		--bar-ink-2: color-mix(in srgb, var(--surface) 78%, var(--text));
 		position: fixed;
 		z-index: 40;
 		display: flex;
@@ -42,15 +45,15 @@
 		gap: 2px;
 		padding: 5px;
 		border-radius: 999px;
-		background: #1d1b18;
-		color: #ffffff;
+		background: var(--bar-bg);
+		color: var(--bar-ink);
 		box-shadow: var(--shadow-lg);
 		animation: pop 0.16s var(--ease);
 	}
 	.label {
 		padding: 0 0.5rem 0 0.75rem;
 		font: 500 0.8125rem/1 var(--font-ui);
-		color: #d8d4cc;
+		color: var(--bar-ink-2);
 		white-space: nowrap;
 	}
 	button {
@@ -62,23 +65,23 @@
 		border: 0;
 		border-radius: 999px;
 		background: transparent;
-		color: #ffffff;
+		color: var(--bar-ink);
 		font: 600 0.875rem/1 var(--font-ui);
 		white-space: nowrap;
 		cursor: pointer;
 	}
 	button:hover {
-		background: rgb(255 255 255 / 0.12);
+		background: color-mix(in srgb, var(--bar-ink) 14%, transparent);
 	}
 	button[aria-pressed='true'] {
-		background: #fbe9b7;
-		color: #1d1b18;
+		background: var(--mark);
+		color: var(--text);
 	}
 	.x {
 		width: 40px;
 		padding: 0;
 		justify-content: center;
-		color: #d8d4cc;
+		color: var(--bar-ink-2);
 	}
 	@keyframes pop {
 		from {

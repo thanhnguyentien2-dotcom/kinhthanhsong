@@ -772,20 +772,9 @@
 			display: none;
 		}
 	}
-	/* Ô nhỏ: dấu (i) thu lại thành một ghi chú in ở góc, không phải nút. */
-	.map.compact :global(.maplibregl-ctrl-bottom-left) {
-		left: 6px;
-		bottom: 6px;
-	}
-	.map.compact :global(.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button) {
-		width: 15px;
-		height: 15px;
-		border-color: color-mix(in srgb, var(--map-ink) 40%, transparent);
-		background: color-mix(in srgb, var(--map-halo) 80%, transparent);
-		color: var(--map-ink-soft);
-	}
-	.map.compact :global(.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button::before) {
-		font-size: 0.625rem;
+	/* Ô nhỏ: dòng ghi nguồn đã ẩn nên nút (i) không mở được gì; bỏ hẳn (nguồn vẫn hiện ở bản đồ lớn). */
+	.map.compact :global(.maplibregl-ctrl-attrib) {
+		display: none;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.map,

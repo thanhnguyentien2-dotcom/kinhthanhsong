@@ -73,7 +73,7 @@
 			{#if g.from > 0}<i class:done={g.from <= journey.index} style:left="{(g.from / total) * 100}%"></i>{/if}
 		{/each}
 		<span class="walked" style:width="{at(journey.index)}%"></span>
-		<span class="here" style:left="{at(journey.index)}%"></span>
+		<span class="here" style:left="clamp(7px, {at(journey.index)}%, calc(100% - 7px))"></span>
 	</div>
 {:else}
 	<nav class="thread" aria-label={t('timeline')} style:--n={total}>
@@ -193,7 +193,7 @@
 	}
 
 	/* ---- Điện thoại: cây thước nằm ngang ngay dưới thanh trên ---- */
-	.flat { position:relative; z-index:1; flex:none; height:7px; border-top:1px solid var(--border-strong); }
+	.flat { position:relative; z-index:1; flex:none; height:7px; margin-top:6px; border-top:1px solid var(--border-strong); }
 	.flat i { position:absolute; top:0; width:1px; height:6px; background:var(--border-strong); }
 	.flat i.done { background:var(--text); }
 	.flat .walked { position:absolute; left:0; top:-1.5px; height:2px; background:var(--text); transition:width .5s var(--ease); }

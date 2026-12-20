@@ -6,7 +6,6 @@
 	/**
 	 * Trạng thái ứng dụng cài được (PWA), báo bằng toast ngữ cảnh ở góc dưới. Toast né thanh điều hướng
 	 * của trang đọc và không che vùng tiêu đề hay nội dung đầu trang:
-	 *  - lần đầu service worker cài xong: đã đọc được khi không có mạng;
 	 *  - mất mạng / có mạng lại;
 	 *  - có bản mới đang chờ: nút Tải lại (bản mới chỉ thay khi người dùng đồng ý).
 	 * Service worker do SvelteKit tự đăng ký (src/service-worker.ts).
@@ -15,7 +14,6 @@
 	let notice = $state<Notice | null>(null);
 	let waiting: ServiceWorker | null = null;
 	let hideTimer = 0;
-	const READY_KEY = 'offline-ready-shown';
 
 	function show(n: Notice, ms = 0) {
 		notice = n;
@@ -24,8 +22,8 @@
 	}
 
 	onMount(() => {
-		const offline = () => show({ kind: 'offline', text: t('offlineNow') });
-		const online = () => notice?.kind === 'offline' && show({ kind: 'info', text: t('backOnline') }, 3000);
+		const offline = () => show({ kind: 'offline', text: t('offlineNow') }, 6000);
+		const online = () => notice?.kind === 'offline' && show({ kind: 'info', text: t('backOnline') }, 2500);
 		addEventListener('offline', offline);
 		addEventListener('online', online);
 		if (!navigator.onLine) offline();
@@ -47,15 +45,7 @@
 			});
 		};
 		sw.getRegistration().then((reg) => reg && watch(reg));
-		sw.ready.then((reg) => {
-			watch(reg);
-			try {
-				if (!localStorage.getItem(READY_KEY)) {
-					localStorage.setItem(READY_KEY, '1');
-					show({ kind: 'info', text: t('offlineReady') }, 5000);
-				}
-			} catch {}
-		});
+		sw.ready.then((reg) => watch(reg));
 		// Kiểm tra bản mới mỗi khi quay lại ứng dụng (và mỗi giờ nếu để mở lâu).
 		const check = () => document.visibilityState === 'visible' && sw.getRegistration().then((r) => r?.update().catch(() => {}));
 		document.addEventListener('visibilitychange', check);
