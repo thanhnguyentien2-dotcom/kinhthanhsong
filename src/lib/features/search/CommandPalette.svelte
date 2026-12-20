@@ -22,6 +22,7 @@
 	let active = $state(0);
 	const hits = $derived(search(index, query));
 	const GROUPS = $derived<{ kind: SearchHit['kind']; label: string }[]>([
+		{ kind: 'reference', label: t('groupVerse') },
 		{ kind: 'verse', label: t('groupVerse') },
 		{ kind: 'event', label: t('groupEvent') },
 		{ kind: 'place', label: t('groupPlace') },
