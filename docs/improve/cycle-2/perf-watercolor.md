@@ -35,3 +35,18 @@ Only the Red Sea page reproduced the regression in this environment; the others 
 
 Screenshots: `shots/P-redsea-{before,after}-{day,night}.png` (day = light theme, night = dark theme). Differences are limited to
 animation phase and a slightly different torn-edge sample; the screen-blend glow and multiply tooth were preserved via element-level blending.
+
+## Follow-up: layer memory (Red Sea page, 2x DPR, 6x throttle)
+
+Changes: will-change removed from static svgs (they only need to be separate elements); only looping svgs are promoted
+(composited transform/opacity animation); adjacent looping items with the same translate-only loop (bob, drift) share one svg;
+each looping svg is cropped to its item's bbox plus padding (own viewBox, absolutely positioned) instead of full scene size;
+looping svgs get `animation: none` (so lose promotion) when the scene is outside the viewport (IntersectionObserver, 200 px margin).
+
+| | svg elements | promoted layers | approx. layer memory (w x h x 4 B x DPR^2) |
+|---|---|---|---|
+| Before follow-up (2bfc304) | 37 | 37 (static ones via will-change) | about 90 MB |
+| After | 33 | 8 (looping only, cropped) | about 6.6 MB |
+
+(The page holds several scenes in the DOM; counts are for the whole page. Estimates are computed from element rects, not from the Layers panel.)
+fps after: Red Sea light/dark 60 / 60 / 60, worst frame 19 ms across three runs at 6x throttle.

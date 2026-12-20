@@ -74,6 +74,7 @@
 
 	// Tách lớp: phần tử đang chuyển động (loop) nằm trong <svg> riêng, các đoạn tĩnh liền kề gộp vào <svg> tĩnh
 	// có lớp ghép riêng (will-change) — mỗi khung hình chỉ vẽ lại lớp động, không vẽ lại cả cảnh. Thứ tự chồng lớp giữ nguyên.
+	const MERGE_LOOPS = new Set(['bob', 'drift']);
 	type Layer = { items: number[]; under: number[]; glows: number[]; kind: 'static' | 'anim' | 'glow' };
 	const layered = $derived(wc && scene.items.some((it) => it.loop));
 	// Hình tách khỏi lớp tĩnh: đang chuyển động, hoặc có quầng sáng (quầng pha màu "screen" nên cần <svg> riêng).
@@ -91,6 +92,13 @@
 				stat().items.push(i);
 				return;
 			}
+			const prev = out[out.length - 1];
+			// Hình động liền kề cùng kiểu tịnh tiến (không cần gốc xoay, không trễ pha) gộp chung một lớp.
+			if (it.loop && prev?.kind === 'anim' && MERGE_LOOPS.has(it.loop) && scene.items[prev.items[0]].loop === it.loop && !GLOW_KINDS.has(it.k)) {
+				prev.items.push(i);
+				[...out].reverse().find((l) => l.kind === 'static')?.under.push(i);
+				return;
+			}
 			stat().under.push(i); // bóng đổ ở lớp tĩnh liền trước
 			if (GLOW_KINDS.has(it.k)) out.push({ items: [], under: [], glows: [i], kind: 'glow' });
 			// Mỗi phần tử động một lớp riêng (mỗi cái một kiểu chuyển động); phần tử tĩnh có quầng sáng thì vào lớp tĩnh kế tiếp.
@@ -104,24 +112,57 @@
 	const ku = $derived(Math.min((cw || 640) / VIEW.w, (ch || 400) / VIEW.h));
 	let layerEls: (SVGSVGElement | undefined)[] = [];
 	let origins = $state<string[]>([]);
+	// Lớp động chỉ rộng bằng khung của hình (cộng lề cho biên độ chuyển động): tiết kiệm bộ nhớ lớp ghép.
+	type Box = { l: number; t: number; w: number; h: number; vb: string };
+	let boxes = $state<(Box | undefined)[]>([]);
+	let visible = $state(true);
 	$effect(() => {
-		if (!layered) return;
-		void [cw, ch, rest, layers];
-		const k = ku;
-		const ox = ((cw || 640) - VIEW.w * k) / 2;
-		const oy = (ch || 400) - VIEW.h * k;
-		const next: string[] = [];
-		layers.forEach((lay, li) => {
-			const g = layerEls[li]?.querySelector<SVGGraphicsElement>('.item');
-			if (lay.kind !== 'anim' || !g) return;
-			const bb = g.getBBox();
-			const m = (g.parentNode as SVGGraphicsElement).transform.baseVal.consolidate()?.matrix;
-			const mid = ['drift', 'pulse', 'buzz'].includes(String(scene.items[lay.items[0]].loop));
-			const p = new DOMPoint(bb.x + bb.width / 2, bb.y + bb.height * (mid ? 0.5 : 1));
-			const q = m ? p.matrixTransform(m) : p;
-			next[li] = `${(ox + q.x * k).toFixed(1)}px ${(oy + q.y * k).toFixed(1)}px`;
+		const el = layerEls[0];
+		if (!el) return;
+		const ro = new ResizeObserver(() => {
+			cw = el.clientWidth;
+			ch = el.clientHeight;
 		});
-		origins = next;
+		ro.observe(el);
+		const io = new IntersectionObserver((e) => (visible = e[e.length - 1].isIntersecting), { rootMargin: '200px' });
+		io.observe(el);
+		return () => {
+			ro.disconnect();
+			io.disconnect();
+		};
+	});
+	$effect(() => {
+		if (!layered || !cw) return;
+		void [rest, layers];
+		const k = ku;
+		const ox = (cw - VIEW.w * k) / 2;
+		const oy = ch - VIEW.h * k;
+		const nOrigins: string[] = [];
+		const nBoxes: (Box | undefined)[] = [];
+		layers.forEach((lay, li) => {
+			if (lay.kind !== 'anim') return;
+			let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, ax = 0, ay = 0;
+			const mid = ['drift', 'pulse', 'buzz'].includes(String(scene.items[lay.items[0]].loop));
+			lay.items.forEach((_, n) => {
+				const g = layerEls[li]?.querySelectorAll<SVGGraphicsElement>('.item')[n];
+				if (!g) return;
+				const bb = g.getBBox();
+				const m = (g.parentNode as SVGGraphicsElement).transform.baseVal.consolidate()?.matrix;
+				const pt = (x: number, y: number) => (m ? new DOMPoint(x, y).matrixTransform(m) : new DOMPoint(x, y));
+				for (const p of [pt(bb.x, bb.y), pt(bb.x + bb.width, bb.y), pt(bb.x, bb.y + bb.height), pt(bb.x + bb.width, bb.y + bb.height)]) {
+					x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y);
+				}
+				const c = pt(bb.x + bb.width / 2, bb.y + bb.height * (mid ? 0.5 : 1));
+				ax = c.x; ay = c.y;
+			});
+			if (!isFinite(x0)) return;
+			const pad = 8 + 0.12 * Math.max(x1 - x0, y1 - y0);
+			x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+			nBoxes[li] = { l: ox + x0 * k, t: oy + y0 * k, w: (x1 - x0) * k, h: (y1 - y0) * k, vb: `${x0.toFixed(1)} ${y0.toFixed(1)} ${(x1 - x0).toFixed(1)} ${(y1 - y0).toFixed(1)}` };
+			nOrigins[li] = `${((ax - x0) * k).toFixed(1)}px ${((ay - y0) * k).toFixed(1)}px`;
+		});
+		origins = nOrigins;
+		boxes = nBoxes;
 	});
 </script>
 
@@ -208,7 +249,7 @@
 {/snippet}
 
 {#each layers as lay, li (li)}
-<svg bind:this={layerEls[li]} class="sketch {lay.kind === 'anim' ? `anim-${scene.items[lay.items[0]].loop}` : ''}" class:screen={lay.kind === 'glow'} style:--d={lay.kind === 'anim' ? `${scene.items[lay.items[0]].d ?? lay.items[0] * 0.18}s` : undefined} style:--k="{ku}px" style:transform-origin={lay.kind === 'anim' ? origins[li] : undefined} class:night class:wc class:layered bind:clientWidth={cw} bind:clientHeight={ch} viewBox="0 0 {VIEW.w} {VIEW.h}" preserveAspectRatio="xMidYMax meet" role={li === 0 ? 'img' : undefined} aria-hidden={li === 0 ? undefined : true} aria-label={li === 0 ? scene.alt : undefined}>
+<svg bind:this={layerEls[li]} class="sketch {lay.kind === 'anim' ? `anim-${scene.items[lay.items[0]].loop}` : ''}" class:screen={lay.kind === 'glow'} style:--d={lay.kind === 'anim' ? `${scene.items[lay.items[0]].d ?? lay.items[0] * 0.18}s` : undefined} style:--k="{ku}px" style:transform-origin={lay.kind === 'anim' ? origins[li] : undefined} style:inset={boxes[li] ? 'auto' : undefined} style:left={boxes[li] ? `${boxes[li]!.l}px` : undefined} style:top={boxes[li] ? `${boxes[li]!.t}px` : undefined} style:width={boxes[li] ? `${boxes[li]!.w}px` : undefined} style:height={boxes[li] ? `${boxes[li]!.h}px` : undefined} class:idle={!visible && lay.kind === 'anim'} class:night class:wc class:layered viewBox={boxes[li] ? boxes[li]!.vb : `0 0 ${VIEW.w} ${VIEW.h}`} preserveAspectRatio="xMidYMax meet" role={li === 0 ? 'img' : undefined} aria-hidden={li === 0 ? undefined : true} aria-label={li === 0 ? scene.alt : undefined}>
 	{#if li === 0}
 	<defs>
 		<!-- Lớp màu trời: tính theo khung cảnh (không theo cả tấm nền) để đỉnh tranh luôn đậm nhất; màu lấy từ CSS theo giao diện. -->
@@ -483,8 +524,8 @@
 		mix-blend-mode: screen;
 	}
 	/* Cảnh tách lớp: mỗi <svg> là một lớp ghép riêng, nên bỏ pha trộn xuyên lớp (quầng sáng dùng alpha thường). */
-	.layered {
-		will-change: transform;
+	.layered.idle {
+		animation: none !important;
 	}
 	.layered .wc-glow {
 		mix-blend-mode: normal;
@@ -499,7 +540,6 @@
 		mix-blend-mode: normal;
 	}
 	.blend {
-		will-change: transform;
 		pointer-events: none;
 		mix-blend-mode: multiply;
 	}
