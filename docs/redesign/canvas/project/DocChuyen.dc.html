@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Đọc · chuyển sự kiện 21, 22, 23</title>
+<title>Đọc · cuộn từ 21 sang 22 · ba cột</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -139,9 +139,25 @@ box-sizing:border-box;position:relative;overflow:hidden;background:var(--paper);
 .sw code{font:400 11.5px/1 ui-monospace,Menlo,monospace;color:var(--ink3)}
 .spec{font:500 11.5px/1.3 var(--ui);letter-spacing:.04em;color:var(--ink3)}
 .kts button.act{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:60px;border-radius:6px;font:500 12.5px/1.2 var(--ui);color:var(--ink)}
+.rail{flex:none;display:flex;flex-direction:column;background:var(--paper);height:852px;overflow:hidden}
+.thr{background:linear-gradient(var(--rule2),var(--rule2)) 21px 0/1.5px 100% no-repeat}
+.kts a.tr{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 0;font:italic 400 14.5px/1.25 var(--serif);color:var(--ink2)}
+.kts a.tr.act{font:600 15px/1.25 var(--serif);font-style:normal;color:var(--ink)}
+.tr .g,.te .g{flex:none;width:43px;display:flex;justify-content:center;align-items:center;position:relative;z-index:1}
+.tr .rn{font:700 10.5px/1 var(--ui);font-style:normal;letter-spacing:.1em;color:var(--rubric);margin-right:7px}
+.kts a.te{display:flex;align-items:center;gap:4px;min-height:50px;padding:4px 12px 4px 0;color:var(--ink)}
+.te .n{flex:none;width:18px;font:600 12px/1 var(--ui);color:var(--ink3);font-variant-numeric:tabular-nums}
+.te b{display:block;font:500 14.5px/1.25 var(--serif)}
+.te .s{display:block;font:400 12px/1.35 var(--ui);color:var(--ink3)}
+.te.done .n{color:var(--tek)}
+.kts a.te.cur{background:var(--fire-soft);box-shadow:inset 3px 0 0 var(--fire-fill)}
+.te.cur b{font-weight:600;font-size:15.5px}
+.te.cur .s{color:var(--fire);font-weight:600}
+.chg{display:flex;align-items:center;gap:12px;font:500 13.5px/1.4 var(--ui);color:var(--ink2);padding:18px 0}
+.chg::before,.chg::after{content:'';flex:1;height:1px;background:var(--rule)}
 </style>
 </helmet>
-<div class="kts t-light" style="width: 1440px; height: 1620px">
+<div class="kts t-light" style="width: 1440px; height: 900px">
 <header class="rh" style="padding: 0 20px">
 <a href="Main.dc.html" class="rhb" style="color: var(--ink2)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>Thư viện</a>
 <span aria-hidden="true" style="width: 1px; height: 20px; background: var(--rule2); margin: 0 6px"></span>
@@ -156,66 +172,49 @@ box-sizing:border-box;position:relative;overflow:hidden;background:var(--paper);
 <button type="button" class="rhb" aria-label="Tùy chọn hiển thị" style="width: 44px; justify-content: center; padding: 0"><span class="serif" style="font-size: 17px">Aa</span></button>
 <div class="thread" aria-hidden="true"><i class="done" style="flex: 7"></i><i class="done" style="flex: 10"></i><i style="flex: 5; background: linear-gradient(90deg, color-mix(in srgb, var(--tek) 62%, var(--paper)) 72%, var(--fire-fill) 72%, var(--fire-fill) 80%, var(--rule2) 80%)"></i><i style="flex: 4"></i><i style="flex: 6"></i><i style="flex: 2"></i></div>
 </header>
-
-<article style="width: 660px; margin: 0 auto; padding-top: 28px">
+<div style="display: flex; height: 852px">
+<aside class="rail" style="width: 232px; border-right: 1px solid var(--rule)"><div style="display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 8px 0 18px"><p class="kick mute">Hành trình</p><span class="small num">22 / 34</span></div><nav class="thr" aria-label="Hành trình Xuất Ê-díp-tô Ký"><a href="MoSach.dc.html" class="tr"><span class="g"><i style="width: 10px; height: 10px; transform: rotate(45deg); background: var(--tek); box-shadow: 0 0 0 1.5px var(--tek)"></i></span><span style="flex: 1; min-width: 0"><b class="rn">I</b>Môi-se được gọi</span><span style="color: var(--tek); display: flex"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></a><a href="MoSach.dc.html" class="tr"><span class="g"><i style="width: 10px; height: 10px; transform: rotate(45deg); background: var(--tek); box-shadow: 0 0 0 1.5px var(--tek)"></i></span><span style="flex: 1; min-width: 0"><b class="rn">II</b>Mười tai vạ</span><span style="color: var(--tek); display: flex"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></a><a href="MoSach.dc.html" class="tr act"><span class="g"><i style="width: 10px; height: 10px; transform: rotate(45deg); background: var(--tek); box-shadow: 0 0 0 1.5px var(--tek)"></i></span><span style="flex: 1; min-width: 0"><b class="rn">III</b>Ra khỏi Ai Cập</span></a><a href="#" class="te done"><span class="g"><i style="width: 7px; height: 7px; border-radius: 9px; background: var(--tek); box-shadow: 0 0 0 1.5px var(--tek)"></i></span><span class="n">18</span><span style="flex: 1; min-width: 0"><b>Lễ Vượt Qua và ra đi</b><span class="s">Xuất 12:1–42</span></span></a><a href="#" class="te done"><span class="g"><i style="width: 7px; height: 7px; border-radius: 9px; background: var(--tek); box-shadow: 0 0 0 1.5px var(--tek)"></i></span><span class="n">19</span><span style="flex: 1; min-width: 0"><b>Biệt riêng con đầu lòng</b><span class="s">Xuất 12:43 – 13:16</span></span></a><a href="#" class="te done"><span class="g"><i style="width: 7px; height: 7px; border-radius: 9px; background: var(--tek); box-shadow: 0 0 0 1.5px var(--tek)"></i></span><span class="n">20</span><span style="flex: 1; min-width: 0"><b>Trụ mây, trụ lửa</b><span class="s">Xuất 13:17–22</span></span></a><a href="#" class="te done"><span class="g"><i style="width: 7px; height: 7px; border-radius: 9px; background: var(--tek); box-shadow: 0 0 0 1.5px var(--tek)"></i></span><span class="n">21</span><span style="flex: 1; min-width: 0"><b>Vượt Biển Đỏ</b><span class="s">Xuất 14:1–31</span></span></a><a href="#" class="te cur"><span class="g"><span class="pin here" style="position: static; transform: none; width: 26px; height: 26px; font-size: 11.5px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--fire-fill) 24%, transparent)">22</span></span><span style="flex: 1; min-width: 0"><b>Bài ca của Môi-se</b><span class="s">Xuất 15:1–21</span></span></a><a href="MoSach.dc.html" class="tr"><span class="g"><i style="width: 10px; height: 10px; transform: rotate(45deg); background: var(--paper); box-shadow: 0 0 0 1.5px var(--rule2)"></i></span><span style="flex: 1; min-width: 0"><b class="rn">IV</b>Đồng vắng</span><span class="small num">4</span></a><a href="MoSach.dc.html" class="tr"><span class="g"><i style="width: 10px; height: 10px; transform: rotate(45deg); background: var(--paper); box-shadow: 0 0 0 1.5px var(--rule2)"></i></span><span style="flex: 1; min-width: 0"><b class="rn">V</b>Núi Si-na-i</span><span class="small num">6</span></a><a href="MoSach.dc.html" class="tr"><span class="g"><i style="width: 10px; height: 10px; transform: rotate(45deg); background: var(--paper); box-shadow: 0 0 0 1.5px var(--rule2)"></i></span><span style="flex: 1; min-width: 0"><b class="rn">VI</b>Đền Tạm</span><span class="small num">2</span></a></nav><span style="flex: 1"></span><a href="MoSach.dc.html" class="tr" style="border-top: 1px solid var(--rule); color: var(--tek); font: 600 13.5px/1 var(--ui); padding-left: 18px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="17.5" r="1" fill="currentColor"/></svg>Mục lục 34 sự kiện</a></aside>
+<main data-clip style="flex: 1; min-width: 0; overflow: hidden; position: relative">
+<article style="width: 660px; margin: 0 auto; padding-top: 10px">
 <div class="scr">
 <p><sup>30</sup>Trong ngày đó, Đức Giê-hô-va giải cứu dân Y-sơ-ra-ên thoát khỏi tay người Ê-díp-tô; dân ấy thấy người Ê-díp-tô chết trên bãi biển. <sup>31</sup>Dân Y-sơ-ra-ên thấy việc lớn lao mà Đức Giê-hô-va đã làm cho người Ê-díp-tô, nên kính sợ Ngài, tin Ngài và Môi-se, là tôi tớ Ngài.</p>
 </div>
-<div class="endmark" aria-hidden="true"><span>◆</span><span>◆</span><span>◆</span></div>
-</article>
-
-<section class="opener" style="padding: 24px 0; border-top: 1px solid var(--rule2)">
-<div style="width: 1104px; margin: 0 auto; display: flex; gap: 48px; align-items: stretch">
-<a href="#" class="plate" style="flex: none; width: 560px; height: 420px" aria-label="Xem tranh lớn: Bài ca của Môi-se"><img src="/_blob/10e97e1efa4fc512a4b30867bd14a34d" alt="Môi-se và dân sự ca hát bên bờ biển, Mi-ri-am cầm trống cơm"></a>
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px"><p class="kick">Sự kiện 22 / 34 · Hồi III</p><p class="meta num">Xuất 15:1–21</p></div>
-<h2 class="serif" style="font-weight: 600; font-size: 42px; line-height: 1.24; letter-spacing: -0.01em; margin-top: 6px">Bài ca của Môi-se</h2>
-<p class="lede" style="font-size: 17.5px; margin-top: 8px">Bên kia bờ biển, Môi-se và dân sự hát mừng sự giải cứu. Mi-ri-am cầm trống cơm dẫn các phụ nữ múa hát.</p>
-<p class="stay" style="margin-top: 22px"><i></i>Vẫn ở Bờ đông vịnh Suez <span class="cert" style="margin-left: -6px">phỏng đoán</span></p>
-<div style="margin-top: 18px">
-<p class="kick mute" style="margin-bottom: 8px">Ai có mặt</p>
-<div class="ppl"><a href="#" class="per"><i>M</i>Môi-se</a><a href="#" class="per"><i>M</i>Mi-ri-am</a><a href="#" class="per"><i>Y</i>Dân Y-sơ-ra-ên</a></div>
-</div>
-<span style="flex: 1"></span>
-<p class="small" style="display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--rule2); padding-top: 10px"><span>Phụ bản 22 · tranh vẽ phác bằng nét mực</span><a href="#" data-inline style="color: var(--tek); font-weight: 600">Xem tranh lớn</a></p>
-</div>
-</div>
-</section>
-
-<article style="width: 660px; margin: 0 auto">
-<div class="chap"><b>Chương 15</b><span>Bản Truyền Thống 1925</span></div>
+<p class="chg"><i style="width: 8px; height: 8px; border-radius: 9px; background: var(--fire-fill)"></i>Vẫn ở Bờ đông vịnh Suez <span class="cert">phỏng đoán</span></p>
+<a href="#" class="plate" style="display: block; width: 560px; height: 420px; margin: 0 auto" aria-label="Xem tranh lớn: Bài ca của Môi-se"><img src="/_blob/10e97e1efa4fc512a4b30867bd14a34d" alt="Môi-se và dân sự ca hát bên bờ biển, Mi-ri-am cầm trống cơm"></a>
+<p class="small" style="display: flex; justify-content: space-between; width: 560px; margin: 6px auto 0"><span>Phụ bản 22 · tranh vẽ phác bằng nét mực</span><a href="#" data-inline style="color: var(--tek); font-weight: 600">Xem tranh lớn</a></p>
+<div style="display: flex; align-items: baseline; gap: 12px; margin-top: 14px"><span class="serif" style="font-weight: 600; font-size: 24px; color: var(--rubric)">22</span><h2 class="serif" style="font-weight: 600; font-size: 38px; line-height: 1.24; letter-spacing: -0.01em">Bài ca của Môi-se</h2><span class="meta num" style="margin-left: auto">Xuất 15:1–21</span></div>
+<p class="lede" style="font-size: 17px; line-height: 1.55; margin-top: 2px">Bên kia bờ biển, Môi-se và dân sự hát mừng sự giải cứu. Mi-ri-am cầm trống cơm dẫn các phụ nữ múa hát.</p>
+<div class="chap" style="padding: 18px 0 10px"><b>Chương 15</b><span>Bản Truyền Thống 1925</span></div>
 <div class="scr">
-<p><span class="drop" aria-hidden="true">15</span><sup>1</sup>Đoạn, Môi-se và dân Y-sơ-ra-ên hát bài ca nầy cho Đức Giê-hô-va, rằng: Tôi ca tụng Đức Giê-hô-va, vì Ngài rất vinh hiển oai nghiêm. Ngài đã liệng xuống biển ngựa và người cỡi ngựa. <sup>2</sup>Đức Giê-hô-va là sức mạnh và sự ca tụng của tôi: Ngài đã trở nên Đấng cứu tôi. Ngài là Đức Chúa Trời tôi, tôi ngợi khen Ngài; Đức Chúa Trời của tổ phụ tôi, tôi tôn kính Ngài.</p>
+<p><span class="drop" aria-hidden="true">15</span><sup>1</sup>Đoạn, Môi-se và dân Y-sơ-ra-ên hát bài ca nầy cho Đức Giê-hô-va, rằng: Tôi ca tụng Đức Giê-hô-va, vì Ngài rất vinh hiển oai nghiêm. Ngài đã liệng xuống biển ngựa và người cỡi ngựa.</p>
 </div>
-<div class="endmark" aria-hidden="true"><span>◆</span><span>◆</span><span>◆</span></div>
 </article>
-
-<div style="width: 1104px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 4px 0 18px"><span style="flex: 1; height: 1px; background: var(--rule2)"></span><p class="sc" style="color: var(--rubric)">Hồi IV · Đồng vắng</p><span style="flex: 1; height: 1px; background: var(--rule2)"></span></div>
-
-<section class="opener" style="padding: 24px 0; border-top: 1px solid var(--rule2)">
-<div style="width: 1104px; margin: 0 auto; display: flex; gap: 48px; align-items: stretch">
-<a href="#" class="plate" style="flex: none; width: 560px; height: 420px" aria-label="Xem tranh lớn: Ma-ra và Ê-lim"><img src="/_blob/c84d75258cce840770f236afc72eee94" alt="Trại dân sự giữa đồng vắng"></a>
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px"><p class="kick">Sự kiện 23 / 34 · Hồi IV</p><p class="meta num">Xuất 15:22–27</p></div>
-<h2 class="serif" style="font-weight: 600; font-size: 42px; line-height: 1.24; letter-spacing: -0.01em; margin-top: 6px">Ma-ra và Ê-lim</h2>
-<p class="lede" style="font-size: 17.5px; margin-top: 8px">Ba ngày trong đồng vắng không có nước. Nước đắng ở Ma-ra hóa ngọt, rồi dân đến Ê-lim có mười hai suối nước.</p>
-<a href="#" class="leg" style="margin-top: 18px">
-<div class="map" style="width: 130px; height: 108px"><img src="/_blob/60e5c72d8c4725821875821c9d6a8121" alt="" style="width: 720px; left: -240px; top: -235px"><span class="dotp" style="left: 44px; top: 15px"></span><span class="dotp end" style="left: 85px; top: 93px"></span></div>
-<div class="t">
-<p class="kick mute">Chặng đường</p>
-<p style="font: 600 16px/1.35 var(--serif)">Bờ đông vịnh Suez → Ê-lim <span class="cert">phỏng đoán</span></p>
-<p class="small">Theo tuyến phía nam</p>
-</div>
-<span style="display: flex; align-items: center; padding: 0 12px; color: var(--tek)" aria-label="Mở tờ hải đồ"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></span>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 50px; background: linear-gradient(transparent, var(--paper))"></div>
+<div style="position: absolute; left: 0; right: 0; top: 280px; border-top: 1px dashed var(--tek); pointer-events: none"><span style="position: absolute; left: 8px; top: -22px; font: 600 11px/1 var(--ui); color: var(--tek); background: var(--paper); padding: 4px 6px; border-radius: 3px">Điểm dò 34%: tựa mới qua đây thì hai cột bên đổi sang 22</span></div>
+</main>
+<aside class="rail" style="width: 320px; border-left: 1px solid var(--rule); padding: 18px 22px 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><p class="kick">Hồi III · Ra khỏi Ai Cập</p><p class="meta num">22 / 34</p></div>
+<a href="HaiDo.dc.html" class="map" style="display: block; height: 162px; margin-top: 12px" aria-label="Mở tờ hải đồ">
+<img src="/_blob/60e5c72d8c4725821875821c9d6a8121" alt="" style="width: 1200px; left: -298px; top: -274px"><span class="pin here" style="left: 176px; top: 142px">22</span>
+<span style="position: absolute; right: 8px; top: 8px; display: flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 3px; background: var(--paper); box-shadow: 0 0 0 1px var(--rule2); font: 600 12.5px/1 var(--ui); color: var(--tek)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M14 4.500h5.500V10M10 19.500H4.500V14M19.500 4.500L13.500 10.500M4.500 19.500l6-6"/></svg>Tờ hải đồ</span>
 </a>
+<p class="small" style="margin-top: 8px">Vẫn ở nơi này từ sự kiện 21.</p>
+<p class="kick" style="margin-top: 18px">Ở đâu</p>
+<p class="serif" style="font-weight: 600; font-size: 21px; line-height: 1.3; margin-top: 2px">Bờ đông vịnh Suez <span class="cert" style="font-size: 13px">phỏng đoán</span></p>
+<p class="small" style="margin-top: 2px">Nơi lên bờ theo giả thuyết phía nam.</p>
+<button type="button" class="btn-q" style="margin-top: 10px; width: 100%; justify-content: space-between; background: var(--paper)"><span><span style="color: var(--ink3); font-weight: 400">Tuyến:</span> phía nam</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5.5 9.5L12 16l6.5-6.5"/></svg></button>
+<p class="kick" style="margin-top: 18px; margin-bottom: 8px">Ai có mặt</p>
+<div class="ppl"><a href="Nguoi.dc.html" class="per"><i>M</i>Môi-se</a><a href="Nguoi.dc.html" class="per"><i>M</i>Mi-ri-am</a><a href="Nguoi.dc.html" class="per"><i>D</i>Dân Y-sơ-ra-ên</a></div>
 <span style="flex: 1"></span>
-<p class="small" style="display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--rule2); padding-top: 10px"><span>Phụ bản 23 · tranh vẽ phác bằng nét mực</span><a href="#" data-inline style="color: var(--tek); font-weight: 600">Xem tranh lớn</a></p>
+<div style="margin: 0 -22px; border-top: 1px solid var(--rule2)">
+<a href="#" class="row" style="padding: 6px 22px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span style="flex: 1"><span class="s">Trước</span><b style="font-size: 15px; font-weight: 500">21 · Vượt Biển Đỏ</b></span></a>
+<a href="DocChuyen.dc.html" class="row" style="padding: 6px 22px; border-bottom: 0"><span style="flex: 1"><span class="s" style="color: var(--rubric); font-weight: 600">Tiếp theo</span><b style="font-size: 16px">23 · Ma-ra và Ê-lim</b></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 12h15M13.5 6.5L19 12l-5.5 5.5"/></svg></a>
 </div>
+</aside>
 </div>
-</section>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1620}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
 renderVals() {
 return {};

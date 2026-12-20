@@ -139,6 +139,22 @@ box-sizing:border-box;position:relative;overflow:hidden;background:var(--paper);
 .sw code{font:400 11.5px/1 ui-monospace,Menlo,monospace;color:var(--ink3)}
 .spec{font:500 11.5px/1.3 var(--ui);letter-spacing:.04em;color:var(--ink3)}
 .kts button.act{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:60px;border-radius:6px;font:500 12.5px/1.2 var(--ui);color:var(--ink)}
+.rail{flex:none;display:flex;flex-direction:column;background:var(--paper);height:852px;overflow:hidden}
+.thr{background:linear-gradient(var(--rule2),var(--rule2)) 21px 0/1.5px 100% no-repeat}
+.kts a.tr{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 0;font:italic 400 14.5px/1.25 var(--serif);color:var(--ink2)}
+.kts a.tr.act{font:600 15px/1.25 var(--serif);font-style:normal;color:var(--ink)}
+.tr .g,.te .g{flex:none;width:43px;display:flex;justify-content:center;align-items:center;position:relative;z-index:1}
+.tr .rn{font:700 10.5px/1 var(--ui);font-style:normal;letter-spacing:.1em;color:var(--rubric);margin-right:7px}
+.kts a.te{display:flex;align-items:center;gap:4px;min-height:50px;padding:4px 12px 4px 0;color:var(--ink)}
+.te .n{flex:none;width:18px;font:600 12px/1 var(--ui);color:var(--ink3);font-variant-numeric:tabular-nums}
+.te b{display:block;font:500 14.5px/1.25 var(--serif)}
+.te .s{display:block;font:400 12px/1.35 var(--ui);color:var(--ink3)}
+.te.done .n{color:var(--tek)}
+.kts a.te.cur{background:var(--fire-soft);box-shadow:inset 3px 0 0 var(--fire-fill)}
+.te.cur b{font-weight:600;font-size:15.5px}
+.te.cur .s{color:var(--fire);font-weight:600}
+.chg{display:flex;align-items:center;gap:12px;font:500 13.5px/1.4 var(--ui);color:var(--ink2);padding:18px 0}
+.chg::before,.chg::after{content:'';flex:1;height:1px;background:var(--rule)}
 </style>
 </helmet>
 <div class="kts t-light" style="width: 1440px; height: 1590px">

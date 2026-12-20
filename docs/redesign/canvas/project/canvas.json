@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-20T14:20:31Z"
+  "at": "2026-12-20T14:40:28Z"
  },
  "title": "Hành Trình Kinh Thánh: thiết kế lại",
  "launch": {
@@ -63,16 +63,16 @@
    "x": 0,
    "y": 5290,
    "w": 1440,
-   "h": 1240,
-   "title": "Đọc · sự kiện 21 · máy tính",
+   "h": 900,
+   "title": "Đọc · sự kiện 21 · máy tính, ba cột",
    "page": "screens"
   },
   "DocChuyen.dc.html": {
    "x": 1520,
    "y": 5290,
    "w": 1440,
-   "h": 1620,
-   "title": "Đọc · chuyển sự kiện 21, 22, 23",
+   "h": 900,
+   "title": "Đọc · cuộn từ 21 sang 22 · ba cột",
    "page": "screens"
   },
   "DocPhone.dc.html": {
@@ -85,7 +85,7 @@
   },
   "HaiDo.dc.html": {
    "x": 0,
-   "y": 7330,
+   "y": 7130,
    "w": 1440,
    "h": 900,
    "title": "Tờ hải đồ · máy tính",
@@ -93,7 +93,7 @@
   },
   "HaiDoPhone.dc.html": {
    "x": 1520,
-   "y": 7330,
+   "y": 7130,
    "w": 390,
    "h": 844,
    "title": "Tờ hải đồ · điện thoại",
@@ -101,7 +101,7 @@
   },
   "Tranh.dc.html": {
    "x": 0,
-   "y": 8650,
+   "y": 8450,
    "w": 1440,
    "h": 900,
    "title": "Xem tranh lớn · máy tính",
@@ -109,7 +109,7 @@
   },
   "ChiTiet.dc.html": {
    "x": 1520,
-   "y": 8650,
+   "y": 8450,
    "w": 1440,
    "h": 900,
    "title": "Chi tiết ghim cạnh chữ · Lê-vi Ký",
@@ -117,7 +117,7 @@
   },
   "ChiTietPhone.dc.html": {
    "x": 3040,
-   "y": 8650,
+   "y": 8450,
    "w": 390,
    "h": 844,
    "title": "Chi tiết từng bước · điện thoại",
@@ -152,7 +152,7 @@
    "y": 260,
    "w": 1440,
    "h": 900,
-   "title": "Phiếu nhân vật · máy tính",
+   "title": "Nhân vật mở trong cột phải · máy tính",
    "page": "lookup"
   },
   "NoiPhone.dc.html": {
@@ -183,7 +183,7 @@
    "x": 940,
    "y": 1580,
    "w": 1440,
-   "h": 820,
+   "h": 900,
    "title": "Sách chỉ có chữ · Dân-số Ký 1",
    "page": "lookup"
   },
@@ -197,7 +197,7 @@
   },
   "TrangThai.dc.html": {
    "x": 0,
-   "y": 2844,
+   "y": 2900,
    "w": 1440,
    "h": 760,
    "title": "Trạng thái: tải, lỗi, ngoại tuyến, cập nhật, 404",
@@ -215,8 +215,8 @@
    "x": 1520,
    "y": 260,
    "w": 1440,
-   "h": 1240,
-   "title": "Đọc · sự kiện 21 · máy tính (tối)",
+   "h": 900,
+   "title": "Đọc · sự kiện 21 · máy tính, ba cột (tối)",
    "page": "night"
   },
   "DocPhone-dark.dc.html": {
@@ -309,7 +309,7 @@
   },
   "t-screens-3": {
    "x": 0,
-   "y": 7070,
+   "y": 6870,
    "text": "Tờ hải đồ",
    "kind": "title1",
    "maxW": 2400,
@@ -317,7 +317,7 @@
   },
   "t-screens-4": {
    "x": 0,
-   "y": 8390,
+   "y": 8190,
    "text": "Xem lớn",
    "kind": "title1",
    "maxW": 2400,
@@ -341,7 +341,7 @@
   },
   "t-lookup-2": {
    "x": 0,
-   "y": 2584,
+   "y": 2640,
    "text": "Trạng thái",
    "kind": "title1",
    "maxW": 2400,

@@ -139,9 +139,25 @@ box-sizing:border-box;position:relative;overflow:hidden;background:var(--paper);
 .sw code{font:400 11.5px/1 ui-monospace,Menlo,monospace;color:var(--ink3)}
 .spec{font:500 11.5px/1.3 var(--ui);letter-spacing:.04em;color:var(--ink3)}
 .kts button.act{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:60px;border-radius:6px;font:500 12.5px/1.2 var(--ui);color:var(--ink)}
+.rail{flex:none;display:flex;flex-direction:column;background:var(--paper);height:852px;overflow:hidden}
+.thr{background:linear-gradient(var(--rule2),var(--rule2)) 21px 0/1.5px 100% no-repeat}
+.kts a.tr{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 0;font:italic 400 14.5px/1.25 var(--serif);color:var(--ink2)}
+.kts a.tr.act{font:600 15px/1.25 var(--serif);font-style:normal;color:var(--ink)}
+.tr .g,.te .g{flex:none;width:43px;display:flex;justify-content:center;align-items:center;position:relative;z-index:1}
+.tr .rn{font:700 10.5px/1 var(--ui);font-style:normal;letter-spacing:.1em;color:var(--rubric);margin-right:7px}
+.kts a.te{display:flex;align-items:center;gap:4px;min-height:50px;padding:4px 12px 4px 0;color:var(--ink)}
+.te .n{flex:none;width:18px;font:600 12px/1 var(--ui);color:var(--ink3);font-variant-numeric:tabular-nums}
+.te b{display:block;font:500 14.5px/1.25 var(--serif)}
+.te .s{display:block;font:400 12px/1.35 var(--ui);color:var(--ink3)}
+.te.done .n{color:var(--tek)}
+.kts a.te.cur{background:var(--fire-soft);box-shadow:inset 3px 0 0 var(--fire-fill)}
+.te.cur b{font-weight:600;font-size:15.5px}
+.te.cur .s{color:var(--fire);font-weight:600}
+.chg{display:flex;align-items:center;gap:12px;font:500 13.5px/1.4 var(--ui);color:var(--ink2);padding:18px 0}
+.chg::before,.chg::after{content:'';flex:1;height:1px;background:var(--rule)}
 </style>
 </helmet>
-<div class="kts t-light" style="width: 1440px; height: 820px">
+<div class="kts t-light" style="width: 1440px; height: 900px">
 <header class="rh" style="padding: 0 20px">
 <a href="Main.dc.html" class="rhb" style="color: var(--ink2)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>Thư viện</a>
 <span aria-hidden="true" style="width: 1px; height: 20px; background: var(--rule2); margin: 0 6px"></span>
@@ -153,8 +169,14 @@ box-sizing:border-box;position:relative;overflow:hidden;background:var(--paper);
 <button type="button" class="rhb" aria-label="Tùy chọn hiển thị" style="width: 44px; justify-content: center; padding: 0"><span class="serif" style="font-size: 17px">Aa</span></button>
 <div class="thread" aria-hidden="true" style="gap: 0"><i style="flex: 1; background: var(--fire-fill)"></i><i style="flex: 35"></i></div>
 </header>
-
-<div style="width: 660px; margin: 0 auto; padding-top: 44px">
+<div style="display: flex">
+<aside class="rail" style="width: 232px; border-right: 1px solid var(--rule); padding: 0 16px">
+<div style="display: flex; align-items: center; height: 52px"><p class="kick mute">Chương</p></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px"><button type="button" class="cn now" style="height: 44px; font-size: 14px">1</button><button type="button" class="cn" style="height: 44px; font-size: 14px">2</button><button type="button" class="cn" style="height: 44px; font-size: 14px">3</button><button type="button" class="cn" style="height: 44px; font-size: 14px">4</button><button type="button" class="cn" style="height: 44px; font-size: 14px">5</button><button type="button" class="cn" style="height: 44px; font-size: 14px">6</button><button type="button" class="cn" style="height: 44px; font-size: 14px">7</button><button type="button" class="cn" style="height: 44px; font-size: 14px">8</button><button type="button" class="cn" style="height: 44px; font-size: 14px">9</button><button type="button" class="cn" style="height: 44px; font-size: 14px">10</button><button type="button" class="cn" style="height: 44px; font-size: 14px">11</button><button type="button" class="cn" style="height: 44px; font-size: 14px">12</button><button type="button" class="cn" style="height: 44px; font-size: 14px">13</button><button type="button" class="cn" style="height: 44px; font-size: 14px">14</button><button type="button" class="cn" style="height: 44px; font-size: 14px">15</button><button type="button" class="cn" style="height: 44px; font-size: 14px">16</button><button type="button" class="cn" style="height: 44px; font-size: 14px">17</button><button type="button" class="cn" style="height: 44px; font-size: 14px">18</button><button type="button" class="cn" style="height: 44px; font-size: 14px">19</button><button type="button" class="cn" style="height: 44px; font-size: 14px">20</button><button type="button" class="cn" style="height: 44px; font-size: 14px">21</button><button type="button" class="cn" style="height: 44px; font-size: 14px">22</button><button type="button" class="cn" style="height: 44px; font-size: 14px">23</button><button type="button" class="cn" style="height: 44px; font-size: 14px">24</button><button type="button" class="cn" style="height: 44px; font-size: 14px">25</button><button type="button" class="cn" style="height: 44px; font-size: 14px">26</button><button type="button" class="cn" style="height: 44px; font-size: 14px">27</button><button type="button" class="cn" style="height: 44px; font-size: 14px">28</button><button type="button" class="cn" style="height: 44px; font-size: 14px">29</button><button type="button" class="cn" style="height: 44px; font-size: 14px">30</button><button type="button" class="cn" style="height: 44px; font-size: 14px">31</button><button type="button" class="cn" style="height: 44px; font-size: 14px">32</button><button type="button" class="cn" style="height: 44px; font-size: 14px">33</button><button type="button" class="cn" style="height: 44px; font-size: 14px">34</button><button type="button" class="cn" style="height: 44px; font-size: 14px">35</button><button type="button" class="cn" style="height: 44px; font-size: 14px">36</button></div>
+<p class="small" style="margin-top: 16px">Sách chỉ có chữ: cột trái là mục lục chương, không có cột địa lý bên phải.</p>
+</aside>
+<main data-clip style="flex: 1; min-width: 0; height: 852px; overflow: hidden; position: relative">
+<div style="width: 660px; margin: 0 auto; padding-top: 36px">
 <p class="kick">Cựu Ước · Ngũ Kinh · 36 chương</p>
 <h1 class="serif" style="font-weight: 600; font-size: 48px; line-height: 1.22; letter-spacing: -0.01em; margin-top: 6px">Dân-số Ký</h1>
 <p class="small" style="display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-bottom: 20px; border-bottom: 1px solid var(--rule2)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.800v.200"/></svg>Sách này đọc trọn văn bản. Tranh và bản đồ đang được soạn, nên không có nút Bản đồ.</p>
@@ -164,10 +186,13 @@ box-sizing:border-box;position:relative;overflow:hidden;background:var(--paper);
 <p><sup>4</sup>Trong mỗi chi phái phải có một người giúp đỡ các ngươi, tức là người làm tộc trưởng của chi phái mình. <sup>5</sup>Đây là tên những người sẽ giúp đỡ các ngươi: Về chi phái Ru-bên, Ê-lít-su, con trai của Sê-đêu; <sup>6</sup>về chi phái Si-mê-ôn, Sê-lu-mi-ên, con trai của Xu-ri-ha-đai; <sup>7</sup>về chi phái Giu-đa, Na-ha-sôn, con trai của A-mi-na-đáp; <sup>8</sup>về chi phái Y-sa-ca, Na-tha-na-ên, con trai của Xu-a; <sup>9</sup>về chi phái Sa-bu-lôn, Ê-li-áp, con trai của Hê-lôn;</p>
 </div>
 </div>
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 80px; background: linear-gradient(transparent, var(--paper))"></div>
+
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: linear-gradient(transparent, var(--paper))"></div>
+</main>
+</div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":820}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
 renderVals() {
 return {};

@@ -4,7 +4,7 @@ Ngày 20/12/2026 · nhánh `redesign/normal` · chỉ là thiết kế, chưa đ
 
 - Bản thiết kế (28 khung): https://claude.ai/artifact/AxiAJAb6Ya9Q3pEivMvWnf
 - Nguồn của bản thiết kế: [canvas/](canvas/) (`src/` là bản viết tay, `project/` là bản dựng, `tools/build.py` dựng lại)
-- Biên bản: [board/BRIEF.md](board/BRIEF.md), [board/ROUND-1-SYNTHESIS.md](board/ROUND-1-SYNTHESIS.md), vòng 2 của [agy](board/agy/ROUND-2.md) và [codex](board/codex/ROUND-2.md)
+- Biên bản: [board/BRIEF.md](board/BRIEF.md), [board/ROUND-1-SYNTHESIS.md](board/ROUND-1-SYNTHESIS.md), vòng 2 của [agy](board/agy/ROUND-2.md) và [codex](board/codex/ROUND-2.md), vòng 3 [board/ROUND-3-DECISIONS.md](board/ROUND-3-DECISIONS.md)
 
 ## Hướng đã chốt: sách ký sự có tờ hải đồ gấp
 
@@ -12,9 +12,9 @@ Chỉ có hai nơi: **Thư viện** và **Sách**. Chữ Kinh Thánh đứng m�
 
 | Phần | Quyết định | Ai đề xuất |
 |---|---|---|
-| Trang đọc, máy tính | Mỗi sự kiện mở bằng trang đôi trên dải giấy phụ bản (tranh 560 × 420 bên trái; số, tựa, lời dẫn, dải chặng đường, người có mặt bên phải), rồi chữ một cột 660 px | chủ tọa, agy và codex đồng ý có điều kiện |
-| Cỡ tranh | 560 × 420. agy muốn 436 × 316 (nhiều chữ hơn), codex muốn 680 × 510 (tranh lớn hơn). Chốt ở giữa: đo trên bản dựng còn 5 dòng Kinh Thánh ở màn 1440 × 779 và 9 dòng ở 1440 × 900 | chủ tọa phân xử |
-| Địa lý trong dòng đọc | Dải chặng đường khi nơi chốn đổi ("Ê-tam → Bờ đông vịnh Suez · phỏng đoán"); một dòng "Vẫn ở …" khi đứng yên; sách không có tuyến đường (Lê-vi Ký) ghi nơi một lần | chủ tọa, codex bổ sung |
+| Trang đọc, máy tính | **Đổi ở vòng 3 theo chủ sản phẩm:** ba cột. Trái là hành trình theo hồi (hồi đang đọc mở thành hàng sự kiện); giữa là tranh 4:3, tựa, lời dẫn và chữ Kinh Thánh cột 660 px; phải là bản đồ nhỏ, nơi chốn và mức chắc chắn, tuyến, người có mặt, Trước/Tiếp theo. Hai cột bên đứng yên. Xem [ROUND-3-DECISIONS.md](board/ROUND-3-DECISIONS.md) | chủ sản phẩm; agy và codex đồng ý chi tiết |
+| Cỡ tranh | 560 × 420 nguyên khung trong cột giữa (512 × 384 ở màn thấp hơn 860 px). Đo trên bản dựng: 6 dòng Kinh Thánh ở 1440 × 900; 3 dòng ở 1440 × 779 với tranh 512 × 384 | codex, chủ tọa phân xử ở vòng 3 |
+| Địa lý trong dòng đọc | Máy tính: bản đồ ở cột phải, trong dòng chữ chỉ còn một dòng "A → B · phỏng đoán" hoặc "Vẫn ở …". Điện thoại và màn dưới 960 px: dải chặng đường có bản đồ nhỏ. Lê-vi Ký ghi nơi một lần | chủ tọa, codex, agy |
 | Khung điều khiển | Đầu trang 48 px luôn hiện, sợi chỉ tiến trình 2 px chia theo hồi. Không nút nổi, không thanh đáy, không gì che chữ | codex, agy bỏ viên la bàn nổi |
 | Tờ hải đồ | Toàn màn, là lớp **xem trước**: ghim, thước hồi, danh sách, tự chạy chỉ đổi cảnh xem. Chỉ "Đọc từ đây" dời chỗ đọc. Luôn ghi riêng "Đang đọc" và "Đang xem". Bảng điều khiển là cột đặc bên trái, không nổi trên bản đồ | codex |
 | Thư viện | Ô tìm và lối vào 66 sách ngay màn đầu; thẻ Đọc tiếp có tranh; hải đồ năm hành trình; năm sách minh họa xếp lệch; mục lục 66 sách | chủ tọa, codex đổi thứ tự |
@@ -27,8 +27,8 @@ Bảng màu, chữ, thành phần và sáu luật không đổi nằm ở khung 
 
 | Trang | Khung |
 |---|---|
-| Màn hình chính | Thư viện (máy tính, điện thoại) · Mở sách: trang bìa và mục lục (máy tính, điện thoại) · Đọc sự kiện 21 (máy tính, điện thoại) · Chuyển sự kiện 21, 22, 23 · Tờ hải đồ (máy tính, điện thoại) · Xem tranh lớn · Chi tiết ghim cạnh chữ · Chi tiết trên điện thoại |
-| Tra cứu và trạng thái | Tìm tham chiếu sang sách khác · Tìm từ khóa · Mục lục theo chương · Phiếu nhân vật · Phiếu nơi chốn · Tùy chọn và bản dịch · Chọn câu · Sách chỉ có chữ (máy tính, điện thoại) · Sáu trạng thái |
+| Màn hình chính | Thư viện (máy tính, điện thoại) · Mở sách: trang bìa và mục lục (máy tính, điện thoại) · Đọc sự kiện 21 ba cột (máy tính), một cột (điện thoại) · Cuộn từ 21 sang 22 · Tờ hải đồ (máy tính, điện thoại) · Xem tranh lớn · Chi tiết ghim cạnh chữ · Chi tiết trên điện thoại |
+| Tra cứu và trạng thái | Tìm tham chiếu sang sách khác · Tìm từ khóa · Mục lục theo chương · Nhân vật trong cột phải · Phiếu nơi chốn · Tùy chọn và bản dịch · Chọn câu · Sách chỉ có chữ (máy tính, điện thoại) · Sáu trạng thái |
 | Ban đêm | Thư viện · Đọc (máy tính, điện thoại) · Tờ hải đồ (máy tính, điện thoại) |
 | Hệ thiết kế | Màu sáng và tối, chữ, thành phần, dấu trên hải đồ, sáu luật |
 
