@@ -25,3 +25,17 @@ Nguồn việc: [../redesign/DESIGN.md](../redesign/DESIGN.md) (thiết kế đ�
 - Dựng trang đọc ba cột theo thiết kế — phép thử 1, 2.
 - Thư viện mới, tờ hải đồ, ban đêm "đèn dầu".
 - Bổ sung nội dung: sự kiện và tranh cho thêm sách.
+
+## Cần đối chiếu bản in 1925
+
+Các câu dưới đây do agent dựng lại từ ngữ cảnh và KJV, chưa có bản gốc để so (commit 41ae651). Khi có nguồn chuẩn thì đối chiếu lại:
+
+- II Sa-mu-ên 12:6
+- Các Quan Xét 7:11
+- I Các Vua 11:1
+- Mác 16:20
+
+Hai câu dưới đây còn nghi vấn nhưng chưa sửa:
+
+- Ê-sai 57:3 "đĩ thõa"
+- Lu-ca 11:34 "sõi sàng"
