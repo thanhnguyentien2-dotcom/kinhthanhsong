@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ma-thi-ơ 6 · Chim trời và Hoa huệ ngoài đồng</title>
+<style>
+  :root {
+    --paper: #f6f0e3;
+    --paper-deep: #efe6d4;
+    --paper-tint: rgba(203, 178, 129, 0.17);
+    --ink: #2c241c;
+    --ink-soft: #5f5344;
+    --ink-muted: #8a7b66;
+    --ochre: #987747;
+    --sienna: #7d4f2e;
+    --rule: #ddd2bc;
+    --sage: #6a7c52;
+    --col-width: 640px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 110% 60% at 50% 0%, rgba(255, 251, 242, 0.72), transparent 68%),
+      radial-gradient(ellipse 90% 50% at 50% 100%, rgba(219, 203, 174, 0.34), transparent 72%),
+      var(--paper);
+    color: var(--ink);
+    font-family: "Literata", "Noto Serif", Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  /* Subtle static paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
+
+  /* Sticky manuscript top bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(246, 240, 227, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .topbar-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .mode-group {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(152, 119, 71, 0.09);
+    border: 1px solid rgba(152, 119, 71, 0.24);
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-size: 13px;
+    line-height: 1.25;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    color: var(--ink);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--ochre);
+    outline-offset: 2px;
+  }
+
+  .mode-group .btn[aria-pressed="true"] {
+    background: #fbf7ee;
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(59, 44, 24, 0.12);
+    font-weight: 500;
+  }
+
+  .btn-toggle {
+    border: 1px solid rgba(152, 119, 71, 0.3);
+    background: rgba(251, 247, 238, 0.65);
+    color: var(--ink-soft);
+  }
+
+  .btn-toggle[aria-pressed="true"] {
+    background: rgba(125, 79, 46, 0.11);
+    border-color: rgba(125, 79, 46, 0.35);
+    color: var(--sienna);
+  }
+
+  /* Reading column & stage */
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 736px;
+    margin: 0 auto;
+    padding: 36px 0 112px;
+  }
+
+  .reading-stage {
+    position: relative;
+    max-width: calc(var(--col-width) + 96px);
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  .chapter-head {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .book-kicker {
+    margin: 0 0 8px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ochre);
+  }
+
+  .chapter-title {
+    margin: 0 0 10px;
+    font-size: clamp(28px, 5vw, 34px);
+    font-weight: 400;
+    letter-spacing: 0.015em;
+    color: var(--ink);
+  }
+
+  .chapter-sub {
+    margin: 0;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .mode-note {
+    margin: 12px auto 0;
+    max-width: 500px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  .jump-link {
+    display: inline-block;
+    margin-left: 6px;
+    color: var(--sienna);
+    text-decoration: none;
+    border-bottom: 1px dotted rgba(125, 79, 46, 0.45);
+    cursor: pointer;
+    background: none;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    padding: 0;
+    font: inherit;
+  }
+
+  .jump-link:hover {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  /* Scripture text column */
+  .text-column {
+    max-width: var(--col-width);
+    margin: 0 auto;
+    font-size: 19px;
+    line-height: 1.85;
+    position: relative;
+    z-index: 2;
+  }
+
+  .passage {
+    margin: 0 0 2.15em;
+    position: relative;
+    text-align: left;
+    hyphens: auto;
+  }
+
+  .passage--dropcap::first-letter {
+    float: left;
+    font-size: 3.15em;
+    line-height: 0.84;
+    padding: 5px 8px 0 0;
+    color: var(--sienna);
+    font-weight: 400;
+  }
+
+  .passage--prayer {
+    padding-left: 18px;
+    border-left: 1.5px solid rgba(152, 119, 71, 0.28);
+  }
+
+  .section-rule {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 2.3em 0 2.1em;
+    color: var(--ochre);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    user-select: none;
+  }
+
+  .section-rule::before,
+  .section-rule::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rule), transparent);
+  }
+
+  .verse {
+    border-radius: 3px;
+    padding: 1px 2px;
+    margin: 0 -2px;
+    transition: background-color 0.45s ease, color 0.35s ease;
+    cursor: pointer;
+  }
+
+  .verse.is-active {
+    background: var(--paper-tint);
+    color: #201912;
+  }
+
+  .verse--focal.is-active {
+    background: rgba(203, 174, 114, 0.24);
+  }
+
+  .vnum {
+    display: inline-block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-size: 0.66em;
+    line-height: 1;
+    vertical-align: super;
+    color: var(--ochre);
+    margin-right: 3px;
+    margin-left: 2px;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+    opacity: 0.88;
+  }
+
+  .verse:first-child .vnum {
+    margin-left: 0;
+  }
+
+  /* Paragraph-end watercolor lilies (Method B) */
+  .lily-slot {
+    display: none;
+    width: 26px;
+    height: 26px;
+    vertical-align: -4px;
+    margin-left: 6px;
+    pointer-events: none;
+    position: relative;
+    overflow: visible;
+  }
+
+  body.mode-b:not(.chars-off) .lily-slot {
+    display: inline-block;
+  }
+
+  .lily-svg {
+    width: 26px;
+    height: 28px;
+    display: block;
+    overflow: visible;
+    transform: translateY(-2px);
+  }
+
+  .lily-slot--featured .lily-svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .lily-stem {
+    fill: none;
+    stroke: #687a52;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-dasharray: 28;
+    stroke-dashoffset: 28;
+    transition: stroke-dashoffset 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .lily-leaf {
+    opacity: 0;
+    transform: scale(0.15);
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.24s, opacity 0.45s ease 0.22s;
+  }
+
+  .lily-petals {
+    opacity: 0;
+    transform: scale(0.18) rotate(-8deg);
+    transform-box: fill-box;
+    transform-origin: 50% 85%;
+    transition: transform 0.75s cubic-bezier(0.18, 0.9, 0.28, 1) 0.42s, opacity 0.55s ease 0.4s;
+  }
+
+  .lily-stamens {
+    opacity: 0;
+    transition: opacity 0.45s ease 0.72s;
+  }
+
+  .lily-slot.is-bloomed .lily-stem {
+    stroke-dashoffset: 0;
+  }
+
+  .lily-slot.is-bloomed .lily-leaf {
+    opacity: 0.86;
+    transform: scale(1);
+  }
+
+  .lily-slot.is-bloomed .lily-petals {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+
+  .lily-slot.is-bloomed .lily-stamens {
+    opacity: 0.9;
+  }
+
+  /* Watercolor sparrows overlay layer */
+  .birds-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    overflow: visible;
+  }
+
+  body.chars-off .birds-layer {
+    display: none;
+  }
+
+  .bird-wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 26px;
+    height: 22px;
+    will-change: transform, opacity;
+    transition: opacity 0.35s ease;
+  }
+
+  .bird-wrap--solo {
+    width: 24px;
+    height: 20px;
+  }
+
+  .bird-body {
+    width: 100%;
+    height: 100%;
+    transform-origin: 50% 62%;
+    will-change: transform;
+  }
+
+  .bird-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+
+  .bird-svg .wing-far,
+  .bird-svg .wing-near {
+    transform-origin: 17px 13px;
+    opacity: 0;
+  }
+
+  .bird-svg .wing-folded {
+    opacity: 1;
+  }
+
+  .bird-svg .bird-legs {
+    opacity: 0.9;
+  }
+
+  .bird-svg .bird-head {
+    transform-origin: 23px 11px;
+    transition: transform 0.45s ease;
+  }
+
+  .bird-wrap.is-flying .bird-svg .wing-far,
+  .bird-wrap.is-flying .bird-svg .wing-near {
+    opacity: 1;
+  }
+
+  .bird-wrap.is-flying .bird-svg .wing-folded {
+    opacity: 0;
+  }
+
+  .bird-wrap.is-flying .bird-svg .bird-legs {
+    opacity: 0.12;
+  }
+
+  .chapter-colophon {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+
+  /* Responsive mobile (390px) */
+  @media (max-width: 600px) {
+    .topbar-inner {
+      padding: 8px 12px;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .btn {
+      font-size: 12px;
+      padding: 6px 10px;
+    }
+
+    .page {
+      padding: 24px 0 88px;
+    }
+
+    .reading-stage {
+      padding: 0 18px 0 34px;
+    }
+
+    .chapter-head {
+      margin-bottom: 30px;
+      padding-bottom: 18px;
+    }
+
+    .text-column {
+      font-size: 18px;
+      line-height: 1.85;
+    }
+
+    .passage {
+      margin-bottom: 2.1em;
+    }
+
+    .passage--prayer {
+      padding-left: 12px;
+    }
+
+    .bird-wrap {
+      width: 24px;
+      height: 20px;
+    }
+
+    .bird-wrap--solo {
+      width: 22px;
+      height: 19px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .lily-stem,
+    .lily-leaf,
+    .lily-petals,
+    .lily-stamens,
+    .bird-wrap,
+    .bird-svg .bird-head,
+    .verse {
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body class="mode-a">
+
+<header class="topbar" role="banner">
+  <div class="topbar-inner">
+    <div class="mode-group" role="group" aria-label="Chọn phương án nhân vật">
+      <button type="button" class="btn" id="btn-mode-a" aria-pressed="true">Phương án A · Đàn sẻ</button>
+      <button type="button" class="btn" id="btn-mode-b" aria-pressed="false">Phương án B · Hoa huệ &amp; Một sẻ</button>
+    </div>
+    <button type="button" class="btn btn-toggle" id="btn-toggle-chars" aria-pressed="false">Tắt nhân vật</button>
+  </div>
+</header>
+
+<main class="page">
+  <article class="reading-stage" id="reading-stage">
+    <div class="birds-layer" id="birds-layer" aria-hidden="true"></div>
+
+    <header class="chapter-head">
+      <p class="book-kicker">Phúc Âm theo Ma-thi-ơ</p>
+      <h1 class="chapter-title">Chương 6</h1>
+      <p class="chapter-sub">Bản Truyền Thống 1925 · Chim trời và hoa huệ ngoài đồng</p>
+      <p class="mode-note" id="mode-note">
+        Vài cánh chim sẻ nhỏ đậu theo dòng chữ; cuộn trang chim nhảy lò cò hoặc bay sang dòng khác, tới câu 26 cả đàn bay lên.
+        <button type="button" class="jump-link" id="jump-v26">Đến câu 26</button>
+      </p>
+    </header>
+
+    <div class="text-column" id="text-column"></div>
+
+    <footer class="chapter-colophon">
+      Ma-thi-ơ 6:1–34 · Kinh Thánh Bản Truyền Thống (1925)
+    </footer>
+  </article>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // Ma-thi-ơ 6 (chương chỉ số 5 trong static/text/vi1925/Matt.json)
+  var VERSES = [
+    "Hãy giữ, đừng làm sự công bình mình trước mặt người ta, cho họ đều thấy. Bằng không, thì các ngươi chẳng được phần thưởng gì của Cha các ngươi ở trên trời.",
+    "Vậy, khi ngươi bố thí, đừng thổi kèn trước mặt mình, như bọn giả hình làm trong nhà hội và ngoài đường, để được người ta tôn kính. Quả thật, ta nói cùng các ngươi, bọn đó đã được phần thưởng của mình rồi.",
+    "Song khi ngươi bố thí, đừng cho tay tả biết tay hữu làm việc gì,",
+    "hầu cho sự bố thí được kín nhiệm; và Cha ngươi, là Đấng thấy trong chỗ kín nhiệm, sẽ thưởng cho ngươi.",
+    "Khi các ngươi cầu nguyện, đừng làm như bọn giả hình; vì họ ưa đứng cầu nguyện nơi nhà hội và góc đường, để cho thiên hạ đều thấy. Quả thật ta nói cùng các ngươi, bọn đó đã được phần thưởng của mình rồi.",
+    "Song khi ngươi cầu nguyện, hãy vào phòng riêng, đóng cửa lại, rồi cầu nguyện Cha ngươi, ở nơi kín nhiệm đó; và Cha ngươi, là Đấng thấy trong chỗ kín nhiệm, sẽ thưởng cho ngươi.",
+    "Vả, khi các ngươi cầu nguyện, đừng dùng những lời lặp vô ích như người ngoại; vì họ tưởng vì cớ lời mình nói nhiều thì được nhậm.",
+    "Vậy, các ngươi đừng như họ; vì Cha các ngươi biết các ngươi cần sự gì trước khi chưa xin Ngài.",
+    "Vậy các ngươi hãy cầu như vầy: Lạy Cha chúng tôi ở trên trời; Danh Cha được thánh;",
+    "Nước Cha được đến; ý Cha được nên, ở đất như trời!",
+    "Xin cho chúng tôi hôm nay đồ ăn đủ ngày;",
+    "Xin tha tội lỗi cho chúng tôi, như chúng tôi cũng tha kẻ phạm tội nghịch cùng chúng tôi;",
+    "Xin chớ để chúng tôi bị cám dỗ, mà cứu chúng tôi khỏi điều ác! Vì nước, quyền, vinh hiển đều thuộc về Cha đời đời. A-men.",
+    "Vả, nếu các ngươi tha lỗi cho người ta, thì Cha các ngươi ở trên trời cũng sẽ tha thứ các ngươi.",
+    "Song nếu không tha lỗi cho người ta, thì Cha các ngươi cũng sẽ không tha lỗi cho các ngươi.",
+    "Khi các ngươi kiêng ăn, chớ làm bộ buồn rầu như bọn giả hình; vì họ nhăn mặt, cho mọi người biết họ kiêng ăn. Quả thật, ta nói cùng các ngươi, bọn đó đã được phần thưởng của mình rồi.",
+    "Song khi ngươi kiêng ăn, hãy xức dầu trên đầu, và rửa mặt,",
+    "hầu cho người ta không xem thấy ngươi đang kiêng ăn, nhưng chỉ Cha ngươi là Đấng ở nơi kín nhiệm xem thấy mà thôi; và Cha ngươi thấy trong chỗ kín nhiệm sẽ thưởng cho ngươi.",
+    "Các ngươi chớ chứa của cải ở dưới đất, là nơi có sâu mối, ten rét làm hư, và kẻ trộm đào ngạch khoét vách mà lấy;",
+    "nhưng phải chứa của cải ở trên trời, là nơi chẳng có sâu mối, ten rét làm hư, cũng chẳng có kẻ trộm đào ngạch khoét vách mà lấy.",
+    "Vì chưng của cải ngươi ở đâu, thì lòng ngươi cũng ở đó.",
+    "Con mắt là đèn của thân thể. Nếu mắt ngươi sáng sủa thì cả thân thể ngươi sẽ được sáng láng;",
+    "nhưng nếu mắt ngươi xấu, thì cả thân thể sẽ tối tăm. Vậy, nếu sự sáng láng trong ngươi chỉ là tối tăm, thì sự tối tăm nầy sẽ lớn biết là dường bao!",
+    "Chẳng ai được làm tôi hai chủ; vì sẽ ghét người nầy mà yêu người kia, hoặc trọng người nầy mà khinh người kia. Các ngươi không có thể làm tôi Đức Chúa Trời lại làm tôi Ma-môn nữa.",
+    "Vậy nên ta phán cùng các ngươi rằng: đừng vì sự sống mình mà lo đồ ăn uống; cũng đừng vì thân thể mình mà lo đồ mặc. Sự sống há chẳng quí trọng hơn đồ ăn sao, thân thể há chẳng quí trọng hơn quần áo sao?",
+    "Hãy xem loài chim trời: chẳng có gieo, gặt cũng chẳng có thâu trữ vào kho tàng, mà Cha các ngươi trên trời nuôi nó. Các ngươi há chẳng phải là quí trọng hơn loài chim sao?",
+    "Vả lại, có ai trong vòng các ngươi lo lắng mà làm cho đời mình được dài thêm một khắc không?",
+    "Còn về phần quần áo, các ngươi lại lo lắng mà làm chi? Hãy ngắm xem những hoa huệ ngoài đồng mọc lên thể nào: chẳng làm khó nhọc, cũng không kéo chỉ;",
+    "nhưng ta phán cùng các ngươi, dẫu vua Sa-lô-môn sang trọng đến đâu, cũng không được mặc áo tốt như một hoa nào trong giống đó.",
+    "Hỡi kẻ ít đức tin, loài cỏ ngoài đồng, là giống nay còn sống, mai bỏ vào lò, mà Đức Chúa Trời còn cho nó mặc đẹp thể ấy thay, huống chi là các ngươi!",
+    "Ấy vậy, các ngươi chớ lo lắng mà nói rằng: Chúng ta sẽ ăn gì? uống gì? mặc gì?",
+    "Vì mọi điều đó, các dân ngoại vẫn thường tìm, và Cha các ngươi ở trên trời vốn biết các ngươi cần dùng những điều đó rồi.",
+    "Nhưng trước hết, hãy tìm kiếm nước Đức Chúa Trời và sự công bình của Ngài, thì Ngài sẽ cho thêm các ngươi mọi điều ấy nữa.",
+    "Vậy, chớ lo lắng chi về ngày mai; vì ngày mai sẽ lo về việc ngày mai. Sự khó nhọc ngày nào đủ cho ngày ấy."
+  ];
+
+  // Chia đoạn tự nhiên theo mạch văn Ma-thi-ơ 6
+  var PARAGRAPHS = [
+    { start: 1, end: 4, dropcap: true },
+    { start: 5, end: 8 },
+    { start: 9, end: 13, prayer: true },
+    { start: 14, end: 15 },
+    { start: 16, end: 18 },
+    { start: 19, end: 21, ruleBefore: "Của cải trên trời" },
+    { start: 22, end: 24 },
+    { start: 25, end: 27, ruleBefore: "Chim trời và hoa huệ ngoài đồng", focal: true },
+    { start: 28, end: 30, focal: true, featuredLily: true },
+    { start: 31, end: 34, focal: true }
+  ];
+
+  // Bảng màu màu nước ấm cho đàn chim sẻ
+  var SPARROW_PALETTES = [
+    { id: "p0", back: "#8b6845", wash: "#a57548", belly: "#efe4cf", wing: "#5c422a", ink: "#433121" },
+    { id: "p1", back: "#976a42", wash: "#b17f50", belly: "#f2e8d5", wing: "#66452a", ink: "#473220" },
+    { id: "p2", back: "#7c6b58", wash: "#958168", belly: "#eee5d4", wing: "#514336", ink: "#3d3228" },
+    { id: "p3", back: "#94774c", wash: "#ae8d59", belly: "#f1e7d2", wing: "#614b2d", ink: "#44341f" },
+    { id: "p4", back: "#765a40", wash: "#8f6d4d", belly: "#ebe0cb", wing: "#4c3827", ink: "#39291c" }
+  ];
+
+  function createLilySVG(variant, featured) {
+    var tilt = variant === 1 ? -5 : variant === 2 ? 4 : variant === 3 ? -2 : 2;
+    var stemPath = variant % 2 === 0
+      ? "M15 31 Q14 23 16 14"
+      : "M16 31 Q17 23 15 14";
+    var leaf1 = variant % 2 === 0
+      ? "M15 26 Q9 23 7 18 Q12 20 15 24 Z"
+      : "M16 26 Q22 23 24 18 Q19 20 16 24 Z";
+    var leaf2 = variant % 2 === 0
+      ? "M15 24 Q21 22 23 18 Q18 20 15 22 Z"
+      : "M16 24 Q10 22 8 18 Q13 20 16 22 Z";
+    var petalTint = featured ? "#e3c072" : (variant === 1 ? "#dcc392" : variant === 2 ? "#e2ca9c" : "#d9be8c");
+    var innerTint = featured ? "#cf9844" : "#c79a58";
+    var extraBud = (variant === 3 || featured)
+      ? '<path class="lily-petals" d="M20 19 Q24 15 25 11 Q21 12 19 17 Z" fill="' + petalTint + '" fill-opacity="0.72" stroke="#997f53" stroke-width="0.45"/>'
+      : "";
+
+    return (
+      '<svg class="lily-svg" viewBox="0 0 32 34" aria-hidden="true">' +
+        '<g transform="rotate(' + tilt + ' 16 30)">' +
+          '<path class="lily-stem" d="' + stemPath + '"/>' +
+          '<path class="lily-leaf" d="' + leaf1 + '" fill="#76895c" fill-opacity="0.78"/>' +
+          '<path class="lily-leaf" d="' + leaf2 + '" fill="#87996b" fill-opacity="0.65"/>' +
+          extraBud +
+          '<g class="lily-petals">' +
+            '<path d="M16 15 C11 12 8 8 10 4 C13 6 15 10 16 14 Z" fill="' + petalTint + '" fill-opacity="0.72" stroke="#9c8358" stroke-width="0.45"/>' +
+            '<path d="M16 15 C21 12 24 8 22 4 C19 6 17 10 16 14 Z" fill="' + petalTint + '" fill-opacity="0.72" stroke="#9c8358" stroke-width="0.45"/>' +
+            '<path d="M16 15 C10 14 7 11 8 7 C11 8 14 11 16 14 Z" fill="#f7f0df" fill-opacity="0.92" stroke="#9f865c" stroke-width="0.48"/>' +
+            '<path d="M16 15 C22 14 25 11 24 7 C21 8 18 11 16 14 Z" fill="#f7f0df" fill-opacity="0.92" stroke="#9f865c" stroke-width="0.48"/>' +
+            '<path d="M16 15 C13 10 13.5 5 16 2.5 C18.5 5 19 10 16 15 Z" fill="#faf4e6" fill-opacity="0.95" stroke="#9e8459" stroke-width="0.5"/>' +
+            '<path d="M16 14.5 C14.7 11 15 8.5 16 6.8 C17 8.5 17.3 11 16 14.5 Z" fill="' + innerTint + '" fill-opacity="0.34"/>' +
+          '</g>' +
+          '<g class="lily-stamens">' +
+            '<path d="M16 13.5 L14.4 8.8 M16 13.5 L16 8 M16 13.5 L17.6 8.8" stroke="#8c6734" stroke-width="0.55" stroke-linecap="round"/>' +
+            '<circle cx="14.3" cy="8.5" r="0.7" fill="#b77b34"/>' +
+            '<circle cx="16" cy="7.7" r="0.75" fill="#b77b34"/>' +
+            '<circle cx="17.7" cy="8.5" r="0.7" fill="#b77b34"/>' +
+          '</g>' +
+        '</g>' +
+      '</svg>'
+    );
+  }
+
+  function createSparrowSVG(pal, uid) {
+    var gradId = "sp-grad-" + uid;
+    return (
+      '<svg class="bird-svg" viewBox="0 0 36 30" aria-hidden="true">' +
+        '<defs>' +
+          '<radialGradient id="' + gradId + '" cx="58%" cy="62%" r="58%">' +
+            '<stop offset="0%" stop-color="' + pal.belly + '" stop-opacity="0.96"/>' +
+            '<stop offset="68%" stop-color="' + pal.back + '" stop-opacity="0.88"/>' +
+            '<stop offset="100%" stop-color="' + pal.wing + '" stop-opacity="0.86"/>' +
+          '</radialGradient>' +
+        '</defs>' +
+        // Far flapping wing
+        '<g class="wing-far">' +
+          '<path d="M17 13 C14 6 8 3 4 5 C7 9 11 12 16 14 Z" fill="' + pal.wing + '" fill-opacity="0.55"/>' +
+        '</g>' +
+        // Delicate ink legs
+        '<g class="bird-legs" stroke="' + pal.ink + '" stroke-width="0.9" stroke-linecap="round" fill="none">' +
+          '<path d="M17.2 21.8 L16.2 27.6 M16.2 27.6 L18.4 28.2 M16.2 27.6 L14.6 28.1"/>' +
+          '<path d="M19.8 21.8 L19.6 27.6 M19.6 27.6 L21.7 28.2"/>' +
+        '</g>' +
+        // Tail feathers (ink-wash)
+        '<path d="M12.5 18.2 L3.2 15.2 L4.6 17.8 L2.6 18.4 L12.2 20.5 Z" fill="' + pal.wing + '" fill-opacity="0.78"/>' +
+        // Watercolor torso
+        '<path d="M10.8 18.5 C11.5 12.6 17.2 10.6 22.8 12.2 C25.8 13.1 26.2 17.2 23.6 20.2 C20.4 23.4 13.8 23.2 10.8 18.5 Z" fill="url(#' + gradId + ')"/>' +
+        // Soft pigment wash across shoulder
+        '<path d="M12 16.8 C13.8 12.6 18.4 11.4 22.4 12.5 C20.4 15.6 16 17.6 12 16.8 Z" fill="' + pal.wash + '" fill-opacity="0.52"/>' +
+        // Folded wing (perched state)
+        '<g class="wing-folded">' +
+          '<path d="M12.5 17.5 C15.2 13.4 20 13.4 22.4 15.6 C19.8 18.8 15.6 19.6 11.4 19.2 Z" fill="' + pal.wing + '" fill-opacity="0.72"/>' +
+          '<path d="M13.6 17.2 C16.5 15.3 19.5 15.4 21.6 16.1" stroke="' + pal.belly + '" stroke-opacity="0.5" stroke-width="0.65" fill="none" stroke-linecap="round"/>' +
+        '</g>' +
+        // Head, crown wash, fine eye & ink beak
+        '<g class="bird-head">' +
+          '<circle cx="24.5" cy="11.2" r="4.1" fill="' + pal.back + '" fill-opacity="0.9"/>' +
+          '<path d="M22.2 12.2 C23.4 13.8 26.4 14 28 12.2 C27.2 14.5 24 15.2 22 13.6 Z" fill="' + pal.belly + '" fill-opacity="0.88"/>' +
+          '<path d="M22 9.4 C23.5 7.4 26.6 7.5 27.9 9.6 C26.2 8.9 23.8 9 22 9.4 Z" fill="' + pal.wing + '" fill-opacity="0.75"/>' +
+          '<path d="M28.1 10.5 L32.2 11.4 L28.2 12.6 Z" fill="' + pal.ink + '"/>' +
+          '<circle cx="26.1" cy="10.6" r="0.82" fill="#231910"/>' +
+        '</g>' +
+        // Near flapping wing
+        '<g class="wing-near">' +
+          '<path d="M18.2 14.2 C16.2 6.8 10.2 3.2 5.4 4.8 C8 9.2 11.8 13.5 16.5 16.4 Z" fill="' + pal.back + '" fill-opacity="0.82"/>' +
+          '<path d="M16.8 14.6 C13.5 9.8 9.6 6.8 6.4 5.7" stroke="' + pal.wing + '" stroke-width="0.75" stroke-opacity="0.65" fill="none" stroke-linecap="round"/>' +
+        '</g>' +
+      '</svg>'
+    );
+  }
+
+  // DOM refs
+  var stageEl = document.getElementById("reading-stage");
+  var textColEl = document.getElementById("text-column");
+  var birdsLayerEl = document.getElementById("birds-layer");
+  var btnModeA = document.getElementById("btn-mode-a");
+  var btnModeB = document.getElementById("btn-mode-b");
+  var btnToggle = document.getElementById("btn-toggle-chars");
+  var modeNoteEl = document.getElementById("mode-note");
+  var jumpV26Btn = document.getElementById("jump-v26");
+
+  // Render chapter paragraphs, verses, and Method B lily anchors
+  var paraEls = [];
+  var verseEls = {};
+  var lilySlots = [];
+  var ruleEls = [];
+
+  (function renderText() {
+    var frag = document.createDocumentFragment();
+
+    PARAGRAPHS.forEach(function (cfg, pIdx) {
+      if (cfg.ruleBefore) {
+        var rule = document.createElement("div");
+        rule.className = "section-rule";
+        rule.textContent = cfg.ruleBefore;
+        frag.appendChild(rule);
+        ruleEls.push({ el: rule, beforePara: pIdx });
+      }
+
+      var p = document.createElement("p");
+      p.className = "passage" +
+        (cfg.dropcap ? " passage--dropcap" : "") +
+        (cfg.prayer ? " passage--prayer" : "");
+      p.dataset.para = String(pIdx);
+
+      for (var v = cfg.start; v <= cfg.end; v++) {
+        var span = document.createElement("span");
+        span.className = "verse" + (cfg.focal ? " verse--focal" : "");
+        span.dataset.v = String(v);
+        if (v === 26) span.id = "verse-26";
+
+        var num = document.createElement("sup");
+        num.className = "vnum";
+        num.textContent = String(v);
+
+        span.appendChild(num);
+        span.appendChild(document.createTextNode(VERSES[v - 1]));
+        p.appendChild(span);
+
+        if (v < cfg.end) {
+          p.appendChild(document.createTextNode(" "));
+        }
+        verseEls[v] = span;
+      }
+
+      // Inline watercolor lily anchor at the end of each paragraph (Method B)
+      var lily = document.createElement("span");
+      lily.className = "lily-slot" + (cfg.featuredLily ? " lily-slot--featured" : "");
+      lily.setAttribute("aria-hidden", "true");
+      lily.innerHTML = createLilySVG(pIdx % 4, !!cfg.featuredLily);
+      p.appendChild(lily);
+
+      lilySlots.push(lily);
+      paraEls.push(p);
+      frag.appendChild(p);
+    });
+
+    textColEl.appendChild(frag);
+  })();
+
+  // State
+  var reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var state = {
+    mode: "A",
+    charsOff: false,
+    reducedMotion: reducedMotionQuery.matches,
+    activeVerse: 1,
+    manualVerseLockUntil: 0,
+    stageWidth: 640,
+    stageHeight: 1200,
+    colLeft: 48,
+    colRight: 688,
+    versesGeo: {},
+    parasGeo: [],
+    perches: [],
+    ascentArmed: true,
+    ascentActiveUntil: 0,
+    lastScrollY: window.scrollY || 0,
+    lastScrollTime: 0,
+    scrollVel: 0,
+    bloomedParas: {},
+    rafId: null,
+    lastFrameTime: 0
+  };
+
+  var flockBirds = [];
+  var soloBird = null;
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function easeInOutQuad(t) {
+    return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  }
+
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  // Measure line geometry using Range.getClientRects() so birds perch on real text lines
+  function measureGeometry() {
+    var stageRect = stageEl.getBoundingClientRect();
+    var colRect = textColEl.getBoundingClientRect();
+
+    state.stageWidth = stageRect.width;
+    state.stageHeight = stageRect.height;
+    state.colLeft = colRect.left - stageRect.left;
+    state.colRight = colRect.right - stageRect.left;
+
+    var perches = [];
+    var parasGeo = [];
+    var versesGeo = {};
+
+    // Measure every verse
+    for (var v = 1; v <= VERSES.length; v++) {
+      var vEl = verseEls[v];
+      var range = document.createRange();
+      var textNode = vEl.lastChild;
+      var rects = [];
+      if (textNode && textNode.nodeType === 3) {
+        range.selectNodeContents(textNode);
+        rects = range.getClientRects();
+      }
+      var firstRect = rects.length > 0 ? rects[0] : vEl.getBoundingClientRect();
+      var lastRect = rects.length > 0 ? rects[rects.length - 1] : firstRect;
+      var box = vEl.getBoundingClientRect();
+
+      versesGeo[v] = {
+        v: v,
+        top: box.top - stageRect.top,
+        bottom: box.bottom - stageRect.top,
+        firstLineTop: firstRect.top - stageRect.top,
+        firstLineBottom: firstRect.bottom - stageRect.top,
+        firstLineLeft: firstRect.left - stageRect.left,
+        lastLineBottom: lastRect.bottom - stageRect.top,
+        lastLineRight: lastRect.right - stageRect.left
+      };
+    }
+
+    // Measure section dividers as peaceful perches
+    ruleEls.forEach(function (item, idx) {
+      var r = item.el.getBoundingClientRect();
+      var y = r.top - stageRect.top + r.height * 0.5;
+      var leftEdge = state.colLeft + 18;
+      var rightEdge = state.colRight - 18;
+      var midLeft = (leftEdge + rightEdge) * 0.5 - 88;
+      var midRight = (leftEdge + rightEdge) * 0.5 + 88;
+      if (midLeft - leftEdge > 28) {
+        perches.push({
+          id: "rule-l-" + idx,
+          type: "rule",
+          paraIdx: item.beforePara,
+          verse: PARAGRAPHS[item.beforePara].start,
+          xMin: leftEdge,
+          xMax: midLeft,
+          y: y
+        });
+      }
+      if (rightEdge - midRight > 28) {
+        perches.push({
+          id: "rule-r-" + idx,
+          type: "rule",
+          paraIdx: item.beforePara,
+          verse: PARAGRAPHS[item.beforePara].start,
+          xMin: midRight,
+          xMax: rightEdge,
+          y: y
+        });
+      }
+    });
+
+    // Measure paragraph top lines & trailing line ends
+    paraEls.forEach(function (p, pIdx) {
+      var pRect = p.getBoundingClientRect();
+      var cfg = PARAGRAPHS[pIdx];
+      var lines = [];
+
+      for (var v = cfg.start; v <= cfg.end; v++) {
+        var vEl = verseEls[v];
+        var tn = vEl.lastChild;
+        if (!tn || tn.nodeType !== 3) continue;
+        var rg = document.createRange();
+        rg.selectNodeContents(tn);
+        var rs = rg.getClientRects();
+        for (var i = 0; i < rs.length; i++) {
+          var rc = rs[i];
+          if (rc.width < 4 || rc.height < 4) continue;
+          var top = rc.top - stageRect.top;
+          var bottom = rc.bottom - stageRect.top;
+          var left = rc.left - stageRect.left;
+          var right = rc.right - stageRect.left;
+
+          var matched = null;
+          for (var j = 0; j < lines.length; j++) {
+            if (Math.abs(lines[j].top - top) < 9) {
+              matched = lines[j];
+              break;
+            }
+          }
+          if (matched) {
+            matched.left = Math.min(matched.left, left);
+            matched.right = Math.max(matched.right, right);
+            matched.top = Math.min(matched.top, top);
+            matched.bottom = Math.max(matched.bottom, bottom);
+            matched.verses.push(v);
+          } else {
+            lines.push({ top: top, bottom: bottom, left: left, right: right, verses: [v] });
+          }
+        }
+      }
+
+      lines.sort(function (a, b) { return a.top - b.top; });
+
+      parasGeo.push({
+        idx: pIdx,
+        startVerse: cfg.start,
+        endVerse: cfg.end,
+        top: pRect.top - stageRect.top,
+        bottom: pRect.bottom - stageRect.top
+      });
+
+      // Top line of every paragraph has generous open whitespace above it (~36-40px)
+      if (lines.length > 0) {
+        var topLine = lines[0];
+        var xStart = topLine.left + 12;
+        var xEnd = Math.max(xStart + 10, topLine.right - 14);
+        perches.push({
+          id: "p-top-" + pIdx,
+          type: "topline",
+          paraIdx: pIdx,
+          verse: cfg.start,
+          xMin: xStart,
+          xMax: xEnd,
+          y: topLine.top + 3
+        });
+
+        // Trailing blank space at the end of the paragraph's last line
+        var lastLine = lines[lines.length - 1];
+        if (lastLine.right < state.colRight - 34) {
+          perches.push({
+            id: "p-tail-" + pIdx,
+            type: "tail",
+            paraIdx: pIdx,
+            verse: cfg.end,
+            xMin: lastLine.right + 16,
+            xMax: Math.min(state.colRight - 10, lastLine.right + 76),
+            y: lastLine.bottom - 2
+          });
+        }
+      }
+    });
+
+    state.versesGeo = versesGeo;
+    state.parasGeo = parasGeo;
+    state.perches = perches;
+  }
+
+  // Build bird DOM element
+  function buildBirdObject(palette, uid, isSolo) {
+    var wrap = document.createElement("div");
+    wrap.className = "bird-wrap" + (isSolo ? " bird-wrap--solo" : "");
+
+    var body = document.createElement("div");
+    body.className = "bird-body";
+    body.innerHTML = createSparrowSVG(palette, uid);
+    wrap.appendChild(body);
+    birdsLayerEl.appendChild(wrap);
+
+    return {
+      el: wrap,
+      bodyEl: body,
+      wingFarEl: wrap.querySelector(".wing-far"),
+      wingNearEl: wrap.querySelector(".wing-near"),
+      headEl: wrap.querySelector(".bird-head"),
+      isSolo: !!isSolo,
+      w: isSolo ? 24 : 26,
+      h: isSolo ? 20 : 22,
+      x: 40,
+      y: 40,
+      dir: 1,
+      tilt: 0,
+      wingPhase: Math.random() * Math.PI * 2,
+      mode: "perched", // 'perched' | 'hop' | 'fly' | 'ascent'
+      perch: null,
+      cooldownUntil: 0,
+      headResetAt: 0,
+      // Motion parameters
+      tStart: 0,
+      duration: 0,
+      x0: 0, y0: 0,
+      cx: 0, cy: 0,
+      x1: 0, y1: 0,
+      hopHeight: 10,
+      // Ascent 2-stage curve
+      ascentStage: null,
+      targetPerch: null
+    };
+  }
+
+  function renderBird(b) {
+    var halfW = b.w * 0.5;
+    var footY = b.h - 1;
+    b.el.style.transform = "translate3d(" + (b.x - halfW).toFixed(1) + "px," + (b.y - footY).toFixed(1) + "px,0)";
+    b.bodyEl.style.transform = "scaleX(" + b.dir + ") rotate(" + b.tilt.toFixed(1) + "deg)";
+
+    var airborne = b.mode === "fly" || b.mode === "ascent" || (b.mode === "hop" && b.hopHeight > 8);
+    if (airborne) {
+      if (!b.el.classList.contains("is-flying")) b.el.classList.add("is-flying");
+      var flap = Math.sin(b.wingPhase);
+      var nearDeg = flap * 44 - 6;
+      var farDeg = -flap * 34 - 10;
+      var nearScaleY = 0.72 + Math.abs(flap) * 0.34;
+      b.wingNearEl.style.transform = "rotate(" + nearDeg.toFixed(1) + "deg) scaleY(" + nearScaleY.toFixed(2) + ")";
+      b.wingFarEl.style.transform = "rotate(" + farDeg.toFixed(1) + "deg)";
+    } else {
+      if (b.el.classList.contains("is-flying")) b.el.classList.remove("is-flying");
+    }
+  }
+
+  function getViewportInStage() {
+    var stageRect = stageEl.getBoundingClientRect();
+    return {
+      top: -stageRect.top + 56,
+      bottom: window.innerHeight - stageRect.top - 24
+    };
+  }
+
+  function isPerchCrowded(perch, x, ignoreBird) {
+    for (var i = 0; i < flockBirds.length; i++) {
+      var other = flockBirds[i];
+      if (other === ignoreBird) continue;
+      if (other.perch && other.perch.id === perch.id && Math.abs(other.x - x) < 34) {
+        return true;
+      }
+      if (other.targetPerch && other.targetPerch.id === perch.id && Math.abs(other.x1 - x) < 34) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function pickPerchForBird(bird, preferredMinY, preferredMaxY, allowActiveVerse) {
+    var candidates = [];
+    for (var i = 0; i < state.perches.length; i++) {
+      var p = state.perches[i];
+      if (p.y < preferredMinY || p.y > preferredMaxY) continue;
+      // Avoid perching directly on top of the currently highlighted verse
+      if (!allowActiveVerse && p.type === "topline" && p.verse === state.activeVerse) continue;
+      candidates.push(p);
+    }
+
+    if (candidates.length === 0) {
+      // Broaden search slightly
+      for (var k = 0; k < state.perches.length; k++) {
+        var pk = state.perches[k];
+        if (pk.y >= preferredMinY - 220 && pk.y <= preferredMaxY + 220) {
+          if (!allowActiveVerse && pk.type === "topline" && pk.verse === state.activeVerse) continue;
+          candidates.push(pk);
+        }
+      }
+    }
+    if (candidates.length === 0) candidates = state.perches.slice();
+    if (candidates.length === 0) return null;
+
+    // Try a few times to avoid crowding
+    for (var tries = 0; tries < 8; tries++) {
+      var chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      var span = Math.max(0, chosen.xMax - chosen.xMin);
+      var x = chosen.xMin + (span > 4 ? Math.random() * span : 0);
+      if (!isPerchCrowded(chosen, x, bird)) {
+        return { perch: chosen, x: x, y: chosen.y };
+      }
+    }
+    var fallback = candidates[Math.floor(Math.random() * candidates.length)];
+    return { perch: fallback, x: (fallback.xMin + fallback.xMax) * 0.5, y: fallback.y };
+  }
+
+  function startHop(bird, now) {
+    var p = bird.perch;
+    if (!p || p.xMax - p.xMin < 26) return false;
+
+    var step = (20 + Math.random() * 34) * (Math.random() < 0.5 ? -1 : 1);
+    var nx = clamp(bird.x + step, p.xMin, p.xMax);
+    if (Math.abs(nx - bird.x) < 14) {
+      nx = clamp(bird.x - step, p.xMin, p.xMax);
+    }
+    if (Math.abs(nx - bird.x) < 12 || isPerchCrowded(p, nx, bird)) return false;
+
+    bird.mode = "hop";
+    bird.tStart = now;
+    bird.duration = 250 + Math.random() * 110;
+    bird.x0 = bird.x;
+    bird.y0 = bird.y;
+    bird.x1 = nx;
+    bird.y1 = p.y;
+    bird.hopHeight = 7 + Math.random() * 6;
+    bird.dir = nx >= bird.x ? 1 : -1;
+    bird.targetPerch = p;
+    bird.cooldownUntil = now + bird.duration + 190 + Math.random() * 320;
+    return true;
+  }
+
+  function startFlight(bird, target, now, durOverride) {
+    if (!target) return;
+    var dx = target.x - bird.x;
+    var dy = target.y - bird.y;
+    var dist = Math.hypot(dx, dy);
+
+    bird.mode = "fly";
+    bird.tStart = now;
+    bird.duration = durOverride || clamp(460 + dist * 1.45, 520, 1180);
+    bird.x0 = bird.x;
+    bird.y0 = bird.y;
+    bird.x1 = target.x;
+    bird.y1 = target.y;
+
+    // Gentle upward arc control point
+    var arcLift = clamp(32 + dist * 0.22, 34, 96);
+    var sideSwing = (Math.random() - 0.5) * 44;
+    bird.cx = clamp((bird.x0 + bird.x1) * 0.5 + sideSwing, 16, state.stageWidth - 16);
+    bird.cy = Math.min(bird.y0, bird.y1) - arcLift;
+    bird.dir = dx >= 0 ? 1 : -1;
+    bird.targetPerch = target.perch;
+    bird.cooldownUntil = now + bird.duration + 420 + Math.random() * 540;
+  }
+
+  // Verse 26 signature moment: the whole flock rises into flight together
+  function launchVerse26Ascent() {
+    if (state.mode !== "A" || state.charsOff || state.reducedMotion) return;
+    var v26 = state.versesGeo[26];
+    if (!v26) return;
+
+    var now = performance.now();
+    state.ascentArmed = false;
+    state.ascentActiveUntil = now + 4400;
+
+    var vp = getViewportInStage();
+    var v26Top = v26.firstLineTop;
+    var safeLeft = 18;
+    var safeRight = Math.max(120, state.stageWidth - 18);
+    var spanW = safeRight - safeLeft;
+
+    flockBirds.forEach(function (bird, idx) {
+      // If a bird is far off-screen, bring it smoothly onto a nearby perch around v25-27 first
+      if (bird.y < vp.top - 120 || bird.y > vp.bottom + 120) {
+        var near = pickPerchForBird(bird, v26Top - 160, v26.bottom + 150, false);
+        if (near) {
+          bird.x = near.x;
+          bird.y = near.y;
+          bird.perch = near.perch;
+        }
+      }
+
+      var stagger = idx * 105;
+      var ascendDur = 1550 + idx * 95;
+      var returnDur = 1550 + idx * 110;
+
+      // Spread soaring peaks gracefully above verse 26 across the parchment sky
+      var peakFrac = (idx + 0.65) / (flockBirds.length + 0.3);
+      var peakX = clamp(safeLeft + spanW * peakFrac + (idx % 2 === 0 ? -12 : 12), safeLeft, safeRight);
+      var peakY = Math.max(24, v26Top - (125 + idx * 24));
+
+      // Landing perch around surrounding paragraphs (never covering active verse 26)
+      var landTarget = pickPerchForBird(bird, v26Top - 210, v26.bottom + 240, false);
+      if (!landTarget) {
+        landTarget = { perch: bird.perch, x: bird.x, y: bird.y };
+      }
+
+      bird.mode = "ascent";
+      bird.tStart = now + stagger;
+      bird.duration = ascendDur + returnDur;
+      bird.targetPerch = landTarget.perch;
+      bird.cooldownUntil = now + stagger + bird.duration + 900;
+      bird.ascentStage = {
+        ascendDur: ascendDur,
+        returnDur: returnDur,
+        x0: bird.x,
+        y0: bird.y,
+        c1x: clamp(bird.x + (peakX - bird.x) * 0.35 + (idx % 2 === 0 ? -36 : 36), safeLeft, safeRight),
+        c1y: Math.max(18, Math.min(bird.y, v26Top) - 90 - idx * 14),
+        peakX: peakX,
+        peakY: peakY,
+        c2x: clamp((peakX + landTarget.x) * 0.5 + (idx % 2 === 0 ? 48 : -48), safeLeft, safeRight),
+        c2y: Math.max(18, peakY - 26),
+        x1: landTarget.x,
+        y1: landTarget.y
+      };
+    });
+
+    ensureLoop();
+  }
+
+  // Method B: compute margin perch for the single accompanying sparrow beside the active verse
+  function getSoloPerchForVerse(v) {
+    var geo = state.versesGeo[v] || state.versesGeo[1];
+    if (!geo) return { x: 16, y: 120 };
+    var isNarrow = state.colLeft < 42;
+    var x = isNarrow ? Math.max(14, state.colLeft - 18) : state.colLeft - 24;
+    var y = geo.firstLineBottom - 2;
+    return { x: x, y: y };
+  }
+
+  function moveSoloBirdToVerse(v, instant) {
+    if (!soloBird || state.mode !== "B" || state.charsOff) return;
+    var target = getSoloPerchForVerse(v);
+    var now = performance.now();
+
+    if (instant || state.reducedMotion) {
+      soloBird.mode = "perched";
+      soloBird.x = target.x;
+      soloBird.y = target.y;
+      soloBird.dir = 1;
+      soloBird.tilt = 0;
+      renderBird(soloBird);
+      return;
+    }
+
+    var dx = target.x - soloBird.x;
+    var dy = target.y - soloBird.y;
+    var dist = Math.hypot(dx, dy);
+    if (dist < 4 && v !== 26) {
+      soloBird.x = target.x;
+      soloBird.y = target.y;
+      soloBird.dir = 1;
+      renderBird(soloBird);
+      return;
+    }
+
+    // Arc strictly along the quiet left margin so the sparrow never crosses over text
+    var isV26 = v === 26;
+    soloBird.mode = "fly";
+    soloBird.tStart = now;
+    soloBird.duration = isV26 ? 950 : clamp(420 + dist * 0.9, 440, 920);
+    soloBird.x0 = soloBird.x;
+    soloBird.y0 = soloBird.y;
+    soloBird.x1 = target.x;
+    soloBird.y1 = target.y;
+    soloBird.cx = Math.max(10, Math.min(soloBird.x0, soloBird.x1) - (isV26 ? 18 : 10));
+    soloBird.cy = (soloBird.y0 + soloBird.y1) * 0.5 - (isV26 ? 34 : 18);
+    soloBird.dir = 1;
+    soloBird.targetPerch = null;
+    ensureLoop();
+  }
+
+  // Method B: bloom watercolor lilies at the end of every paragraph already read past
+  function updateParagraphLilies(cascade) {
+    if (state.mode !== "B" || state.charsOff) return;
+    var stageRect = stageEl.getBoundingClientRect();
+    var focusDocY = window.innerHeight * 0.44 - stageRect.top;
+    var docHeight = document.documentElement.scrollHeight;
+    var nearBottom = (window.scrollY + window.innerHeight) >= (docHeight - 36);
+
+    var newlyBloomed = [];
+    for (var i = 0; i < state.parasGeo.length; i++) {
+      var pg = state.parasGeo[i];
+      if (state.bloomedParas[i]) continue;
+      if (pg.bottom <= focusDocY + 24 || nearBottom) {
+        state.bloomedParas[i] = true;
+        newlyBloomed.push(i);
+      }
+    }
+
+    newlyBloomed.forEach(function (idx, order) {
+      var slot = lilySlots[idx];
+      if (!slot) return;
+      if (cascade && !state.reducedMotion) {
+        setTimeout(function () {
+          slot.classList.add("is-bloomed");
+        }, order * 110);
+      } else {
+        slot.classList.add("is-bloomed");
+      }
+    });
+  }
+
+  // Active verse tracking
+  function setActiveVerse(v) {
+    v = clamp(v, 1, VERSES.length);
+    if (state.activeVerse === v) return;
+
+    if (verseEls[state.activeVerse]) {
+      verseEls[state.activeVerse].classList.remove("is-active");
+    }
+    state.activeVerse = v;
+    if (verseEls[v]) {
+      verseEls[v].classList.add("is-active");
+    }
+
+    // Re-arm verse 26 ascent when reader moves away from the passage
+    if (Math.abs(v - 26) >= 6) {
+      state.ascentArmed = true;
+    }
+
+    if (state.mode === "A") {
+      if (v === 26 && state.ascentArmed) {
+        launchVerse26Ascent();
+      } else if (!state.reducedMotion && !state.charsOff) {
+        // If any perched bird sits on the first line of the newly active verse, let it politely hop/flutter aside
+        var now = performance.now();
+        var vp = getViewportInStage();
+        flockBirds.forEach(function (b) {
+          if (b.mode === "perched" && b.perch && b.perch.type === "topline" && b.perch.verse === v) {
+            var next = pickPerchForBird(b, vp.top, vp.bottom, false);
+            if (next) startFlight(b, next, now);
+          }
+        });
+        ensureLoop();
+      }
+    } else if (state.mode === "B") {
+      moveSoloBirdToVerse(v, false);
+    }
+  }
+
+  function detectActiveVerseFromScroll() {
+    var now = performance.now();
+    if (now < state.manualVerseLockUntil) return;
+
+    var scrollY = window.scrollY || 0;
+    var docHeight = document.documentElement.scrollHeight;
+    if (scrollY < 32) {
+      setActiveVerse(1);
+      return;
+    }
+    if (scrollY + window.innerHeight >= docHeight - 24) {
+      setActiveVerse(VERSES.length);
+      return;
+    }
+
+    var stageRect = stageEl.getBoundingClientRect();
+    var focusY = window.innerHeight * 0.36 - stageRect.top;
+    var bestV = state.activeVerse;
+    var bestDist = Infinity;
+
+    for (var v = 1; v <= VERSES.length; v++) {
+      var g = state.versesGeo[v];
+      if (!g) continue;
+      if (focusY >= g.top - 4 && focusY <= g.bottom + 4) {
+        bestV = v;
+        bestDist = 0;
+        break;
+      }
+      var mid = (g.top + g.bottom) * 0.5;
+      var d = Math.abs(mid - focusY);
+      if (d < bestDist) {
+        bestDist = d;
+        bestV = v;
+      }
+    }
+    setActiveVerse(bestV);
+  }
+
+  // Spawn characters according to active mode
+  function rebuildCharacters() {
+    birdsLayerEl.innerHTML = "";
+    flockBirds = [];
+    soloBird = null;
+
+    if (state.charsOff) {
+      stopLoop();
+      return;
+    }
+
+    var vp = getViewportInStage();
+
+    if (state.mode === "A") {
+      var count = state.reducedMotion ? 3 : 5;
+      for (var i = 0; i < count; i++) {
+        var pal = SPARROW_PALETTES[i % SPARROW_PALETTES.length];
+        var bird = buildBirdObject(pal, "a" + i, false);
+        var spot = pickPerchForBird(bird, vp.top - 40, vp.bottom + 80, false);
+        if (spot) {
+          bird.x = spot.x;
+          bird.y = spot.y;
+          bird.perch = spot.perch;
+        }
+        bird.dir = i % 2 === 0 ? 1 : -1;
+        renderBird(bird);
+        flockBirds.push(bird);
+      }
+    } else {
+      soloBird = buildBirdObject(SPARROW_PALETTES[0], "solo", true);
+      moveSoloBirdToVerse(state.activeVerse, true);
+      updateParagraphLilies(true);
+    }
+  }
+
+  // Scroll reaction for Method A: hop along lines or flutter to another line
+  function reactFlockToScroll(now) {
+    if (state.mode !== "A" || state.charsOff || state.reducedMotion) return;
+    if (now < state.ascentActiveUntil) return;
+
+    var vp = getViewportInStage();
+    var speed = Math.abs(state.scrollVel);
+
+    flockBirds.forEach(function (bird) {
+      if (bird.mode !== "perched") return;
+      if (now < bird.cooldownUntil) return;
+
+      var outOfView = bird.y < vp.top - 110 || bird.y > vp.bottom + 110;
+      if (outOfView) {
+        // Quietly fly onto a visible line near the reader
+        var enteringTarget = pickPerchForBird(bird, vp.top + 10, vp.bottom - 20, false);
+        if (enteringTarget) {
+          var edgeY = state.scrollVel >= 0 ? vp.top - 18 : vp.bottom + 18;
+          bird.y = clamp(bird.y, vp.top - 140, vp.bottom + 140);
+          if (Math.abs(bird.y - enteringTarget.y) > 420) {
+            bird.y = edgeY;
+            bird.x = Math.random() < 0.5 ? 20 : state.stageWidth - 20;
+          }
+          startFlight(bird, enteringTarget, now);
+        }
+        return;
+      }
+
+      if (speed < 0.08) return;
+
+      // Gentle probability based on scroll momentum
+      var triggerChance = speed > 0.65 ? 0.55 : 0.32;
+      if (Math.random() > triggerChance) return;
+
+      if (Math.random() < 0.56) {
+        if (!startHop(bird, now)) {
+          var alt = pickPerchForBird(bird, vp.top + 10, vp.bottom - 20, false);
+          if (alt) startFlight(bird, alt, now);
+        }
+      } else {
+        var next = pickPerchForBird(bird, vp.top + 10, vp.bottom - 20, false);
+        if (next) startFlight(bird, next, now);
+      }
+    });
+  }
+
+  // Animation loop — automatically sleeps when all birds are peacefully perched
+  function step(now) {
+    state.rafId = null;
+    if (state.charsOff || state.reducedMotion) return;
+
+    var dt = state.lastFrameTime ? Math.min(0.05, (now - state.lastFrameTime) / 1000) : 0.016;
+    state.lastFrameTime = now;
+
+    // Decay scroll velocity smoothly
+    if (now - state.lastScrollTime > 90) {
+      state.scrollVel *= 0.84;
+      if (Math.abs(state.scrollVel) < 0.01) state.scrollVel = 0;
+    }
+
+    var activeList = state.mode === "A" ? flockBirds : (soloBird ? [soloBird] : []);
+    var anyMoving = false;
+
+    for (var i = 0; i < activeList.length; i++) {
+      var b = activeList[i];
+
+      if (b.mode === "hop") {
+        var tHop = clamp((now - b.tStart) / b.duration, 0, 1);
+        var eHop = easeInOutQuad(tHop);
+        b.x = lerp(b.x0, b.x1, eHop);
+        b.y = lerp(b.y0, b.y1, eHop) - Math.sin(tHop * Math.PI) * b.hopHeight;
+        b.tilt = Math.sin(tHop * Math.PI) * -7;
+        b.wingPhase += dt * 24;
+        if (tHop >= 1) {
+          b.mode = "perched";
+          b.x = b.x1;
+          b.y = b.y1;
+          b.perch = b.targetPerch;
+          b.tilt = 0;
+        } else {
+          anyMoving = true;
+        }
+        renderBird(b);
+
+      } else if (b.mode === "fly") {
+        var tFly = clamp((now - b.tStart) / b.duration, 0, 1);
+        var eFly = easeInOutQuad(tFly);
+        var inv = 1 - eFly;
+        var prevX = b.x;
+        var prevY = b.y;
+
+        b.x = inv * inv * b.x0 + 2 * inv * eFly * b.cx + eFly * eFly * b.x1;
+        b.y = inv * inv * b.y0 + 2 * inv * eFly * b.cy + eFly * eFly * b.y1;
+
+        var vx = b.x - prevX;
+        var vy = b.y - prevY;
+        if (!b.isSolo && Math.abs(vx) > 0.15) {
+          b.dir = vx >= 0 ? 1 : -1;
+        }
+        var rawPitch = Math.atan2(vy, Math.max(0.8, Math.abs(vx))) * (180 / Math.PI);
+        var pitchBlend = Math.sin(tFly * Math.PI);
+        b.tilt = clamp(rawPitch, -24, 20) * pitchBlend;
+        b.wingPhase += dt * (20 + (1 - Math.abs(tFly - 0.5)) * 10);
+
+        if (tFly >= 1) {
+          b.mode = "perched";
+          b.x = b.x1;
+          b.y = b.y1;
+          b.perch = b.targetPerch;
+          b.tilt = 0;
+          if (b.isSolo) b.dir = 1;
+          // One calm tiny head nod on landing, then stillness
+          if (b.headEl) {
+            b.headEl.style.transform = "rotate(-6deg)";
+            b.headResetAt = now + 380;
+          }
+        } else {
+          anyMoving = true;
+        }
+        renderBird(b);
+
+      } else if (b.mode === "ascent" && b.ascentStage) {
+        if (now < b.tStart) {
+          anyMoving = true;
+          continue;
+        }
+        var st = b.ascentStage;
+        var elapsed = now - b.tStart;
+        var prevAX = b.x;
+        var prevAY = b.y;
+
+        if (elapsed <= st.ascendDur) {
+          var u = easeOutCubic(clamp(elapsed / st.ascendDur, 0, 1));
+          var iu = 1 - u;
+          b.x = iu * iu * st.x0 + 2 * iu * u * st.c1x + u * u * st.peakX;
+          b.y = iu * iu * st.y0 + 2 * iu * u * st.c1y + u * u * st.peakY;
+          b.wingPhase += dt * 28;
+          anyMoving = true;
+        } else {
+          var vT = clamp((elapsed - st.ascendDur) / st.returnDur, 0, 1);
+          var w = easeInOutQuad(vT);
+          var iw = 1 - w;
+          b.x = iw * iw * st.peakX + 2 * iw * w * st.c2x + w * w * st.x1;
+          b.y = iw * iw * st.peakY + 2 * iw * w * st.c2y + w * w * st.y1;
+          // Gentle glide slows wingbeat slightly as they descend
+          b.wingPhase += dt * (22 - w * 7);
+
+          if (vT >= 1) {
+            b.mode = "perched";
+            b.x = st.x1;
+            b.y = st.y1;
+            b.perch = b.targetPerch;
+            b.ascentStage = null;
+            b.tilt = 0;
+            if (b.headEl) {
+              b.headEl.style.transform = "rotate(-5deg)";
+              b.headResetAt = now + 420;
+            }
+          } else {
+            anyMoving = true;
+          }
+        }
+
+        if (b.mode === "ascent") {
+          var avx = b.x - prevAX;
+          var avy = b.y - prevAY;
+          if (Math.abs(avx) > 0.12) b.dir = avx >= 0 ? 1 : -1;
+          b.tilt = clamp(Math.atan2(avy, Math.max(0.8, Math.abs(avx))) * (180 / Math.PI), -28, 20);
+        }
+        renderBird(b);
+
+      } else if (b.headResetAt > 0) {
+        if (now >= b.headResetAt) {
+          b.headEl.style.transform = "rotate(0deg)";
+          b.headResetAt = 0;
+        } else {
+          anyMoving = true;
+        }
+      }
+    }
+
+    if (anyMoving) {
+      state.rafId = requestAnimationFrame(step);
+    } else {
+      state.lastFrameTime = 0;
+    }
+  }
+
+  function ensureLoop() {
+    if (state.rafId !== null || state.charsOff || state.reducedMotion) return;
+    state.lastFrameTime = 0;
+    state.rafId = requestAnimationFrame(step);
+  }
+
+  function stopLoop() {
+    if (state.rafId !== null) {
+      cancelAnimationFrame(state.rafId);
+      state.rafId = null;
+    }
+    state.lastFrameTime = 0;
+  }
+
+  // Mode switching & UI
+  function updateModeNote() {
+    var note = state.mode === "A"
+      ? "Vài cánh chim sẻ nhỏ đậu theo dòng chữ; cuộn trang chim nhảy lò cò hoặc bay sang dòng khác, tới câu 26 cả đàn bay lên."
+      : "Hoa huệ nhỏ nở ở cuối mỗi đoạn đã đọc qua, cùng một cánh chim sẻ lặng lẽ đi theo câu đang đọc.";
+    modeNoteEl.firstChild.nodeValue = note + " ";
+  }
+
+  function setMode(nextMode) {
+    if (state.mode === nextMode) return;
+    state.mode = nextMode;
+    document.body.classList.toggle("mode-a", nextMode === "A");
+    document.body.classList.toggle("mode-b", nextMode === "B");
+    btnModeA.setAttribute("aria-pressed", String(nextMode === "A"));
+    btnModeB.setAttribute("aria-pressed", String(nextMode === "B"));
+    updateModeNote();
+
+    // Measure after class toggle (lily slots affect trailing width slightly in mode B)
+    measureGeometry();
+    rebuildCharacters();
+  }
+
+  function setCharsOff(off) {
+    state.charsOff = off;
+    document.body.classList.toggle("chars-off", off);
+    btnToggle.setAttribute("aria-pressed", String(off));
+    btnToggle.textContent = off ? "Bật nhân vật" : "Tắt nhân vật";
+
+    if (off) {
+      stopLoop();
+    } else {
+      measureGeometry();
+      rebuildCharacters();
+    }
+  }
+
+  // Event listeners
+  btnModeA.addEventListener("click", function () { setMode("A"); });
+  btnModeB.addEventListener("click", function () { setMode("B"); });
+  btnToggle.addEventListener("click", function () { setCharsOff(!state.charsOff); });
+
+  jumpV26Btn.addEventListener("click", function () {
+    var v26El = verseEls[26];
+    if (!v26El) return;
+    state.ascentArmed = true;
+    state.manualVerseLockUntil = 0;
+    var rect = v26El.getBoundingClientRect();
+    var targetY = Math.max(0, window.scrollY + rect.top - window.innerHeight * 0.34);
+    window.scrollTo({ top: targetY, behavior: state.reducedMotion ? "auto" : "smooth" });
+  });
+
+  // Tap/click any verse to focus it gently
+  textColEl.addEventListener("click", function (ev) {
+    var vEl = ev.target.closest ? ev.target.closest(".verse") : null;
+    if (!vEl) return;
+    var v = parseInt(vEl.dataset.v, 10);
+    if (!isNaN(v)) {
+      state.manualVerseLockUntil = performance.now() + 900;
+      if (v === 26) state.ascentArmed = true;
+      setActiveVerse(v);
+    }
+  });
+
+  // Scroll handler (passive, throttled via rAF/timestamps)
+  var scrollTickPending = false;
+  window.addEventListener("scroll", function () {
+    var now = performance.now();
+    var curY = window.scrollY || 0;
+    var dy = curY - state.lastScrollY;
+    var dtMs = Math.max(12, now - state.lastScrollTime);
+    state.scrollVel = dy / dtMs;
+    state.lastScrollY = curY;
+    state.lastScrollTime = now;
+
+    if (!scrollTickPending) {
+      scrollTickPending = true;
+      requestAnimationFrame(function () {
+        scrollTickPending = false;
+        detectActiveVerseFromScroll();
+        if (state.mode === "A") {
+          reactFlockToScroll(performance.now());
+          ensureLoop();
+        } else {
+          updateParagraphLilies(false);
+        }
+      });
+    }
+  }, { passive: true });
+
+  // Resize observer to keep perches pinned accurately across orientations & widths
+  var resizeTimer = null;
+  function handleResize() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      measureGeometry();
+      if (state.charsOff) return;
+      if (state.mode === "A") {
+        var vp = getViewportInStage();
+        flockBirds.forEach(function (b) {
+          var spot = pickPerchForBird(b, vp.top, vp.bottom, false);
+          if (spot) {
+            b.mode = "perched";
+            b.x = spot.x;
+            b.y = spot.y;
+            b.perch = spot.perch;
+            b.tilt = 0;
+            renderBird(b);
+          }
+        });
+      } else {
+        moveSoloBirdToVerse(state.activeVerse, true);
+      }
+    }, 120);
+  }
+  window.addEventListener("resize", handleResize, { passive: true });
+
+  if (typeof reducedMotionQuery.addEventListener === "function") {
+    reducedMotionQuery.addEventListener("change", function (ev) {
+      state.reducedMotion = ev.matches;
+      stopLoop();
+      rebuildCharacters();
+    });
+  }
+
+  // Initial setup
+  verseEls[1].classList.add("is-active");
+  measureGeometry();
+  rebuildCharacters();
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      measureGeometry();
+      if (state.mode === "B") {
+        moveSoloBirdToVerse(state.activeVerse, true);
+      } else if (!state.charsOff) {
+        var vp = getViewportInStage();
+        flockBirds.forEach(function (b) {
+          if (b.mode === "perched") {
+            var spot = pickPerchForBird(b, vp.top, vp.bottom, false);
+            if (spot) {
+              b.x = spot.x;
+              b.y = spot.y;
+              b.perch = spot.perch;
+              renderBird(b);
+            }
+          }
+        });
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
