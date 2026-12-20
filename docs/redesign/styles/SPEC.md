@@ -57,3 +57,11 @@ Chấm 1–10 theo các tiêu chí:
 - Nhất quán giữa tranh, bản đồ và biểu tượng
 - Chi phí sản xuất 200+ tranh
 - Đọc lâu ban đêm
+
+## Quyết định của chủ sản phẩm (20/12/2026, 22:58)
+
+**Chọn Màu nước** ("tao đang thấy màu nước là đẹp nhất").
+
+- Bản lai `lai-mau-nuoc.html` giữ ánh sáng, chất giấy và màu loang của Màu nước, rồi sửa các điểm yếu người chấm đã nêu: ranh giới trụ mây và trụ lửa, bóng người lổn nhổn, bản đêm. Bản này dùng làm bản mẫu triển khai.
+- `lai-hai-do.html` chỉ để tham khảo.
+- Triển khai bằng cách thêm "lớp màu nước" cho bộ vẽ cảnh theo dữ liệu (`src/lib/scene/Sketch.svelte`, `prims.ts`): bộ lọc SVG loang màu, vân giấy, nền rửa màu. Không vẽ tay từng tranh, nên chi phí cho 200+ tranh vẫn thấp.
