@@ -709,6 +709,11 @@
 		opacity: 0;
 		transition: opacity 0.2s;
 	}
+	/* Tranh màu nước có viền giấy xé 12px: đẩy nút vào trong để không vắt qua mép rách. */
+	.plate:has(:global(svg.wc)) .zoom {
+		right: 26px;
+		bottom: 26px;
+	}
 	.plate:hover .zoom,
 	.plate:focus-visible .zoom,
 	.current .zoom {
