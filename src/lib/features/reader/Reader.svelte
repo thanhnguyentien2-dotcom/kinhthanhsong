@@ -613,8 +613,12 @@
 		flex-direction: column;
 		align-items: center;
 		max-width: 42rem;
-		margin: 0 auto;
-		padding: clamp(3.5rem, 15vh, 9rem) 0 clamp(3rem, 10vh, 6rem);
+		justify-content: center;
+		/* Bìa là một trang riêng: chiếm trọn khung nhìn, phần đọc bắt đầu ở trang kế. */
+		min-height: calc(100% - 3rem);
+		margin: 0 auto 3rem;
+		padding: 3rem 0;
+		border-bottom: 1px solid var(--border);
 		text-align: center;
 	}
 	.frontis .kicker {
@@ -674,7 +678,7 @@
 		position: relative;
 		display: block;
 		width: 100%;
-		aspect-ratio: 16 / 10;
+		aspect-ratio: 4 / 3;
 		margin: 0 0 2rem;
 		padding: 0;
 		overflow: hidden;
@@ -767,7 +771,7 @@
 	}
 	p {
 		margin: 0;
-		font: 400 var(--reading-size) / 1.88 var(--font-reading);
+		font: 400 var(--reading-size) / var(--reading-leading) var(--font-reading);
 		color: var(--text);
 		text-wrap: pretty;
 	}

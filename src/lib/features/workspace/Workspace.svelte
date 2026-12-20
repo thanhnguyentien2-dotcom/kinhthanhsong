@@ -300,6 +300,8 @@
 		</p>
 		<div class="side end">
 			<TranslationPicker book={bundle.meta.id} text={bookText} onretry={retryText} />
+			<span class="m-only"><IconButton icon="map" label={t('bigMap')} onclick={() => openPlate('map')} /></span>
+			<span class="m-only"><IconButton icon="list" label={t('openJourney')} onclick={() => (journeyOpen = true)} /></span>
 			<IconButton icon="search" label={t('search')} onclick={() => (paletteOpen = true)} aria-keyshortcuts="Control+K Meta+K" />
 			<SettingsMenu />
 		</div>
@@ -415,7 +417,7 @@
 		{/if}
 	</div>
 
-	{#if !mounted || !wide}
+	{#if !mounted || (!wide && !mobile)}
 		<nav class="dock" aria-label={t('turnLabel')}>
 			<button type="button" class="d-turn" onclick={() => journey.prev()} disabled={!prevEvent} aria-label={prevEvent ? t('prevEvent', { t: prevEvent.title }) : t('prevShort')}>
 				<Icon name="chevron-left" size={22} />
@@ -525,9 +527,10 @@
 	.dock button:focus-visible, .turn button:focus-visible { outline-offset:-3px; }
 
 	/* ---- Đầu trang: như dòng đầu trang của một cuốn sách in ---- */
-	.masthead { position:relative; z-index:60; display:grid; grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(max-content,1fr); align-items:center; gap:16px; flex:none; height:64px; padding:0 max(clamp(12px,2.5vw,26px),env(safe-area-inset-right,0px)) 0 max(clamp(12px,2.5vw,26px),env(safe-area-inset-left,0px)); border-bottom:1px solid color-mix(in srgb,var(--border) 72%,transparent); background:color-mix(in srgb,var(--surface) 92%,transparent); backdrop-filter:blur(18px) saturate(1.15); }
+	.masthead { position:relative; z-index:60; display:grid; grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(max-content,1fr); align-items:center; gap:16px; flex:none; height:48px; padding:0 max(clamp(12px,2.5vw,26px),env(safe-area-inset-right,0px)) 0 max(clamp(12px,2.5vw,26px),env(safe-area-inset-left,0px)); border-bottom:1px solid color-mix(in srgb,var(--border) 72%,transparent); background:color-mix(in srgb,var(--surface) 92%,transparent); backdrop-filter:blur(18px) saturate(1.15); }
 	.side { display:flex; align-items:center; gap:4px; min-width:0; }
 	.end { justify-content:flex-end; }
+	.m-only { display:none; }
 	.back { display:inline-flex; flex:none; align-items:center; gap:2px; min-height:44px; padding:0 10px 0 4px; border-radius:2px; color:var(--text-2); font:500 0.875rem var(--font-ui); text-decoration:none; }
 	.back:hover { color:var(--text); }
 	.back:hover span { text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }
@@ -680,20 +683,14 @@
 		.book > :global(.flat) { display:block; }
 		.body { grid-template-columns:minmax(0,1fr); }
 		.body > :global(.thread), .switch, .book-title, .running { display:none; }
-		.masthead { grid-template-columns:minmax(0,1fr) auto; gap:8px; height:52px; border-bottom:0; }
+		.masthead { grid-template-columns:minmax(0,1fr) auto; gap:8px; height:48px; border-bottom:0; }
+		.m-only { display:contents; }
 		.back { padding:0 4px; }
 		.back span { display:none; }
 		.short { display:block; }
 
-		.dock { display:flex; align-items:center; height:calc(60px + env(safe-area-inset-bottom,0px)); padding-left:max(2px,env(safe-area-inset-left,0px)); padding-right:max(2px,env(safe-area-inset-right,0px)); }
-		.d-turn, .d-turn.fwd { justify-content:center; flex:none; width:48px; height:48px; padding:0; }
-		.d-turn :global(svg) { color:var(--text); }
-		.d-txt, .d-auto, .w-act, .w-where { display:none; }
-		.w-place, .w-title { display:inline; }
-		.sq.d-list { display:grid; width:48px; height:48px; }
-		.where-btn { flex:1; align-self:stretch; gap:10px; padding:0 8px 0 12px; border-right:1px solid var(--border); }
-		.where-btn small { letter-spacing:.06em; text-transform:none; }
-		.where-btn strong { font:italic 500 1rem/1.4 var(--font-serif); }
+		.dock { display:none; }
+		:global(html:has(nav.dock)) { --dock-h:0px; }
 
 		.lightbox header { align-items:flex-start; gap:12px; padding:12px 8px 10px 18px; }
 		.lightbox header > b { padding-top:.55em; }
@@ -703,12 +700,6 @@
 		.journey h2 { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:1.3125rem; }
 		.j-auto { padding:0 12px; }
 		.cue { font-size:0.875rem; }
-	}
-	/* Điện thoại nằm ngang: chiều cao quý, hai thanh thu lại còn 48 và 52px. */
-	@media (max-width:1024px) and (max-height:520px) and (orientation:landscape) {
-		.masthead { height:48px; }
-		.dock { height:calc(52px + env(safe-area-inset-bottom,0px)); }
-		:global(html:has(nav.dock)) { --dock-h:52px; }
 	}
 
 	@media (prefers-reduced-motion:reduce) {
