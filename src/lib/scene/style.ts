@@ -1,0 +1,24 @@
+/**
+ * Phong cách vẽ cảnh. 'watercolor' = lớp màu nước (mặc định, chủ sản phẩm chọn 20/12/2026);
+ * 'sketch' = bản phác mực cũ, giữ lại để so sánh. Đổi hằng này, hoặc mở trang với `?scene=sketch`
+ * / `?scene=watercolor` để xem thử không cần build lại.
+ */
+export type SceneStyle = 'watercolor' | 'sketch';
+export const SCENE_STYLE: SceneStyle = 'watercolor';
+
+/** Hình giữ nét cứng, rõ viền (người, vật nuôi, cột lửa/mây): màu loang rất ít. */
+export const CRISP_KINDS: ReadonlySet<string> = new Set([
+	'person', 'crowd', 'sheep', 'baby', 'donkey', 'cow', 'calf', 'goat', 'pillarFire', 'flame', 'dove', 'fish',
+	'serpent', 'frog', 'ark', 'altar', 'menorah', 'censer', 'scroll', 'cross', 'cup', 'sandal', 'basket', 'jar'
+]);
+/** Mảng lớn: loang mạnh, thêm lớp nước chồng. */
+export const WATER_KINDS: ReadonlySet<string> = new Set(['river', 'pool', 'waveWall', 'drops', 'hail']);
+export const GLOW_KINDS: ReadonlySet<string> = new Set(['pillarFire', 'flame', 'sun', 'moon', 'lightning']);
+
+/** Vân giấy: một ô 160px liền mạch (stitchTiles), trình duyệt raster một lần rồi lặp, không chạy lại bộ lọc. */
+const grainSvg =
+	`<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g' x='0' y='0' width='100%' height='100%'>` +
+	`<feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' seed='9' stitchTiles='stitch'/>` +
+	`<feColorMatrix values='0 0 0 0 0.36  0 0 0 0 0.27  0 0 0 0 0.17  2.1 0 0 0 -0.85'/></filter>` +
+	`<rect width='160' height='160' filter='url(#g)'/></svg>`;
+export const GRAIN_URI = `data:image/svg+xml,${encodeURIComponent(grainSvg)}`;

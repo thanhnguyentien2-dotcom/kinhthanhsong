@@ -3,6 +3,7 @@
 	import type { Scene } from '#lib/content/schema.ts';
 	import { Pen, PRIMS } from './prims.ts';
 	import { VIEW, place, restOf, hash } from './motion.ts';
+	import { SCENE_STYLE, CRISP_KINDS, WATER_KINDS, GLOW_KINDS, GRAIN_URI, type SceneStyle } from './style.ts';
 
 	let {
 		scene,
@@ -31,10 +32,23 @@
 		return { x: a.x, y: a.y, r };
 	});
 
+	// Phong cách: hằng SCENE_STYLE, có thể đổi nhanh bằng ?scene=sketch|watercolor (chỉ để so sánh).
+	let override = $state<SceneStyle | null>(null);
+	$effect(() => {
+		const q = new URLSearchParams(location.search).get('scene');
+		override = q === 'sketch' || q === 'watercolor' ? q : null;
+	});
+	const wc = $derived((override ?? SCENE_STYLE) === 'watercolor');
+	// Vài vệt màu loang trên trời, vị trí cố định theo id (khớp prerender).
+	const blooms = $derived.by(() => {
+		const pen = new Pen(hash(id) + 4242);
+		return [0, 1, 2].map((i) => ({ cx: 60 + i * 140 + pen.j(50), cy: 20 + pen.rnd() * 70, rx: 90 + pen.rnd() * 70, ry: 40 + pen.rnd() * 30, o: 0.5 + pen.rnd() * 0.5 }));
+	});
+
 	// Rung nhẹ bằng transform, tránh raster hóa lại bộ lọc nhiễu trên toàn cảnh.
 	let boil = $state(0);
 	$effect(() => {
-		if (!boilFps || typeof document === 'undefined') return;
+		if (!boilFps || wc || typeof document === 'undefined') return;
 		const h = setInterval(() => {
 			if (!document.hidden) boil = (boil + 1) % 3;
 		}, 1000 / boilFps);
@@ -42,7 +56,7 @@
 	});
 </script>
 
-<svg class="sketch" class:night viewBox="0 0 {VIEW.w} {VIEW.h}" preserveAspectRatio="xMidYMax meet" role="img" aria-label={scene.alt}>
+<svg class="sketch" class:night class:wc viewBox="0 0 {VIEW.w} {VIEW.h}" preserveAspectRatio="xMidYMax meet" role="img" aria-label={scene.alt}>
 	<defs>
 		<!-- Lớp màu trời: tính theo khung cảnh (không theo cả tấm nền) để đỉnh tranh luôn đậm nhất; màu lấy từ CSS theo giao diện. -->
 		<linearGradient id="{uid}-sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={VIEW.h}>
@@ -65,11 +79,64 @@
 			<feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="31" />
 			<feColorMatrix type="saturate" values="0" />
 		</filter>
+		{#if wc}
+			<!-- Màu nước: loang mép (dịch điểm + nhòe nhẹ) và hạt sắc tố; chỉ áp vào lớp màu, không đụng nét mực. -->
+			<filter id="{uid}-wc" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+				<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11" result="t" />
+				<feDisplacementMap in="SourceGraphic" in2="t" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="d" />
+				<feGaussianBlur in="d" stdDeviation="0.45" result="b" />
+				<feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="g0" />
+				<feColorMatrix in="g0" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="g" />
+				<feComposite in="b" in2="g" operator="arithmetic" k1="0.5" k2="0.76" k3="0" k4="0" />
+			</filter>
+			<filter id="{uid}-wcfig" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+				<feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="12" result="t" />
+				<feDisplacementMap in="SourceGraphic" in2="t" scale="1.3" xChannelSelector="R" yChannelSelector="G" result="d" />
+				<feGaussianBlur in="d" stdDeviation="0.25" />
+			</filter>
+			<filter id="{uid}-wcbig" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+				<feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="3" seed="8" result="t" />
+				<feDisplacementMap in="SourceGraphic" in2="t" scale="9" xChannelSelector="R" yChannelSelector="G" result="d" />
+				<feGaussianBlur in="d" stdDeviation="1.6" result="b" />
+				<feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="6" result="g0" />
+				<feColorMatrix in="g0" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="g" />
+				<feComposite in="b" in2="g" operator="arithmetic" k1="0.45" k2="0.78" k3="0" k4="0" />
+			</filter>
+			<radialGradient id="{uid}-bloom">
+				<stop offset="0" stop-color={night ? '#6b5a7a' : '#f2c9a0'} stop-opacity={night ? 0.22 : 0.3} />
+				<stop offset="0.55" stop-color={night ? '#3a4a78' : '#a9c7e4'} stop-opacity={night ? 0.14 : 0.16} />
+				<stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+			</radialGradient>
+			<radialGradient id="{uid}-glow">
+				<stop offset="0" stop-color={night ? '#ffb55a' : '#ffd986'} stop-opacity="0.75" />
+				<stop offset="0.45" stop-color={night ? '#f08a3a' : '#f6b45a'} stop-opacity="0.3" />
+				<stop offset="1" stop-color="#f0a03a" stop-opacity="0" />
+			</radialGradient>
+			<!-- Ánh sáng/bóng trên từng mảng màu: sáng ở đỉnh, đậm dần xuống đáy (theo khung từng hình). -->
+			<linearGradient id="{uid}-lit" x1="0" y1="0" x2="0" y2="1">
+				<stop offset="0" stop-color={night ? '#d8c6a8' : '#fff6e0'} stop-opacity={night ? 0.16 : 0.34} />
+				<stop offset="0.6" stop-color="#fff6e0" stop-opacity="0" />
+			</linearGradient>
+			<linearGradient id="{uid}-shade" x1="0" y1="0" x2="0" y2="1">
+				<stop offset="0.4" stop-color="#3a2a4a" stop-opacity="0" />
+				<stop offset="1" stop-color="#3a2a4a" stop-opacity={night ? 0.2 : 0.26} />
+			</linearGradient>
+			<pattern id="{uid}-tooth" width="160" height="160" patternUnits="userSpaceOnUse">
+				<image href={GRAIN_URI} width="160" height="160" />
+			</pattern>
+		{/if}
 	</defs>
 	<rect x="-800" y="-600" width="2000" height="1000" fill="url(#{uid}-sky)" />
+	{#if wc}
+		<g class="wc-sky" aria-hidden="true">
+			{#each blooms as b, i (i)}
+				<ellipse cx={b.cx} cy={b.cy} rx={b.rx} ry={b.ry} fill="url(#{uid}-bloom)" opacity={b.o} />
+			{/each}
+		</g>
+	{/if}
 	{#if !night && sunAt}<circle class="sun-halo" cx={sunAt.x} cy={sunAt.y} r={sunAt.r * 3.2} />{/if}
-	<rect class="atmosphere" x="-40" y="130" width="480" height="210" fill="url(#{uid}-haze)" />
-	<g transform={boilFps ? `translate(${[0, 0.35, -0.35][boil]} ${[0, -0.25, 0.25][boil]})` : undefined}>
+	<rect class="atmosphere" x={wc ? -800 : -40} y="130" width={wc ? 2000 : 480} height="210" fill="url(#{uid}-haze)" />
+	<g transform={boilFps && !wc ? `translate(${[0, 0.35, -0.35][boil]} ${[0, -0.25, 0.25][boil]})` : undefined}>
 		{#each scene.items as it, i (i)}
 			{@const at = place(it, rest)}
 			{@const sh = shapes[i]}
@@ -78,27 +145,53 @@
 				{#if groundShape}
 					<ellipse class="contact-shadow" cx="0" cy="3" rx={it.k === 'mountain' ? 52 : it.k === 'house' ? 27 : it.k === 'crowd' || it.k === 'field' ? 48 : 9} ry={it.k === 'mountain' ? 6 : 2.8} />
 				{/if}
+				{#if wc && GLOW_KINDS.has(it.k)}
+					<circle class="wc-glow" cx="0" cy={it.k === 'pillarFire' ? -Number(it.p?.h ?? 170) / 2 : it.k === 'flame' ? -8 : 0} r={it.k === 'pillarFire' ? Number(it.p?.h ?? 170) * 0.6 : it.k === 'flame' ? 26 : 38} fill="url(#{uid}-glow)" />
+				{/if}
 				<g
-					class="item {it.loop ? `loop-${it.loop}` : ''}"
+					class="item k-{it.k} {it.loop ? `loop-${it.loop}` : ''}"
 					style:--d="{it.d ?? i * 0.18}s"
 					style:--sw={1.5 / it.s}
 					style:--ink={sh.ink}
 				>
-					<g class="wash-layer" filter="url(#{uid}-paint)">
-						{#each sh.wash as w, k (k)}
-							<path class="wash" d={w.d} fill={w.c} fill-opacity={w.o ?? 0.6} />
-						{/each}
-					</g>
+					{#if wc}
+						{@const crisp = CRISP_KINDS.has(it.k)}
+						{@const big = it.k === 'ground' || it.k === 'mountain' || WATER_KINDS.has(it.k)}
+						<!-- Phần tử đang chuyển động (loop) không gắn bộ lọc: tránh raster lại mỗi khung hình. -->
+						<g class="wash-layer" filter={it.loop ? undefined : `url(#${uid}-${crisp ? 'wcfig' : big ? 'wcbig' : 'wc'})`}>
+							{#each sh.wash as w, k (k)}
+								<path class="wash" d={w.d} fill={w.c} fill-opacity={(w.o ?? 0.6) * (night ? 0.8 : 0.9)} stroke={w.c} stroke-opacity={crisp ? 0.35 : 0.5} stroke-width="0.9" stroke-linejoin="round" />
+								{#if !crisp && (w.o ?? 0.6) > 0.4}
+									<path class="wash" d={w.d} fill="url(#{uid}-shade)" style:mix-blend-mode="multiply" />
+									<path class="wash" d={w.d} fill="url(#{uid}-lit)" />
+								{/if}
+								{#if WATER_KINDS.has(it.k) && k === 0}
+									<path class="wash" d={w.d} transform="translate(2 -2.5) scale(0.96)" fill={w.c} fill-opacity="0.32" style:mix-blend-mode="multiply" />
+								{/if}
+							{/each}
+						</g>
+					{:else}
+						<g class="wash-layer" filter="url(#{uid}-paint)">
+							{#each sh.wash as w, k (k)}
+								<path class="wash" d={w.d} fill={w.c} fill-opacity={w.o ?? 0.6} />
+							{/each}
+						</g>
+					{/if}
 					{#each sh.lines as d, k (k)}
-						<path class="ghost" {d} />
+						{#if !wc}<path class="ghost" {d} />{/if}
 						<path class="ln" {d} pathLength="1" style:--k={k} />
 					{/each}
 				</g>
 			</g>
 		{/each}
 	</g>
-	<rect class="paper-grain" x="0" y="0" width={VIEW.w} height={VIEW.h} filter="url(#{uid}-grain)" />
-	<rect class="vignette" x="0" y="0" width={VIEW.w} height={VIEW.h} fill="url(#{uid}-vignette)" />
+	{#if wc}
+		<rect class="paper-tooth" x="-800" y="-600" width="2000" height="1400" fill="url(#{uid}-tooth)" />
+		{#if night}<rect class="lamp-wash" x="-800" y="-600" width="2000" height="1400" />{/if}
+	{:else}
+		<rect class="paper-grain" x="0" y="0" width={VIEW.w} height={VIEW.h} filter="url(#{uid}-grain)" />
+	{/if}
+	{#if !wc}<rect class="vignette" x="0" y="0" width={VIEW.w} height={VIEW.h} fill="url(#{uid}-vignette)" />{/if}
 </svg>
 
 <style>
@@ -171,6 +264,43 @@
 		opacity: 0.13;
 		filter: blur(2.4px);
 		pointer-events: none;
+	}
+	.paper-tooth {
+		pointer-events: none;
+		opacity: 0.36;
+		mix-blend-mode: multiply;
+	}
+	.sketch.night .paper-tooth {
+		opacity: 0.24;
+	}
+	/* Đèn dầu: một lớp ấm, dịu phủ cuối để bản đêm bớt gắt và bớt bão hòa. */
+	.lamp-wash {
+		fill: #8a5a2a;
+		opacity: 0.1;
+		mix-blend-mode: multiply;
+		pointer-events: none;
+	}
+	.wc-glow {
+		pointer-events: none;
+		mix-blend-mode: screen;
+	}
+	/* Nét mực mảnh, ấm, nằm dưới màu; đêm thì dịu đi cho khỏi chói. */
+	.wc .ln {
+		stroke-width: calc(var(--sw) * 0.8);
+		opacity: 0.85;
+	}
+	/* Nét sóng trên nước sẫm: trắng bọt thay vì mực đen. */
+	.wc .k-waveWall .ln,
+	.wc .k-river .ln,
+	.wc .k-pool .ln {
+		stroke: #dcecf2;
+		opacity: 0.6;
+	}
+	.sketch.night.wc .ln {
+		opacity: 0.6;
+	}
+	.sketch.night.wc .wash-layer {
+		opacity: 0.88;
 	}
 	.paper-grain,
 	.vignette {
