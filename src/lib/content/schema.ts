@@ -50,6 +50,7 @@ export const SCENE_KINDS = [
 	// Hình chi tiết cho phần giải thích nghi thức
 	'drops', 'censer', 'bread', 'jar', 'scroll', 'scales', 'horn', 'ephod', 'plan', 'wheel', 'years',
 	'field', 'sheaf', 'laver', 'dove', 'cloth', 'fish', 'mark', 'goat', 'curtain', 'table', 'coins',
+	'grainBasket', 'grainHeap', 'sickle', 'cityGate', 'sandal', 'baby',
 	// Tân Ước
 	'boat', 'cross', 'tomb', 'donkey', 'star', 'manger', 'cup'
 ] as const;

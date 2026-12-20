@@ -1,0 +1,312 @@
+{
+  "scenes": {
+    "gen-creation": {
+      "alt": "Ánh sáng, mặt đất, biển, cây cối và hai người đầu tiên hiện ra dưới bầu trời của ngày sáng tạo thứ sáu.",
+      "items": [
+        {"k":"sun","x":328,"y":58,"p":{"r":23},"loop":"pulse"},
+        {"k":"cloud","x":90,"y":72,"p":{"w":82},"loop":"drift"},
+        {"k":"mountain","x":215,"y":226,"p":{"w":270,"h":72,"color":"#81966d"}},
+        {"k":"ground","x":200,"y":224,"p":{"hills":true,"color":"#7fa06b"}},
+        {"k":"palm","x":80,"y":226,"s":1.15},
+        {"k":"palm","x":300,"y":228,"s":0.9,"flip":true},
+        {"k":"person","x":176,"y":288,"s":1.2,"p":{"robe":"#b87858"}},
+        {"k":"person","x":228,"y":288,"s":1.15,"p":{"robe":"#7d8e72","veil":true,"veilColor":"#d9c5a1"}}
+      ]
+    },
+    "gen-fall": {
+      "alt": "A-đam và Ê-va bước ra khỏi vườn Ê-đen, với con rắn gần cây và bầu trời trở tối.",
+      "items": [
+        {"k":"sun","x":338,"y":60,"p":{"r":17}},
+        {"k":"palm","x":70,"y":225,"s":1.2},
+        {"k":"ground","x":200,"y":224,"p":{"hills":true,"color":"#9e8d63"}},
+        {"k":"serpent","x":292,"y":248,"s":1.15,"flip":true},
+        {"k":"person","x":150,"y":288,"s":1.15,"p":{"robe":"#b87858","pose":"staff"}},
+        {"k":"person","x":200,"y":288,"s":1.08,"p":{"robe":"#796b84","veil":true,"veilColor":"#cbbd9a"}}
+      ]
+    },
+    "gen-before-flood": {
+      "alt": "Nô-ê và gia đình làm chiếc tàu lớn giữa những đám mây tối đang kéo đến.",
+      "items": [
+        {"k":"cloud","x":78,"y":72,"p":{"w":120},"loop":"drift"},
+        {"k":"cloud","x":300,"y":94,"p":{"w":145},"loop":"drift"},
+        {"k":"mountain","x":230,"y":226,"p":{"w":300,"h":65,"color":"#707b6b"}},
+        {"k":"ground","x":200,"y":226,"p":{"hills":true,"color":"#877b5d"}},
+        {"k":"ark","x":270,"y":246,"s":1.35},
+        {"k":"person","x":122,"y":288,"s":1.2,"p":{"pose":"raise","staff":true,"beard":true}}
+      ]
+    },
+    "gen-flood": {
+      "alt": "Chiếc tàu của Nô-ê nổi trên biển lớn dưới bầu trời mưa, còn một cầu vồng hiện lên phía xa.",
+      "items": [
+        {"k":"cloud","x":72,"y":62,"p":{"w":120},"loop":"drift"},
+        {"k":"cloud","x":280,"y":76,"p":{"w":160},"loop":"drift"},
+        {"k":"river","x":200,"y":236,"p":{"w":450,"h":100,"color":"#4c7f91"}},
+        {"k":"ark","x":208,"y":249,"s":1.35,"loop":"bob"},
+        {"k":"birds","x":325,"y":96,"p":{"n":3},"loop":"drift"},
+        {"k":"mountain","x":345,"y":228,"p":{"w":125,"h":115,"color":"#65746d"}}
+      ]
+    },
+    "gen-nations": {
+      "alt": "Tháp Ba-ben vươn lên giữa thành phố trong khi các nhóm người phân tán theo nhiều hướng.",
+      "items": [
+        {"k":"sun","x":332,"y":54},
+        {"k":"ground","x":200,"y":226,"p":{"hills":true,"color":"#b49a69"}},
+        {"k":"bricks","x":204,"y":246,"p":{"w":130,"h":150}},
+        {"k":"crowd","x":95,"y":288,"p":{"n":5},"from":{"x":-50}},
+        {"k":"crowd","x":310,"y":288,"p":{"n":5},"from":{"x":50}},
+        {"k":"birds","x":175,"y":72,"p":{"n":4},"loop":"drift"}
+      ]
+    },
+    "gen-abraham-call": {
+      "alt": "Áp-ra-ham cùng Sa-ra và đoàn người rời quê hương đi về phía xứ Ca-na-an.",
+      "items": [
+        {"k":"sun","x":330,"y":55},
+        {"k":"mountain","x":205,"y":225,"p":{"w":300,"h":78,"color":"#9a8a68"}},
+        {"k":"ground","x":200,"y":224,"p":{"hills":true,"color":"#c1a36e"}},
+        {"k":"tent","x":325,"y":244,"s":0.9},
+        {"k":"person","x":145,"y":288,"s":1.2,"p":{"pose":"staff","beard":true},"from":{"x":-70}},
+        {"k":"person","x":200,"y":288,"s":1.1,"p":{"robe":"#896f8b","veil":true,"veilColor":"#d7c39f"},"from":{"x":-70}},
+        {"k":"sheep","x":272,"y":278,"p":{"n":2}}
+      ]
+    },
+    "gen-covenant": {
+      "alt": "Áp-ra-ham nhìn bầu trời đầy sao tại Măm-rê khi Đức Chúa Trời hứa cho con cháu đông vô số.",
+      "time": "night",
+      "items": [
+        {"k":"stars","x":200,"y":78,"p":{"n":28},"loop":"pulse"},
+        {"k":"moon","x":333,"y":58,"p":{"r":18}},
+        {"k":"mountain","x":210,"y":226,"p":{"w":300,"h":70,"color":"#5e625f"}},
+        {"k":"ground","x":200,"y":225,"p":{"hills":true,"color":"#6f6755"}},
+        {"k":"tent","x":300,"y":247,"s":0.9},
+        {"k":"person","x":155,"y":288,"s":1.2,"p":{"pose":"raise","beard":true}}
+      ]
+    },
+    "gen-sodom": {
+      "alt": "Lót và gia đình rời thành trong khi lửa lưu huỳnh giáng xuống Sô-đôm phía xa.",
+      "items": [
+        {"k":"cloud","x":285,"y":70,"p":{"w":150},"loop":"drift"},
+        {"k":"lightning","x":292,"y":125,"loop":"flash"},
+        {"k":"flame","x":330,"y":216,"s":1.5,"loop":"flicker"},
+        {"k":"ground","x":200,"y":225,"p":{"hills":true,"color":"#a58c65"}},
+        {"k":"house","x":320,"y":225,"s":0.9},
+        {"k":"person","x":108,"y":288,"s":1.12,"p":{"pose":"staff","beard":true},"from":{"x":70}},
+        {"k":"person","x":160,"y":288,"s":1.02,"p":{"robe":"#8e6f70","veil":true,"veilColor":"#cbb89a"},"from":{"x":70}}
+      ]
+    },
+    "gen-isaac-birth": {
+      "alt": "Sa-ra bế đứa trẻ Y-sác trong lều tại Ghê-ra, Áp-ra-ham đứng bên bà vui mừng.",
+      "items": [
+        {"k":"sun","x":330,"y":55},
+        {"k":"ground","x":200,"y":224,"p":{"hills":true,"color":"#c6ab76"}},
+        {"k":"tent","x":295,"y":240,"s":1.15},
+        {"k":"palm","x":78,"y":226,"s":0.85},
+        {"k":"person","x":155,"y":288,"s":1.18,"p":{"beard":true,"pose":"raise"}},
+        {"k":"person","x":215,"y":288,"s":1.1,"p":{"robe":"#8b7088","veil":true,"veilColor":"#dbc6a2"}},
+        {"k":"baby","x":239,"y":270,"s":0.72}
+      ]
+    },
+    "gen-moriah": {
+      "alt": "Trên núi Mô-ri-a, bàn tay Áp-ra-ham dừng lại phía trên Y-sác và một con chiên hiện giữa bụi rậm.",
+      "items": [
+        {"k":"cloud","x":90,"y":68,"p":{"w":100},"loop":"drift"},
+        {"k":"mountain","x":220,"y":228,"p":{"w":330,"h":145,"color":"#927f68"}},
+        {"k":"ground","x":200,"y":224,"p":{"hills":true,"color":"#aa916b"}},
+        {"k":"altar","x":190,"y":258,"s":1.1},
+        {"k":"person","x":118,"y":288,"s":1.2,"p":{"pose":"raise","beard":true}},
+        {"k":"person","x":205,"y":288,"s":1.0,"p":{"robe":"#c7b17f"}},
+        {"k":"sheep","x":300,"y":274,"s":0.9}
+      ]
+    },
+    "gen-machpelah": {
+      "alt": "Áp-ra-ham đứng trước cửa hang Mạc-bê-la, nơi Sa-ra được an táng bên Hê-bơ-rôn.",
+      "items": [
+        {"k":"sun","x":330,"y":56},
+        {"k":"mountain","x":218,"y":226,"p":{"w":300,"h":110,"color":"#938571"}},
+        {"k":"ground","x":200,"y":224,"p":{"hills":true,"color":"#b8a078"}},
+        {"k":"rock","x":282,"y":252,"s":1.45},
+        {"k":"person","x":145,"y":288,"s":1.2,"p":{"pose":"staff","beard":true}},
+        {"k":"person","x":190,"y":288,"s":1.08,"p":{"robe":"#6e7470"}}
+      ]
+    },
+    "gen-rebekah": {
+      "alt": "Rê-bê-ca gặp tôi tớ của Áp-ra-ham bên giếng, chiếc bình nước đặt cạnh đàn lạc đà.",
+      "items": [
+        {"k":"sun","x":330,"y":55},
+        {"k":"mountain","x":210,"y":226,"p":{"w":290,"h":65,"color":"#9c906e"}},
+        {"k":"ground","x":200,"y":224,"p":{"hills":true,"color":"#bda16d"}},
+        {"k":"pool","x":235,"y":252,"s":1.0},
+        {"k":"person","x":150,"y":288,"s":1.15,"p":{"robe":"#826b88","veil":true,"veilColor":"#d4bd96"}},
+        {"k":"person","x":100,"y":288,"s":1.15,"p":{"pose":"staff","beard":true}},
+        {"k":"jar","x":185,"y":270,"s":0.8}
+      ]
+    },
+    "gen-jacob-birthright": {
+      "alt": "Ê-sau trở về từ đồng và đổi phần trưởng nam cho Gia-cốp bên nồi thức ăn nóng.",
+      "items": [
+        {"k":"sun","x":330,"y":55},
+        {"k":"ground","x":200,"y":224,"p":{"hills":true,"color":"#b69d67"}},
+        {"k":"tent","x":310,"y":243,"s":0.95},
+        {"k":"person","x":120,"y":288,"s":1.2,"p":{"robe":"#8e5f4e","pose":"staff"}},
+        {"k":"person","x":205,"y":288,"s":1.15,"p":{"robe":"#6f8390"}},
+        {"k":"flame","x":244,"y":276,"s":0.55,"loop":"flicker"},
+        {"k":"jar","x":265,"y":276,"s":0.8}
+      ]
+    },
+    "gen-bethel": {
+      "alt": "Gia-cốp ngủ bên hòn đá tại Bê-tên, mộng thấy cái thang giữa đất và trời với thiên sứ lên xuống.",
+      "time": "night",
+      "items": [
+        {"k":"stars","x":200,"y":75,"p":{"n":22},"loop":"pulse"},
+        {"k":"moon","x":335,"y":55,"p":{"r":18}},
+        {"k":"mountain","x":210,"y":226,"p":{"w":300,"h":80,"color":"#575f62"}},
+        {"k":"ground","x":200,"y":225,"p":{"hills":true,"color":"#625e50"}},
+        {"k":"pillarFire","x":215,"y":205,"s":0.9,"loop":"flicker"},
+        {"k":"rock","x":105,"y":272,"s":1.1},
+        {"k":"person","x":148,"y":288,"s":1.08,"p":{"pose":"kneel","robe":"#74868a"}}
+      ]
+    },
+    "gen-jacob-family": {
+      "alt": "Gia-cốp cùng gia đình và đàn súc vật rời xứ Ba-đan A-ram để trở về Ca-na-an.",
+      "items": [
+        {"k":"sun","x":330,"y":56},
+        {"k":"mountain","x":210,"y":226,"p":{"w":305,"h":88,"color":"#8f866e"}},
+        {"k":"ground","x":200,"y":224,"p":{"hills":true,"color":"#b59f6d"}},
+        {"k":"person","x":130,"y":288,"s":1.18,"p":{"pose":"staff","robe":"#667d83"},"from":{"x":-80}},
+        {"k":"person","x":190,"y":288,"s":1.08,"p":{"robe":"#856a86","veil":true,"veilColor":"#d7c39e"},"from":{"x":-80}},
+        {"k":"person","x":235,"y":288,"s":1.08,"p":{"robe":"#9b7f61","veil":true,"veilColor":"#d5bd95"},"from":{"x":-80}},
+        {"k":"sheep","x":320,"y":278,"p":{"n":4},"from":{"x":-80}}
+      ]
+    },
+    "gen-peniel": {
+      "alt": "Trong ánh sáng bình minh, Gia-cốp khập khiễng từ suối Ya-bốc để gặp Ê-sau và hai anh em ôm nhau.",
+      "items": [
+        {"k":"sun","x":332,"y":68,"p":{"r":19}},
+        {"k":"river","x":202,"y":256,"p":{"w":450,"h":55,"color":"#628c94"}},
+        {"k":"mountain","x":212,"y":226,"p":{"w":290,"h":72,"color":"#8a7f6a"}},
+        {"k":"ground","x":200,"y":224,"p":{"hills":true,"color":"#b39c71"}},
+        {"k":"person","x":152,"y":288,"s":1.17,"p":{"robe":"#657d84","pose":"staff"},"from":{"x":-40}},
+        {"k":"person","x":248,"y":288,"s":1.22,"p":{"robe":"#9b604a","pose":"spread"},"from":{"x":40}}
+      ]
+    },
+    "gen-shechem": {
+      "alt": "Gia-cốp dựng bàn thờ tại Ên Ê-lô-hê Y-sơ-ra-ên, với thành Si-chem và đồi núi phía sau.",
+      "items": [
+        {"k":"sun","x":330,"y":56},
+        {"k":"mountain","x":210,"y":226,"p":{"w":310,"h":92,"color":"#7e8b6d"}},
+        {"k":"ground","x":200,"y":224,"p":{"hills":true,"color":"#a8a66f"}},
+        {"k":"house","x":318,"y":226,"s":0.85},
+        {"k":"altar","x":205,"y":260,"s":1.05},
+        {"k":"person","x":145,"y":288,"s":1.18,"p":{"robe":"#687e83","pose":"raise"}}
+      ]
+    },
+    "gen-joseph-dreams": {
+      "alt": "Giô-sép kể giấc mơ dưới bầu trời sao trong khi các anh ngồi quanh ông tại Đô-than.",
+      "time": "night",
+      "items": [
+        {"k":"stars","x":190,"y":70,"p":{"n":18},"loop":"pulse"},
+        {"k":"moon","x":334,"y":58},
+        {"k":"ground","x":200,"y":224,"p":{"hills":true,"color":"#6f6956"}},
+        {"k":"person","x":200,"y":288,"s":1.2,"p":{"robe":"#956c7d","pose":"raise"}},
+        {"k":"crowd","x":90,"y":288,"p":{"n":4}},
+        {"k":"crowd","x":310,"y":288,"p":{"n":4}},
+        {"k":"sheaf","x":202,"y":175,"s":0.9}
+      ]
+    },
+    "gen-judah-tamar": {
+      "alt": "Giu-đa nhận ra dấu riêng trong tay Ta-ma và hai đứa trẻ song sinh đánh dấu dòng dõi còn tiếp tục.",
+      "items": [
+        {"k":"sun","x":328,"y":56},
+        {"k":"ground","x":200,"y":224,"p":{"hills":true,"color":"#b69a69"}},
+        {"k":"house","x":320,"y":224,"s":0.85},
+        {"k":"person","x":155,"y":288,"s":1.18,"p":{"robe":"#7d6a54","pose":"raise"}},
+        {"k":"person","x":220,"y":288,"s":1.12,"p":{"robe":"#876d89","veil":true,"veilColor":"#ccb58e"}},
+        {"k":"baby","x":270,"y":278,"s":0.68},
+        {"k":"baby","x":292,"y":278,"s":0.68}
+      ]
+    },
+    "gen-prison": {
+      "alt": "Giô-sép đứng trong ngục tối của Ai Cập, nghe quan cầm chén và quan thợ bánh kể giấc mơ.",
+      "time": "night",
+      "items": [
+        {"k":"moon","x":337,"y":54},
+        {"k":"house","x":205,"y":226,"p":{"w":280,"h":170,"color":"#746b61"},"s":1.2},
+        {"k":"ground","x":200,"y":228,"p":{"hills":false,"color":"#665e54"}},
+        {"k":"person","x":155,"y":288,"s":1.17,"p":{"robe":"#9a8c62","pose":"teach"}},
+        {"k":"person","x":220,"y":288,"s":1.08,"p":{"robe":"#6f7e87"}},
+        {"k":"person","x":278,"y":288,"s":1.08,"p":{"robe":"#8c6d66"}}
+      ]
+    },
+    "gen-joseph-rises": {
+      "alt": "Giô-sép đứng trước kho lúa Ai Cập trong khi bảy năm được mùa đem lại lương thực dồi dào.",
+      "items": [
+        {"k":"sun","x":328,"y":56},
+        {"k":"pyramid","x":302,"y":232,"s":1.1},
+        {"k":"ground","x":200,"y":225,"p":{"hills":false,"color":"#c7a969"}},
+        {"k":"grainHeap","x":98,"y":266,"s":1.2},
+        {"k":"grainHeap","x":205,"y":268,"s":1.4},
+        {"k":"grainBasket","x":300,"y":276,"s":0.9},
+        {"k":"person","x":242,"y":288,"s":1.22,"p":{"robe":"#765c88","pose":"raise"}}
+      ]
+    },
+    "gen-brothers-egypt": {
+      "alt": "Các anh Giô-sép cúi lạy trước quan tổng trấn Ai Cập, không nhận ra chính em mình.",
+      "items": [
+        {"k":"sun","x":330,"y":55},
+        {"k":"pyramid","x":72,"y":232,"s":0.85},
+        {"k":"ground","x":200,"y":225,"p":{"hills":false,"color":"#c5a366"}},
+        {"k":"grainHeap","x":330,"y":266,"s":1.1},
+        {"k":"person","x":258,"y":288,"s":1.25,"p":{"robe":"#765a8a","pose":"spread"}},
+        {"k":"crowd","x":115,"y":288,"p":{"n":5}},
+        {"k":"person","x":180,"y":288,"s":1.0,"p":{"pose":"kneel","robe":"#7d6b59"}}
+      ]
+    },
+    "gen-revealed": {
+      "alt": "Trong cung điện, Giô-sép bộc lộ mình cho anh em; Giu-đa và Bên-gia-min bước đến gần ông.",
+      "items": [
+        {"k":"house","x":202,"y":226,"s":1.25},
+        {"k":"ground","x":200,"y":225,"p":{"hills":false,"color":"#b9a16c"}},
+        {"k":"person","x":150,"y":288,"s":1.2,"p":{"robe":"#765a8a","pose":"spread"}},
+        {"k":"person","x":220,"y":288,"s":1.1,"p":{"robe":"#8e6b51","pose":"kneel"}},
+        {"k":"person","x":275,"y":288,"s":1.0,"p":{"robe":"#6e7f8c"}},
+        {"k":"palm","x":58,"y":226,"s":0.85}
+      ]
+    },
+    "gen-israel-egypt": {
+      "alt": "Gia-cốp cùng cả nhà đến xứ Gô-sen, nơi xe và đoàn người được Giô-sép đón tiếp.",
+      "items": [
+        {"k":"sun","x":330,"y":55},
+        {"k":"pyramid","x":315,"y":232,"s":0.85},
+        {"k":"river","x":70,"y":254,"p":{"w":160,"h":34,"color":"#67929a"}},
+        {"k":"ground","x":200,"y":225,"p":{"hills":true,"color":"#b4a16d"}},
+        {"k":"tent","x":75,"y":244,"s":0.8},
+        {"k":"person","x":200,"y":288,"s":1.18,"p":{"robe":"#667e84","pose":"staff"},"from":{"x":-70}},
+        {"k":"person","x":252,"y":288,"s":1.17,"p":{"robe":"#765a8a","pose":"spread"}},
+        {"k":"crowd","x":130,"y":288,"p":{"n":5},"from":{"x":-70}}
+      ]
+    },
+    "gen-blessing": {
+      "alt": "Gia-cốp nằm trên giường, bắt chéo hai tay để chúc phước Ép-ra-im và Ma-na-se trước mặt Giô-sép.",
+      "items": [
+        {"k":"house","x":200,"y":226,"s":1.15},
+        {"k":"ground","x":200,"y":225,"p":{"hills":false,"color":"#ad9872"}},
+        {"k":"person","x":120,"y":288,"s":1.15,"p":{"robe":"#697f85","pose":"raise"}},
+        {"k":"person","x":215,"y":288,"s":1.02,"p":{"robe":"#765a8a"}},
+        {"k":"person","x":275,"y":288,"s":0.95,"p":{"robe":"#8d7357"}},
+        {"k":"person","x":320,"y":288,"s":0.95,"p":{"robe":"#6f818b"}},
+        {"k":"stars","x":200,"y":66,"p":{"n":8}}
+      ]
+    },
+    "gen-return-promise": {
+      "alt": "Đoàn người đưa Gia-cốp về hang Mạc-bê-la, còn Giô-sép đứng nhìn về Ca-na-an theo lời hứa.",
+      "items": [
+        {"k":"sun","x":326,"y":58},
+        {"k":"mountain","x":212,"y":226,"p":{"w":310,"h":112,"color":"#8d826f"}},
+        {"k":"ground","x":200,"y":224,"p":{"hills":true,"color":"#b39e72"}},
+        {"k":"rock","x":320,"y":254,"s":1.45},
+        {"k":"person","x":105,"y":288,"s":1.18,"p":{"robe":"#765a8a","pose":"raise"}},
+        {"k":"crowd","x":210,"y":288,"p":{"n":6}},
+        {"k":"ark","x":270,"y":270,"s":0.5}
+      ]
+    }
+  }
+}

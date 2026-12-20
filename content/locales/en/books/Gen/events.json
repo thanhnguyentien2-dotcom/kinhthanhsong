@@ -1,0 +1,108 @@
+{
+  "events": {
+    "gen-creation": {
+      "title": "God creates heaven and earth",
+      "summary": "God creates light, sky, sea, plants, and living creatures in six days, then places Adam and Eve in the garden of Eden. He sees that all he has made is very good and rests on the seventh day."
+    },
+    "gen-fall": {
+      "title": "The fall and the first promise",
+      "summary": "Adam and Eve disobey God and must leave the garden. Sin grows as Cain kills Abel, but God promises that the woman’s offspring will crush the serpent."
+    },
+    "gen-before-flood": {
+      "title": "Noah and a corrupt world",
+      "summary": "From Adam to Noah, humanity fills the earth. As wickedness grows, God resolves to judge the world, but Noah finds favor and is told to build an ark."
+    },
+    "gen-flood": {
+      "title": "The flood and the rainbow",
+      "summary": "Noah, his family, and the animals enter the ark as water covers the earth. The ark rests on Ararat; after the waters recede, God makes a covenant and sets the rainbow as its sign."
+    },
+    "gen-nations": {
+      "title": "The nations and the tower of Babel",
+      "summary": "Noah’s descendants spread into nations. At Shinar, people build the tower of Babel to make a name for themselves, so God confuses their speech and scatters them across the earth."
+    },
+    "gen-abraham-call": {
+      "title": "Abram is called and rescues Lot",
+      "summary": "God calls Abram from his homeland to Canaan and promises to make him a great nation. Abram separates from Lot, then rescues him from a coalition of kings."
+    },
+    "gen-covenant": {
+      "title": "The covenant and promised son",
+      "summary": "Abram believes God and is counted righteous. God makes a covenant, changes his name to Abraham, establishes circumcision, and promises that Sarah will bear a son in old age."
+    },
+    "gen-sodom": {
+      "title": "Sodom is judged",
+      "summary": "Abraham welcomes three visitors at Mamre and pleads for Sodom. Angels lead Lot away before sulfur and fire fall on Sodom and Gomorrah."
+    },
+    "gen-isaac-birth": {
+      "title": "Isaac is born",
+      "summary": "Abraham settles in Gerar. At the appointed time Sarah bears Isaac; Hagar and Ishmael are sent away but are preserved by God, and Abraham makes a covenant at Beersheba."
+    },
+    "gen-moriah": {
+      "title": "The test on Mount Moriah",
+      "summary": "God tests Abraham and commands him to offer Isaac. When Abraham obeys, God stops him, provides a ram, and renews the promise to bless all nations through his offspring."
+    },
+    "gen-machpelah": {
+      "title": "Sarah is buried at Machpelah",
+      "summary": "Sarah dies near Hebron. Abraham buys the cave of Machpelah from the Hittites as a family burial place."
+    },
+    "gen-rebekah": {
+      "title": "Isaac marries Rebekah",
+      "summary": "Abraham’s servant travels to Haran to find Isaac a wife. God leads him to Rebekah at a well; she agrees to go to Canaan and becomes Isaac’s wife."
+    },
+    "gen-jacob-birthright": {
+      "title": "Esau and Jacob",
+      "summary": "Rebekah gives birth to Esau and Jacob. Esau sells his birthright, and Jacob later receives Isaac’s blessing and leaves Canaan to escape his brother’s anger."
+    },
+    "gen-bethel": {
+      "title": "The stairway to heaven at Bethel",
+      "summary": "On the way to Haran, Jacob dreams of a stairway joining earth and heaven. The Lord promises to go with him and bring him home; Jacob names the place Bethel, the house of God."
+    },
+    "gen-jacob-family": {
+      "title": "Jacob in Laban’s household",
+      "summary": "Jacob works twenty years in Paddan-aram, marries Leah and Rachel, and has many children while his flocks grow. God tells him to return to Canaan; he departs secretly and makes a covenant with Laban at Gilead."
+    },
+    "gen-peniel": {
+      "title": "Wrestling and reconciliation with Esau",
+      "summary": "By the Jabbok, Jacob wrestles through the night and receives the name Israel. The next day he meets Esau, and the brothers weep, embrace, and reconcile."
+    },
+    "gen-shechem": {
+      "title": "Shechem, Bethel, and Edom",
+      "summary": "Jacob reaches Shechem, where violence follows Dinah’s violation. He returns to Bethel, Rachel dies on the journey, and Esau’s family settles in Edom."
+    },
+    "gen-joseph-dreams": {
+      "title": "Joseph’s dreams",
+      "summary": "Jacob loves Joseph more than his other sons. After Joseph tells dreams in which his family bows to him, his brothers sell him to traders bound for Egypt and deceive their father."
+    },
+    "gen-judah-tamar": {
+      "title": "Judah and Tamar",
+      "summary": "Judah fails to keep his promise to Tamar. She gives birth to Perez and Zerah, preserving the family line God will use in his saving plan."
+    },
+    "gen-prison": {
+      "title": "Joseph in Potiphar’s house and in prison",
+      "summary": "Joseph manages Potiphar’s household but is falsely accused and imprisoned. The Lord remains with him; in prison he interprets dreams for Pharaoh’s cupbearer and baker."
+    },
+    "gen-joseph-rises": {
+      "title": "Joseph rules in Egypt",
+      "summary": "Joseph interprets Pharaoh’s dreams: seven years of abundance followed by seven years of famine. Pharaoh places him over Egypt, and Joseph stores grain during the plentiful years."
+    },
+    "gen-brothers-egypt": {
+      "title": "Joseph’s brothers come to Egypt",
+      "summary": "Famine reaches Canaan, so Jacob sends his sons to buy grain in Egypt. Joseph recognizes them but hides his identity, keeps Simeon, and requires that Benjamin come on the second journey."
+    },
+    "gen-revealed": {
+      "title": "Joseph reveals himself to his brothers",
+      "summary": "Judah offers himself in Benjamin’s place, showing a changed heart. Joseph reveals his identity, forgives his brothers, and says God sent him ahead to preserve many lives."
+    },
+    "gen-israel-egypt": {
+      "title": "Israel goes down to Goshen",
+      "summary": "God reassures Jacob in a vision at Beersheba. The whole family of seventy goes to Egypt; Joseph settles them in Goshen and provides for them during the famine."
+    },
+    "gen-blessing": {
+      "title": "Jacob blesses his sons",
+      "summary": "Jacob adopts Ephraim and Manasseh, crossing his hands to bless them. Near death, he gathers his sons and speaks blessing and prophecy about each tribe."
+    },
+    "gen-return-promise": {
+      "title": "Jacob’s burial and Joseph’s faith",
+      "summary": "Joseph takes Jacob to be buried at Machpelah. He reassures his frightened brothers that God turned evil into good, and before dying reminds them of God’s promise to bring them home."
+    }
+  }
+}

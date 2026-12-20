@@ -1,0 +1,30 @@
+{
+  "scenes": {
+    "gen-creation": {"alt":"Light, land, seas, plants, and the first two people appear beneath the sky of the sixth day."},
+    "gen-fall": {"alt":"Adam and Eve leave Eden as the serpent waits near the tree and the sky darkens."},
+    "gen-before-flood": {"alt":"Noah and his family work on the great ark while dark clouds gather."},
+    "gen-flood": {"alt":"Noah’s ark floats on a vast sea beneath storm clouds as a rainbow appears in the distance."},
+    "gen-nations": {"alt":"The tower of Babel rises above the city while groups of people scatter in different directions."},
+    "gen-abraham-call": {"alt":"Abraham, Sarah, and their household leave for Canaan with tents and flocks."},
+    "gen-covenant": {"alt":"Abraham looks up at a star-filled sky at Mamre as God promises countless descendants."},
+    "gen-sodom": {"alt":"Lot and his family flee as fire rains on Sodom in the distance."},
+    "gen-isaac-birth": {"alt":"Sarah holds the infant Isaac in her tent at Gerar while Abraham rejoices beside her."},
+    "gen-moriah": {"alt":"On Moriah, Abraham stops above Isaac as a ram appears in the thicket."},
+    "gen-machpelah": {"alt":"Abraham stands at the cave of Machpelah, where Sarah is laid to rest near Hebron."},
+    "gen-rebekah": {"alt":"Rebekah meets Abraham’s servant at a well, with a water jar beside the camels."},
+    "gen-jacob-birthright": {"alt":"Esau returns from the field and trades his birthright to Jacob for a steaming meal."},
+    "gen-bethel": {"alt":"Jacob sleeps by a stone at Bethel, dreaming of a stairway between earth and heaven with angels ascending and descending."},
+    "gen-jacob-family": {"alt":"Jacob, his family, and their flocks leave Paddan-aram to return to Canaan."},
+    "gen-peniel": {"alt":"At dawn Jacob limps from the Jabbok and meets Esau, and the brothers embrace."},
+    "gen-shechem": {"alt":"Jacob builds an altar at El-elohe-Israel, with Shechem and its hills behind him."},
+    "gen-joseph-dreams": {"alt":"Joseph tells his dreams beneath the stars while his brothers sit around him at Dothan."},
+    "gen-judah-tamar": {"alt":"Judah recognizes Tamar’s tokens, and the twins mark the continuation of the family line."},
+    "gen-prison": {"alt":"Joseph listens to the cupbearer and baker describe their dreams in an Egyptian prison."},
+    "gen-joseph-rises": {"alt":"Joseph stands before Egypt’s grain stores as seven abundant harvests provide food for the future."},
+    "gen-brothers-egypt": {"alt":"Joseph’s brothers bow before Egypt’s governor without recognizing their own brother."},
+    "gen-revealed": {"alt":"In the palace, Joseph reveals himself as Judah and Benjamin approach."},
+    "gen-israel-egypt": {"alt":"Jacob’s household arrives in Goshen, where Joseph welcomes the wagons and travelers."},
+    "gen-blessing": {"alt":"Jacob crosses his hands to bless Ephraim and Manasseh as Joseph stands beside them."},
+    "gen-return-promise": {"alt":"A procession takes Jacob to Machpelah while Joseph looks toward Canaan and God’s promise."}
+  }
+}

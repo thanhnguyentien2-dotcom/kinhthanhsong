@@ -1,5 +1,89 @@
 {
   "characters": {
+    "adam": {
+      "name": "Adam",
+      "summary": "The first man, formed by God from the dust."
+    },
+    "eve": {
+      "name": "Eve",
+      "summary": "The first woman, the mother of all living."
+    },
+    "noah": {
+      "name": "Noah",
+      "summary": "The righteous man whom God preserved through the flood in the ark."
+    },
+    "abraham": {
+      "name": "Abraham",
+      "aliases": [
+        "Abram"
+      ],
+      "summary": "The patriarch who trusted God’s promise and received the covenant."
+    },
+    "sarah": {
+      "name": "Sarah",
+      "aliases": [
+        "Sarai"
+      ],
+      "summary": "Abraham’s wife and the mother of Isaac, the promised son."
+    },
+    "lot": {
+      "name": "Lot",
+      "summary": "Abraham’s nephew, rescued from Sodom."
+    },
+    "hagar": {
+      "name": "Hagar",
+      "summary": "Sarah’s Egyptian servant and Ishmael’s mother."
+    },
+    "ishmael": {
+      "name": "Ishmael",
+      "summary": "The son of Abraham and Hagar."
+    },
+    "isaac": {
+      "name": "Isaac",
+      "summary": "The promised son of Abraham and Sarah."
+    },
+    "rebekah": {
+      "name": "Rebekah",
+      "summary": "Isaac’s wife and the mother of Esau and Jacob."
+    },
+    "jacob": {
+      "name": "Jacob",
+      "aliases": [
+        "Israel"
+      ],
+      "summary": "Isaac’s son, renamed Israel and father of the twelve tribes."
+    },
+    "esau": {
+      "name": "Esau",
+      "aliases": [
+        "Edom"
+      ],
+      "summary": "Jacob’s twin brother and ancestor of Edom."
+    },
+    "laban": {
+      "name": "Laban",
+      "summary": "Rebekah’s brother and the father of Leah and Rachel."
+    },
+    "leah": {
+      "name": "Leah",
+      "summary": "Jacob’s first wife, mother of Reuben, Simeon, Levi, Judah, and others."
+    },
+    "rachel": {
+      "name": "Rachel",
+      "summary": "Jacob’s wife and the mother of Joseph and Benjamin."
+    },
+    "joseph": {
+      "name": "Joseph",
+      "summary": "Jacob and Rachel’s son, whom God used to preserve the family during famine."
+    },
+    "judah": {
+      "name": "Judah",
+      "summary": "Jacob’s fourth son, whose line receives the promise concerning a ruler."
+    },
+    "benjamin": {
+      "name": "Benjamin",
+      "summary": "Joseph’s younger brother, the son of Jacob and Rachel."
+    },
     "moses": {
       "name": "Moses",
       "summary": "Called by God to lead Israel out of Egypt."
@@ -65,6 +149,45 @@
     "ithamar": {
       "name": "Ithamar",
       "summary": "Aaron’s youngest son, a priest."
+    },
+    "elimelech": {
+      "name": "Elimelech",
+      "summary": "Naomi’s husband, who took his family from Bethlehem to Moab and died there."
+    },
+    "naomi": {
+      "name": "Naomi",
+      "summary": "Elimelech’s wife; after losing her husband and sons, she returned to Bethlehem with Ruth."
+    },
+    "mahlon": {
+      "name": "Mahlon",
+      "summary": "Son of Elimelech and Naomi, and husband of Ruth."
+    },
+    "chilion": {
+      "name": "Chilion",
+      "summary": "Son of Elimelech and Naomi, and husband of Orpah."
+    },
+    "orpah": {
+      "name": "Orpah",
+      "summary": "Naomi’s Moabite daughter-in-law, who returned to her own home after her husband died."
+    },
+    "ruth": {
+      "name": "Ruth",
+      "summary": "Naomi’s Moabite daughter-in-law, who faithfully followed her to Bethlehem and became Boaz’s wife."
+    },
+    "boaz": {
+      "name": "Boaz",
+      "summary": "A wealthy relative of Elimelech who protected Ruth, redeemed the family property, and married her."
+    },
+    "nearest-kinsman": {
+      "name": "The nearer relative",
+      "aliases": [
+        "Kinsman-redeemer"
+      ],
+      "summary": "The man with the first right to redeem Elimelech’s property, who yielded that right to Boaz."
+    },
+    "obed": {
+      "name": "Obed",
+      "summary": "Son of Boaz and Ruth, father of Jesse and grandfather of David."
     },
     "jesus": {
       "name": "Jesus",

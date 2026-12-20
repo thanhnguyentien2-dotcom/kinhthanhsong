@@ -1,0 +1,15 @@
+{
+  "title": "Genesis",
+  "shortTitle": "Genesis",
+  "abbr": "Gen",
+  "intro": "From creation and the flood to the patriarchs and Jacob’s descendants going down to Egypt.",
+  "hypotheses": {},
+  "acts": {
+    "creation": "Creation and the fall",
+    "flood": "Flood and the nations",
+    "abraham": "Abraham trusts",
+    "jacob": "Jacob’s family line",
+    "joseph": "Joseph in Egypt",
+    "promise": "The family is preserved"
+  }
+}

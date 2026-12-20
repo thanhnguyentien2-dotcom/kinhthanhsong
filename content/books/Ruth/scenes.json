@@ -1,0 +1,921 @@
+{
+  "scenes": {
+    "ru-famine": {
+      "alt": "Gia đình Ê-li-mê-léc rời Bết-lê-hem qua cánh đồng úa tàn để kiều ngụ tại Mô-áp.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 55,
+          "p": {
+            "r": 21
+          },
+          "loop": "pulse"
+        },
+        {
+          "k": "cloud",
+          "x": 105,
+          "y": 68,
+          "p": {
+            "w": 78
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "mountain",
+          "x": 285,
+          "y": 226,
+          "p": {
+            "w": 220,
+            "h": 76,
+            "color": "#b7a27d"
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 224,
+          "p": {
+            "hills": true,
+            "color": "#c7a66c"
+          }
+        },
+        {
+          "k": "field",
+          "x": 315,
+          "y": 236,
+          "p": {
+            "w": 180,
+            "rows": 2,
+            "color": "#b99852"
+          }
+        },
+        {
+          "k": "house",
+          "x": 55,
+          "y": 228,
+          "s": 0.8
+        },
+        {
+          "k": "person",
+          "x": 135,
+          "y": 284,
+          "s": 1.2,
+          "p": {
+            "pose": "staff",
+            "beard": true
+          },
+          "from": {
+            "x": -70
+          }
+        },
+        {
+          "k": "person",
+          "x": 180,
+          "y": 286,
+          "s": 1.1,
+          "p": {
+            "robe": "#8c6f8e",
+            "veil": true,
+            "veilColor": "#d6c0a1"
+          },
+          "from": {
+            "x": -70
+          }
+        },
+        {
+          "k": "person",
+          "x": 225,
+          "y": 284,
+          "p": {
+            "robe": "#7d8fa0"
+          },
+          "from": {
+            "x": -70
+          }
+        },
+        {
+          "k": "person",
+          "x": 260,
+          "y": 288,
+          "s": 0.95,
+          "p": {
+            "robe": "#6f8a63"
+          },
+          "from": {
+            "x": -70
+          }
+        }
+      ]
+    },
+    "ru-loyalty": {
+      "alt": "Trên đường rời Mô-áp, Oït-ba quay lại, còn Ru-tơ ôm lấy Na-ô-mi và quyết tâm theo bà.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 55
+        },
+        {
+          "k": "mountain",
+          "x": 120,
+          "y": 224,
+          "p": {
+            "w": 220,
+            "h": 105
+          }
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 224,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "person",
+          "x": 82,
+          "y": 282,
+          "s": 1.1,
+          "flip": true,
+          "p": {
+            "robe": "#a68a5b"
+          },
+          "from": {
+            "x": 70
+          }
+        },
+        {
+          "k": "person",
+          "x": 230,
+          "y": 286,
+          "s": 1.2,
+          "p": {
+            "robe": "#8c6f8e",
+            "pose": "stand"
+          }
+        },
+        {
+          "k": "person",
+          "x": 270,
+          "y": 288,
+          "s": 1.15,
+          "p": {
+            "robe": "#7d8fa0",
+            "pose": "staff"
+          }
+        }
+      ]
+    },
+    "ru-homecoming": {
+      "alt": "Na-ô-mi và Ru-tơ trở về Bết-lê-hem khi mùa gặt lúa mạch bắt đầu; dân thành ra đón và hỏi nhau.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 55
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 224,
+          "p": {
+            "hills": true,
+            "color": "#b9b97a"
+          }
+        },
+        {
+          "k": "cloud",
+          "x": 92,
+          "y": 74,
+          "p": {
+            "w": 88
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "birds",
+          "x": 155,
+          "y": 64,
+          "p": {
+            "n": 4
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "mountain",
+          "x": 205,
+          "y": 226,
+          "p": {
+            "w": 285,
+            "h": 72,
+            "color": "#8d9470"
+          }
+        },
+        {
+          "k": "house",
+          "x": 350,
+          "y": 224,
+          "s": 0.58
+        },
+        {
+          "k": "house",
+          "x": 300,
+          "y": 222,
+          "s": 0.9
+        },
+        {
+          "k": "house",
+          "x": 352,
+          "y": 228,
+          "s": 0.75
+        },
+        {
+          "k": "field",
+          "x": 80,
+          "y": 238,
+          "p": {
+            "w": 120
+          }
+        },
+        {
+          "k": "cloud",
+          "x": 105,
+          "y": 72,
+          "p": {
+            "w": 78
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "mountain",
+          "x": 230,
+          "y": 224,
+          "p": {
+            "w": 280,
+            "h": 65,
+            "color": "#89916c"
+          }
+        },
+        {
+          "k": "person",
+          "x": 175,
+          "y": 284,
+          "s": 1.2,
+          "p": {
+            "robe": "#8c6f8e",
+            "pose": "staff"
+          },
+          "from": {
+            "x": -90
+          }
+        },
+        {
+          "k": "cloud",
+          "x": 88,
+          "y": 70,
+          "p": {
+            "w": 78
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "mountain",
+          "x": 230,
+          "y": 226,
+          "p": {
+            "w": 270,
+            "h": 58,
+            "color": "#a49a79"
+          }
+        },
+        {
+          "k": "person",
+          "x": 220,
+          "y": 286,
+          "s": 1.15,
+          "p": {
+            "robe": "#7d8fa0",
+            "pose": "staff"
+          },
+          "from": {
+            "x": -90
+          }
+        },
+        {
+          "k": "cloud",
+          "x": 95,
+          "y": 72,
+          "p": {
+            "w": 84
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "birds",
+          "x": 170,
+          "y": 58,
+          "p": {
+            "n": 4
+          },
+          "loop": "drift"
+        },
+        {
+          "k": "crowd",
+          "x": 310,
+          "y": 282,
+          "p": {
+            "n": 7,
+            "w": 90
+          }
+        }
+      ]
+    },
+    "ru-gleaning": {
+      "alt": "Ru-tơ cúi mót lúa sau các người gặt trong cánh đồng của Bô-ô, xa xa là Bết-lê-hem.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 55
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 224
+        },
+        {
+          "k": "field",
+          "x": 190,
+          "y": 244,
+          "p": {
+            "w": 350,
+            "rows": 4
+          }
+        },
+        {
+          "k": "sheaf",
+          "x": 320,
+          "y": 250
+        },
+        {
+          "k": "sheaf",
+          "x": 345,
+          "y": 252,
+          "s": 0.8
+        },
+        {
+          "k": "grainBasket",
+          "x": 72,
+          "y": 286,
+          "s": 0.7
+        },
+        {
+          "k": "sickle",
+          "x": 270,
+          "y": 278,
+          "s": 0.65
+        },
+        {
+          "k": "person",
+          "x": 110,
+          "y": 282,
+          "s": 1.15,
+          "p": {
+            "robe": "#7d8fa0",
+            "pose": "kneel",
+            "veil": true,
+            "veilColor": "#c9d2cc"
+          }
+        },
+        {
+          "k": "person",
+          "x": 235,
+          "y": 278,
+          "s": 1.1,
+          "p": {
+            "robe": "#a68a5b",
+            "pose": "carry"
+          }
+        },
+        {
+          "k": "person",
+          "x": 275,
+          "y": 282,
+          "p": {
+            "robe": "#b5653d",
+            "pose": "carry"
+          }
+        }
+      ]
+    },
+    "ru-boaz-kindness": {
+      "alt": "Bô-ô nói lời che chở với Ru-tơ trong đồng lúa và chỉ cho các đầy tớ dành gié lúa cho nàng.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 55
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 224,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "field",
+          "x": 250,
+          "y": 244,
+          "p": {
+            "w": 300,
+            "rows": 4
+          }
+        },
+        {
+          "k": "sheaf",
+          "x": 65,
+          "y": 250,
+          "s": 1.1
+        },
+        {
+          "k": "house",
+          "x": 350,
+          "y": 222,
+          "s": 0.7
+        },
+        {
+          "k": "grainBasket",
+          "x": 300,
+          "y": 286,
+          "s": 0.65
+        },
+        {
+          "k": "person",
+          "x": 195,
+          "y": 282,
+          "s": 1.25,
+          "p": {
+            "robe": "#a68a5b",
+            "pose": "raise",
+            "beard": true
+          }
+        },
+        {
+          "k": "person",
+          "x": 255,
+          "y": 284,
+          "s": 1.1,
+          "p": {
+            "robe": "#7d8fa0",
+            "pose": "kneel",
+            "veil": true,
+            "veilColor": "#c9d2cc"
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 335,
+          "y": 284,
+          "p": {
+            "n": 5,
+            "w": 75
+          }
+        }
+      ]
+    },
+    "ru-barley": {
+      "alt": "Ru-tơ mang một ê-pha lúa mạch về nhà; Na-ô-mi vui nhận và hỏi nàng đã mót ở ruộng ai.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 55
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 224
+        },
+        {
+          "k": "house",
+          "x": 310,
+          "y": 232,
+          "s": 1.1
+        },
+        {
+          "k": "sheaf",
+          "x": 115,
+          "y": 255,
+          "s": 1.25
+        },
+        {
+          "k": "grainBasket",
+          "x": 145,
+          "y": 284,
+          "s": 1.25
+        },
+        {
+          "k": "person",
+          "x": 165,
+          "y": 286,
+          "s": 1.15,
+          "p": {
+            "robe": "#7d8fa0",
+            "pose": "carry",
+            "veil": true,
+            "veilColor": "#c9d2cc"
+          },
+          "from": {
+            "x": -100
+          }
+        },
+        {
+          "k": "person",
+          "x": 245,
+          "y": 284,
+          "s": 1.2,
+          "p": {
+            "robe": "#8c6f8e",
+            "pose": "teach",
+            "veil": true,
+            "veilColor": "#d6c0a1"
+          }
+        }
+      ]
+    },
+    "ru-naomi-plan": {
+      "alt": "Trong nhà, Na-ô-mi chỉ dẫn Ru-tơ chuẩn bị đi đến sân đạp lúa của Bô-ô.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 55
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 224
+        },
+        {
+          "k": "house",
+          "x": 200,
+          "y": 235,
+          "s": 1.9
+        },
+        {
+          "k": "person",
+          "x": 135,
+          "y": 282,
+          "s": 1.25,
+          "p": {
+            "robe": "#8c6f8e",
+            "pose": "teach"
+          }
+        },
+        {
+          "k": "person",
+          "x": 230,
+          "y": 282,
+          "s": 1.15,
+          "p": {
+            "robe": "#7d8fa0",
+            "pose": "stand"
+          }
+        },
+        {
+          "k": "jar",
+          "x": 285,
+          "y": 282,
+          "s": 0.7
+        }
+      ]
+    },
+    "ru-threshing-floor": {
+      "time": "night",
+      "alt": "Đêm ở sân đạp lúa, Ru-tơ quỳ tại chân Bô-ô giữa các đống lúa mạch và xin ông đắp mền che chở.",
+      "items": [
+        {
+          "k": "stars",
+          "x": 200,
+          "y": 100,
+          "p": {
+            "n": 22
+          }
+        },
+        {
+          "k": "moon",
+          "x": 335,
+          "y": 48,
+          "loop": "pulse"
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 228
+        },
+        {
+          "k": "sheaf",
+          "x": 90,
+          "y": 250,
+          "s": 1.2
+        },
+        {
+          "k": "sheaf",
+          "x": 315,
+          "y": 252,
+          "s": 1.3
+        },
+        {
+          "k": "grainHeap",
+          "x": 240,
+          "y": 260,
+          "p": {
+            "w": 115,
+            "h": 46
+          }
+        },
+        {
+          "k": "cloth",
+          "x": 230,
+          "y": 292,
+          "p": {
+            "w": 70,
+            "h": 10,
+            "color": "#c9b48a"
+          }
+        },
+        {
+          "k": "person",
+          "x": 210,
+          "y": 270,
+          "s": 1.2,
+          "p": {
+            "robe": "#a68a5b",
+            "pose": "kneel",
+            "beard": true
+          }
+        },
+        {
+          "k": "person",
+          "x": 155,
+          "y": 286,
+          "s": 1.1,
+          "p": {
+            "robe": "#7d8fa0",
+            "pose": "kneel",
+            "veil": true,
+            "veilColor": "#b9c5bf"
+          }
+        }
+      ]
+    },
+    "ru-gate": {
+      "alt": "Tại cửa Bết-lê-hem, Bô-ô ngồi với mười trưởng lão và hỏi bà con gần hơn về quyền chuộc.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 55
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 224
+        },
+        {
+          "k": "cityGate",
+          "x": 205,
+          "y": 242,
+          "p": {
+            "w": 245,
+            "h": 72
+          }
+        },
+        {
+          "k": "sandal",
+          "x": 265,
+          "y": 292,
+          "s": 0.65
+        },
+        {
+          "k": "person",
+          "x": 150,
+          "y": 282,
+          "s": 1.2,
+          "p": {
+            "robe": "#a68a5b",
+            "pose": "teach",
+            "beard": true
+          }
+        },
+        {
+          "k": "person",
+          "x": 225,
+          "y": 284,
+          "s": 1.15,
+          "p": {
+            "robe": "#7d8fa0",
+            "pose": "stand",
+            "beard": true
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 310,
+          "y": 282,
+          "p": {
+            "n": 10,
+            "w": 120
+          }
+        }
+      ]
+    },
+    "ru-redemption": {
+      "alt": "Bô-ô và Ru-tơ đứng trước các trưởng lão và dân Bết-lê-hem, nhận lời chúc phước về sự kết hôn.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 55
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 224,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "house",
+          "x": 330,
+          "y": 230,
+          "s": 1.2
+        },
+        {
+          "k": "person",
+          "x": 170,
+          "y": 282,
+          "s": 1.25,
+          "p": {
+            "robe": "#a68a5b",
+            "pose": "raise",
+            "beard": true
+          }
+        },
+        {
+          "k": "person",
+          "x": 225,
+          "y": 284,
+          "s": 1.15,
+          "p": {
+            "robe": "#7d8fa0"
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 320,
+          "y": 286,
+          "p": {
+            "n": 12,
+            "w": 130
+          },
+          "loop": "bob"
+        }
+      ]
+    },
+    "ru-obed": {
+      "alt": "Na-ô-mi bồng bé Ô-bết trong lòng, cùng Ru-tơ và các phụ nữ Bết-lê-hem vui mừng.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 55
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 224
+        },
+        {
+          "k": "house",
+          "x": 310,
+          "y": 232,
+          "s": 1.2
+        },
+        {
+          "k": "person",
+          "x": 185,
+          "y": 286,
+          "s": 1.25,
+          "p": {
+            "robe": "#8c6f8e",
+            "pose": "stand"
+          }
+        },
+        {
+          "k": "baby",
+          "x": 185,
+          "y": 278,
+          "s": 0.55
+        },
+        {
+          "k": "person",
+          "x": 250,
+          "y": 286,
+          "s": 1.15,
+          "p": {
+            "robe": "#7d8fa0",
+            "veil": true,
+            "veilColor": "#c9d2cc"
+          }
+        },
+        {
+          "k": "crowd",
+          "x": 90,
+          "y": 286,
+          "p": {
+            "n": 6,
+            "w": 80
+          }
+        }
+      ]
+    },
+    "ru-genealogy": {
+      "alt": "Cuộn gia phổ mở ra nối Bô-ô, Ru-tơ, Ô-bết, Y-sai và Đa-vít trong dòng dõi dẫn về Bết-lê-hem.",
+      "items": [
+        {
+          "k": "sun",
+          "x": 330,
+          "y": 55
+        },
+        {
+          "k": "ground",
+          "x": 200,
+          "y": 224,
+          "p": {
+            "hills": true
+          }
+        },
+        {
+          "k": "house",
+          "x": 70,
+          "y": 222,
+          "s": 0.72
+        },
+        {
+          "k": "cityGate",
+          "x": 330,
+          "y": 232,
+          "s": 0.55,
+          "p": {
+            "w": 150,
+            "h": 70
+          }
+        },
+        {
+          "k": "scroll",
+          "x": 200,
+          "y": 140,
+          "s": 2.2,
+          "loop": "bob"
+        },
+        {
+          "k": "crowd",
+          "x": 200,
+          "y": 286,
+          "p": {
+            "n": 14,
+            "w": 280
+          },
+          "loop": "bob"
+        },
+        {
+          "k": "person",
+          "x": 145,
+          "y": 282,
+          "s": 0.95,
+          "p": {
+            "robe": "#a68a5b",
+            "beard": true
+          }
+        },
+        {
+          "k": "person",
+          "x": 255,
+          "y": 282,
+          "s": 0.95,
+          "p": {
+            "robe": "#7d8fa0",
+            "veil": true,
+            "veilColor": "#c9d2cc"
+          }
+        }
+      ]
+    }
+  }
+}

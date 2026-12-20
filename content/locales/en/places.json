@@ -1,5 +1,88 @@
 {
   "places": {
+    "eden": {
+      "name": "Garden of Eden",
+      "aliases": [
+        "Eden"
+      ],
+      "note": "Near the headwaters described in Genesis 2; its exact location is unknown."
+    },
+    "ararat": {
+      "name": "Mountains of Ararat",
+      "aliases": [
+        "Ararat"
+      ],
+      "note": "The highlands of Ararat; Genesis does not identify a particular peak."
+    },
+    "babel": {
+      "name": "Babel",
+      "aliases": [
+        "Babylon"
+      ],
+      "note": "A city in the land of Shinar, in southern Mesopotamia, traditionally linked to Babylon."
+    },
+    "haran": {
+      "name": "Haran",
+      "note": "A city in upper Mesopotamia where Terah and Abram settled."
+    },
+    "canaan": {
+      "name": "Land of Canaan",
+      "aliases": [
+        "Canaan",
+        "Promised Land"
+      ],
+      "note": "The land promised to Abraham and his descendants."
+    },
+    "mamre": {
+      "name": "Mamre",
+      "aliases": [
+        "Hebron",
+        "Machpelah"
+      ],
+      "note": "Near Hebron, where Abraham camped and his family was buried in the cave of Machpelah."
+    },
+    "sodom": {
+      "name": "Sodom",
+      "note": "A city of the Jordan plain, commonly located near the southern Dead Sea."
+    },
+    "gerar": {
+      "name": "Gerar",
+      "note": "A city in the Negev, placed in the area of Tell Abu Hureira / Tell Haror."
+    },
+    "moriah": {
+      "name": "Mount Moriah",
+      "aliases": [
+        "Moriah"
+      ],
+      "note": "The mountain region where Abraham offered Isaac; tradition associates it with Jerusalem’s Temple Mount."
+    },
+    "bethel": {
+      "name": "Bethel",
+      "note": "Where Jacob dreamed of the stairway to heaven; near modern Beitin."
+    },
+    "paddan-aram": {
+      "name": "Paddan-aram",
+      "aliases": [
+        "Mesopotamia"
+      ],
+      "note": "Upper Mesopotamia around Haran, where Laban lived."
+    },
+    "peniel": {
+      "name": "Peniel",
+      "aliases": [
+        "Penuel",
+        "Jabbok"
+      ],
+      "note": "A place by the Jabbok where Jacob wrestled and then met Esau."
+    },
+    "shechem": {
+      "name": "Shechem",
+      "note": "The valley between Ebal and Gerizim, where Jacob built an altar."
+    },
+    "dothan": {
+      "name": "Dothan",
+      "note": "A valley north of Shechem, where Joseph’s brothers sold him to traders."
+    },
     "goshen": {
       "name": "Land of Goshen",
       "aliases": [
@@ -105,6 +188,13 @@
         "Midian"
       ],
       "note": "East of the Gulf of Aqaba, in the northwest of the Arabian Peninsula; where Moses lived for 40 years."
+    },
+    "moab": {
+      "name": "Land of Moab",
+      "aliases": [
+        "Moab"
+      ],
+      "note": "The plateau east of the Dead Sea, where Elimelech’s family lived during the famine."
     },
     "bethlehem": {
       "name": "Bethlehem",

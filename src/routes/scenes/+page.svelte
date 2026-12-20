@@ -97,14 +97,17 @@
 		gap: 0.5rem 1rem;
 		margin: -1rem -1.25rem 1rem;
 		padding: 0.75rem 1.25rem;
-		background: color-mix(in srgb, var(--panel) 92%, transparent);
-		backdrop-filter: blur(6px);
-		border-bottom: 1px solid var(--line);
+		background: var(--surface);
+		border-bottom: 1px solid var(--border-strong);
 		font: 0.8125rem var(--ui);
 	}
 	h1 {
 		margin: 0;
-		font: 600 1.125rem var(--serif);
+		font: 700 1.25rem var(--serif);
+	}
+	input[type='range'],
+	input[type='checkbox'] {
+		accent-color: var(--text);
 	}
 	h2 {
 		margin: 1.5rem 0 0.75rem;
@@ -120,7 +123,7 @@
 		min-width: 12rem;
 		padding: 0.375rem 0.625rem;
 		border: 1px solid var(--line-strong);
-		border-radius: 8px;
+		border-radius: 3px;
 		background: var(--panel);
 		color: var(--ink);
 		font: inherit;
@@ -148,7 +151,7 @@
 		aspect-ratio: 4 / 3;
 		overflow: hidden;
 		border: 1px solid var(--line-strong);
-		border-radius: 6px;
+		border-radius: 3px;
 		background-color: var(--paper);
 		background-image: radial-gradient(circle, var(--paper-dot) 1px, transparent 1.3px);
 		background-size: 18px 18px;
@@ -169,10 +172,12 @@
 		top: 6px;
 		left: 6px;
 		padding: 1px 6px;
-		border-radius: 999px;
-		background: #16213a;
-		color: #eadfc8;
-		font: 0.6875rem var(--ui);
+		border-radius: 2px;
+		background: var(--text);
+		color: var(--surface);
+		font: 600 0.625rem/1.6 var(--ui);
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
 	}
 	figcaption {
 		display: flex;

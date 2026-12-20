@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { t } from '#lib/app/i18n.svelte.ts';
+	import { isDark, watchDark } from '#lib/app/theme.ts';
 	import { onMount } from 'svelte';
 	import type * as THREE from 'three';
 	import type { Built } from './build.ts';
@@ -12,7 +13,14 @@
 	 * Khung nhìn 3D (three.js, tải khi cần). Camera bay mượt giữa các bước; người đọc kéo để xoay,
 	 * cuộn hoặc chụm hai ngón để phóng to. Nhãn bám theo điểm neo của mô hình. Chỉ vẽ khi có thay đổi
 	 * hoặc có lửa cháy; tạm dừng khi tab bị ẩn hoặc khung ra khỏi màn hình.
+	 * Nền là màu giấy của trang (sáng hoặc tối theo giao diện): mô hình như đặt trên một tờ giấy.
 	 */
+	// Nền và sương theo giao diện. Sương đi qua tone mapping nên phải sáng hơn nền một chút
+	// để mặt đất ở xa tan vào đúng màu giấy.
+	const BACKDROP = {
+		light: { bg: 0xf7f0df, fog: 0xfbf3e0, near: 150, far: 320, sand: ['#b59c6e', '#bba577', '#ebe1ca'] },
+		dark: { bg: 0x262018, fog: 0x2a231a, near: 130, far: 300, sand: ['#a98f62', '#917850', '#262018'] }
+	} as const;
 	let {
 		model,
 		view,
@@ -44,6 +52,7 @@
 	let tagEls = $state<HTMLElement[]>([]);
 	let lineEls = $state<SVGLineElement[]>([]);
 	let dotEls = $state<SVGCircleElement[]>([]);
+	let caseEls = $state<SVGLineElement[]>([]);
 
 	// Cầu nối giữa props (phản ứng) và engine (cập nhật mỗi khung hình, nằm ngoài $state).
 	let api: {
@@ -82,6 +91,8 @@
 		let disposed = false;
 		let raf = 0;
 		let cleanup = () => {};
+		let setBackdrop = (_dark: boolean) => {};
+		const unwatch = watchDark((d) => setBackdrop(d));
 
 		(async () => {
 			try {
@@ -101,8 +112,65 @@
 				renderer.toneMappingExposure = 0.82;
 
 				const scene = new T.Scene();
-				scene.background = new T.Color(0x1a1510);
-				scene.fog = new T.Fog(0x1a1510, 130, 300);
+				const back = new T.Color();
+				const fog = new T.Fog(0, 130, 300);
+				scene.background = back;
+				scene.fog = fog;
+				// Nền cát của Đền Tạm (dựng trong build.ts) tan dần ra mép theo một màu cố định; thay bằng
+				// ảnh nền tan vào đúng màu giấy đang dùng. Không tìm thấy nền cát thì giữ nguyên mô hình.
+				let mode: 'light' | 'dark' = 'light';
+				let sand: THREE.MeshStandardMaterial | null = null;
+				const sandMaps: { light?: THREE.Texture; dark?: THREE.Texture } = {};
+				const sandTexture = (m: 'light' | 'dark') => {
+					const c = document.createElement('canvas');
+					c.width = c.height = 512;
+					const g = c.getContext('2d')!;
+					const [a, b, edge] = BACKDROP[m].sand;
+					const gr = g.createRadialGradient(256, 256, 20, 256, 256, 256);
+					gr.addColorStop(0, a);
+					gr.addColorStop(0.5, b);
+					gr.addColorStop(0.94, edge);
+					g.fillStyle = gr;
+					g.fillRect(0, 0, 512, 512);
+					// Hạt cát li ti, thưa dần ra mép để mép tan hẳn vào giấy.
+					for (let i = 0; i < 5000; i++) {
+						const r = Math.sqrt(Math.random()) * 200;
+						const th = Math.random() * Math.PI * 2;
+						g.fillStyle = `rgba(${Math.random() < 0.5 ? '255,240,210' : '90,70,40'},${Math.random() * 0.07})`;
+						g.fillRect(256 + r * Math.cos(th), 256 + r * Math.sin(th), 2, 2);
+					}
+					const tex = new T.CanvasTexture(c);
+					tex.colorSpace = T.SRGBColorSpace;
+					return tex;
+				};
+				const applySand = () => {
+					if (!sand) return;
+					const tex = (sandMaps[mode] ??= sandTexture(mode));
+					if (sand.map === tex) return;
+					if (sand.map && sand.map !== sandMaps.light && sand.map !== sandMaps.dark) sand.map.dispose();
+					sand.map = tex;
+					sand.needsUpdate = true;
+				};
+				const findSand = (root: THREE.Object3D) => {
+					sand = null;
+					root.traverse((o) => {
+						const m = o as THREE.Mesh;
+						if (!m.isMesh || m.geometry.type !== 'CircleGeometry' || Array.isArray(m.material)) return;
+						const mat = m.material as THREE.MeshStandardMaterial;
+						if ((mat.map as THREE.CanvasTexture | null)?.isCanvasTexture) sand = mat;
+					});
+					applySand();
+				};
+				setBackdrop = (d) => {
+					mode = d ? 'dark' : 'light';
+					const b = BACKDROP[mode];
+					back.setHex(b.bg);
+					fog.color.setHex(b.fog);
+					fog.near = b.near;
+					fog.far = b.far;
+					applySand();
+					dirty = true;
+				};
 				const pmrem = new T.PMREMGenerator(renderer);
 				scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 				scene.environmentIntensity = 0.85;
@@ -141,6 +209,7 @@
 				const TWEEN = reduce ? 0.001 : 1.25;
 				let settle = 0; // thời gian "thở" nhẹ của camera sau mỗi lần bay
 				let dirty = true;
+				setBackdrop(isDark());
 				let flameAcc = 0;
 				let visible = true;
 				let last = performance.now();
@@ -222,6 +291,7 @@
 					}
 					built = buildModel(T, id);
 					modelId = id;
+					findSand(built.root);
 					scene.add(built.root);
 					for (const name of Object.keys(built.groups)) {
 						for (const g of built.groups[name]) cloneMaterials(g);
@@ -273,6 +343,7 @@
 						const obj = built!.anchors[t.anchor];
 						if (!obj) {
 							el.style.opacity = line.style.opacity = dot.style.opacity = '0';
+							if (caseEls[i]) caseEls[i].style.opacity = '0';
 							return;
 						}
 						obj.getWorldPosition(v3);
@@ -285,13 +356,17 @@
 						const px = Math.min(Math.max(x + t.dx, pw / 2 + 6), W - pw / 2 - 6);
 						const py = Math.min(Math.max(y + t.dy, ph / 2 + 6), H - ph / 2 - 6);
 						el.style.transform = `translate(${px}px, ${py}px) translate(-50%, -50%)`;
-						line.setAttribute('x1', String(x));
-						line.setAttribute('y1', String(y));
-						line.setAttribute('x2', String(px));
-						line.setAttribute('y2', String(py));
+						for (const l of [line, caseEls[i]]) {
+							if (!l) continue;
+							l.setAttribute('x1', String(x));
+							l.setAttribute('y1', String(y));
+							l.setAttribute('x2', String(px));
+							l.setAttribute('y2', String(py));
+						}
 						dot.setAttribute('cx', String(x));
 						dot.setAttribute('cy', String(y));
 						el.style.opacity = line.style.opacity = dot.style.opacity = hidden;
+						if (caseEls[i]) caseEls[i].style.opacity = hidden;
 					});
 				}
 
@@ -445,6 +520,8 @@
 					canvas.removeEventListener('wheel', onWheel);
 					canvas.removeEventListener('webglcontextlost', onLost);
 					if (built) disposeObject(built.root);
+					sandMaps.light?.dispose();
+					sandMaps.dark?.dispose();
 					scene.environment?.dispose();
 					renderer.dispose();
 					renderer.forceContextLoss();
@@ -458,6 +535,7 @@
 
 		return () => {
 			disposed = true;
+			unwatch();
 			api = null;
 			cleanup();
 		};
@@ -469,8 +547,9 @@
 
 	<svg class="lines" aria-hidden="true">
 		{#each tags as _, i (i)}
+			<line class="case" bind:this={caseEls[i]} />
 			<line bind:this={lineEls[i]} />
-			<circle bind:this={dotEls[i]} r="3.4" />
+			<circle bind:this={dotEls[i]} r="3.2" />
 		{/each}
 	</svg>
 	{#each tags as t, i (i)}
@@ -481,12 +560,12 @@
 	{#if failed}<p class="msg">{t('modelFailed')}</p>{/if}
 	{#if ready && !touched}<p class="hint" aria-hidden="true">{t('modelHint')}</p>{/if}
 	<div class="pad" role="group" aria-label={t('viewControls')}>
-		<button onclick={() => api?.nudge(-12, 0, 1)} aria-label={t('rotateLeft')}>◀</button>
-		<button onclick={() => api?.nudge(12, 0, 1)} aria-label={t('rotateRight')}>▶</button>
-		<button onclick={() => api?.nudge(0, 8, 1)} aria-label={t('lookHigher')}>▲</button>
-		<button onclick={() => api?.nudge(0, -8, 1)} aria-label={t('lookLower')}>▼</button>
-		<button onclick={() => api?.nudge(0, 0, 0.85)} aria-label={t('zoomIn')}>＋</button>
-		<button onclick={() => api?.nudge(0, 0, 1.18)} aria-label={t('zoomOut')}>－</button>
+		<button onclick={() => api?.nudge(-12, 0, 1)} aria-label={t('rotateLeft')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5l-5.5 5.5 5.5 5.5" /></svg></button>
+		<button onclick={() => api?.nudge(12, 0, 1)} aria-label={t('rotateRight')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5l5.5 5.5-5.5 5.5" /></svg></button>
+		<button onclick={() => api?.nudge(0, 8, 1)} aria-label={t('lookHigher')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 14.5l5.5-5.5 5.5 5.5" /></svg></button>
+		<button onclick={() => api?.nudge(0, -8, 1)} aria-label={t('lookLower')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.5l5.5 5.5 5.5-5.5" /></svg></button>
+		<button class="zoom gap" onclick={() => api?.nudge(0, 0, 0.85)} aria-label={t('zoomIn')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12h13M12 5.5v13" /></svg></button>
+		<button class="zoom" onclick={() => api?.nudge(0, 0, 1.18)} aria-label={t('zoomOut')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12h13" /></svg></button>
 	</div>
 	{#if moved}
 		<button class="reset" onclick={() => api?.reset()}>{t('resetView')}</button>
@@ -499,39 +578,7 @@
 		inset: 0;
 		container-type: size;
 		overflow: hidden;
-		background: #1a1510;
-	}
-	.pad {
-		position: absolute;
-		right: 0.5rem;
-		bottom: 0.5rem;
-		display: flex;
-		gap: 3px;
-		opacity: 0.55;
-		transition: opacity 0.2s;
-	}
-	.pad:hover,
-	.pad:focus-within {
-		opacity: 1;
-	}
-	.pad button {
-		width: 28px;
-		height: 28px;
-		padding: 0;
-		border: 1px solid rgb(255 255 255 / 0.28);
-		border-radius: 6px;
-		background: rgb(18 14 9 / 0.7);
-		color: #fff6df;
-		font: 600 11px/1 var(--ui);
-		cursor: pointer;
-	}
-	.pad button:hover {
-		background: rgb(18 14 9 / 0.92);
-	}
-	.pad button:focus-visible,
-	.reset:focus-visible {
-		outline: 2px solid #d3ad55;
-		outline-offset: 1px;
+		background: var(--paper);
 	}
 	canvas {
 		display: block;
@@ -540,7 +587,7 @@
 		touch-action: none;
 		cursor: grab;
 		opacity: 0;
-		transition: opacity 0.6s;
+		transition: opacity 0.5s var(--ease, ease-out);
 	}
 	canvas.ready {
 		opacity: 1;
@@ -548,6 +595,8 @@
 	canvas:active {
 		cursor: grabbing;
 	}
+
+	/* ---- Nhãn bám mô hình: mảnh giấy nhỏ, đường dẫn mảnh có viền giấy, chấm son ---- */
 	.lines {
 		position: absolute;
 		inset: 0;
@@ -556,30 +605,35 @@
 		pointer-events: none;
 	}
 	.lines line {
-		stroke: rgb(255 246 223 / 0.8);
+		stroke: var(--text);
 		stroke-width: 1;
-		stroke-dasharray: 3 3;
+	}
+	.lines line.case {
+		stroke: var(--surface);
+		stroke-width: 3;
+		stroke-opacity: 0.7;
+		stroke-linecap: round;
 	}
 	.lines circle {
-		fill: #ffd37a;
-		stroke: rgb(18 14 9 / 0.7);
-		stroke-width: 1.2;
+		fill: var(--rubric);
+		stroke: var(--surface);
+		stroke-width: 1.5;
 	}
 	.tag {
 		position: absolute;
 		left: 0;
 		top: 0;
 		max-width: 46cqw;
-		padding: 0.28em 0.65em;
-		border: 1px solid rgb(255 255 255 / 0.22);
-		border-radius: 6px;
-		background: rgb(18 14 9 / 0.78);
-		color: #fff6df;
-		font: 600 clamp(10px, 2.5cqw, 15px) / 1.25 var(--ui);
+		padding: 0.22em 0.6em 0.28em;
+		border: 1px solid var(--text);
+		border-radius: 2px;
+		background: var(--surface);
+		color: var(--text);
+		font: 600 clamp(11px, 2.4cqw, 15px) / 1.3 var(--font-serif);
 		text-align: center;
 		pointer-events: none;
 		white-space: pre-line;
-		animation: pop 0.45s ease-out backwards;
+		animation: pop 0.4s var(--ease, ease-out) backwards;
 		animation-delay: var(--d);
 	}
 	@keyframes pop {
@@ -587,27 +641,29 @@
 			opacity: 0;
 		}
 	}
+
 	.msg,
 	.hint {
 		position: absolute;
 		left: 50%;
 		margin: 0;
 		transform: translateX(-50%);
-		font: 500 0.75rem/1.2 var(--ui);
-		color: rgb(255 246 223 / 0.75);
+		font: italic 400 0.8125rem/1.3 var(--font-serif);
+		color: var(--text-2);
 		pointer-events: none;
 	}
 	.msg {
 		top: 50%;
 		transform: translate(-50%, -50%);
-		font-size: 0.875rem;
+		font-size: 0.9375rem;
 	}
+	/* Lời nhắc cách xoay: một dòng chữ nghiêng trên giấy, tự mờ đi. */
 	.hint {
-		bottom: 0.625rem;
-		left: 50%;
-		padding: 0.3em 0.8em;
-		border-radius: 999px;
-		background: rgb(18 14 9 / 0.6);
+		top: 0.625rem;
+		padding: 0.25em 0.7em;
+		border-radius: 2px;
+		background: color-mix(in srgb, var(--surface) 88%, transparent);
+		white-space: nowrap;
 		animation: fade 6s ease-out forwards;
 	}
 	@keyframes fade {
@@ -619,21 +675,103 @@
 			opacity: 0;
 		}
 	}
+
+	/* ---- Nút điều khiển góc nhìn: một dải nút kẻ mảnh, cùng kiểu với nút phóng to của bản đồ ---- */
+	.pad {
+		position: absolute;
+		right: 0.625rem;
+		bottom: 0.625rem;
+		display: flex;
+		border: 1px solid var(--border-strong);
+		border-radius: 3px;
+		background: var(--surface);
+		overflow: hidden;
+	}
+	.pad button {
+		display: grid;
+		place-items: center;
+		width: 36px;
+		height: 36px;
+		padding: 0;
+		border: 0;
+		border-left: 1px solid var(--border);
+		background: transparent;
+		color: var(--text);
+		cursor: pointer;
+		transition:
+			background-color 0.15s var(--ease),
+			color 0.15s var(--ease);
+	}
+	.pad button:first-child {
+		border-left: 0;
+	}
+	/* Hai nút phóng tách khỏi bốn nút xoay bằng một nét đậm hơn. */
+	.pad button.gap {
+		border-left-color: var(--border-strong);
+	}
+	.pad svg {
+		width: 18px;
+		height: 18px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.6;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.pad button:hover {
+		background: var(--text);
+		color: var(--surface);
+	}
+	.pad button:focus-visible,
+	.reset:focus-visible {
+		outline: 2px solid var(--text);
+		outline-offset: -3px;
+	}
 	.reset {
 		position: absolute;
 		top: 0.625rem;
 		right: 0.625rem;
-		min-height: 30px;
+		min-height: 36px;
 		padding: 0 0.75rem;
-		border: 1px solid rgb(255 255 255 / 0.3);
-		border-radius: 999px;
-		background: rgb(18 14 9 / 0.7);
-		color: #fff6df;
-		font: 600 0.75rem/1 var(--ui);
+		border: 1px solid var(--border-strong);
+		border-radius: 3px;
+		background: var(--surface);
+		color: var(--text);
+		font: 600 0.75rem/1 var(--font-ui);
+		letter-spacing: 0.02em;
 		cursor: pointer;
+		transition: border-color 0.15s var(--ease);
+	}
+	.reset::after {
+		content: '';
+		position: absolute;
+		inset: -4px 0;
 	}
 	.reset:hover {
-		background: rgb(18 14 9 / 0.9);
+		border-color: var(--text);
+	}
+	@media (pointer: coarse) {
+		.pad button {
+			width: 44px;
+			height: 44px;
+		}
+	}
+	/*
+	 * Khung hẹp (điện thoại): chỉ để hai nút phóng to/thu nhỏ cho khỏi che mô hình, vì kéo ngón tay đã xoay được.
+	 * Bốn nút xoay vẫn nằm trong thứ tự Tab; khi bàn phím hoặc trình đọc màn hình đi vào thì cả dải hiện ra.
+	 */
+	@container (max-width: 420px) {
+		.pad:not(:focus-within) button:not(.zoom) {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			border: 0;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+		.pad:not(:focus-within) button.gap {
+			border-left: 0;
+		}
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.tag,

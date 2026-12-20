@@ -1,5 +1,5 @@
 import type { Map as MLMap, LayerSpecification, SourceSpecification } from 'maplibre-gl';
-import { MAP } from '#lib/app/theme.ts';
+import type { MapPalette } from '#lib/app/theme.ts';
 
 /**
  * Lớp bản đồ trực tuyến, phủ lên bản đồ nền offline (Natural Earth).
@@ -27,7 +27,8 @@ export const ONLINE_MAP: OnlineMap | null =
 				dem: env.VITE_MAP_DEM_URL || 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'
 			};
 
-const BEFORE = 'traveled';
+/** Lớp trực tuyến chèn ngay dưới lớp đường đi đầu tiên của bản đồ. */
+const BEFORE = 'alt';
 /** Lớp offline bị thay bằng bản chi tiết hơn khi có mạng. */
 const REPLACED = ['land-edge', 'rivers'];
 
@@ -46,7 +47,7 @@ function sources(cfg: OnlineMap): Record<string, SourceSpecification> {
 	return out;
 }
 
-function layers(cfg: OnlineMap): LayerSpecification[] {
+function layers(cfg: OnlineMap, MAP: MapPalette): LayerSpecification[] {
 	const out: LayerSpecification[] = [];
 	if (cfg.vector)
 		out.push({
@@ -57,7 +58,7 @@ function layers(cfg: OnlineMap): LayerSpecification[] {
 			filter: ['in', ['get', 'class'], ['literal', ['sand', 'rock', 'grass', 'wetland', 'farmland', 'wood']]],
 			paint: {
 				'fill-color': ['match', ['get', 'class'], 'sand', MAP.sand, 'rock', MAP.rock, MAP.green],
-				'fill-opacity': ['match', ['get', 'class'], 'sand', 0.55, 'rock', 0.4, 0.35],
+				'fill-opacity': ['match', ['get', 'class'], 'sand', 0.6, 'rock', 0.45, 0.5],
 				'fill-antialias': false
 			}
 		});
@@ -67,7 +68,7 @@ function layers(cfg: OnlineMap): LayerSpecification[] {
 			type: 'hillshade',
 			source: 'ol-dem',
 			paint: {
-				'hillshade-exaggeration': 0.45,
+				'hillshade-exaggeration': 0.38,
 				'hillshade-shadow-color': MAP.shade,
 				'hillshade-highlight-color': MAP.light,
 				'hillshade-accent-color': MAP.shade
@@ -92,7 +93,7 @@ function layers(cfg: OnlineMap): LayerSpecification[] {
 				layout: { 'line-cap': 'round', 'line-join': 'round' },
 				paint: {
 					'line-color': MAP.river,
-					'line-width': ['interpolate', ['linear'], ['zoom'], 4, 0.8, 8, 2.2, 10, 3],
+					'line-width': ['interpolate', ['linear'], ['zoom'], 4, 0.7, 8, 1.6, 10, 2.4],
 					'line-opacity': ['match', ['get', 'intermittent'], 1, 0.5, 1]
 				}
 			}
@@ -100,25 +101,38 @@ function layers(cfg: OnlineMap): LayerSpecification[] {
 	return out;
 }
 
-/** Gắn lớp trực tuyến vào bản đồ; trả về hàm gỡ ra (khi mất mạng). Theo dõi online/offline. */
-export function attachOnline(map: MLMap, cfg: OnlineMap | null): () => void {
+/** Tô lại lớp trực tuyến theo bảng màu mới (đổi giao diện sáng/tối); bỏ qua lớp chưa gắn. */
+export function paintOnline(map: MLMap, cfg: OnlineMap | null, palette: MapPalette) {
+	if (!cfg) return;
+	for (const l of layers(cfg, palette)) {
+		if (!map.getLayer(l.id)) continue;
+		for (const [k, v] of Object.entries(l.paint ?? {})) map.setPaintProperty(l.id, k as Parameters<MLMap['setPaintProperty']>[1], v);
+	}
+	if (map.getTerrain()) map.setSky(sky(palette));
+}
+
+/**
+ * Gắn lớp trực tuyến vào bản đồ; trả về hàm gỡ ra (khi mất mạng). Theo dõi online/offline.
+ * `palette` là hàm để lớp gắn lại sau (có mạng trở lại) luôn lấy bảng màu đang dùng.
+ */
+export function attachOnline(map: MLMap, cfg: OnlineMap | null, palette: () => MapPalette): () => void {
 	if (!cfg || typeof window === 'undefined') return () => {};
 	const srcs = sources(cfg);
-	const lyrs = layers(cfg);
+	const ids = layers(cfg, palette()).map((l) => l.id);
 	let on = false;
 
 	const add = () => {
 		if (on || !navigator.onLine) return;
 		on = true;
 		for (const [id, s] of Object.entries(srcs)) if (!map.getSource(id)) map.addSource(id, s);
-		for (const l of lyrs) if (!map.getLayer(l.id)) map.addLayer(l, BEFORE);
+		for (const l of layers(cfg, palette())) if (!map.getLayer(l.id)) map.addLayer(l, BEFORE);
 		for (const id of REPLACED) map.setLayoutProperty(id, 'visibility', 'none');
 	};
 	const remove = () => {
 		if (!on) return;
 		on = false;
 		setTerrain(map, false);
-		for (const l of lyrs) if (map.getLayer(l.id)) map.removeLayer(l.id);
+		for (const id of ids) if (map.getLayer(id)) map.removeLayer(id);
 		for (const id of Object.keys(srcs)) if (map.getSource(id)) map.removeSource(id);
 		for (const id of REPLACED) map.setLayoutProperty(id, 'visibility', 'visible');
 	};
@@ -145,25 +159,27 @@ export function attachOnline(map: MLMap, cfg: OnlineMap | null): () => void {
 	};
 }
 
+const sky = (MAP: MapPalette) => ({
+	'sky-color': MAP.sky,
+	'horizon-color': MAP.horizon,
+	'fog-color': MAP.horizon,
+	'sky-horizon-blend': 0.6,
+	'horizon-fog-blend': 0.7,
+	'fog-ground-blend': 0.4,
+	'atmosphere-blend': 0.6
+});
+
 /**
  * Địa hình 3D từ cùng nguồn độ cao (cần lớp trực tuyến đã gắn). Dùng nguồn riêng cho terrain
  * như MapLibre khuyến nghị, để hillshade và lưới 3D không tranh nhau bộ đệm tile.
  */
-export function setTerrain(map: MLMap, on: boolean) {
+export function setTerrain(map: MLMap, on: boolean, palette?: MapPalette) {
 	const dem = map.getSource('ol-dem') as { tiles?: string[] } | undefined;
 	if (on && dem?.tiles) {
 		if (!map.getSource('ol-terrain'))
 			map.addSource('ol-terrain', { type: 'raster-dem', tiles: dem.tiles, encoding: 'terrarium', tileSize: 256, maxzoom: 12 });
 		map.setTerrain({ source: 'ol-terrain', exaggeration: 1.8 });
-		map.setSky({
-			'sky-color': MAP.skyDay,
-			'horizon-color': MAP.horizon,
-			'fog-color': MAP.horizon,
-			'sky-horizon-blend': 0.6,
-			'horizon-fog-blend': 0.7,
-			'fog-ground-blend': 0.4,
-			'atmosphere-blend': 0.6
-		});
+		if (palette) map.setSky(sky(palette));
 	} else {
 		if (map.getTerrain()) map.setTerrain(null);
 		if (map.getSource('ol-terrain')) map.removeSource('ol-terrain');

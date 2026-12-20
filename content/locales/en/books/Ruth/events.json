@@ -1,0 +1,52 @@
+{
+  "events": {
+    "ru-famine": {
+      "title": "Elimelech’s family goes to Moab",
+      "summary": "When famine strikes Judah, Elimelech takes Naomi and their two sons to Moab. Elimelech, Mahlon, and Chilion all die, leaving Naomi with her daughters-in-law Ruth and Orpah."
+    },
+    "ru-loyalty": {
+      "title": "Ruth chooses to stay with Naomi",
+      "summary": "Naomi sets out for Judah and urges her daughters-in-law to return to their mothers. Orpah says farewell, but Ruth begs to go with Naomi: Naomi’s people will be her people, and Naomi’s God her God."
+    },
+    "ru-homecoming": {
+      "title": "Back in Bethlehem at harvest time",
+      "summary": "Naomi and Ruth reach Bethlehem at the beginning of the barley harvest. Naomi asks the women to call her Mara because the Almighty has brought her home empty and bitter."
+    },
+    "ru-gleaning": {
+      "title": "Ruth gleans in Boaz’s field",
+      "summary": "Ruth asks Naomi for permission to glean grain. She happens to enter the field of Boaz, a wealthy relative of Elimelech, and works hard from the morning."
+    },
+    "ru-boaz-kindness": {
+      "title": "Boaz protects Ruth",
+      "summary": "Boaz praises Ruth’s loyalty to Naomi, invites her to stay near his workers, and lets her eat and drink with the harvesters. He also orders them to leave extra stalks for her to gather."
+    },
+    "ru-barley": {
+      "title": "An ephah of barley",
+      "summary": "Ruth brings home about an ephah of barley and her leftover food. When Naomi learns that Boaz is a kinsman-redeemer, she sees the Lord’s kindness and tells Ruth to stay near his workers through harvest."
+    },
+    "ru-naomi-plan": {
+      "title": "Naomi seeks a home for Ruth",
+      "summary": "Naomi explains that Boaz is a relative with the right to redeem. She tells Ruth to wash, anoint herself, put on her clothes, and go to the threshing floor that night; Ruth agrees to do everything Naomi says."
+    },
+    "ru-threshing-floor": {
+      "title": "Ruth asks Boaz to redeem",
+      "summary": "At midnight, Ruth lies at Boaz’s feet and asks him to spread his garment over her because he is a redeemer. Boaz praises her, promises to settle the matter, but must first approach a nearer relative; in the morning he gives Ruth six measures of barley."
+    },
+    "ru-gate": {
+      "title": "An agreement at the city gate",
+      "summary": "Before ten elders at the gate, Boaz asks the nearer relative whether he will redeem Elimelech’s field. He agrees to buy the land but steps aside when he learns he must also marry Ruth and preserve the dead man’s name; he removes his sandal to confirm the transfer."
+    },
+    "ru-redemption": {
+      "title": "Boaz marries Ruth",
+      "summary": "Boaz asks the elders and people to witness that he has bought Elimelech’s property and taken Ruth as his wife to preserve the dead man’s name. The people bless them, and the Lord enables Ruth to bear a son."
+    },
+    "ru-obed": {
+      "title": "Obed and Naomi’s restoration",
+      "summary": "The women praise the Lord for providing Naomi with a redeemer. Naomi holds and nurses the child, named Obed by her neighbors; he becomes Jesse’s father and David’s grandfather."
+    },
+    "ru-genealogy": {
+      "title": "From Perez to David",
+      "summary": "The genealogy closes with the line from Perez through Boaz to Obed, Jesse, and David, showing the Moabite Ruth included in the family line of God’s covenant."
+    }
+  }
+}

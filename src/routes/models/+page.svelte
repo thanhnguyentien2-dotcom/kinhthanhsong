@@ -93,25 +93,28 @@
 </main>
 
 <style>
+	/* Trang xem thử cho người phát triển: cùng giấy mực với ứng dụng để thấy mô hình đúng như khi nằm trong sách. */
 	main {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 320px;
 		height: 100%;
-		background: #111;
-		color: #eee;
-		font: 0.8125rem/1.4 var(--ui);
+		background: var(--surface);
+		color: var(--text);
+		font: 0.8125rem/1.4 var(--font-ui);
 	}
 	.stage {
 		position: relative;
+		min-height: 0;
 	}
 	aside {
 		overflow-y: auto;
 		padding: 1rem;
-		border-left: 1px solid #333;
+		border-left: 1px solid var(--border);
+		background: var(--surface-2);
 	}
 	h1 {
-		margin: 0 0 0.5rem;
-		font: 600 1.125rem var(--serif);
+		margin: 0 0 0.625rem;
+		font: 700 1.25rem/1.2 var(--font-serif);
 	}
 	.row {
 		display: flex;
@@ -120,35 +123,56 @@
 		margin-bottom: 0.5rem;
 	}
 	button {
+		min-height: 28px;
 		padding: 0.25rem 0.5rem;
-		border: 1px solid #555;
-		border-radius: 6px;
-		background: transparent;
+		border: 1px solid var(--border-strong);
+		border-radius: 3px;
+		background: var(--surface);
 		color: inherit;
 		font: inherit;
 		cursor: pointer;
 	}
+	button:hover {
+		border-color: var(--text);
+	}
 	button.on {
-		background: #d3ad55;
-		border-color: #d3ad55;
-		color: #111;
+		background: var(--text);
+		border-color: var(--text);
+		color: var(--surface);
 	}
 	label {
 		display: grid;
 		grid-template-columns: 92px 1fr 48px;
 		gap: 6px;
 		align-items: center;
+		color: var(--text-2);
+	}
+	input[type='range'] {
+		accent-color: var(--text);
 	}
 	.h {
-		margin: 0.75rem 0 0.25rem;
-		color: #d3ad55;
-		font-weight: 600;
+		margin: 0.875rem 0 0.375rem;
+		font: 600 0.6875rem/1.4 var(--font-ui);
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--rubric);
 	}
 	textarea {
 		width: 100%;
-		background: #1c1c1c;
-		color: #ddd;
-		border: 1px solid #333;
+		border: 1px solid var(--border-strong);
+		border-radius: 3px;
+		background: var(--surface);
+		color: var(--text);
 		font: 0.6875rem/1.35 ui-monospace, monospace;
+	}
+	@media (max-width: 760px) {
+		main {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+		}
+		aside {
+			border-left: 0;
+			border-top: 1px solid var(--border);
+		}
 	}
 </style>

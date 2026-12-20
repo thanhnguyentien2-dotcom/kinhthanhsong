@@ -1,5 +1,5 @@
 /*
- * Design tokens. Giao diện: nền trắng ngà ấm, bề mặt trắng, bo góc mềm, bóng nhẹ nhiều lớp.
+ * Design tokens. Giao diện "sổ tay hành trình": trang giấy ngà đặt trên mặt bàn, mực nâu, góc vuông, nét kẻ mảnh.
  * Màu nhấn xanh tekhelet (màu chỉ trên áo tua, Dân 15:38) cũng là màu đường đi trên bản đồ;
  * màu trụ lửa đánh dấu vị trí hiện tại. Giao diện chọn qua <html data-theme> (xem app/settings).
  */
@@ -11,45 +11,52 @@
 	--serif: var(--font-serif);
 	--font-reading: var(--font-serif);
 
-	--radius-sm: 8px;
-	--radius: 12px;
-	--radius-lg: 18px;
-	--radius-xl: 24px;
+	--radius-sm: 3px;
+	--radius: 5px;
+	--radius-lg: 8px;
+	--radius-xl: 12px;
 	--ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
 	/* Cỡ chữ đọc: 5 mức, đổi trong Cài đặt. */
 	--reading-size: 1.0625rem;
 
-	--bg: #f6f5f1;
-	--surface: #ffffff;
-	--surface-2: #f2f0eb;
-	--surface-3: #e9e6df;
-	--border: #e5e1d8;
-	--border-strong: #d3cdc1;
-	--text: #1d1b18;
-	--text-2: #57524b;
-	--text-3: #8a847a;
-	--accent: #3552c4;
-	--accent-hover: #2a45ad;
+	--bg: #e9e3d4;
+	--surface: #fcf9f1;
+	--surface-2: #f3eee2;
+	--surface-3: #e9dfce;
+	--border: #ded5c5;
+	--border-strong: #bdad92;
+	--text: #211f1a;
+	--text-2: #5b574f;
+	--text-3: #777166;
+	--accent: #315a72;
+	--accent-hover: #24495f;
 	--on-accent: #ffffff;
-	--accent-soft: #e8ecfb;
-	--accent-text: #2c47b0;
-	--fire: #e59a2f;
-	--fire-soft: #fdf0dc;
+	--accent-soft: #e0e9ea;
+	--accent-text: #315a72;
+	--fire: #d38a35;
+	--fire-soft: #f8ead5;
 	--success: #2f8a5b;
 	--wash: rgb(53 82 196 / 0.07);
-	--mark: #fbe9b7;
-	--mark-line: #e0b43f;
-	--overlay: rgb(20 18 14 / 0.4);
-	--shadow-sm: 0 1px 2px rgb(30 25 15 / 0.06), 0 1px 1px rgb(30 25 15 / 0.04);
-	--shadow: 0 1px 2px rgb(30 25 15 / 0.05), 0 6px 16px -4px rgb(30 25 15 / 0.1);
-	--shadow-lg: 0 2px 4px rgb(30 25 15 / 0.05), 0 18px 40px -10px rgb(30 25 15 / 0.22);
+	--mark: #f7e2a4;
+	--mark-line: #d3a530;
+	--overlay: rgb(36 28 20 / 0.45);
+	--shadow-sm: 0 1px 2px rgb(35 32 23 / 0.08);
+	--shadow: 0 1px 2px rgb(35 32 23 / 0.06), 0 16px 34px -18px rgb(35 32 23 / 0.32);
+	--shadow-lg: 0 2px 4px rgb(35 32 23 / 0.08), 0 28px 64px -18px rgb(35 32 23 / 0.38);
 
 	/* Giấy cho tranh phác (dùng trong scene/). */
-	--paper: #f6f1e5;
-	--paper-dot: #e2d9c5;
+	--paper: #f5eddb;
+	--paper-dot: #e4d8be;
 	--paper-edge: #fffaf0;
-	--sketch-ink: #3d2b1c;
+	--sketch-ink: #3a3025;
+
+	/* Sổ tay hành trình: mặt bàn, mực son cho đề mục (như chữ son trong bản chép tay), vân giấy. */
+	--desk: #d4cbb8;
+	--rubric: #ad4935;
+	--gutter: rgb(42 37 28 / 0.12);
+	--edge: #ece4d5;
+	--font-display: var(--font-serif);
 
 	/* Tên cũ, giữ cho các thành phần cảnh vẽ. */
 	--ink: var(--text);
@@ -73,20 +80,20 @@
 /* Tối: hai khối giống hệt nhau, một cho "theo hệ thống", một cho chọn tay. */
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme='light']) {
-		--bg: #121214;
-		--surface: #1b1b1e;
-		--surface-2: #232327;
-		--surface-3: #2c2c31;
-		--border: #2f2f35;
-		--border-strong: #43434a;
-		--text: #edebe7;
-		--text-2: #b7b2aa;
-		--text-3: #85807a;
-		--accent: #8ea3f4;
-		--accent-hover: #a7b7f7;
-		--on-accent: #10121a;
-		--accent-soft: rgb(142 163 244 / 0.14);
-		--accent-text: #a9b9f7;
+		--bg: #0e1614;
+		--surface: #17211e;
+		--surface-2: #202c28;
+		--surface-3: #2d3a34;
+		--border: #314039;
+		--border-strong: #53655c;
+		--text: #f0eadf;
+		--text-2: #bfc7bc;
+		--text-3: #96a197;
+		--accent: #91b5bf;
+		--accent-hover: #b0ced5;
+		--on-accent: #0e1716;
+		--accent-soft: rgb(145 181 191 / 0.14);
+		--accent-text: #b4d0d7;
 		--fire-soft: rgb(229 154 47 / 0.14);
 		--success: #6cc495;
 		--wash: rgb(142 163 244 / 0.09);
@@ -96,28 +103,32 @@
 		--shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
 		--shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 20px -6px rgb(0 0 0 / 0.5);
 		--shadow-lg: 0 2px 4px rgb(0 0 0 / 0.4), 0 22px 48px -12px rgb(0 0 0 / 0.7);
-		--paper: #23201b;
-		--paper-dot: #383228;
-		--paper-edge: #3a3329;
-		--sketch-ink: #eadfc8;
+		--paper: #232d29;
+		--paper-dot: #34433c;
+		--paper-edge: #3c4a43;
+		--sketch-ink: #eee5d2;
+		--desk: #09100e;
+		--rubric: #e58b70;
+		--gutter: rgb(0 0 0 / 0.35);
+		--edge: #2a3631;
 		color-scheme: dark;
 	}
 }
 :root[data-theme='dark'] {
-	--bg: #121214;
-	--surface: #1b1b1e;
-	--surface-2: #232327;
-	--surface-3: #2c2c31;
-	--border: #2f2f35;
-	--border-strong: #43434a;
-	--text: #edebe7;
-	--text-2: #b7b2aa;
-	--text-3: #85807a;
-	--accent: #8ea3f4;
-	--accent-hover: #a7b7f7;
-	--on-accent: #10121a;
-	--accent-soft: rgb(142 163 244 / 0.14);
-	--accent-text: #a9b9f7;
+	--bg: #0e1614;
+	--surface: #17211e;
+	--surface-2: #202c28;
+	--surface-3: #2d3a34;
+	--border: #314039;
+	--border-strong: #53655c;
+	--text: #f0eadf;
+	--text-2: #bfc7bc;
+	--text-3: #96a197;
+	--accent: #91b5bf;
+	--accent-hover: #b0ced5;
+	--on-accent: #0e1716;
+	--accent-soft: rgb(145 181 191 / 0.14);
+	--accent-text: #b4d0d7;
 	--fire-soft: rgb(229 154 47 / 0.14);
 	--success: #6cc495;
 	--wash: rgb(142 163 244 / 0.09);
@@ -127,10 +138,14 @@
 	--shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
 	--shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 20px -6px rgb(0 0 0 / 0.5);
 	--shadow-lg: 0 2px 4px rgb(0 0 0 / 0.4), 0 22px 48px -12px rgb(0 0 0 / 0.7);
-	--paper: #23201b;
-	--paper-dot: #383228;
-	--paper-edge: #3a3329;
-	--sketch-ink: #eadfc8;
+	--paper: #232d29;
+	--paper-dot: #34433c;
+	--paper-edge: #3c4a43;
+	--sketch-ink: #eee5d2;
+	--desk: #09100e;
+	--rubric: #e58b70;
+	--gutter: rgb(0 0 0 / 0.35);
+	--edge: #2a3631;
 	color-scheme: dark;
 }
 
@@ -145,7 +160,10 @@ body {
 	margin: 0;
 }
 body {
-	background: var(--bg);
+	background:
+		radial-gradient(circle at 14% 6%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 28rem),
+		radial-gradient(circle at 86% 22%, color-mix(in srgb, var(--rubric) 6%, transparent), transparent 26rem),
+		var(--bg);
 	color: var(--text);
 	font: 400 0.9375rem/1.5 var(--font-ui);
 	-webkit-font-smoothing: antialiased;
@@ -158,7 +176,7 @@ select {
 	color: inherit;
 }
 :focus-visible {
-	outline: 2px solid var(--accent);
+	outline: 2px solid var(--text);
 	outline-offset: 2px;
 }
 ::selection {

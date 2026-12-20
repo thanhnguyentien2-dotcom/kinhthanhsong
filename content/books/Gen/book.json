@@ -1,0 +1,54 @@
+{
+  "id": "Gen",
+  "title": "Sáng-thế Ký",
+  "shortTitle": "Sáng-thế",
+  "abbr": "Sáng",
+  "intro": "Từ sự sáng tạo và nước lụt đến hành trình của các tổ phụ và con cháu Gia-cốp đi xuống Ai Cập.",
+  "translation": "vi1925",
+  "view": {
+    "bounds": [
+      [
+        29.5,
+        27.5
+      ],
+      [
+        48.5,
+        38.5
+      ]
+    ]
+  },
+  "hypotheses": [],
+  "coverage": "full",
+  "acts": [
+    {
+      "id": "creation",
+      "title": "Sự sáng tạo và sa ngã",
+      "start": "gen-creation"
+    },
+    {
+      "id": "flood",
+      "title": "Nước lụt và các dân tộc",
+      "start": "gen-before-flood"
+    },
+    {
+      "id": "abraham",
+      "title": "Áp-ra-ham tin cậy",
+      "start": "gen-abraham-call"
+    },
+    {
+      "id": "jacob",
+      "title": "Dòng dõi Gia-cốp",
+      "start": "gen-jacob-birthright"
+    },
+    {
+      "id": "joseph",
+      "title": "Giô-sép tại Ai Cập",
+      "start": "gen-joseph-dreams"
+    },
+    {
+      "id": "promise",
+      "title": "Gia đình được gìn giữ",
+      "start": "gen-israel-egypt"
+    }
+  ]
+}

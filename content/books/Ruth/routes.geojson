@@ -1,0 +1,61 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "event": "ru-famine",
+        "hypothesis": "*"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            35.2007,
+            31.7054
+          ],
+          [
+            35.45,
+            31.68
+          ],
+          [
+            35.66,
+            31.58
+          ],
+          [
+            35.78,
+            31.55
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "event": "ru-homecoming",
+        "hypothesis": "*"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            35.78,
+            31.55
+          ],
+          [
+            35.66,
+            31.62
+          ],
+          [
+            35.44,
+            31.69
+          ],
+          [
+            35.2007,
+            31.7054
+          ]
+        ]
+      }
+    }
+  ]
+}

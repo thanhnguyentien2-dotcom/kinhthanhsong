@@ -4,7 +4,8 @@
 	import Icon from '#lib/ui/Icon.svelte';
 
 	/**
-	 * Trạng thái ứng dụng cài được (PWA), báo bằng một thông báo nhỏ ở góc dưới:
+	 * Trạng thái ứng dụng cài được (PWA), báo bằng toast ngữ cảnh ở góc dưới. Toast né thanh điều hướng
+	 * của trang đọc và không che vùng tiêu đề hay nội dung đầu trang:
 	 *  - lần đầu service worker cài xong: đã đọc được khi không có mạng;
 	 *  - mất mạng / có mạng lại;
 	 *  - có bản mới đang chờ: nút Tải lại (bản mới chỉ thay khi người dùng đồng ý).
@@ -76,8 +77,8 @@
 
 {#if notice}
 	<div class="pwa {notice.kind}" role="status" aria-live="polite">
-		<Icon name={notice.kind === 'update' ? 'sparkle' : notice.kind === 'offline' ? 'info' : 'check'} size={18} />
-		<span>{notice.text}</span>
+		<span class="ic"><Icon name={notice.kind === 'update' ? 'sparkle' : notice.kind === 'offline' ? 'info' : 'check'} size={17} /></span>
+		<span class="msg">{notice.text}</span>
 		{#if notice.kind === 'update'}
 			<button type="button" class="primary" onclick={reload}>{t('reloadNow')}</button>
 		{/if}
@@ -88,62 +89,118 @@
 {/if}
 
 <style>
+	/* Toast ngữ cảnh: nằm ngoài luồng đọc, không che thanh trên hay nội dung vừa bắt đầu. */
 	.pwa {
 		position: fixed;
-		left: 50%;
-		bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+		right: 24px;
+		bottom: calc(22px + var(--dock-h, 0px) + env(safe-area-inset-bottom, 0px));
+		left: auto;
 		z-index: 70;
 		display: flex;
 		align-items: center;
-		gap: 10px;
-		max-width: calc(100vw - 24px);
-		padding: 8px 8px 8px 14px;
-		border-radius: 16px;
-		background: var(--text);
-		color: var(--bg);
-		box-shadow: var(--shadow-lg);
-		font: 500 0.875rem/1.35 var(--font-ui);
-		transform: translateX(-50%);
-		animation: up 0.2s var(--ease);
+		gap: 0.625rem;
+		width: max-content;
+		max-width: min(34rem, calc(100vw - 16px));
+		min-height: 52px;
+		padding: 4px 5px 4px 14px;
+		border: 1px solid var(--border-strong);
+		border-left: 3px solid var(--rubric);
+		border-radius: 12px;
+		background: color-mix(in srgb,var(--surface) 94%,transparent);
+		backdrop-filter: blur(18px) saturate(1.15);
+		color: var(--text);
+		box-shadow: 0 18px 48px -18px rgb(0 0 0 / .45);
+		animation: rise 0.28s var(--ease);
 	}
-	.pwa.offline {
-		background: #6b4a12;
-		color: #fff8ec;
+	.ic {
+		display: grid;
+		flex: none;
+		color: var(--rubric);
 	}
-	span {
+	.msg {
 		flex: 1;
+		min-width: 0;
+		padding: 4px 0;
+		font: italic 500 0.9375rem/1.3 var(--font-serif);
+		text-wrap: balance;
 	}
 	button {
+		position: relative;
 		flex: none;
 		border: 0;
 		cursor: pointer;
-		font: 600 0.875rem var(--font-ui);
 	}
+	/* Việc duy nhất cần bấm: nút mực. */
 	.primary {
-		min-height: 36px;
-		padding: 0 14px;
-		border-radius: 999px;
-		background: var(--accent);
-		color: var(--on-accent);
+		min-height: 34px;
+		padding: 0 0.875rem;
+		border: 1px solid var(--text);
+		border-radius: 3px;
+		background: var(--text);
+		color: var(--surface);
+		font: 600 0.8125rem/1 var(--font-ui);
+		letter-spacing: 0.02em;
+		white-space: nowrap;
+		transition:
+			background-color 0.15s,
+			border-color 0.15s;
+	}
+	.primary::after {
+		content: '';
+		position: absolute;
+		inset: -6px -2px;
+	}
+	.primary:hover {
+		border-color: var(--rubric);
+		background: var(--rubric);
 	}
 	.close {
 		display: grid;
 		place-items: center;
-		width: 36px;
-		height: 36px;
-		border-radius: 999px;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
 		background: transparent;
-		color: inherit;
-		opacity: 0.8;
+		color: var(--text-2);
+		transition: color 0.15s;
 	}
 	.close:hover {
-		opacity: 1;
-		background: rgb(255 255 255 / 0.12);
+		color: var(--text);
 	}
-	@keyframes up {
+	button:focus-visible {
+		outline: 2px solid var(--text);
+		outline-offset: 2px;
+	}
+	.close:focus-visible {
+		outline-offset: -6px;
+	}
+	/* Màn hình không đủ rộng để mảnh giấy nằm gọn giữa hai cụm nút: trải hết bề ngang, phủ đúng dải đầu trang. */
+	@media (max-width: 1099px) {
+		.pwa {
+			right: 16px;
+			bottom: calc(16px + var(--dock-h, 0px) + env(safe-area-inset-bottom, 0px));
+			width: auto;
+			max-width: calc(100vw - 32px);
+			min-height: 52px;
+			padding-left: 14px;
+		}
+	}
+	@media (max-width: 767px) {
+		.pwa {
+			right: 10px;
+			bottom: calc(12px + var(--dock-h, 0px) + env(safe-area-inset-bottom, 0px));
+			left: 10px;
+			max-width: none;
+			min-height: 54px;
+		}
+		.msg {
+			font-size: 0.875rem;
+		}
+	}
+	@keyframes rise {
 		from {
 			opacity: 0;
-			transform: translate(-50%, 8px);
+			transform: translateY(14px) scale(.98);
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {

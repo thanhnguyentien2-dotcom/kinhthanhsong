@@ -1,0 +1,44 @@
+{
+  "id": "Ruth",
+  "title": "Ru-tơ",
+  "shortTitle": "Ru-tơ",
+  "abbr": "Ru",
+  "intro": "Từ xứ Mô-áp trở về Bết-lê-hem: câu chuyện về trung thành, lòng nhân từ và sự phục hồi của gia đình Na-ô-mi.",
+  "translation": "vi1925",
+  "view": {
+    "bounds": [
+      [
+        34.9,
+        31.1
+      ],
+      [
+        36.1,
+        32.05
+      ]
+    ]
+  },
+  "hypotheses": [],
+  "coverage": "full",
+  "acts": [
+    {
+      "id": "loss",
+      "title": "Mất mát tại Mô-áp",
+      "start": "ru-famine"
+    },
+    {
+      "id": "return",
+      "title": "Trở về Bết-lê-hem",
+      "start": "ru-loyalty"
+    },
+    {
+      "id": "harvest",
+      "title": "Mùa gặt và ân huệ",
+      "start": "ru-gleaning"
+    },
+    {
+      "id": "redemption",
+      "title": "Chuộc lại và phục hồi",
+      "start": "ru-gate"
+    }
+  ]
+}

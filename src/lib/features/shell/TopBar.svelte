@@ -29,8 +29,8 @@
 <header class="topbar">
 	<div class="left">
 		{@render start?.()}
-		<a class="brand" href="/" aria-label="{t('appName')}: {t('home')}" class:full={home}>
-			<span class="mark"><Icon name="flame" size={18} fill stroke={0} /></span>
+		<a class="brand" href="/" aria-label="{t('appName')}: {t('home')}" aria-current={home ? 'page' : undefined} class:full={home}>
+			<span class="mark"><Icon name="flame" size={19} fill stroke={0} /></span>
 			<span class="name">{t('appName')}</span>
 		</a>
 		{#if center}
@@ -51,88 +51,112 @@
 </header>
 
 <style>
+	/* Dòng đầu trang của một cuốn sách in: tên sách in hoa giãn chữ bên trái, vài dấu nhỏ bên phải. */
 	.topbar {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-		height: 60px;
-		padding: 0 0.75rem 0 1rem;
+		height: 64px;
+		padding: 0 clamp(12px, 2.5vw, 28px);
 	}
 	.left,
 	.right {
 		display: flex;
 		align-items: center;
-		gap: 0.375rem;
+		gap: 0.25rem;
 		min-width: 0;
+	}
+	.right {
+		flex: none;
 	}
 	.brand {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.625rem;
-		padding: 0.25rem 0.375rem;
-		border-radius: var(--radius);
+		min-width: 0;
+		min-height: 44px;
+		padding: 0 0.5rem;
+		border-radius: 2px;
 		color: var(--text);
 		text-decoration: none;
 	}
+	/* Dấu hiệu: một đốm lửa mực son, tên in hoa giãn chữ như dòng đầu trang sách. */
 	.mark {
 		display: grid;
 		place-items: center;
-		width: 32px;
-		height: 32px;
-		border-radius: 10px;
-		background: linear-gradient(140deg, var(--fire), #d2622a);
-		color: #fff7e8;
-		box-shadow: 0 4px 10px -4px rgb(210 98 42 / 0.6);
+		flex: none;
+		color: var(--rubric);
 	}
 	.name {
-		font: 650 0.9375rem/1 var(--font-ui);
-		letter-spacing: -0.01em;
+		overflow: hidden;
+		padding: 2px 0 1px;
+		border-bottom: 1px solid transparent;
+		font: 600 0.75rem/1.6 var(--font-ui);
+		letter-spacing: 0.18em;
+		text-overflow: ellipsis;
+		text-transform: uppercase;
 		white-space: nowrap;
+		transition: border-color 0.15s;
+	}
+	.brand:not([aria-current]):hover .name {
+		border-color: var(--text);
+	}
+	.brand:focus-visible,
+	.search:focus-visible {
+		outline: 2px solid var(--text);
+		outline-offset: -3px;
 	}
 	.sep {
+		flex: none;
 		width: 1px;
 		height: 20px;
-		margin: 0 0.25rem;
-		background: var(--border);
+		margin: 0 0.375rem;
+		background: var(--border-strong);
 	}
 	.center {
 		min-width: 0;
 	}
+	/* Ô tìm: một dòng kẻ để viết lên, không khung, không viên thuốc. */
 	.search {
 		display: flex;
 		align-items: center;
 		gap: 0.625rem;
-		width: clamp(220px, 26vw, 340px);
-		height: 40px;
-		padding: 0 0.5rem 0 0.875rem;
-		border: 1px solid var(--border);
-		border-radius: 999px;
-		background: var(--surface);
-		color: var(--text-3);
+		width: clamp(230px, 27vw, 360px);
+		height: 44px;
+		margin-right: 0.5rem;
+		padding: 0 0.75rem;
+		border: 0;
+		border-radius: 10px;
+		background: color-mix(in srgb,var(--surface-2) 72%,transparent);
+		box-shadow: inset 0 0 0 1px var(--border);
+		color: var(--text-2);
 		text-align: left;
 		cursor: pointer;
 		transition:
-			border-color 0.15s,
-			box-shadow 0.15s;
+			box-shadow 0.15s,
+			color 0.15s;
 	}
 	.search:hover {
-		border-color: var(--border-strong);
-		box-shadow: var(--shadow-sm);
+		box-shadow: inset 0 0 0 1px var(--border-strong);
+		color: var(--text);
 	}
 	.ph {
 		flex: 1;
 		overflow: hidden;
-		font: 400 0.875rem/1 var(--font-ui);
+		font: italic 400 0.9375rem/1.4 var(--font-serif);
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
 	kbd {
-		padding: 0.25rem 0.4rem;
-		border: 1px solid var(--border);
-		border-radius: 6px;
-		background: var(--surface-2);
-		font: 500 0.6875rem/1 var(--font-ui);
+		flex: none;
+		padding: 0.25rem 0.375rem;
+		border: 1px solid var(--border-strong);
+		border-radius: 2px;
+		background: transparent;
+		color: var(--text-2);
+		font: 600 0.6875rem/1 var(--font-ui);
+		letter-spacing: 0.04em;
 		white-space: nowrap;
 	}
 	/* Màn hình hẹp: logo chỉ còn biểu tượng, ô tìm kiếm thành nút tròn. */
@@ -141,11 +165,17 @@
 			display: none;
 		}
 		.search {
-			width: 40px;
-			padding: 0;
 			justify-content: center;
-			border-color: transparent;
-			background: transparent;
+			width: 44px;
+			margin-right: 0;
+			padding: 0;
+			border: 1px solid transparent;
+			border-radius: 50%;
+			box-shadow: none;
+		}
+		.search:hover {
+			border-color: var(--border-strong);
+			box-shadow: none;
 		}
 		.ph,
 		kbd {
@@ -154,11 +184,13 @@
 	}
 	@media (max-width: 767px) {
 		.topbar {
-			height: 56px;
-			padding: 0 0.25rem 0 0.5rem;
+			height: 52px;
 		}
 		.sep {
 			display: none;
+		}
+		.name {
+			letter-spacing: 0.14em;
 		}
 	}
 </style>

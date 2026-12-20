@@ -1,0 +1,562 @@
+{
+  "events": [
+    {
+      "id": "gen-creation",
+      "title": "Đức Chúa Trời dựng nên trời đất",
+      "refs": [
+        {
+          "c": 1
+        },
+        {
+          "c": 2
+        }
+      ],
+      "summary": "Đức Chúa Trời dựng nên ánh sáng, trời đất, biển, cây cối và muôn vật trong sáu ngày; rồi đặt A-đam và Ê-va trong vườn Ê-đen. Ngài nhìn mọi vật thấy rất tốt và nghỉ trong ngày thứ bảy.",
+      "places": {
+        "*": "eden"
+      },
+      "characters": [
+        "adam",
+        "eve"
+      ],
+      "scene": "gen-creation"
+    },
+    {
+      "id": "gen-fall",
+      "title": "Sa ngã và sự hứa ban đầu",
+      "refs": [
+        {
+          "c": 3
+        },
+        {
+          "c": 4
+        }
+      ],
+      "summary": "A-đam và Ê-va không vâng lời Đức Chúa Trời và phải rời vườn Ê-đen. Tội lỗi bùng lên khi Ca-in giết A-bên; nhưng Đức Chúa Trời hứa sẽ có dòng dõi chiến thắng con rắn.",
+      "places": {
+        "*": "eden"
+      },
+      "characters": [
+        "adam",
+        "eve"
+      ],
+      "scene": "gen-fall"
+    },
+    {
+      "id": "gen-before-flood",
+      "title": "Dòng dõi Nô-ê và sự bại hoại",
+      "refs": [
+        {
+          "c": 5
+        },
+        {
+          "c": 6
+        }
+      ],
+      "summary": "Từ A-đam đến Nô-ê, loài người nối dõi sinh sản. Khi sự gian ác đầy dẫy đất, Đức Chúa Trời quyết định tiêu diệt thế gian nhưng cho Nô-ê được ơn và truyền đóng một chiếc tàu.",
+      "places": {
+        "*": "canaan"
+      },
+      "characters": [
+        "noah"
+      ],
+      "scene": "gen-before-flood"
+    },
+    {
+      "id": "gen-flood",
+      "title": "Nước lụt và cầu vồng",
+      "refs": [
+        {
+          "c": 7
+        },
+        {
+          "c": 8
+        },
+        {
+          "c": 9
+        }
+      ],
+      "summary": "Nô-ê, gia đình và muôn loài vào tàu khi nước phủ mặt đất. Tàu đậu trên núi A-ra-rát; sau khi nước rút, Đức Chúa Trời lập giao ước và đặt cầu vồng làm dấu.",
+      "places": {
+        "*": "ararat"
+      },
+      "characters": [
+        "noah"
+      ],
+      "scene": "gen-flood"
+    },
+    {
+      "id": "gen-nations",
+      "title": "Các dân tộc và tháp Ba-ben",
+      "refs": [
+        {
+          "c": 10
+        },
+        {
+          "c": 11
+        }
+      ],
+      "summary": "Các con cháu Nô-ê phân tán thành những dân tộc. Tại Si-ne-a, người ta xây tháp Ba-ben để nổi danh, nên Đức Chúa Trời làm lộn xộn tiếng nói và họ tản mác khắp đất.",
+      "places": {
+        "*": "babel"
+      },
+      "characters": [
+        "noah",
+        "abraham"
+      ],
+      "scene": "gen-nations"
+    },
+    {
+      "id": "gen-abraham-call",
+      "title": "Áp-ram được gọi và cứu Lót",
+      "refs": [
+        {
+          "c": 12
+        },
+        {
+          "c": 13
+        },
+        {
+          "c": 14
+        }
+      ],
+      "summary": "Đức Chúa Trời gọi Áp-ram ra khỏi quê hương đến xứ Ca-na-an và hứa làm cho ông thành một dân lớn. Áp-ram tách với Lót ở Bê-tên, rồi giải cứu Lót khỏi tay các vua liên minh.",
+      "places": {
+        "*": "canaan"
+      },
+      "characters": [
+        "abraham",
+        "sarah",
+        "lot"
+      ],
+      "scene": "gen-abraham-call"
+    },
+    {
+      "id": "gen-covenant",
+      "title": "Giao ước và con trai hứa",
+      "refs": [
+        {
+          "c": 15
+        },
+        {
+          "c": 16
+        },
+        {
+          "c": 17
+        }
+      ],
+      "summary": "Áp-ram tin lời Đức Chúa Trời, nên được kể là công bình. Ngài lập giao ước, đổi tên ông thành Áp-ra-ham, lập phép cắt bì và hứa Sa-ra sẽ sinh một con trai dù tuổi đã già.",
+      "places": {
+        "*": "mamre"
+      },
+      "characters": [
+        "abraham",
+        "sarah",
+        "hagar",
+        "ishmael"
+      ],
+      "scene": "gen-covenant"
+    },
+    {
+      "id": "gen-sodom",
+      "title": "Sô-đôm bị đoán phạt",
+      "refs": [
+        {
+          "c": 18
+        },
+        {
+          "c": 19
+        }
+      ],
+      "summary": "Áp-ra-ham tiếp ba khách tại Măm-rê và cầu xin cho Sô-đôm. Các thiên sứ đưa Lót ra khỏi thành, rồi Đức Giê-hô-va làm mưa lưu huỳnh và lửa xuống Sô-đôm cùng Gô-mô-rơ.",
+      "places": {
+        "*": "sodom"
+      },
+      "characters": [
+        "abraham",
+        "sarah",
+        "lot"
+      ],
+      "scene": "gen-sodom"
+    },
+    {
+      "id": "gen-isaac-birth",
+      "title": "Y-sác chào đời",
+      "refs": [
+        {
+          "c": 20
+        },
+        {
+          "c": 21
+        }
+      ],
+      "summary": "Áp-ra-ham ngụ tại Ghê-ra. Đúng kỳ hẹn, Sa-ra sinh Y-sác; A-ga và Ích-ma-ên bị đưa đi nhưng được Đức Chúa Trời che chở, còn Áp-ra-ham lập giao ước tại Bê-e-sê-ba.",
+      "places": {
+        "*": "gerar"
+      },
+      "characters": [
+        "abraham",
+        "sarah",
+        "hagar",
+        "ishmael",
+        "isaac"
+      ],
+      "scene": "gen-isaac-birth"
+    },
+    {
+      "id": "gen-moriah",
+      "title": "Thử thách trên núi Mô-ri-a",
+      "refs": [
+        {
+          "c": 22
+        }
+      ],
+      "summary": "Đức Chúa Trời thử Áp-ra-ham và truyền dâng Y-sác. Khi Áp-ra-ham vâng lời, Đức Giê-hô-va ngăn ông lại, cấp một con chiên đực và lập lại lời hứa ban phước cho muôn dân.",
+      "places": {
+        "*": "moriah"
+      },
+      "characters": [
+        "abraham",
+        "isaac"
+      ],
+      "scene": "gen-moriah"
+    },
+    {
+      "id": "gen-machpelah",
+      "title": "Sa-ra được chôn tại Mạc-bê-la",
+      "refs": [
+        {
+          "c": 23
+        }
+      ],
+      "summary": "Sa-ra qua đời tại Hê-bơ-rôn. Áp-ra-ham mua hang Mạc-bê-la từ con cháu Hê-tít, để có phần mộ làm nơi an táng cho gia đình.",
+      "places": {
+        "*": "mamre"
+      },
+      "characters": [
+        "abraham",
+        "sarah"
+      ],
+      "scene": "gen-machpelah"
+    },
+    {
+      "id": "gen-rebekah",
+      "title": "Y-sác cưới Rê-bê-ca",
+      "refs": [
+        {
+          "c": 24
+        }
+      ],
+      "summary": "Tôi tớ của Áp-ra-ham đến Cha-ran tìm vợ cho Y-sác. Đức Chúa Trời dẫn ông đến Rê-bê-ca bên giếng; nàng bằng lòng theo về Ca-na-an và thành bạn của Y-sác.",
+      "places": {
+        "*": "haran"
+      },
+      "characters": [
+        "abraham",
+        "isaac",
+        "rebekah"
+      ],
+      "scene": "gen-rebekah"
+    },
+    {
+      "id": "gen-jacob-birthright",
+      "title": "Ê-sau và Gia-cốp",
+      "refs": [
+        {
+          "c": 25
+        },
+        {
+          "c": 26
+        },
+        {
+          "c": 27
+        }
+      ],
+      "summary": "Rê-bê-ca sinh đôi Ê-sau và Gia-cốp. Ê-sau bán quyền trưởng nam; Gia-cốp về sau nhận lời chúc của Y-sác rồi phải rời Ca-na-an để tránh cơn giận của anh mình.",
+      "places": {
+        "*": "canaan"
+      },
+      "characters": [
+        "isaac",
+        "rebekah",
+        "jacob",
+        "esau"
+      ],
+      "scene": "gen-jacob-birthright"
+    },
+    {
+      "id": "gen-bethel",
+      "title": "Giấc mơ thang trời tại Bê-tên",
+      "refs": [
+        {
+          "c": 28
+        }
+      ],
+      "summary": "Trên đường đến Cha-ran, Gia-cốp mộng thấy một cái thang nối đất với trời. Đức Giê-hô-va hứa đi cùng và đem ông trở về; Gia-cốp đặt tên nơi ấy là Bê-tên, nhà Đức Chúa Trời.",
+      "places": {
+        "*": "bethel"
+      },
+      "characters": [
+        "jacob"
+      ],
+      "scene": "gen-bethel"
+    },
+    {
+      "id": "gen-jacob-family",
+      "title": "Gia-cốp trong nhà La-ban",
+      "refs": [
+        {
+          "c": 29
+        },
+        {
+          "c": 30
+        },
+        {
+          "c": 31
+        }
+      ],
+      "summary": "Gia-cốp làm việc hai mươi năm tại Ba-đan A-ram, cưới Lê-a và Ra-chên, sinh nhiều con và bầy súc vật thêm đông. Đức Chúa Trời bảo ông trở về Ca-na-an; Gia-cốp rời La-ban lặng lẽ rồi lập giao ước tại Ghi-lê-át.",
+      "places": {
+        "*": "paddan-aram"
+      },
+      "characters": [
+        "jacob",
+        "laban",
+        "leah",
+        "rachel",
+        "joseph"
+      ],
+      "scene": "gen-jacob-family"
+    },
+    {
+      "id": "gen-peniel",
+      "title": "Vật lộn và hòa giải với Ê-sau",
+      "refs": [
+        {
+          "c": 32
+        },
+        {
+          "c": 33
+        }
+      ],
+      "summary": "Đêm tại Ya-bốc, Gia-cốp vật lộn cho đến rạng đông và được đổi tên là Y-sơ-ra-ên. Sáng hôm sau ông gặp Ê-sau; hai anh em khóc ôm nhau và hòa giải.",
+      "places": {
+        "*": "peniel"
+      },
+      "characters": [
+        "jacob",
+        "esau"
+      ],
+      "scene": "gen-peniel"
+    },
+    {
+      "id": "gen-shechem",
+      "title": "Si-chem, Bê-tên và Ê-đôm",
+      "refs": [
+        {
+          "c": 34
+        },
+        {
+          "c": 35
+        },
+        {
+          "c": 36
+        }
+      ],
+      "summary": "Gia-cốp đến Si-chem, nơi xảy ra cảnh bạo lực. Sau đó Đức Chúa Trời bảo ông trở lại Bê-tên, Ra-chên qua đời trên đường, và dòng dõi Ê-sau được lập tại xứ Ê-đôm.",
+      "places": {
+        "*": "shechem"
+      },
+      "characters": [
+        "jacob",
+        "rachel",
+        "esau"
+      ],
+      "scene": "gen-shechem"
+    },
+    {
+      "id": "gen-joseph-dreams",
+      "title": "Giấc mơ của Giô-sép",
+      "refs": [
+        {
+          "c": 37
+        }
+      ],
+      "summary": "Gia-cốp yêu Giô-sép hơn các con. Khi Giô-sép kể những giấc mơ về các anh thần phục mình, họ đem bán ông cho đoàn buôn đi Ai Cập và lừa cha rằng ông đã chết.",
+      "places": {
+        "*": "dothan"
+      },
+      "characters": [
+        "jacob",
+        "joseph",
+        "judah",
+        "benjamin"
+      ],
+      "scene": "gen-joseph-dreams"
+    },
+    {
+      "id": "gen-judah-tamar",
+      "title": "Giu-đa và Ta-ma",
+      "refs": [
+        {
+          "c": 38
+        }
+      ],
+      "summary": "Giu-đa không giữ trọn lời giao cho Ta-ma. Ta-ma sinh đôi Pha-rết và Xê-ra, tiếp nối dòng dõi mà Đức Chúa Trời sẽ sử dụng trong kế hoạch cứu chuộc.",
+      "places": {
+        "*": "canaan"
+      },
+      "characters": [
+        "judah"
+      ],
+      "scene": "gen-judah-tamar"
+    },
+    {
+      "id": "gen-prison",
+      "title": "Giô-sép tại nhà Pha-ra-ôn và trong ngục",
+      "refs": [
+        {
+          "c": 39
+        },
+        {
+          "c": 40
+        }
+      ],
+      "summary": "Giô-sép quản lý nhà Pô-ti-pha, nhưng bị vu oan và bỏ tù. Đức Giê-hô-va vẫn ở cùng ông; trong ngục ông giải nghĩa giấc mơ cho quan cầm chén và quan thợ bánh.",
+      "places": {
+        "*": "egypt"
+      },
+      "characters": [
+        "joseph",
+        "pharaoh"
+      ],
+      "scene": "gen-prison"
+    },
+    {
+      "id": "gen-joseph-rises",
+      "title": "Giô-sép cai trị Ai Cập",
+      "refs": [
+        {
+          "c": 41
+        }
+      ],
+      "summary": "Giô-sép giải chiêm bao cho Pha-ra-ôn: bảy năm được mùa rồi bảy năm đói kém. Pha-ra-ôn giao cho ông quản lý cả Ai Cập, tích trữ lương thực trong những năm dư dật.",
+      "places": {
+        "*": "egypt"
+      },
+      "characters": [
+        "joseph",
+        "pharaoh"
+      ],
+      "scene": "gen-joseph-rises"
+    },
+    {
+      "id": "gen-brothers-egypt",
+      "title": "Các anh Giô-sép đến Ai Cập",
+      "refs": [
+        {
+          "c": 42
+        },
+        {
+          "c": 43
+        }
+      ],
+      "summary": "Nạn đói lan đến Ca-na-an nên Gia-cốp sai các con xuống Ai Cập mua lúa. Giô-sép nhận ra các anh nhưng giấu mình, giữ Si-mê-ôn lại và đòi họ đem Bên-gia-min đến lần thứ hai.",
+      "places": {
+        "*": "egypt"
+      },
+      "characters": [
+        "joseph",
+        "jacob",
+        "judah",
+        "benjamin"
+      ],
+      "scene": "gen-brothers-egypt"
+    },
+    {
+      "id": "gen-revealed",
+      "title": "Giô-sép tỏ mình cho anh em",
+      "refs": [
+        {
+          "c": 44
+        },
+        {
+          "c": 45
+        }
+      ],
+      "summary": "Giu-đa xin nhận án thay cho Bên-gia-min, chứng tỏ lòng đổi mới. Giô-sép bày tỏ danh tính, tha thứ cho các anh và cho rằng Đức Chúa Trời đã sai ông đi trước để giữ mạng sống cho nhiều người.",
+      "places": {
+        "*": "egypt"
+      },
+      "characters": [
+        "joseph",
+        "judah",
+        "benjamin"
+      ],
+      "scene": "gen-revealed"
+    },
+    {
+      "id": "gen-israel-egypt",
+      "title": "Y-sơ-ra-ên xuống xứ Gô-sen",
+      "refs": [
+        {
+          "c": 46
+        },
+        {
+          "c": 47
+        }
+      ],
+      "summary": "Đức Chúa Trời yên ủi Gia-cốp trong dịp kiến tại Bê-e-sê-ba. Cả gia đình bảy mươi người xuống Ai Cập; Giô-sép cho họ ở xứ Gô-sen và nuôi dưỡng họ trong năm đói kém.",
+      "places": {
+        "*": "goshen"
+      },
+      "characters": [
+        "jacob",
+        "joseph",
+        "benjamin"
+      ],
+      "scene": "gen-israel-egypt"
+    },
+    {
+      "id": "gen-blessing",
+      "title": "Gia-cốp chúc phước các con",
+      "refs": [
+        {
+          "c": 48
+        },
+        {
+          "c": 49
+        }
+      ],
+      "summary": "Gia-cốp nhận Ép-ra-im và Ma-na-se làm con, bắt chéo tay chúc phước. Khi gần qua đời, ông nhóm các con trai và nói lời chúc, tiên báo về phần phước cùng vai trò của từng chi phái.",
+      "places": {
+        "*": "goshen"
+      },
+      "characters": [
+        "jacob",
+        "joseph",
+        "judah"
+      ],
+      "scene": "gen-blessing"
+    },
+    {
+      "id": "gen-return-promise",
+      "title": "Chôn Gia-cốp và niềm tin của Giô-sép",
+      "refs": [
+        {
+          "c": 50
+        }
+      ],
+      "summary": "Giô-sép đưa xác Gia-cốp về an táng tại hang Mạc-bê-la. Khi các anh lo sợ, ông tha thứ và nói điều họ tính hại đã được Đức Chúa Trời dùng làm phước. Trước khi qua đời, Giô-sép nhắc dân phải nhớ lời Ngài hứa.",
+      "places": {
+        "*": "mamre"
+      },
+      "characters": [
+        "jacob",
+        "joseph",
+        "judah"
+      ],
+      "scene": "gen-return-promise"
+    }
+  ]
+}

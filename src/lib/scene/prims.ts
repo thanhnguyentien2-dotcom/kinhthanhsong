@@ -188,6 +188,23 @@ function person(pen: Pen, p: Params): Shape {
 		{ d: robe, c: String(p.robe ?? COLOR.robe), o: 0.75 },
 		{ d: head, c: COLOR.skin, o: 0.8 }
 	];
+	// Đôi nét mặt và nếp áo đủ để nhân vật đọc được khi để lớn, nhưng vẫn gọn trong tranh thu nhỏ.
+	lines.push(
+		pen.curve([[-2.2, hy - 0.4], [-1.2, hy - 0.6]], 0.12),
+		pen.curve([[1.2, hy - 0.6], [2.2, hy - 0.4]], 0.12),
+		pen.curve([[0, hy + 0.7], [0.7, hy + 2.1]], 0.12),
+		pen.curve([[-2.5, sy + 8], [-1, sy + 20], [-1.8, -2]], 0.3),
+		pen.curve([[2.5, sy + 10], [1.2, sy + 19], [2, -2]], 0.3)
+	);
+	if (!p.veil) {
+		const hair = pen.curve([[-4.5, hy - 1], [-3.7, hy - 5], [0, hy - 7], [4.2, hy - 4.5], [4.7, hy - 1]], 0.25);
+		lines.push(hair);
+	}
+	if (p.veil) {
+		const drape = pen.curve([[-8, hy - 1], [-7, hy - 11], [0, hy - 14], [7, hy - 11], [8, hy - 1], [11, sy + 14], [5, sy + 21], [5, hy + 4], [-5, hy + 4], [-5, sy + 21], [-11, sy + 14]], 0.4, true);
+		lines.splice(1, 0, drape);
+		wash.splice(1, 0, { d: drape, c: String(p.veilColor ?? '#d9c5a3'), o: 0.82 });
+	}
 	// Vầng sáng sau đầu: đánh dấu Chúa Giê-xu giữa đám đông.
 	if (p.halo) {
 		const h = pen.ellipse(0, hy - 1, 10, 10, 0.3, 0, 10);
@@ -475,9 +492,15 @@ function house(pen: Pen, p: Params): Shape {
 	const w = num(p, 'w', 60);
 	const h = num(p, 'h', 44);
 	const body = pen.poly([[-w / 2, 0], [-w / 2, -h], [w / 2, -h], [w / 2, 0]], 0.6, true);
+	const side = pen.poly([[w / 2, 0], [w / 2, -h], [w / 2 + 12, -h + 7], [w / 2 + 12, -3]], 0.5, true);
+	const roof = pen.poly([[-w / 2 - 3, -h], [w / 2 - 1, -h], [w / 2 + 14, -h + 7], [-w / 2 + 8, -h + 7]], 0.5, true);
 	const door = pen.poly([[-7, 0], [-7, -24], [7, -24], [7, 0]], 0.3);
-	const lines = [body, door, pen.poly([[-w / 2 - 3, -h], [w / 2 + 3, -h]], 0.5), pen.poly([[w / 4 - 4, -h + 10], [w / 4 + 5, -h + 10], [w / 4 + 5, -h + 18], [w / 4 - 4, -h + 18]], 0.3, true)];
-	const wash: Wash[] = [{ d: body, c: '#d4b98a', o: 0.8 }];
+	const lines = [body, side, roof, door, pen.poly([[w / 4 - 4, -h + 10], [w / 4 + 5, -h + 10], [w / 4 + 5, -h + 18], [w / 4 - 4, -h + 18]], 0.3, true)];
+	const wash: Wash[] = [
+		{ d: side, c: '#b18f61', o: 0.78 },
+		{ d: roof, c: '#c5a779', o: 0.88 },
+		{ d: body, c: '#d9c295', o: 0.82 }
+	];
 	if (p.blood) {
 		const frame = `M-10 0L-10 -27L10 -27L10 0L7 0L7 -24L-7 -24L-7 0Z`;
 		wash.push({ d: frame, c: '#a3252a', o: 0.9 });
@@ -863,16 +886,28 @@ function years(pen: Pen, p: Params): Shape {
 /** Ruộng lúa với các bông chín và một hàng để lại cho người nghèo. */
 function field(pen: Pen, p: Params): Shape {
 	const w = num(p, 'w', 200);
-	const base = pen.poly([[-w / 2, 0], [w / 2, 0], [w / 2, 8], [-w / 2, 8]], 0.3, true);
-	const lines = [base];
-	for (let i = 0; i < 14; i++) {
-		const x = -w / 2 + (w * i) / 13 + pen.j(2);
-		const h = 14 + pen.rnd() * 6;
-		lines.push(pen.curve([[x, 0], [x + pen.j(0.5), -h]], 0.4));
-		// Bông.
-		lines.push(pen.curve([[x - 2, -h], [x + 2, -h + 4], [x, -h + 4], [x, -h]], 0.2, true));
+	const rows = Math.max(1, Math.round(num(p, 'rows', 3)));
+	const color = String(p.color ?? '#c9a35e');
+	const lines: string[] = [];
+	const wash: Wash[] = [];
+	for (let row = 0; row < rows; row++) {
+		const depth = row / rows;
+		const y = row * 8;
+		const rowW = w * (0.78 + depth * 0.22);
+		const base = pen.poly([[-rowW / 2, y], [rowW / 2, y], [rowW / 2, y + 5], [-rowW / 2, y + 5]], 0.3, true);
+		lines.push(base);
+		wash.push({ d: base, c: color, o: 0.48 + depth * 0.2 });
+		const stalks = Math.max(8, Math.round(rowW / 15));
+		for (let i = 0; i < stalks; i++) {
+			const x = -rowW / 2 + (rowW * i) / Math.max(1, stalks - 1) + pen.j(2);
+			const h = 12 + (rows - row) * 2 + pen.rnd() * 6;
+			lines.push(pen.curve([[x, y], [x + pen.j(0.8), y - h]], 0.4));
+			lines.push(
+				pen.curve([[x - 2.2, y - h + 1], [x + 0.8, y - h - 3], [x + 2.2, y - h - 5], [x + 1, y - h], [x - 2.2, y - h + 1]], 0.2, true)
+			);
+		}
 	}
-	return { lines, wash: [{ d: base, c: '#c9a35e', o: 0.75 }] };
+	return { lines, wash };
 }
 
 /** Bó lúa; dùng cho của lễ bông trái đầu mùa. */
@@ -886,6 +921,93 @@ function sheaf(pen: Pen, p: Params): Shape {
 		lines.push(pen.curve([[x, -h], [x - 2, -h - 4], [x, -h - 7]], 0.3));
 	}
 	return { lines, wash: [{ d: bundle, c: '#c9a35e', o: 0.9 }, { d: tie, c: '#8c6b3a', o: 0.9 }] };
+}
+
+/** Giỏ đan để chứa lúa đã mót; khác rương sậy chở Môi-se. */
+function grainBasket(pen: Pen, p: Params): Shape {
+	const w = num(p, 'w', 42);
+	const h = num(p, 'h', 28);
+	const body = pen.poly([[-w / 2, 0], [-w * 0.42, -h], [w * 0.42, -h], [w / 2, 0]], 0.5, true);
+	const rim = pen.curve([[-w * 0.46, -h], [w * 0.46, -h]], 0.4);
+	const lines = [body, rim];
+	const wash: Wash[] = [{ d: body, c: '#9c7542', o: 0.92 }];
+	for (let r = 0; r < 4; r++) {
+		const y = -h + 5 + r * 5;
+		lines.push(pen.curve([[-w * 0.4, y], [w * 0.4, y + pen.j(0.6)]], 0.25));
+	}
+	for (let c = -2; c <= 2; c++) lines.push(pen.curve([[c * w * 0.12, -h], [c * w * 0.15, 0]], 0.25));
+	for (let i = 0; i < 10; i++) {
+		const x = pen.j(w * 0.38);
+		const y = -h - 5 - pen.rnd() * 8;
+		const grain = pen.ellipse(x, y, 3.4, 1.8, 0.2, 0.2, 6);
+		lines.push(grain);
+		wash.push({ d: grain, c: '#dcb65f', o: 0.95 });
+	}
+	return { lines, wash };
+}
+
+/** Đống lúa hoặc thóc trên sân đạp. */
+function grainHeap(pen: Pen, p: Params): Shape {
+	const w = num(p, 'w', 92);
+	const h = num(p, 'h', 42);
+	const mound = pen.curve([[-w / 2, 0], [-w * 0.3, -h * 0.42], [-w * 0.13, -h * 0.78], [0, -h], [w * 0.14, -h * 0.8], [w * 0.34, -h * 0.35], [w / 2, 0]], 0.9, true);
+	const lines = [mound];
+	const wash: Wash[] = [{ d: mound, c: '#d8b15a', o: 0.9 }];
+	for (let i = 0; i < 16; i++) {
+		const x = pen.j(w * 0.38);
+		const top = -h * (1 - Math.abs(x) / (w / 2));
+		const y = top + pen.rnd() * Math.max(8, -top);
+		lines.push(pen.curve([[x - 3, y], [x, y - 2], [x + 3, y]], 0.2));
+	}
+	return { lines, wash };
+}
+
+/** Liềm gặt lúa. */
+function sickle(pen: Pen): Shape {
+	const handle = pen.poly([[-28, 0], [-8, 0], [-8, 5], [-28, 5]], 0.3, true);
+	const blade = pen.curve([[-8, 2], [2, -2], [13, -15], [22, -31], [27, -34], [29, -28], [23, -19], [12, -5], [2, 8], [-7, 6]], 0.5, true);
+	return { lines: [handle, blade], wash: [{ d: handle, c: '#8c6b3a', o: 0.95 }, { d: blade, c: '#c8c1b4', o: 0.9 }] };
+}
+
+/** Cổng thành thời cổ đại với hai tháp và mái bằng. */
+function cityGate(pen: Pen, p: Params): Shape {
+	const w = num(p, 'w', 150);
+	const h = num(p, 'h', 72);
+	const wall = pen.poly([[-w / 2, 0], [-w / 2, -h], [-25, -h], [-25, 0], [25, 0], [25, -h], [w / 2, -h], [w / 2, 0]], 0.6);
+	const leftTower = pen.poly([[-w / 2, 0], [-w / 2, -h - 16], [-w / 2 + 28, -h - 16], [-w / 2 + 28, 0]], 0.5, true);
+	const rightTower = pen.poly([[w / 2 - 28, 0], [w / 2 - 28, -h - 16], [w / 2, -h - 16], [w / 2, 0]], 0.5, true);
+	const arch = pen.curve([[-23, 0], [-23, -35], [-15, -49], [0, -56], [15, -49], [23, -35], [23, 0]], 0.6);
+	const lines = [wall, leftTower, rightTower, arch];
+	const wash: Wash[] = [
+		{ d: leftTower, c: '#b59b74', o: 0.95 },
+		{ d: rightTower, c: '#b59b74', o: 0.95 },
+		{ d: pen.poly([[-w / 2 + 28, 0], [-w / 2 + 28, -h], [w / 2 - 28, -h], [w / 2 - 28, 0]], 0.5), c: '#ccb58d', o: 0.85 }
+	];
+	for (const x of [-w / 2 + 6, -w / 2 + 18, w / 2 - 18, w / 2 - 6]) {
+		lines.push(pen.poly([[x - 4, -h - 16], [x - 4, -h - 25], [x + 4, -h - 25], [x + 4, -h - 16]], 0.3, true));
+	}
+	return { lines, wash };
+}
+
+/** Chiếc dép cởi ra để xác nhận việc nhường quyền chuộc. */
+function sandal(pen: Pen): Shape {
+	const sole = pen.curve([[-18, 0], [-12, -5], [2, -4], [18, 0], [16, 7], [0, 9], [-15, 7]], 0.4, true);
+	const strap = pen.curve([[-8, -2], [-2, -9], [7, -8], [10, 1]], 0.4);
+	return { lines: [sole, strap], wash: [{ d: sole, c: '#805a35', o: 0.95 }] };
+}
+
+/** Trẻ sơ sinh được quấn khăn, dùng cho Ô-bết và các cảnh gia đình. */
+function baby(pen: Pen): Shape {
+	const wrap = pen.curve([[-11, 0], [-15, -10], [-9, -24], [0, -31], [10, -23], [14, -10], [10, 0]], 0.4, true);
+	const head = pen.ellipse(0, -30, 6.5, 7, 0.3, 0, 8);
+	const seam = pen.curve([[-10, -17], [1, -11], [10, -18]], 0.3);
+	return {
+		lines: [wrap, head, seam],
+		wash: [
+			{ d: wrap, c: '#f1ebdc', o: 0.96 },
+			{ d: head, c: COLOR.skin, o: 0.9 }
+		]
+	};
 }
 
 /** Thùng nước (laver) đồng, trước Đền Tạm. */
@@ -1165,6 +1287,12 @@ export const PRIMS: Record<SceneKind, (pen: Pen, p: Params) => Shape> = {
 	curtain,
 	table,
 	coins,
+	grainBasket,
+	grainHeap,
+	sickle,
+	cityGate,
+	sandal,
+	baby,
 	boat,
 	cross,
 	tomb,

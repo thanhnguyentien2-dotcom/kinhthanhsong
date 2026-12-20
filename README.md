@@ -1,7 +1,7 @@
 # Hành Trình Kinh Thánh
 
 Đọc Kinh Thánh cùng bản đồ và dòng thời gian: sự kiện xảy ra ở đâu, ai có mặt, đường đi qua những nơi nào.
-Ứng dụng dành cho cả Kinh Thánh; hiện có nội dung minh họa cho **Xuất Ê-díp-tô Ký** (34 sự kiện, có đường đi), **Lê-vi Ký** (26 sự kiện về luật pháp tại núi Si-na-i, không có đường đi) và **Ma-thi-ơ** (41 sự kiện, hành trình của Chúa Giê-xu từ Bết-lê-hem đến Ga-li-lê và Giê-ru-sa-lem). Mọi nội dung có bản tiếng Việt và tiếng Anh.
+Ứng dụng dành cho cả Kinh Thánh; hiện có nội dung minh họa cho **Sáng-thế Ký** (26 sự kiện, từ tạo hóa đến xứ Ai Cập), **Xuất Ê-díp-tô Ký** (34 sự kiện, có đường đi), **Lê-vi Ký** (26 sự kiện về luật pháp tại núi Si-na-i), **Ru-tơ** (12 sự kiện tại Mô-áp và Bết-lê-hem) và **Ma-thi-ơ** (41 sự kiện, hành trình của Chúa Giê-xu từ Bết-lê-hem đến Ga-li-lê và Giê-ru-sa-lem). Mọi nội dung có bản tiếng Việt và tiếng Anh.
 
 ## Chạy thử
 
@@ -29,14 +29,15 @@ npm run build:basemap          # tạo lại bản đồ nền từ Natural Eart
 
 ## Giao diện và điều hướng
 
-- **Trang chủ**: nút *Đọc tiếp* (nhớ sách và sự kiện đọc gần nhất), thẻ các sách đã có minh họa
-  (ảnh bìa là chính cảnh vẽ phác, kèm tiến độ đã đọc), và thư viện 66 sách lọc theo Cựu/Tân Ước hoặc tên.
-- **Trang sách** (màn hình rộng): thanh trên (chọn sách, tìm kiếm, tùy chọn hiển thị) · mục lục sự kiện
-  theo hồi bên trái (≥ 1280 px cố định, hẹp hơn thì mở dạng ngăn kéo) · khung đọc · khung minh họa ·
-  thanh phát ở dưới. Khung minh họa có ba chế độ **Minh họa / Bản đồ / Chi tiết**; chế độ còn lại
-  (tranh hoặc bản đồ) hiện thành ô nhỏ ở góc, bấm để đổi chỗ. Sự kiện chưa có cảnh thì chỉ có bản đồ.
-- **Điện thoại**: một khung tại một thời điểm, chọn bằng thanh tab dưới (Đọc · Tranh · Bản đồ · Mục lục),
-  kèm mini player. Điện thoại ngang: thanh tab nằm dọc bên trái.
+- **Trang chủ**: trang tựa của cuốn sách (nút *Đọc tiếp* nhớ sách và sự kiện đọc gần nhất), các sách đã
+  có minh họa hiện thành những tấm tranh dán kèm tiến độ đã đọc, và mục lục 66 sách lọc theo Cựu/Tân Ước hoặc tên.
+- **Trang sách**: một cuốn sách minh họa cuộn liền mạch, không chia chế độ. Mở đầu là trang tựa của sách;
+  mỗi sự kiện mở bằng tranh vẽ phác nằm ngay trong dòng chữ, rồi số thứ tự, tên, lời dẫn và đoạn Kinh Thánh.
+  Cuộn tới đâu thì hành trình đi tới đó. Mép trái là *sợi chỉ hành trình* (mỗi sự kiện một mốc, bấm để tới);
+  lề phải (≥ 1080 px) là ghi chú bên lề: bản đồ nhỏ, nơi chốn, nhân vật, đoạn Kinh Thánh, giả thuyết tuyến đường.
+  Bấm vào tranh hoặc bản đồ để mở tấm phủ xem lớn với ba chế độ **Minh họa / Bản đồ / Chi tiết**.
+- **Màn hình hẹp và điện thoại**: không có lề; thanh dưới có nút trước/sau, ô vị trí (mở bản đồ lớn) và nút
+  mở danh sách Hành trình. Trên điện thoại sợi chỉ nằm ngang dưới thanh trên.
 - **Tìm kiếm** (⌘K / Ctrl K hoặc `/`): sự kiện, địa danh, nhân vật, câu (`14:21`, `Xuất 2`) và tên sách;
   không phân biệt dấu ("moi se", "bien do").
 - **Tùy chọn hiển thị** (nút Aa): ngôn ngữ Tiếng Việt/English, giao diện Sáng/Tối/Tự động, 5 cỡ chữ đọc,

@@ -1,0 +1,283 @@
+{
+  "events": [
+    {
+      "id": "ru-famine",
+      "title": "Gia đình Ê-li-mê-léc đến Mô-áp",
+      "scene": "ru-famine",
+      "refs": [
+        {
+          "c": 1,
+          "v": [
+            1,
+            5
+          ]
+        }
+      ],
+      "summary": "Khi hạn hán xảy ra tại xứ Giu-đa, Ê-li-mê-léc đưa Na-ô-mi và hai con trai đến Mô-áp. Ê-li-mê-léc, Mạc-lôn và Ki-li-ôn lần lượt qua đời, chỉ còn Na-ô-mi với hai dâu Ru-tơ và Oït-ba.",
+      "places": {
+        "*": "moab"
+      },
+      "characters": [
+        "elimelech",
+        "naomi",
+        "mahlon",
+        "chilion",
+        "ruth",
+        "orpah"
+      ]
+    },
+    {
+      "id": "ru-loyalty",
+      "title": "Ru-tơ quyết theo Na-ô-mi",
+      "scene": "ru-loyalty",
+      "refs": [
+        {
+          "c": 1,
+          "v": [
+            6,
+            18
+          ]
+        }
+      ],
+      "summary": "Na-ô-mi lên đường về Giu-đa và khuyên hai dâu trở lại nhà mẹ. Oït-ba từ biệt, nhưng Ru-tơ xin đi cùng và thề: dân sự của Na-ô-mi là dân sự của nàng, Đức Chúa Trời của Na-ô-mi là Đức Chúa Trời của nàng.",
+      "places": {
+        "*": "moab"
+      },
+      "characters": [
+        "naomi",
+        "ruth",
+        "orpah"
+      ]
+    },
+    {
+      "id": "ru-homecoming",
+      "title": "Về Bết-lê-hem trong mùa gặt",
+      "scene": "ru-homecoming",
+      "refs": [
+        {
+          "c": 1,
+          "v": [
+            19,
+            22
+          ]
+        }
+      ],
+      "summary": "Na-ô-mi và Ru-tơ về Bết-lê-hem vào đầu mùa gặt lúa mạch. Na-ô-mi xin mọi người gọi mình là Ma-ra vì Đấng Toàn Năng đã để bà trở về trong cảnh đắng cay và tay không.",
+      "places": {
+        "*": "bethlehem"
+      },
+      "characters": [
+        "naomi",
+        "ruth"
+      ]
+    },
+    {
+      "id": "ru-gleaning",
+      "title": "Ru-tơ mót lúa trong ruộng Bô-ô",
+      "scene": "ru-gleaning",
+      "refs": [
+        {
+          "c": 2,
+          "v": [
+            1,
+            7
+          ]
+        }
+      ],
+      "summary": "Ru-tơ xin Na-ô-mi cho mình đi mót bông lúa. Nàng tình cờ đến ruộng của Bô-ô, bà con giàu có của Ê-li-mê-léc, và chịu khó làm việc từ sáng.",
+      "places": {
+        "*": "bethlehem"
+      },
+      "characters": [
+        "ruth",
+        "naomi",
+        "boaz"
+      ]
+    },
+    {
+      "id": "ru-boaz-kindness",
+      "title": "Bô-ô che chở Ru-tơ",
+      "scene": "ru-boaz-kindness",
+      "refs": [
+        {
+          "c": 2,
+          "v": [
+            8,
+            16
+          ]
+        }
+      ],
+      "summary": "Bô-ô khen lòng trung tín của Ru-tơ với Na-ô-mi, cho nàng ở gần các tớ gái, uống nước và ăn cùng người gặt. Ông còn dặn đầy tớ cố tình bỏ rớt gié lúa để nàng lượm.",
+      "places": {
+        "*": "bethlehem"
+      },
+      "characters": [
+        "boaz",
+        "ruth"
+      ]
+    },
+    {
+      "id": "ru-barley",
+      "title": "Một ê-pha lúa mạch",
+      "scene": "ru-barley",
+      "refs": [
+        {
+          "c": 2,
+          "v": [
+            17,
+            23
+          ]
+        }
+      ],
+      "summary": "Ru-tơ mang về khoảng một ê-pha lúa mạch cùng phần thức ăn dư. Khi biết đó là ruộng Bô-ô, bà con có quyền chuộc lại, Na-ô-mi nhận ra lòng nhân từ của Đức Giê-hô-va và khuyên Ru-tơ ở gần các tớ gái ông đến hết mùa gặt.",
+      "places": {
+        "*": "bethlehem"
+      },
+      "characters": [
+        "ruth",
+        "naomi",
+        "boaz"
+      ]
+    },
+    {
+      "id": "ru-naomi-plan",
+      "title": "Na-ô-mi tìm một chỗ an thân",
+      "scene": "ru-naomi-plan",
+      "refs": [
+        {
+          "c": 3,
+          "v": [
+            1,
+            6
+          ]
+        }
+      ],
+      "summary": "Na-ô-mi nói Bô-ô là bà con có quyền chuộc lại. Bà dặn Ru-tơ rửa mặt, xức dầu, mặc áo và đến sân đạp lúa vào đêm Bô-ô sảy lúa mạch; Ru-tơ nghe theo mọi lời.",
+      "places": {
+        "*": "bethlehem"
+      },
+      "characters": [
+        "naomi",
+        "ruth",
+        "boaz"
+      ]
+    },
+    {
+      "id": "ru-threshing-floor",
+      "title": "Xin Bô-ô chuộc sản nghiệp",
+      "scene": "ru-threshing-floor",
+      "refs": [
+        {
+          "c": 3,
+          "v": [
+            7,
+            18
+          ]
+        }
+      ],
+      "summary": "Nửa đêm, Ru-tơ nằm nơi chân Bô-ô và xin ông đắp mền lên mình vì ông có quyền chuộc sản nghiệp. Bô-ô khen nàng, hứa sẽ giải quyết, nhưng trước hết phải hỏi một bà con gần hơn; sáng hôm sau ông cho Ru-tơ sáu đấu lúa mạch.",
+      "places": {
+        "*": "bethlehem"
+      },
+      "characters": [
+        "ruth",
+        "boaz",
+        "naomi"
+      ]
+    },
+    {
+      "id": "ru-gate",
+      "title": "Thoả thuận nơi cửa thành",
+      "scene": "ru-gate",
+      "refs": [
+        {
+          "c": 4,
+          "v": [
+            1,
+            8
+          ]
+        }
+      ],
+      "summary": "Trước mười trưởng lão tại cửa thành, Bô-ô hỏi bà con gần hơn có muốn chuộc ruộng của Ê-li-mê-léc không. Người ấy nhận chuộc ruộng, nhưng từ bỏ khi biết phải cùng cưới Ru-tơ để nối danh người chết; ông cổi giầy xác nhận sự trao quyền.",
+      "places": {
+        "*": "bethlehem"
+      },
+      "characters": [
+        "boaz",
+        "naomi",
+        "ruth",
+        "nearest-kinsman"
+      ]
+    },
+    {
+      "id": "ru-redemption",
+      "title": "Bô-ô cưới Ru-tơ",
+      "scene": "ru-redemption",
+      "refs": [
+        {
+          "c": 4,
+          "v": [
+            9,
+            13
+          ]
+        }
+      ],
+      "summary": "Bô-ô xin các trưởng lão và dân sự làm chứng ông đã mua sản nghiệp của Ê-li-mê-léc và cưới Ru-tơ để nối danh người chết. Mọi người chúc phước, và Đức Giê-hô-va cho Ru-tơ thọ thai rồi sanh một con trai.",
+      "places": {
+        "*": "bethlehem"
+      },
+      "characters": [
+        "boaz",
+        "ruth",
+        "naomi"
+      ]
+    },
+    {
+      "id": "ru-obed",
+      "title": "Ô-bết và sự phục hồi của Na-ô-mi",
+      "scene": "ru-obed",
+      "refs": [
+        {
+          "c": 4,
+          "v": [
+            14,
+            17
+          ]
+        }
+      ],
+      "summary": "Các phụ nữ chúc tụng Đức Giê-hô-va vì Ngài không để Na-ô-mi thiếu người chuộc lại. Na-ô-mi bồng và nuôi đứa trẻ; những người lân cận gọi tên nó là Ô-bết, cha của Y-sai và ông của Đa-vít.",
+      "places": {
+        "*": "bethlehem"
+      },
+      "characters": [
+        "naomi",
+        "ruth",
+        "boaz",
+        "obed"
+      ]
+    },
+    {
+      "id": "ru-genealogy",
+      "title": "Từ Pha-rết đến Đa-vít",
+      "scene": "ru-genealogy",
+      "refs": [
+        {
+          "c": 4,
+          "v": [
+            18,
+            22
+          ]
+        }
+      ],
+      "summary": "Gia phổ khép lại bằng dòng dõi Pha-rết qua Bô-ô đến Ô-bết, Y-sai và Đa-vít, cho thấy người ngoại bang Ru-tơ được kể vào dòng dõi chuẩn bị cho giao ước của Đức Chúa Trời.",
+      "places": {
+        "*": "bethlehem"
+      },
+      "characters": [
+        "ruth",
+        "boaz",
+        "obed"
+      ]
+    }
+  ]
+}

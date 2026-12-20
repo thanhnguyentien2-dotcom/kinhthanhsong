@@ -9,7 +9,8 @@
 	 *  - ảnh thật (Wikimedia Commons) có nhãn chỉ vào từng chỗ, chuyển động chậm kiểu phim tài liệu;
 	 *  - thẻ thông tin (infographic) khi không có ảnh phù hợp;
 	 *  - tranh phác (dự phòng, dùng lại thư viện hình của Sketch).
-	 * Giao diện tối, như phòng trưng bày, tách hẳn với tranh phác trên giấy.
+	 * Trình bày như một trang hình trong sách: tấm hình dán trên giấy, có khung kẻ mảnh, lời chú thích
+	 * và ghi nguồn bên dưới, số bước ở chân trang. Theo giao diện sáng/tối của cả cuốn sách.
 	 */
 	let {
 		explain,
@@ -72,28 +73,24 @@
 		return { lines, w, h, x, y: l.y - h / 2 - 1 };
 	};
 
-	/** Chữ SVG không tự xuống dòng: ngắt theo số ký tự vừa với bề ngang thẻ (tối đa 3 dòng). */
-	function wrap(text: string, max = 54): string[] {
-		const lines: string[] = [];
-		let line = '';
-		for (const w of text.split(' ')) {
-			if (line && (line + ' ' + w).length > max) {
-				lines.push(line);
-				line = w;
-			} else line = line ? `${line} ${w}` : w;
-		}
-		if (line) lines.push(line);
-		return lines.length > 3 ? [...lines.slice(0, 2), lines.slice(2).join(' ')] : lines;
-	}
-
 	function go(d: number) {
 		step = Math.min(Math.max(step + d, 0), total - 1);
+	}
+	/** Trong dòng số bước: ← → lật bước, Home/End về đầu/cuối. */
+	function keys(e: KeyboardEvent) {
+		const to = e.key === 'ArrowRight' ? step + 1 : e.key === 'ArrowLeft' ? step - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? total - 1 : -1;
+		if (to < 0 || to > total - 1 || to === step) return;
+		e.preventDefault();
+		e.stopPropagation();
+		step = to;
+		const nav = e.currentTarget as HTMLElement;
+		requestAnimationFrame(() => nav.querySelector<HTMLElement>('[aria-current="step"]')?.focus());
 	}
 </script>
 
 <section class="explain" aria-roledescription={t('slideshow')} aria-label={t('explainLabel')}>
-	<div class="stage">
-		<div class="frame">
+	<figure class="frame">
+		<div class="plate" class:text={!useModel && !info && !!cur.card}>
 			{#if useModel && cur.model}
 				{#await import('#lib/scene3d/Model3D.svelte') then { default: Model3D }}
 					<Model3D
@@ -108,74 +105,57 @@
 						onfail={() => (fail3d = true)}
 					/>
 				{/await}
+			{:else if cur.card && !info}
+				<!-- Thẻ thông tin: một trang in, chữ thật (đọc được trên điện thoại, trình đọc màn hình đọc được từng ý). -->
+				{#key `${id}:${step}`}
+					<div class="card">
+						{#if cur.card.kicker}<p class="kicker">{cur.card.kicker}</p>{/if}
+						<h3 class="title">{cur.card.title}</h3>
+						<ul class="points">
+							{#each cur.card.points as p, i (i)}
+								<li style:--d="{0.12 + i * 0.1}s"><b>{p.k}</b><span>{p.t}</span></li>
+							{/each}
+						</ul>
+					</div>
+				{/key}
 			{:else}
 			{#key `${id}:${step}`}
 				<svg class="view" viewBox="0 0 {VIEW.w} {VIEW.h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label={info?.alt ?? cur.caption}>
 					<defs>
-						<clipPath id="{uid}-clip"><rect width={VIEW.w} height={VIEW.h} rx="3" /></clipPath>
-						<radialGradient id="{uid}-vig" cx="50%" cy="48%" r="75%">
-							<stop offset="0.55" stop-color="#000" stop-opacity="0" />
-							<stop offset="1" stop-color="#0b0906" stop-opacity="0.62" />
-						</radialGradient>
-						<linearGradient id="{uid}-base" x1="0" y1="0" x2="0" y2="1">
-							<stop offset="0.72" stop-color="#0b0906" stop-opacity="0" />
-							<stop offset="1" stop-color="#0b0906" stop-opacity="0.55" />
-						</linearGradient>
-
+						<clipPath id="{uid}-clip"><rect width={VIEW.w} height={VIEW.h} /></clipPath>
 					</defs>
 					<g clip-path="url(#{uid}-clip)">
 						{#if info && place}
 							<g class="kb" style:--kb-x="{(cur.photo?.x ?? 0.5) * 100}%" style:--kb-y="{(cur.photo?.y ?? 0.5) * 100}%">
 								<image href="/img/{info.file}" x={place.x} y={place.y} width={place.w} height={place.h} preserveAspectRatio="none" />
 							</g>
-							<rect width={VIEW.w} height={VIEW.h} fill="url(#{uid}-vig)" />
-							<rect width={VIEW.w} height={VIEW.h} fill="url(#{uid}-base)" />
-						{:else if cur.card}
-							<rect width={VIEW.w} height={VIEW.h} fill="#1b1712" />
-							<rect x="0" y="0" width="4" height={VIEW.h} fill="#c9a24a" />
 						{:else}
-							<!-- Bước vẽ phác (dự phòng) trên giấy sáng -->
-							<rect width={VIEW.w} height={VIEW.h} fill="#f3ecdc" />
+							<!-- Bước vẽ phác (dự phòng) trên giấy -->
+							<rect class="sheet" width={VIEW.w} height={VIEW.h} />
 							<g transform={boilFps ? `translate(${[0, 0.35, -0.35][boil]} ${[0, -0.25, 0.25][boil]})` : undefined}>
 								{#each items as it, i (i)}
 									{@const sh = shapes[i]}
 									<g transform="translate({it.x} {it.y}) scale({it.flip ? -it.s : it.s} {it.s})">
 										<g style:--sw={1.5 / it.s}>
 											{#each sh.wash as w, k (k)}<path d={w.d} fill={w.c} fill-opacity={w.o ?? 0.6} />{/each}
-											{#each sh.lines as d, k (k)}<path {d} fill="none" stroke="#3d2b1c" stroke-width={1.5 / it.s} stroke-linecap="round" stroke-linejoin="round" />{/each}
+											{#each sh.lines as d, k (k)}<path {d} class="ink" stroke-width={1.5 / it.s} />{/each}
 										</g>
 									</g>
 								{/each}
 							</g>
 						{/if}
 
-						{#if cur.card && !info}
-							<g class="card">
-								{#if cur.card.kicker}<text x="26" y="42" class="kicker">{cur.card.kicker.toUpperCase()}</text>{/if}
-								<text x="26" y="72" class="title">{cur.card.title}</text>
-								{#each cur.card.points as p, i (i)}
-									{@const y = 112 + i * (cur.card.points.length > 3 ? 36 : 44)}
-									{@const lines = wrap(p.t)}
-									<g class="point" style:--d="{0.15 + i * 0.12}s">
-										<text x="26" y={y} class="num">{p.k}</text>
-										<text x="78" y={y - 2 - (lines.length - 1) * 5.5} class="ptext">
-											{#each lines as line, li (li)}<tspan x="78" dy={li === 0 ? 0 : 11.5}>{line}</tspan>{/each}
-										</text>
-									</g>
-								{/each}
-							</g>
-						{/if}
-
-						{#each cur.card && !info ? [] : cur.labels as l, k (k)}
+						{#each cur.labels as l, k (k)}
 							{@const pl = pill(l)}
-							<g class="label" class:ondark={!!(info || cur.card)} style:--d="{0.5 + k * 0.14}s">
+							<g class="label" style:--d="{0.5 + k * 0.14}s">
 								{#if l.to}
+									<line x1={l.x} y1={l.y} x2={l.to[0]} y2={l.to[1]} class="leader-case" />
 									<line x1={l.x} y1={l.y} x2={l.to[0]} y2={l.to[1]} class="leader" />
 									<circle cx={l.to[0]} cy={l.to[1]} r="2.6" class="dot-out" />
-									<circle cx={l.to[0]} cy={l.to[1]} r="1.3" class="dot-in" />
+									<circle cx={l.to[0]} cy={l.to[1]} r="1.4" class="dot-in" />
 								{/if}
-								<rect x={pl.x} y={pl.y} width={pl.w} height={pl.h} rx="4" class="pill" />
-								<text x={pl.x + pl.w / 2} y={pl.y + 10} text-anchor="middle">
+								<rect x={pl.x} y={pl.y} width={pl.w} height={pl.h} rx="1" class="pill" />
+								<text x={pl.x + pl.w / 2} y={pl.y + 10.2} text-anchor="middle">
 									{#each pl.lines as line, li (li)}<tspan x={pl.x + pl.w / 2} dy={li === 0 ? 0 : 11.5}>{line}</tspan>{/each}
 								</text>
 							</g>
@@ -185,7 +165,7 @@
 			{/key}
 			{/if}
 		</div>
-	</div>
+	</figure>
 
 	<div class="cap" aria-live="polite">
 		<p class="step">{t('stepOf', { i: step + 1, n: total })}</p>
@@ -202,16 +182,17 @@
 		{/if}
 	</div>
 
-	<div class="nav" role="group" aria-label={t('stepNav')}>
-		<button onclick={() => go(-1)} disabled={step === 0} aria-label={t('prevStep')}>
+	<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+	<div class="nav" role="group" aria-label={t('stepNav')} onkeydown={keys}>
+		<button class="turn" onclick={() => go(-1)} disabled={step === 0} aria-label={t('prevStep')}>
 			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
 		</button>
-		<div class="dots">
+		<div class="steps">
 			{#each explain.steps as _, i (i)}
-				<button class="dot" class:on={i === step} onclick={() => (step = i)} aria-label={t('stepN', { n: i + 1 })} aria-current={i === step ? 'step' : undefined}></button>
+				<button class="n" class:on={i === step} class:seen={i < step} onclick={() => (step = i)} aria-label={t('stepN', { n: i + 1 })} aria-current={i === step ? 'step' : undefined}><span aria-hidden="true">{i + 1}</span></button>
 			{/each}
 		</div>
-		<button onclick={() => go(1)} disabled={step === total - 1} aria-label={t('nextStep')}>
+		<button class="turn" onclick={() => go(1)} disabled={step === total - 1} aria-label={t('nextStep')}>
 			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
 		</button>
 	</div>
@@ -219,47 +200,47 @@
 
 <style>
 	.explain {
-		--bg: #12100d;
-		--ink: #efe6d2;
-		--ink-soft: #b9ad94;
-		--gold: #d3ad55;
+		/* Bề rộng cột: vừa khung 4:3 trong phần còn lại sau khi chừa chỗ cho chú thích và dòng số bước. */
+		--pad: clamp(0.875rem, 2.2cqw, 1.5rem);
+		--col: min(100cqw - 2 * var(--pad), max(17.5rem, (100cqh - 12.75rem) * 1.3333));
 		position: absolute;
 		inset: 0;
+		container-type: size;
 		display: flex;
 		flex-direction: column;
-		gap: 0.625rem;
+		align-items: center;
+		gap: 0.875rem;
 		margin: 0;
-		padding: 0.875rem 1.25rem 0.75rem;
-		background:
-			radial-gradient(120% 90% at 50% 0%, #2a241b 0%, var(--bg) 62%),
-			var(--bg);
-		color: var(--ink);
-		animation: rise 0.45s ease-out;
+		padding: var(--pad) var(--pad) 0.5rem;
+		overflow-y: auto;
+		background: var(--surface);
+		color: var(--text);
+		animation: rise 0.3s var(--ease, ease-out);
 	}
-	.stage {
-		flex: 1;
-		min-height: 0;
-		container-type: size;
-		display: grid;
-		place-items: center;
-	}
-	/* Khung 4:3 nằm gọn trong vùng còn lại, như một bức tranh treo tường. */
+	/* Tấm hình dán vào trang: lề giấy, khung kẻ mảnh, bóng rất nhẹ. */
 	.frame {
+		flex: none;
+		width: var(--col);
+		margin: 0;
+		padding: 6px;
+		border: 1px solid var(--border-strong);
+		border-radius: 2px;
+		background: var(--paper-edge, var(--surface));
+		box-shadow: var(--shadow);
+	}
+	.plate {
 		position: relative;
-		width: min(100cqw, 133.333cqh);
 		aspect-ratio: 4 / 3;
-		border-radius: 4px;
 		overflow: hidden;
-		background: #0b0906;
-		box-shadow:
-			0 0 0 1px rgb(255 255 255 / 0.08),
-			0 18px 40px -12px rgb(0 0 0 / 0.75);
+		outline: 1px solid var(--border-strong);
+		outline-offset: -1px;
+		background: var(--paper);
 	}
 	.view {
 		display: block;
 		width: 100%;
 		height: 100%;
-		animation: fadein 0.5s ease-out;
+		animation: fadein 0.4s var(--ease, ease-out);
 	}
 	.kb {
 		transform-box: view-box;
@@ -273,49 +254,228 @@
 	@keyframes fadein { from { opacity: 0; } }
 	@keyframes rise { from { opacity: 0; } }
 
-	/* ---- Nhãn kiểu phim tài liệu ---- */
+	.sheet { fill: var(--paper); }
+	.ink { fill: none; stroke: var(--sketch-ink); stroke-linecap: round; stroke-linejoin: round; }
+
+	/* ---- Nhãn chỉ vào hình: mảnh giấy nhỏ, chữ của sách, đường dẫn mảnh, chấm son ---- */
 	.label {
 		opacity: 0;
-		animation: pop 0.4s ease-out forwards;
+		animation: pop 0.35s var(--ease, ease-out) forwards;
 		animation-delay: var(--d);
 	}
-	.label .pill { fill: rgb(18 14 9 / 0.78); stroke: rgb(255 255 255 / 0.22); stroke-width: 0.5; }
-	.label text { font: 600 8.6px/1 var(--ui); fill: #fff6df; letter-spacing: 0.01em; }
-	.label .leader { stroke: rgb(255 246 223 / 0.85); stroke-width: 0.8; }
-	.label .dot-out { fill: rgb(255 246 223 / 0.28); }
-	.label .dot-in { fill: #ffd37a; }
+	.label .pill { fill: var(--surface); stroke: var(--text); stroke-width: 0.4; }
+	.label text { font: 600 8.8px/1 var(--font-serif); fill: var(--text); letter-spacing: 0.01em; }
+	.label .leader-case { stroke: var(--text); stroke-width: 1.7; stroke-opacity: 0.55; stroke-linecap: round; }
+	.label .leader { stroke: var(--surface); stroke-width: 0.8; stroke-linecap: round; }
+	.label .dot-out { fill: var(--surface); stroke: var(--text); stroke-width: 0.4; }
+	.label .dot-in { fill: var(--rubric); }
 	@keyframes pop { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
 
-	/* ---- Thẻ infographic ---- */
-	.card .kicker { font: 700 7.5px/1 var(--ui); letter-spacing: 0.14em; fill: var(--gold); }
-	.card .title { font: 600 19px/1.15 var(--serif); fill: var(--ink); }
-	.card .num { font: 700 24px/1 var(--serif); fill: var(--gold); }
-	.card .ptext { font: 500 9.6px/1.3 var(--ui); fill: var(--ink); }
-	.card .point { opacity: 0; animation: pop 0.45s ease-out forwards; animation-delay: var(--d); }
-
-	/* ---- Lời giải thích, ghi công, điều khiển ---- */
-	.cap { flex-shrink: 0; }
-	.step { margin: 0; font: 700 0.6875rem/1 var(--ui); letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
-	.caption { margin: 0.3125rem 0 0; max-width: 46rem; font: 400 1.0625rem/1.5 var(--serif); color: var(--ink); }
-	.credit { margin: 0.375rem 0 0; font: 400 0.6875rem/1.35 var(--ui); color: var(--ink-soft); }
-	.credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-	.credit a:hover { color: var(--ink); }
-	.nav { display: flex; align-items: center; gap: 0.625rem; flex-shrink: 0; }
-	.nav > button {
-		display: grid; place-items: center; width: 34px; height: 34px;
-		border: 1px solid rgb(255 255 255 / 0.22); border-radius: 999px;
-		background: transparent; color: var(--ink); cursor: pointer;
+	/* ---- Thẻ thông tin: trang in có khung kẻ, số son, chữ của sách ---- */
+	.plate.text {
+		aspect-ratio: auto;
+		min-height: calc((var(--col) - 14px) * 0.75);
+		container-type: inline-size;
+		display: grid;
 	}
-	.nav > button:hover:not(:disabled) { background: rgb(255 255 255 / 0.1); }
-	.nav > button:disabled { opacity: 0.28; cursor: default; }
-	.nav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-	.dots { flex: 1; display: flex; justify-content: center; gap: 6px; }
-	.dot { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.4); background: transparent; cursor: pointer; }
-	.dot.on { background: var(--gold); border-color: var(--gold); }
-	.explain :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+	.card {
+		display: flex;
+		flex-direction: column;
+		padding: clamp(1.125rem, 6cqw, 2.75rem) clamp(1.125rem, 7cqw, 3.25rem);
+		box-shadow: inset 0 0 0 clamp(6px, 1.6cqw, 11px) var(--paper), inset 0 0 0 calc(clamp(6px, 1.6cqw, 11px) + 1px) var(--border-strong);
+		animation: fadein 0.4s var(--ease, ease-out);
+	}
+	.kicker {
+		margin: 0 0 0.375rem;
+		font: 600 0.6875rem/1.5 var(--font-ui);
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--rubric);
+	}
+	.title {
+		margin: 0;
+		padding-bottom: clamp(0.625rem, 2.4cqw, 1rem);
+		border-bottom: 1px solid var(--border-strong);
+		font: 600 clamp(1.3125rem, 4.7cqw, 1.9375rem) / 1.2 var(--font-serif);
+		letter-spacing: -0.005em;
+		color: var(--text);
+		text-wrap: balance;
+	}
+	.points {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		justify-content: space-evenly;
+		gap: clamp(0.5rem, 2cqw, 0.875rem);
+		margin: clamp(0.75rem, 2.6cqw, 1.125rem) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.points li {
+		display: grid;
+		grid-template-columns: clamp(2.25rem, 12cqw, 5rem) minmax(0, 1fr);
+		align-items: center;
+		opacity: 0;
+		animation: pop 0.4s var(--ease, ease-out) forwards;
+		animation-delay: var(--d);
+	}
+	.points b {
+		font: 600 clamp(1.625rem, 5.6cqw, 2.375rem) / 1.1 var(--font-serif);
+		font-variant-numeric: lining-nums;
+		color: var(--rubric);
+	}
+	.points span {
+		font: 400 clamp(0.9375rem, 2.55cqw, 1.125rem) / 1.4 var(--font-serif);
+		color: var(--text);
+		text-wrap: pretty;
+	}
+
+	/* ---- Lời chú thích và ghi nguồn, thẳng mép với tấm hình ---- */
+	.cap {
+		flex: none;
+		width: var(--col);
+	}
+	.step {
+		margin: 0;
+		font: 600 0.6875rem/1.5 var(--font-ui);
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--rubric);
+	}
+	.caption {
+		margin: 0.25rem 0 0;
+		max-width: 44rem;
+		font: 400 1.0625rem/1.5 var(--font-serif);
+		color: var(--text);
+		text-wrap: pretty;
+	}
+	.credit {
+		margin: 0.375rem 0 0;
+		max-width: 44rem;
+		font: italic 400 0.8125rem/1.4 var(--font-serif);
+		color: var(--text-3);
+	}
+	.credit a {
+		color: var(--text-2);
+		text-decoration: underline;
+		text-decoration-color: var(--border-strong);
+		text-underline-offset: 2px;
+	}
+	.credit a:hover {
+		color: var(--text);
+		text-decoration-color: var(--text);
+	}
+
+	/* ---- Dòng số bước ở chân trang ---- */
+	.nav {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: 0.5rem;
+		width: var(--col);
+		margin-top: auto;
+		padding-top: 0.375rem;
+		border-top: 1px solid var(--border);
+	}
+	.turn {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: transparent;
+		color: var(--text);
+		cursor: pointer;
+	}
+	.turn svg {
+		width: 36px;
+		height: 36px;
+		padding: 9px;
+		border: 1px solid var(--border-strong);
+		border-radius: 50%;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.75;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		transition:
+			border-color 0.15s var(--ease),
+			background-color 0.15s var(--ease);
+	}
+	.turn:hover:not(:disabled) svg {
+		border-color: var(--text);
+	}
+	.turn:active:not(:disabled) svg {
+		background: var(--surface-2);
+	}
+	.turn:disabled {
+		color: var(--text-3);
+		opacity: 0.45;
+		cursor: default;
+	}
+	.steps {
+		display: flex;
+		flex: 1;
+		justify-content: center;
+		min-width: 0;
+	}
+	.n {
+		position: relative;
+		display: grid;
+		place-items: center;
+		flex: 0 1 40px;
+		min-width: 28px;
+		height: 44px;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: var(--text-3);
+		font: 500 0.9375rem/1 var(--font-serif);
+		font-variant-numeric: lining-nums;
+		cursor: pointer;
+		transition: color 0.15s var(--ease);
+	}
+	/* Gạch chân: mực cho bước đang xem, nét mảnh khi rê chuột. */
+	.n::after {
+		content: '';
+		position: absolute;
+		left: 50%;
+		bottom: 8px;
+		width: 16px;
+		height: 2px;
+		margin-left: -8px;
+		background: transparent;
+		transition: background-color 0.15s var(--ease);
+	}
+	.n.seen {
+		color: var(--text-2);
+	}
+	.n:hover {
+		color: var(--text);
+	}
+	.n:hover::after {
+		background: var(--border-strong);
+	}
+	.n.on {
+		color: var(--text);
+		font-weight: 700;
+	}
+	.n.on::after {
+		background: var(--rubric);
+	}
+	.explain :focus-visible {
+		outline: 2px solid var(--text);
+		outline-offset: 2px;
+	}
+	.n:focus-visible {
+		outline-offset: -6px;
+	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.explain, .view, .kb, .label, .card .point { animation: none !important; }
-		.label, .card .point { opacity: 1; }
+		.explain, .view, .kb, .label, .card, .points li { animation: none !important; }
+		.label, .points li { opacity: 1; }
 	}
 </style>

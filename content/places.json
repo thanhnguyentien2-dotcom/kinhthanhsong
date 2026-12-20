@@ -2,6 +2,200 @@
   "_note": "Danh bạ địa danh dùng chung cho mọi sách. Tọa độ [kinh độ, vĩ độ]. certainty: high = được xác định khá chắc; medium = có ứng viên chính; low = phỏng đoán theo một giả thuyết; region = chỉ một vùng. Cần đối chiếu với OpenBible.info / atlas học thuật trước khi phát hành.",
   "places": [
     {
+      "id": "eden",
+      "name": "Vườn Ê-đen",
+      "aliases": [
+        "Eden"
+      ],
+      "coords": [
+        44.4,
+        32.0
+      ],
+      "certainty": "region",
+      "note": "Vùng gần nguồn các sông trong Sáng-thế Ký 2; vị trí chính xác chưa rõ."
+    },
+    {
+      "id": "ararat",
+      "name": "Núi A-ra-rát",
+      "aliases": [
+        "Ararat"
+      ],
+      "coords": [
+        44.3,
+        39.7
+      ],
+      "certainty": "region",
+      "note": "Dãy núi thượng A-ram; Sáng-thế Ký không xác định ngọn núi cụ thể."
+    },
+    {
+      "id": "babel",
+      "name": "Ba-ben",
+      "aliases": [
+        "Babel",
+        "Babylon"
+      ],
+      "coords": [
+        44.42,
+        32.54
+      ],
+      "certainty": "medium",
+      "note": "Thành ở xứ Si-ne-a, miền nam Mê-sô-bô-ta-mi; ứng viên truyền thống gần Babylon."
+    },
+    {
+      "id": "haran",
+      "name": "Cha-ran",
+      "aliases": [
+        "Haran"
+      ],
+      "coords": [
+        39.03,
+        36.86
+      ],
+      "certainty": "high",
+      "note": "Thành ở thượng lưu Mê-sô-bô-ta-mi, nơi Tê-ra và Áp-ra-ham dừng lại."
+    },
+    {
+      "id": "canaan",
+      "name": "Xứ Ca-na-an",
+      "aliases": [
+        "Canaan",
+        "Đất Hứa"
+      ],
+      "coords": [
+        35.15,
+        31.75
+      ],
+      "certainty": "region",
+      "note": "Vùng đất được hứa cho Áp-ra-ham và dòng dõi ông."
+    },
+    {
+      "id": "mamre",
+      "name": "Măm-rê",
+      "aliases": [
+        "Mamre",
+        "Hê-bơ-rôn",
+        "Hebron",
+        "Mạc-bê-la",
+        "Machpelah"
+      ],
+      "coords": [
+        35.105,
+        31.535
+      ],
+      "certainty": "medium",
+      "note": "Vùng gần Hê-bơ-rôn, nơi Áp-ra-ham dựng trại và gia tộc chôn cất tại hang Mạc-bê-la."
+    },
+    {
+      "id": "sodom",
+      "name": "Sô-đôm",
+      "aliases": [
+        "Sodom"
+      ],
+      "coords": [
+        35.52,
+        31.12
+      ],
+      "certainty": "region",
+      "note": "Thành trong đồng bằng Giô-đanh; vị trí thường được đặt gần phía nam Biển Chết."
+    },
+    {
+      "id": "gerar",
+      "name": "Ghê-ra",
+      "aliases": [
+        "Gerar"
+      ],
+      "coords": [
+        34.61,
+        31.39
+      ],
+      "certainty": "medium",
+      "note": "Thành tại Nê-ghép, được đặt gần Tell Abu Hureira / khu vực Tell Haror."
+    },
+    {
+      "id": "moriah",
+      "name": "Núi Mô-ri-a",
+      "aliases": [
+        "Moriah",
+        "Mount Moriah"
+      ],
+      "coords": [
+        35.235,
+        31.778
+      ],
+      "certainty": "low",
+      "note": "Vùng núi Áp-ra-ham đến dâng Y-sác; truyền thống đồng nhất với núi Đền Thờ tại Giê-ru-sa-lem."
+    },
+    {
+      "id": "bethel",
+      "name": "Bê-tên",
+      "aliases": [
+        "Bethel"
+      ],
+      "coords": [
+        35.24,
+        31.93
+      ],
+      "certainty": "high",
+      "note": "Nơi Gia-cốp mộng thấy thang trời; gần Beitin ngày nay."
+    },
+    {
+      "id": "paddan-aram",
+      "name": "Ba-đan A-ram",
+      "aliases": [
+        "Paddan Aram",
+        "Mê-sô-bô-ta-mi",
+        "Mesopotamia"
+      ],
+      "coords": [
+        39.0,
+        36.8
+      ],
+      "certainty": "region",
+      "note": "Vùng thượng Mê-sô-bô-ta-mi quanh Cha-ran, nơi La-ban sinh sống."
+    },
+    {
+      "id": "peniel",
+      "name": "Pê-nu-ên",
+      "aliases": [
+        "Peniel",
+        "Penuel",
+        "Ya-bốc",
+        "Jabbok"
+      ],
+      "coords": [
+        35.71,
+        32.18
+      ],
+      "certainty": "medium",
+      "note": "Khúc suối Ya-bốc, nơi Gia-cốp vật lộn và sau đó gặp Ê-sau."
+    },
+    {
+      "id": "shechem",
+      "name": "Si-chem",
+      "aliases": [
+        "Shechem"
+      ],
+      "coords": [
+        35.27,
+        32.21
+      ],
+      "certainty": "high",
+      "note": "Thung lũng giữa núi Ê-ban và Ghê-ri-xim, nơi Gia-cốp dựng bàn thờ."
+    },
+    {
+      "id": "dothan",
+      "name": "Đô-than",
+      "aliases": [
+        "Dothan"
+      ],
+      "coords": [
+        35.24,
+        32.42
+      ],
+      "certainty": "medium",
+      "note": "Thung lũng phía bắc Si-chem, nơi các anh đem Giô-sép bán cho đoàn buôn."
+    },
+    {
       "id": "goshen",
       "name": "Xứ Gô-sen",
       "aliases": [
@@ -244,6 +438,21 @@
       "certainty": "region",
       "labelSide": "right",
       "note": "Vùng phía đông vịnh A-ca-ba, tây bắc bán đảo Ả Rập; nơi Môi-se ẩn náu 40 năm."
+    },
+    {
+      "id": "moab",
+      "name": "Xứ Mô-áp",
+      "aliases": [
+        "Môáp",
+        "Moab"
+      ],
+      "coords": [
+        35.78,
+        31.55
+      ],
+      "certainty": "region",
+      "labelSide": "right",
+      "note": "Cao nguyên phía đông Biển Chết; nơi gia đình Ê-li-mê-léc kiều ngụ trong thời kỳ hạn hán."
     },
     {
       "id": "bethlehem",

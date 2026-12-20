@@ -33,54 +33,76 @@
 >
 
 <style>
+	/* Nút tròn nét mảnh như dấu in bên lề: không tô nền, rê chuột thì viền chuyển thành nét mực. */
 	.icon-btn {
+		position: relative;
 		display: inline-grid;
 		place-items: center;
 		flex: none;
-		border: 0;
-		border-radius: 999px;
+		padding: 0;
+		border: 1px solid transparent;
+		border-radius: 50%;
 		background: transparent;
 		color: var(--text-2);
 		cursor: pointer;
 		transition:
 			background-color 0.15s,
-			color 0.15s,
-			transform 0.15s var(--ease);
+			border-color 0.15s,
+			color 0.15s;
 	}
 	.sm {
-		width: 32px;
-		height: 32px;
+		width: 36px;
+		height: 36px;
+	}
+	/* Nút nhỏ vẫn có vùng chạm 44px. */
+	.sm::before {
+		content: '';
+		position: absolute;
+		inset: -5px;
+		border-radius: 50%;
 	}
 	.md {
-		width: 40px;
-		height: 40px;
+		width: 44px;
+		height: 44px;
 	}
 	.lg {
 		width: 48px;
 		height: 48px;
 	}
-	.ghost:hover:not(:disabled),
-	.ghost[aria-pressed='true'] {
-		background: var(--surface-2);
+	.ghost:hover:not(:disabled) {
+		border-color: var(--border-strong);
+		color: var(--text);
+	}
+	/* Đang bật / đang mở bảng: viền mực, kể cả khi con trỏ còn nằm trên nút. */
+	.icon-btn.ghost[aria-pressed='true'],
+	.icon-btn.ghost[aria-expanded='true'] {
+		border-color: var(--text);
 		color: var(--text);
 	}
 	.soft {
-		background: var(--surface-2);
+		border-color: var(--border-strong);
 		color: var(--text);
 	}
-	.soft:hover:not(:disabled) {
-		background: var(--surface-3);
+	.soft:hover:not(:disabled),
+	.soft[aria-pressed='true'] {
+		border-color: var(--text);
 	}
 	.solid {
-		background: var(--accent);
-		color: var(--on-accent);
-		box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--accent) 60%, transparent);
+		border-color: var(--text);
+		background: var(--text);
+		color: var(--surface);
 	}
 	.solid:hover:not(:disabled) {
-		background: var(--accent-hover);
+		border-color: var(--rubric);
+		background: var(--rubric);
 	}
-	.icon-btn:active:not(:disabled) {
-		transform: scale(0.94);
+	.ghost:active:not(:disabled),
+	.soft:active:not(:disabled) {
+		background: var(--surface-3);
+	}
+	.icon-btn:focus-visible {
+		outline: 2px solid var(--text);
+		outline-offset: 2px;
 	}
 	.icon-btn:disabled {
 		opacity: 0.35;

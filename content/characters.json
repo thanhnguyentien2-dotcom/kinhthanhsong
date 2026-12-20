@@ -2,6 +2,158 @@
   "_note": "Nhân vật dùng chung cho mọi sách. name theo bản dịch đang dùng; aliases gồm cách gọi trong các bản dịch khác để tìm kiếm.",
   "characters": [
     {
+      "id": "adam",
+      "name": "A-đam",
+      "aliases": [
+        "Adam"
+      ],
+      "summary": "Người nam đầu tiên, được Đức Chúa Trời dựng nên từ bụi đất."
+    },
+    {
+      "id": "eve",
+      "name": "Ê-va",
+      "aliases": [
+        "Eve"
+      ],
+      "summary": "Người nữ đầu tiên, mẹ của mọi người sống."
+    },
+    {
+      "id": "noah",
+      "name": "Nô-ê",
+      "aliases": [
+        "Noah"
+      ],
+      "summary": "Người công bình được Đức Chúa Trời giữ qua nước lụt trong chiếc tàu."
+    },
+    {
+      "id": "abraham",
+      "name": "Áp-ra-ham",
+      "aliases": [
+        "Áp-ram",
+        "Abraham",
+        "Abram"
+      ],
+      "summary": "Tổ phụ tin lời hứa của Đức Chúa Trời và nhận giao ước."
+    },
+    {
+      "id": "sarah",
+      "name": "Sa-ra",
+      "aliases": [
+        "Sa-rai",
+        "Sarah",
+        "Sarai"
+      ],
+      "summary": "Vợ Áp-ra-ham và mẹ của Y-sác, con trai của lời hứa."
+    },
+    {
+      "id": "lot",
+      "name": "Lót",
+      "aliases": [
+        "Lot"
+      ],
+      "summary": "Cháu Áp-ra-ham, được giải cứu khỏi Sô-đôm."
+    },
+    {
+      "id": "hagar",
+      "name": "A-ga",
+      "aliases": [
+        "Hagar"
+      ],
+      "summary": "Tớ gái người Ê-díp-tô của Sa-ra và mẹ Ích-ma-ên."
+    },
+    {
+      "id": "ishmael",
+      "name": "Ích-ma-ên",
+      "aliases": [
+        "Ishmael"
+      ],
+      "summary": "Con trai của Áp-ra-ham và A-ga."
+    },
+    {
+      "id": "isaac",
+      "name": "Y-sác",
+      "aliases": [
+        "Isaac"
+      ],
+      "summary": "Con trai Áp-ra-ham và Sa-ra, sinh theo lời hứa."
+    },
+    {
+      "id": "rebekah",
+      "name": "Rê-bê-ca",
+      "aliases": [
+        "Rebekah"
+      ],
+      "summary": "Vợ Y-sác và mẹ của Ê-sau cùng Gia-cốp."
+    },
+    {
+      "id": "jacob",
+      "name": "Gia-cốp",
+      "aliases": [
+        "Jacob",
+        "Y-sơ-ra-ên",
+        "Israel"
+      ],
+      "summary": "Con trai Y-sác, được đổi tên là Y-sơ-ra-ên và là tổ phụ của mười hai chi phái."
+    },
+    {
+      "id": "esau",
+      "name": "Ê-sau",
+      "aliases": [
+        "Esau",
+        "Ê-đôm",
+        "Edom"
+      ],
+      "summary": "Anh song sinh của Gia-cốp, tổ phụ của dân Ê-đôm."
+    },
+    {
+      "id": "laban",
+      "name": "La-ban",
+      "aliases": [
+        "Laban"
+      ],
+      "summary": "Anh Rê-bê-ca, cha Lê-a và Ra-chên; Gia-cốp ở với ông ở Cha-ran."
+    },
+    {
+      "id": "leah",
+      "name": "Lê-a",
+      "aliases": [
+        "Leah"
+      ],
+      "summary": "Vợ lớn của Gia-cốp, mẹ của Ru-bên, Si-mê-ôn, Lê-vi, Giu-đa và nhiều con khác."
+    },
+    {
+      "id": "rachel",
+      "name": "Ra-chên",
+      "aliases": [
+        "Rachel"
+      ],
+      "summary": "Vợ Gia-cốp, mẹ của Giô-sép và Bên-gia-min."
+    },
+    {
+      "id": "joseph",
+      "name": "Giô-sép",
+      "aliases": [
+        "Joseph"
+      ],
+      "summary": "Con trai Gia-cốp và Ra-chên, được Đức Chúa Trời dùng để gìn giữ gia đình trong nạn đói."
+    },
+    {
+      "id": "judah",
+      "name": "Giu-đa",
+      "aliases": [
+        "Judah"
+      ],
+      "summary": "Con trai thứ tư của Gia-cốp, dòng dõi được nhận lời hứa về nhà vua."
+    },
+    {
+      "id": "benjamin",
+      "name": "Bên-gia-min",
+      "aliases": [
+        "Benjamin"
+      ],
+      "summary": "Em út của Giô-sép, con trai của Gia-cốp và Ra-chên."
+    },
+    {
       "id": "moses",
       "name": "Môi-se",
       "aliases": [
@@ -129,6 +281,79 @@
         "Ithamar"
       ],
       "summary": "Con trai út của A-rôn, thầy tế lễ."
+    },
+    {
+      "id": "elimelech",
+      "name": "Ê-li-mê-léc",
+      "aliases": [
+        "Elimelech"
+      ],
+      "summary": "Chồng Na-ô-mi, đưa gia đình từ Bết-lê-hem sang Mô-áp rồi qua đời tại đó."
+    },
+    {
+      "id": "naomi",
+      "name": "Na-ô-mi",
+      "aliases": [
+        "Naômi",
+        "Naomi"
+      ],
+      "summary": "Vợ Ê-li-mê-léc; mất chồng và hai con, trở về Bết-lê-hem cùng Ru-tơ."
+    },
+    {
+      "id": "mahlon",
+      "name": "Mạc-lôn",
+      "aliases": [
+        "Mahlon"
+      ],
+      "summary": "Con trai Ê-li-mê-léc và Na-ô-mi, chồng của Ru-tơ."
+    },
+    {
+      "id": "chilion",
+      "name": "Ki-li-ôn",
+      "aliases": [
+        "Chilion"
+      ],
+      "summary": "Con trai Ê-li-mê-léc và Na-ô-mi, chồng của Oït-ba."
+    },
+    {
+      "id": "orpah",
+      "name": "Oït-ba",
+      "aliases": [
+        "Orpah"
+      ],
+      "summary": "Dâu của Na-ô-mi, người Mô-áp; trở về quê nhà sau khi chồng qua đời."
+    },
+    {
+      "id": "ruth",
+      "name": "Ru-tơ",
+      "aliases": [
+        "Ruth"
+      ],
+      "summary": "Dâu người Mô-áp của Na-ô-mi, trung tín theo bà về Bết-lê-hem và trở thành vợ Bô-ô."
+    },
+    {
+      "id": "boaz",
+      "name": "Bô-ô",
+      "aliases": [
+        "Boaz"
+      ],
+      "summary": "Bà con giàu có của Ê-li-mê-léc, che chở Ru-tơ rồi chuộc sản nghiệp và cưới nàng."
+    },
+    {
+      "id": "nearest-kinsman",
+      "name": "Bà con gần hơn",
+      "aliases": [
+        "Kinsman-redeemer"
+      ],
+      "summary": "Người có quyền chuộc ưu tiên đối với gia sản Ê-li-mê-léc nhưng từ bỏ quyền ấy cho Bô-ô."
+    },
+    {
+      "id": "obed",
+      "name": "Ô-bết",
+      "aliases": [
+        "Obed"
+      ],
+      "summary": "Con trai của Bô-ô và Ru-tơ, cha của Y-sai và ông của Đa-vít."
     },
     {
       "id": "jesus",

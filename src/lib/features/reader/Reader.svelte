@@ -6,6 +6,8 @@
 	import type { Marks } from '#lib/engine/marks.svelte.ts';
 	import { toUrl, pinLabel, type Pin } from '#lib/engine/persist.ts';
 	import VerseBar from './VerseBar.svelte';
+	import Sketch from '#lib/scene/Sketch.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
 	import { t } from '#lib/app/i18n.svelte.ts';
 	import { builtIn, type TranslationInfo } from '#lib/features/translation/translations.svelte.ts';
 
@@ -16,7 +18,9 @@
 		marks,
 		pin = null,
 		ready = true,
-		translation = builtIn
+		translation = builtIn,
+		boilFps = 0,
+		onplate
 	}: {
 		bundle: BookBundle;
 		journey: Journey;
@@ -28,6 +32,10 @@
 		ready?: boolean;
 		/** Bản dịch đang hiển thị, để ghi nguồn và bản quyền. */
 		translation?: TranslationInfo;
+		/** Nét rung của tranh đang đọc (0 = đứng yên). */
+		boilFps?: number;
+		/** Bấm vào tranh đầu sự kiện: mở tranh, bản đồ và phần chi tiết ở cỡ lớn. */
+		onplate?: (event: number) => void;
 	} = $props();
 
 	let scroller: HTMLDivElement;
@@ -77,7 +85,8 @@
 		const el = (!verseId && scroller?.querySelector<HTMLElement>(`#ev-${i}`)) || scroller?.querySelector<HTMLElement>(`#${id}`);
 		const section = el?.closest<HTMLElement>('.chapter');
 		if (!el || !section) return;
-		const target = () => el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 16;
+		// Sự kiện đầu tiên: về hẳn đầu sách để thấy trang tựa.
+		const target = () => (i === 0 && !verseId ? 0 : el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 16);
 		programmaticUntil = performance.now() + 1500;
 		// Chương ngoài màn hình chưa được dựng (content-visibility), nên tới chương trước
 		// rồi mới đo vị trí câu.
@@ -186,10 +195,13 @@
 		cancelAnimationFrame(raf);
 		raf = requestAnimationFrame(() => {
 			const r = scroller.getBoundingClientRect();
-			const at = document.elementFromPoint(r.left + 40, r.top + 24);
-			const hit = at?.closest<HTMLElement>('[data-c]');
+			// Điểm dò nằm giữa cột chữ, khoảng một phần ba từ trên xuống: tranh và tiêu đề của sự kiện
+			// vừa lên tới đó là hành trình chuyển sang sự kiện ấy.
+			const at = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height * 0.34, 320));
+			const hit = at?.closest<HTMLElement>('[data-c], [data-ei]');
 			let i: number | undefined;
-			if (hit) i = table[+hit.dataset.c! - 1]?.[+hit.dataset.v! - 1];
+			if (hit?.dataset.ei) i = +hit.dataset.ei;
+			else if (hit) i = table[+hit.dataset.c! - 1]?.[+hit.dataset.v! - 1];
 			// Tiêu đề/khoảng trống giữa chương không xác định được sự kiện: giữ cảnh hiện tại.
 			if (i === undefined || i < 0 || i === journey.index) {
 				cancelSceneChange();
@@ -384,16 +396,34 @@
 	aria-label={t('bibleText')}
 	tabindex="0"
 >
+	<header class="frontis">
+		<span class="kicker">{t('nEvents', { n: bundle.events.length })} · {text.length} {t('chapters')}</span>
+		<h1>{bundle.meta.title}</h1>
+		<span class="orn" aria-hidden="true"></span>
+		<p>{bundle.meta.intro}</p>
+	</header>
 	{#each text as verses, ci (ci)}
 		<section class="chapter" data-ch={ci + 1} aria-label={t('chapter', { n: ci + 1 })}>
 			{#each segments[ci] as seg, si (seg.from)}
 				{#if seg.header}
 					{@const e = bundle.events[seg.ei]}
 					{@const pl = placeOf(bundle, e, journey.hypothesis)}
-					<header class="event-head" id="ev-{seg.ei}" class:current={seg.ei === current}>
-						<span class="eyebrow">{t('event', { n: seg.ei + 1 })}{#if actOf(seg.ei)} · {actOf(seg.ei)}{/if}</span>
+					{@const sc = e.scene ? bundle.scenes[e.scene] : undefined}
+					{@const who = e.characters.map((id) => bundle.characters[id]?.name).filter(Boolean).join(', ')}
+					<header class="event-head" id="ev-{seg.ei}" data-ei={seg.ei} class:current={seg.ei === current}>
+						{#if sc && e.scene}
+							<button type="button" class="plate" onclick={() => onplate?.(seg.ei)} aria-label="{t('bigScene')}: {e.title}">
+								<!-- Chỉ dựng tranh quanh chỗ đang đọc; tranh tự vẽ ra khi người đọc cuộn tới. -->
+								{#if Math.abs(seg.ei - current) <= 1}
+									<Sketch scene={sc} id={e.scene} boilFps={seg.ei === current ? boilFps : 0} />
+								{/if}
+								<span class="zoom"><Icon name="layers" size={15} />{t('plateOpen')}</span>
+							</button>
+						{/if}
+						<span class="eyebrow"><b>{seg.ei + 1}</b>{#if actOf(seg.ei)}{actOf(seg.ei)}{/if}</span>
 						<h2>{e.title}</h2>
-						<span class="where">{refLabel(bundle.meta.abbr, e.refs)}{#if pl} · {pl.name}{/if}</span>
+						<p class="lead">{e.summary}</p>
+						<span class="where"><span>{refLabel(bundle.meta.abbr, e.refs)}</span>{#if pl}<span>{pl.name}</span>{/if}{#if who}<span>{who}</span>{/if}</span>
 					</header>
 				{/if}
 				{#if si === 0}<h3>{t('chapter', { n: ci + 1 })}</h3>{/if}
@@ -458,7 +488,10 @@
 	.reader {
 		position: relative;
 		overflow-y: auto;
-		padding: 0.5rem 1.5rem 4rem;
+		padding: 0 clamp(1.25rem,4vw,3.5rem) 30vh;
+		background:
+			linear-gradient(90deg, color-mix(in srgb,var(--border) 30%,transparent) 1px, transparent 1px) 0 0 / 48px 100%,
+			var(--surface);
 		overscroll-behavior: contain;
 		scroll-padding-top: 0.5rem;
 		scrollbar-width: thin;
@@ -471,56 +504,165 @@
 		/* Trình duyệt bỏ qua dựng hình các chương ngoài màn hình. */
 		content-visibility: auto;
 		contain-intrinsic-size: auto 1200px;
-		max-width: 38em;
+		max-width: 42em;
 		margin: 0 auto;
 	}
-	/* Nhãn chương: chữ nhỏ viết hoa, một vạch mảnh kéo dài. */
+	/* Trang tựa của sách: tên sách thật lớn, một hoa văn nhỏ, rồi lời dẫn. */
+	.frontis {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		max-width: 42rem;
+		margin: 0 auto;
+		padding: clamp(3.5rem, 15vh, 9rem) 0 clamp(3rem, 10vh, 6rem);
+		text-align: center;
+	}
+	.frontis .kicker {
+		font: 600 0.75rem/1.4 var(--font-ui);
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--rubric);
+	}
+	.frontis h1 {
+		margin: 1rem 0 0;
+		font: 650 clamp(3.25rem, 7vw, 5.75rem) / .98 var(--font-serif);
+		letter-spacing: -0.025em;
+		text-wrap: balance;
+	}
+	.orn {
+		width: 9px;
+		height: 9px;
+		margin: 1.75rem 0;
+		background: var(--rubric);
+		rotate: 45deg;
+		box-shadow: 22px -22px 0 -2.5px var(--border-strong), -22px 22px 0 -2.5px var(--border-strong);
+	}
+	.frontis p {
+		font: italic 400 1.1875rem/1.65 var(--font-serif);
+		color: var(--text-2);
+		text-wrap: balance;
+	}
+	/* Nhãn chương: chữ nhỏ viết hoa nằm giữa hai vạch mảnh. */
 	h3 {
 		display: flex;
 		align-items: center;
-		gap: 0.75rem;
-		margin: 2rem 0 0.75rem;
-		font: 600 0.75rem/1 var(--font-ui);
-		letter-spacing: 0.08em;
+		gap: 0.875rem;
+		margin: 2.25rem 0 0.875rem;
+		font: 600 0.6875rem/1 var(--font-ui);
+		letter-spacing: 0.16em;
 		text-transform: uppercase;
 		color: var(--text-3);
 	}
+	h3::before,
 	h3::after {
 		content: '';
 		flex: 1;
 		height: 1px;
 		background: var(--border);
 	}
-	/* Tiêu đề sự kiện ngay trong bài: vạch đậm phía trên, tên sự kiện, nơi chốn. */
+	/* Mở đầu sự kiện: tranh dán vào trang, số thứ tự son đỏ, tên sự kiện, lời dẫn in nghiêng. */
 	.event-head {
 		display: flex;
 		flex-direction: column;
-		gap: 6px;
-		margin: 2.25rem 0 0.5rem;
-		padding-top: 1rem;
-		border-top: 2px solid var(--text);
+		margin: clamp(4rem, 11vh, 7rem) 0 1.5rem;
 		scroll-margin-top: 0.5rem;
 	}
+	.chapter:first-of-type .event-head:first-child {
+		margin-top: 0;
+	}
+	.plate {
+		position: relative;
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		margin: 0 0 2rem;
+		padding: 0;
+		overflow: hidden;
+		border: 1px solid color-mix(in srgb,var(--border-strong) 78%,transparent);
+		border-radius: 14px;
+		background-color: var(--paper);
+		background-image: radial-gradient(circle, var(--paper-dot) 1px, transparent 1.3px);
+		background-size: 18px 18px;
+		cursor: zoom-in;
+		box-shadow: 0 20px 48px -28px rgb(35 32 23 / .58);
+		transition: border-color .22s, translate .22s, box-shadow .22s;
+	}
+	.plate:hover {
+		border-color: var(--text);
+		translate: 0 -3px;
+		box-shadow: 0 28px 58px -28px rgb(35 32 23 / .68);
+	}
+	.zoom {
+		position: absolute;
+		right: 10px;
+		bottom: 10px;
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 6px 10px;
+		border: 1px solid color-mix(in srgb,var(--border) 70%,transparent);
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--surface) 92%, transparent);
+		backdrop-filter: blur(10px);
+		color: var(--text-2);
+		font: 600 0.75rem/1 var(--font-ui);
+		opacity: 0;
+		transition: opacity 0.2s;
+	}
+	.plate:hover .zoom,
+	.plate:focus-visible .zoom,
+	.current .zoom {
+		opacity: 1;
+	}
 	.event-head .eyebrow {
-		font: 600 0.8125rem/1.3 var(--font-ui);
-		color: var(--accent-text);
+		display: flex;
+		align-items: baseline;
+		gap: 0.75rem;
+		font: 700 0.7rem/1.3 var(--font-ui);
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--rubric);
+	}
+	.event-head .eyebrow b {
+		font: 700 1.5rem/1 var(--font-serif);
+		letter-spacing: 0;
 	}
 	.event-head h2 {
-		margin: 0;
-		font: 700 1.75rem/1.2 var(--font-serif);
-		letter-spacing: -0.01em;
+		margin: 0.5rem 0 0;
+		font: 650 clamp(2.15rem, 4.4vw, 3.15rem) / 1.04 var(--font-serif);
+		letter-spacing: -0.02em;
 		text-wrap: balance;
 	}
-	.event-head .where {
-		font: 400 0.875rem/1.4 var(--font-ui);
+	.event-head .lead {
+		margin-top: 1rem;
+		font: italic 400 1.22rem/1.65 var(--font-serif);
 		color: var(--text-2);
+	}
+	.event-head .where {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .4rem .7rem;
+		margin-top: 1.15rem;
+		padding-top: 0;
+		border-top: 1px solid var(--border);
+		font: 500 0.8125rem/1.5 var(--font-ui);
+		color: var(--text-3);
+	}
+	.event-head .where span + span::before {
+		content: '';
+		display: inline-block;
+		width: 3px;
+		height: 3px;
+		margin: 0 .7em .22em 0;
+		border-radius: 50%;
+		background: var(--rubric);
 	}
 	.chapter > p + p {
 		margin-top: 0.75rem;
 	}
 	p {
 		margin: 0;
-		font: 400 var(--reading-size) / 1.8 var(--font-reading);
+		font: 400 var(--reading-size) / 1.88 var(--font-reading);
 		color: var(--text);
 		text-wrap: pretty;
 	}
@@ -534,7 +676,7 @@
 		cursor: pointer;
 	}
 	.verse.linked:hover {
-		background: var(--surface-2);
+		background: color-mix(in srgb,var(--accent-soft) 58%,transparent);
 	}
 	.verse.marked {
 		background-image: linear-gradient(var(--mark), var(--mark));
@@ -558,7 +700,7 @@
 	sup {
 		margin: 0 0.2em 0 0.25em;
 		font: 600 0.6875em var(--font-ui);
-		color: var(--accent-text);
+		color: var(--rubric);
 		vertical-align: 0.45em;
 		opacity: 0.85;
 	}
@@ -566,7 +708,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.25rem;
-		max-width: 38em;
+		max-width: 42em;
 		margin: 3rem auto 0;
 		padding-top: 1.25rem;
 		border-top: 1px solid var(--border);

@@ -1,0 +1,40 @@
+{
+  "scenes": {
+    "ru-famine": {
+      "alt": "Elimelech’s family leaves Bethlehem through withered fields to live in Moab."
+    },
+    "ru-loyalty": {
+      "alt": "On the road from Moab, Orpah turns back while Ruth holds Naomi and resolves to go with her."
+    },
+    "ru-homecoming": {
+      "alt": "Naomi and Ruth return to Bethlehem as the barley harvest begins, and the townspeople come to greet them."
+    },
+    "ru-gleaning": {
+      "alt": "Ruth bends to glean behind the harvesters in Boaz’s field, with Bethlehem in the distance."
+    },
+    "ru-boaz-kindness": {
+      "alt": "Boaz speaks kindly to Ruth in the grain field and tells his workers to leave stalks for her."
+    },
+    "ru-barley": {
+      "alt": "Ruth carries an ephah of barley home, and Naomi happily asks where she has gleaned."
+    },
+    "ru-naomi-plan": {
+      "alt": "At home, Naomi gives Ruth instructions for going to Boaz’s threshing floor."
+    },
+    "ru-threshing-floor": {
+      "alt": "At the threshing floor at night, Ruth kneels at Boaz’s feet among the barley heaps and asks him to protect her."
+    },
+    "ru-gate": {
+      "alt": "At Bethlehem’s gate, Boaz meets with ten elders and asks the nearer relative about the right of redemption."
+    },
+    "ru-redemption": {
+      "alt": "Boaz and Ruth stand before Bethlehem’s elders and people to receive their blessing in marriage."
+    },
+    "ru-obed": {
+      "alt": "Naomi holds the baby Obed while Ruth and the women of Bethlehem rejoice with her."
+    },
+    "ru-genealogy": {
+      "alt": "An open genealogy scroll connects Boaz, Ruth, Obed, Jesse, and David in Bethlehem’s family line."
+    }
+  }
+}
