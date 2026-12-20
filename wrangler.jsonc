@@ -1,0 +1,12 @@
+{
+  // Site tĩnh (adapter-static) phục vụ bằng Workers Static Assets.
+  // Build trước khi deploy, KHÔNG nhúng khoá API: VITE_YVP_APP_KEY= npm run build:compact
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "kinhthanhsong",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./build",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
