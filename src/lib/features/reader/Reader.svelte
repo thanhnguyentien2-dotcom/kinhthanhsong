@@ -4,7 +4,7 @@
 	import { actRanges, placeOf, refLabel, verseIndex } from '#lib/content/resolve.ts';
 	import { prefersReducedMotion, type Journey } from '#lib/engine/journey.svelte.ts';
 	import type { Marks } from '#lib/engine/marks.svelte.ts';
-	import { toUrl, pinLabel, type Pin, type Anchor } from '#lib/engine/persist.ts';
+	import { toUrl, pinLabel, type Pin, type Anchor, nearestVerse } from '#lib/engine/persist.ts';
 	import { settings } from '#lib/app/settings.svelte.ts';
 	import VerseBar from './VerseBar.svelte';
 	import Sketch from '#lib/scene/Sketch.svelte';
@@ -82,13 +82,16 @@
 	let revealToken = 0;
 	let revealed = false;
 	let revealing = 0;
+	/** Số lần người đọc tự cuộn (bánh xe, chạm, phím): đang khôi phục câu mà họ cuộn thì dừng. */
+	let userMoves = 0;
 	async function reveal(i: number, smooth: boolean, verseId?: string, atLine = false) {
 		revealing++;
 		try {
 			await doReveal(i, smooth, verseId, atLine);
 		} finally {
 			revealing--;
-			scheduleAnchor();
+			// Cuộn bằng code xong: lấy mẫu ngay cả khi khóa đồng bộ ngược còn hiệu lực, kẻo neo kẹt ở câu cũ.
+			if (revealing === 0) scheduleAnchor(true);
 		}
 	}
 	/** Khoảng cách từ đầu khung tới dòng đọc. */
@@ -98,8 +101,14 @@
 		const id = verseId ?? `c${r.c}v${r.v?.[0] ?? 1}`;
 		// Lần cuộn mới thay thế lần cũ đang dở (đổi sự kiện liên tục, liên kết trỏ tới câu cụ thể…).
 		const mine = ++revealToken;
+		const moves = userMoves;
 		await tick();
 		if (mine !== revealToken) return;
+		// Phông tải muộn làm chữ dàn lại: đợi phông (tối đa 1,5 giây) rồi mới đo.
+		if (atLine && document.fonts?.ready) {
+			await Promise.race([document.fonts.ready, wait(1500)]);
+			if (mine !== revealToken) return;
+		}
 		// Đi tới đầu sự kiện thì cuộn tới tiêu đề sự kiện (nếu có) để thấy tên sự kiện.
 		const el = (!verseId && scroller?.querySelector<HTMLElement>(`#ev-${i}`)) || scroller?.querySelector<HTMLElement>(`#${id}`);
 		const section = el?.closest<HTMLElement>('.chapter');
@@ -119,7 +128,7 @@
 		// cho tới khi đứng yên (đổi bản dịch làm mọi chương đổi chiều cao cùng lúc).
 		await wait(smooth ? 700 : 50);
 		for (let k = 0; k < 4; k++) {
-			if (mine !== revealToken || current !== i) return;
+			if (mine !== revealToken || current !== i || (atLine && userMoves !== moves)) return;
 			const off = target() - scroller.scrollTop;
 			if (Math.abs(off) <= 4) return;
 			programmaticUntil = performance.now() + 300;
@@ -133,8 +142,15 @@
 	/** Sự kiện vừa được mở lại đúng câu đã neo. */
 	let anchorEvent = -1;
 	let anchorTimer: ReturnType<typeof setTimeout> | undefined;
-	function sampleAnchor() {
-		if (!scroller || revealing > 0 || performance.now() < programmaticUntil) return;
+	function sampleAnchor(force = false) {
+		if (!scroller || revealing > 0) return;
+		const wait = programmaticUntil - performance.now();
+		if (!force && wait > 0) {
+			// Đang trong khoảng khóa sau lần cuộn bằng code: hẹn lại thay vì bỏ mẫu.
+			clearTimeout(anchorTimer);
+			anchorTimer = setTimeout(sampleAnchor, wait + 10);
+			return;
+		}
 		const r = scroller.getBoundingClientRect();
 		const y = r.top + lineY();
 		const probe = document.elementFromPoint(r.left + r.width / 2, y);
@@ -149,17 +165,23 @@
 		at = a;
 		onanchor?.(a);
 	}
-	function scheduleAnchor() {
+	/** Đặt neo từ nơi đã biết chắc (liên kết, tìm kiếm, khôi phục) và báo ngay để lưu. */
+	function setAnchor(a: Anchor) {
+		at = a;
+		onanchor?.(a);
+	}
+	function scheduleAnchor(force = false) {
 		clearTimeout(anchorTimer);
-		anchorTimer = setTimeout(sampleAnchor, 150);
+		anchorTimer = setTimeout(() => sampleAnchor(force), 150);
 	}
 	/** Đặt lại câu đã neo sau khi chữ dàn lại (bản dịch hoặc cỡ chữ đổi). */
 	function reanchor() {
 		focusKey = '';
 		fromScroll = -1;
 		const a = at ?? (untrack(() => anchor));
-		const v = a && text[a.c - 1] ? { c: a.c, v: Math.min(a.v, text[a.c - 1].length) } : null;
-		if (v && v.v >= 1) reveal(untrack(() => current), false, `c${v.c}v${v.v}`, true);
+		const v = a && text[a.c - 1] ? { c: a.c, v: nearestVerse(text[a.c - 1].length, a.v) } : null;
+		// Chỉ dùng lại neo nếu câu đó vẫn thuộc sự kiện đang đọc.
+		if (v && v.v >= 1 && table[v.c - 1]?.[v.v - 1] === untrack(() => current)) reveal(untrack(() => current), false, `c${v.c}v${v.v}`, true);
 		else reveal(untrack(() => current), false);
 	}
 	// svelte-ignore state_referenced_locally
@@ -209,6 +231,8 @@
 		if (!wanted) return;
 		const w = wanted;
 		wanted = null;
+		setAnchor({ c: w.c, v: w.a });
+		anchorEvent = i;
 		pinShown = w;
 		setTimeout(() => pinShown === w && (pinShown = null), 4000);
 		reveal(i, true, `c${w.c}v${w.a}`);
@@ -234,7 +258,11 @@
 					? anchor
 					: null;
 		anchorEvent = back ? current : -1;
-		if (back) at = back;
+		if (back) setAnchor(back);
+		if (hit && pin) {
+			setAnchor({ c: pin.c, v: pin.a });
+			anchorEvent = current;
+		}
 		focusKey = '';
 		const smooth = revealed && !hit;
 		revealed = true;
@@ -289,7 +317,10 @@
 			}, 120);
 		});
 	}
-	const markUser = () => (userScrolled = true);
+	const markUser = () => {
+		userScrolled = true;
+		userMoves++;
+	};
 
 	// ---- Chọn câu: chạm/Enter để bản đồ tới sự kiện; chọn chữ thì chỉ hiện thanh thao tác ----
 	type Bar = { c: number; a: number; b: number; via: 'click' | 'selection'; x: number; y: number };

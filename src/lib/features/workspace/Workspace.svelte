@@ -194,7 +194,7 @@
 			if (journey.index === 0 && !link && !localStorage.getItem(CUE_KEY)) cue = 'on';
 		} catch {}
 		// Bản dịch: tải lại khi người đọc đổi bản hoặc đổi ngôn ngữ (với lựa chọn "tự động").
-		$effect.root(() => {
+		const stopRoot = $effect.root(() => {
 			$effect(() => {
 				const want = bookText.wanted;
 				// Bản vừa tải lỗi thì không tự tải lại (tránh dội yêu cầu lên API); người đọc bấm Thử lại.
@@ -205,6 +205,7 @@
 			});
 		});
 		return () => {
+			stopRoot();
 			phone.removeEventListener('change', sync);
 			roomy.removeEventListener('change', sync);
 		};

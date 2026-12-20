@@ -52,10 +52,12 @@
 	// ---- Neo theo câu: nhớ câu ở dòng đọc (một phần ba từ trên xuống) ----
 	let at = 0;
 	let anchorTimer: ReturnType<typeof setTimeout> | undefined;
-	let settling = 0;
+	/** Mã của lần đặt câu đang chạy; đổi chương, cuộn tay hay đóng trang thì tăng lên để các lần đo cũ tự bỏ. */
+	let placeToken = 0;
+	let placing = false;
 	const lineY = () => Math.min(innerHeight * 0.34, 320);
 	function sampleAnchor() {
-		if (!restored || settling > 0 || !article) return;
+		if (!restored || placing || !article) return;
 		const y = lineY();
 		// Câu cuối cùng bắt đầu ở hoặc trên dòng đọc (khớp với cách đặt câu lên dòng đọc).
 		const list = [...article.querySelectorAll<HTMLElement>('.verse')];
@@ -71,25 +73,38 @@
 	}
 	/** Đặt câu `v` của chương hiện tại ở dòng đọc; chữ có thể còn dàn lại nên đo lại vài lần. */
 	async function placeVerse(v: number) {
-		const mine = ++settling;
-		const n = Math.min(v, verses.length);
+		const mine = ++placeToken;
+		const c = chapter;
+		placing = true;
+		const stale = () => mine !== placeToken || c !== chapter;
+		const n = persist.nearestVerse(verses.length, v);
 		await tick();
+		// Phông tải muộn làm chữ dàn lại: đợi phông (tối đa 1,5 giây) rồi mới đo.
+		if (document.fonts?.ready) await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
 		// Cỡ chữ và bản dịch áp dụng trễ một nhịp: đo lại sau vài khoảng chờ thay vì dừng ở lần đầu.
 		for (const ms of [0, 80, 250, 500]) {
-			if (mine !== settling) return;
 			await new Promise((r) => setTimeout(r, ms));
+			if (stale()) return;
 			const el = n >= 1 ? article?.querySelector<HTMLElement>(`#v${n}`) : null;
 			if (!el) continue;
 			const off = el.getBoundingClientRect().top - lineY();
 			if (Math.abs(off) > 3) scrollBy({ top: off, behavior: 'instant' });
 		}
 		at = n;
-		if (mine === settling) {
-			settling = 0;
-			scheduleAnchor();
-		}
+		placing = false;
+		scheduleAnchor();
 	}
-	onDestroy(() => clearTimeout(anchorTimer));
+	/** Hủy lần đặt câu đang dở (đổi chương, người đọc tự cuộn). */
+	function cancelPlace() {
+		placeToken++;
+		placing = false;
+	}
+	onDestroy(() => {
+		clearTimeout(anchorTimer);
+		cancelPlace();
+		stopRoot?.();
+	});
+	let stopRoot: (() => void) | undefined;
 	// Đổi bản dịch hoặc cỡ chữ: giữ nguyên câu đang đọc.
 	// svelte-ignore state_referenced_locally
 	let lastShown = shown;
@@ -104,6 +119,7 @@
 	});
 
 	async function goChapter(c: number, verse: number | null = null, resume = false) {
+		cancelPlace();
 		chapter = clamp(c);
 		pin = !resume && verse && verse <= (text[chapter - 1]?.length ?? 0) ? verse : null;
 		pickerOpen = false;
@@ -114,15 +130,17 @@
 		await tick();
 		if (pin) {
 			// SvelteKit đặt lại cuộn về đầu sau khi hydrate: cuộn lại sau đó một nhịp.
-			const at = pin;
-			const go = () => article?.querySelector(`#v${at}`)?.scrollIntoView({ block: 'center' });
+			const target = pin;
+			at = target;
+			const go = () => article?.querySelector(`#v${target}`)?.scrollIntoView({ block: 'center' });
 			go();
 			setTimeout(go, 150);
 			setTimeout(() => (pin = null), 4200);
 		} else if (resume && verse) {
 			// Mở lại sách: đặt câu đã đọc dở ở dòng đọc (SvelteKit đặt lại cuộn sau khi hydrate nên lặp lại).
+			const c = chapter;
 			placeVerse(verse);
-			setTimeout(() => placeVerse(verse), 200);
+			setTimeout(() => c === chapter && placing && placeVerse(verse), 200);
 		} else {
 			scrollTo({ top: 0 });
 			at = 0;
@@ -142,17 +160,17 @@
 			// Địa chỉ ghi sẵn chương (do chính trang này viết ra khi tải lại): nếu trùng chương đã đọc dở thì về đúng câu.
 			const a = persist.loadPlain(book.id);
 			const c = clamp(+q.get('c')!);
-			if (a && a.c === c && a.v <= (text[c - 1]?.length ?? 0)) goChapter(c, a.v, true);
+			if (a && a.c === c && text[c - 1]?.length) goChapter(c, persist.nearestVerse(text[c - 1].length, a.v), true);
 			else goChapter(c);
 		}
 		else if (saved > 1 || persist.loadPlain(book.id)) {
 			const a = persist.loadPlain(book.id);
-			if (a && a.c <= text.length) goChapter(a.c, a.v <= text[a.c - 1].length ? a.v : null, true);
+			if (a && a.c <= text.length) goChapter(a.c, persist.nearestVerse(text[a.c - 1].length, a.v), true);
 			else if (saved > 1) goChapter(saved);
 		}
 		restored = true;
 		// Bản dịch: tải lại khi người đọc đổi bản hoặc đổi ngôn ngữ (với lựa chọn "tự động").
-		$effect.root(() => {
+		stopRoot = $effect.root(() => {
 			$effect(() => {
 				const want = bookText.wanted;
 				if (want !== bookText.shown && want !== bookText.loading?.id && bookText.error?.id !== want) {
@@ -172,7 +190,7 @@
 	const chapters = $derived(Array.from({ length: total }, (_, i) => i + 1));
 </script>
 
-<svelte:window onkeydown={keys} onscroll={scheduleAnchor} />
+<svelte:window onkeydown={keys} onscroll={scheduleAnchor} onwheel={cancelPlace} ontouchstart={cancelPlace} />
 <svelte:head>
 	<title>{title}</title>
 	<meta name="description" content={`${name}: ${verses[0] ?? ''}`.slice(0, 200)} />

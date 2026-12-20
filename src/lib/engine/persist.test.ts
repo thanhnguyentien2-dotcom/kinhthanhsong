@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { anchorOf, validate } from './persist.ts';
+import { anchorOf, nearestVerse, validate } from './persist.ts';
 import type { BookBundle } from '#lib/content/schema.ts';
 
 const bundle = { meta: { id: 'Exod', hypotheses: [{ id: 'south', default: true }] }, events: [{ id: 'a' }, { id: 'b' }] } as unknown as BookBundle;
@@ -27,4 +27,11 @@ test('validate stays compatible with old data lacking c/v', () => {
 test('validate drops junk and half anchors', () => {
 	assert.deepEqual(validate(bundle, { e: 'zzz', h: 'nope', r: 9, c: 3 }), {});
 	assert.deepEqual(validate(bundle, { e: 'a', c: -1, v: 2 } as never), { e: 'a' });
+});
+
+test('nearestVerse clamps to verses the translation has', () => {
+	assert.equal(nearestVerse(31, 21), 21);
+	assert.equal(nearestVerse(20, 21), 20);
+	assert.equal(nearestVerse(20, 0), 1);
+	assert.equal(nearestVerse(0, 5), 0);
 });

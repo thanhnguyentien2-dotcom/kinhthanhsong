@@ -98,6 +98,11 @@ export function validate(bundle: BookBundle, s: Saved): Saved {
 	return out;
 }
 
+/** Câu gần nhất còn tồn tại trong chương có `len` câu (bản dịch khác nhau có thể lệch số câu). 0 nếu chương rỗng. */
+export function nearestVerse(len: number, v: number): number {
+	return len < 1 ? 0 : Math.min(Math.max(Math.trunc(v) || 1, 1), len);
+}
+
 const plainKey = (book: string) => `plain-at:${book}`;
 
 /** Sách chỉ có chữ: nhớ câu đang đọc (chương c, câu v). */
