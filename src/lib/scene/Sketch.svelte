@@ -187,7 +187,7 @@
 						{@const crisp = CRISP_KINDS.has(it.k)}
 						{@const big = it.k === 'ground' || it.k === 'mountain' || WATER_KINDS.has(it.k)}
 						<!-- Phần tử đang chuyển động (loop) không gắn bộ lọc: tránh raster lại mỗi khung hình. -->
-						<g class="wash-layer" filter={it.loop ? undefined : `url(#${uid}-${crisp ? 'wcfig' : big ? 'wcbig' : 'wc'})`}>
+						<g class="wash-layer" filter={it.loop ? undefined : `url(#${uid}-${crisp || it.k === 'cloud' ? 'wcfig' : big ? 'wcbig' : 'wc'})`}>
 							{#if BACKED_KINDS.has(it.k)}
 								<!-- Lót giấy đặc dưới thân hình: chặn chân trời, mép sông, tường gạch lộ xuyên qua màu trong. -->
 								{#each sh.wc?.wash ?? sh.wash as w, k (k)}
@@ -293,7 +293,23 @@
 		--sky-b: #2b3b5e;
 		--sky-b-o: 0.5;
 	}
+	:global(:root[data-theme='dark']) .sketch.wc.night .k-person .ln,
+	:global(:root[data-theme='dark']) .sketch.wc.night .k-crowd .ln {
+		stroke: #4b3828;
+		opacity: 0.55;
+	}
+	:global(:root[data-theme='dark']) .sketch.wc:not(.night) .k-ground {
+		filter: brightness(0.87);
+	}
 	@media (prefers-color-scheme: dark) {
+		:global(:root:not([data-theme='light'])) .sketch.wc.night .k-person .ln,
+		:global(:root:not([data-theme='light'])) .sketch.wc.night .k-crowd .ln {
+			stroke: #4b3828;
+			opacity: 0.55;
+		}
+		:global(:root:not([data-theme='light'])) .sketch.wc:not(.night) .k-ground {
+			filter: brightness(0.87);
+		}
 		:global(:root:not([data-theme='light'])) .sketch {
 			--sky-a: #4a6b88;
 			--sky-a-o: 0.3;
