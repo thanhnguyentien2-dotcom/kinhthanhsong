@@ -11,11 +11,18 @@
 	let {
 		open = $bindable(false),
 		index,
-		onselect
+		onselect,
+		placeholder,
+		suggestions,
+		hint
 	}: {
 		open?: boolean;
 		index: SearchIndex;
 		onselect: (hit: SearchHit) => void;
+		/** Mặc định dành cho trang đọc; trang chủ truyền chữ riêng (tìm sách và câu). */
+		placeholder?: string;
+		suggestions?: string;
+		hint?: string;
 	} = $props();
 
 	let query = $state('');
@@ -39,7 +46,7 @@
 		if (!open) query = '';
 	});
 
-	const SUGGEST = $derived(t('searchSuggestions').split('|'));
+	const SUGGEST = $derived((suggestions ?? t('searchSuggestions')).split('|'));
 
 	function choose(h: SearchHit | undefined) {
 		if (!h) return;
@@ -68,7 +75,7 @@
 				<input
 					bind:value={query}
 					onkeydown={key}
-					placeholder={t('searchLong')}
+					placeholder={placeholder ?? t('searchLong')}
 					aria-label={t('search')}
 					role="combobox"
 					aria-expanded={ordered.length > 0}
@@ -89,12 +96,12 @@
 								<button type="button" onclick={() => (query = s)}>{s}</button>
 							{/each}
 						</div>
-						<p class="hint">{t('searchHint')}</p>
+						<p class="hint">{hint ?? t('searchHint')}</p>
 					</div>
 				{:else if !ordered.length}
 					<div class="empty none">
 						<p class="nothing">{t('searchNone', { q: query })}</p>
-						<p class="hint">{t('searchHint')}</p>
+						<p class="hint">{hint ?? t('searchHint')}</p>
 					</div>
 				{:else}
 					{#each GROUPS as g (g.kind)}
