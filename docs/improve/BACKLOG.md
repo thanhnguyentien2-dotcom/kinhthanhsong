@@ -1,0 +1,23 @@
+# Cải tiến liên tục: backlog
+
+Quy trình mỗi vòng: ban cố vấn (Claude chủ tọa · Sonnet · codex · agy) chọn việc → agent con làm trên worktree riêng, có test → chủ tọa review, chạy `check` / `test` / `validate` / `build:compact` → commit, push `redesign/normal` (CI tải lên bản xem trước Cloudflare). Không push `main` (= production) khi chưa báo chủ sản phẩm.
+
+Nguồn việc: [../redesign/DESIGN.md](../redesign/DESIGN.md) (thiết kế đã chốt, tám phép thử nghiệm thu) và báo cáo của từng vòng trong `cycle-N/`.
+
+## Đang làm (vòng 1)
+
+| # | Việc | Người làm | Trạng thái |
+|---|---|---|---|
+| 1 | Sửa mã VNI cũ trong `static/text/vi1925` (≥921 câu) | Sonnet | đang làm |
+| 2 | Bỏ chú thích lẫn vào chữ KJV | Sonnet | đang làm |
+| 3 | `parseRef` bỏ qua tên sách ("Giăng 3:16" khi đang ở Xuất) — phép thử 7 | codex | đang làm |
+| 4 | Rà soát QA, lập backlog vòng 2 | agy | đang làm |
+
+## Chờ
+
+- 61 sách chỉ có chữ là ngõ cụt: đọc theo chương, sửa `page.server.ts` và `compact-build.mjs`.
+- Journey xem trước tách khỏi Journey đang đọc.
+- Neo theo câu (đổi bản dịch, đổi cỡ chữ không mất vị trí) — phép thử 5.
+- Dựng trang đọc ba cột theo thiết kế — phép thử 1, 2.
+- Thư viện mới, tờ hải đồ, ban đêm "đèn dầu".
+- Bổ sung nội dung: sự kiện và tranh cho thêm sách.
