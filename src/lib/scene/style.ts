@@ -19,7 +19,10 @@ export const GLOW_KINDS: ReadonlySet<string> = new Set(['pillarFire', 'flame', '
 /** Vân giấy: một ô 160px liền mạch (stitchTiles), trình duyệt raster một lần rồi lặp, không chạy lại bộ lọc. */
 const grainSvg =
 	`<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g' x='0' y='0' width='100%' height='100%'>` +
-	`<feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' seed='9' stitchTiles='stitch'/>` +
-	`<feColorMatrix values='0 0 0 0 0.36  0 0 0 0 0.27  0 0 0 0 0.17  2.1 0 0 0 -0.85'/></filter>` +
+	`<feTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='2' seed='9' stitchTiles='stitch'/>` +
+	`<feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.48  0 0 0 0 0.38  0.75 0 0 0 -0.32'/></filter>` +
 	`<rect width='160' height='160' filter='url(#g)'/></svg>`;
 export const GRAIN_URI = `data:image/svg+xml,${encodeURIComponent(grainSvg)}`;
+
+/** Hình không bị lớp bóng tím (multiply) phủ: mây phải giữ trắng ấm. */
+export const NO_SHADE_KINDS: ReadonlySet<string> = new Set(['cloud']);

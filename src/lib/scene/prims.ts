@@ -5,9 +5,11 @@ import type { SceneKind } from '#lib/content/schema.ts';
  * Gốc tọa độ là điểm chạm đất ở giữa hình, trục y hướng xuống (y âm = phía trên).
  * Nét được làm lệch ngẫu nhiên theo seed cố định, nên cùng cảnh luôn ra cùng hình (khớp prerender).
  */
-export type Wash = { d: string; c: string; o?: number };
+/** flat: không phủ lớp sáng/bóng (bọt sóng, tia sáng, dải sáng). */
+export type Wash = { d: string; c: string; o?: number; flat?: boolean };
 /** ink: màu nét riêng (vd sao trên nền trời đêm). */
-export type Shape = { lines: string[]; wash: Wash[]; ink?: string };
+/** wc: bản vẽ riêng cho lớp màu nước (thay wash/lines của bản phác khi có); bản phác không bị ảnh hưởng. */
+export type Shape = { lines: string[]; wash: Wash[]; ink?: string; wc?: { wash: Wash[]; lines?: string[] } };
 type Params = Record<string, number | string | boolean>;
 type Pt = [number, number];
 
@@ -156,7 +158,16 @@ function cloud(pen: Pen, p: Params): Shape {
 		1,
 		true
 	);
-	return { lines: [d], wash: [{ d, c: p.storm ? COLOR.storm : COLOR.cloud, o: p.storm ? 0.7 : 0.85 }] };
+	const base = { lines: [d], wash: [{ d, c: p.storm ? COLOR.storm : COLOR.cloud, o: p.storm ? 0.7 : 0.85 }] };
+	// Màu nước: vài cụm wash chồng nhau (không viền đóng kín); chỉ nhân sau cùng để bản phác giữ nguyên.
+	const puff = (cx: number, cy: number, rx: number, ry: number) => pen.ellipse(cx, cy, rx, ry, 0.8, 0.12, 9);
+	const bodyD = pen.ellipse(0, -w * 0.09, w * 0.5, w * 0.12, 1, 0.1, 10);
+	const wash: Wash[] = [{ d: bodyD, c: p.storm ? '#a6a9b3' : '#f3eee3', o: 0.85 }];
+	if (p.storm) wash.push({ d: pen.ellipse(0, -w * 0.04, w * 0.4, w * 0.07, 0.8, 0.1, 9), c: '#7d8190', o: 0.5 });
+	wash.push({ d: puff(-w * 0.2, -w * 0.15, w * 0.2, w * 0.13), c: p.storm ? '#c3c6cf' : '#fffaf0', o: 0.92 });
+	wash.push({ d: puff(w * 0.06, -w * 0.23, w * 0.24, w * 0.15), c: p.storm ? '#c9ccd4' : '#fffaf0', o: 0.92 });
+	wash.push({ d: puff(w * 0.28, -w * 0.12, w * 0.17, w * 0.1), c: p.storm ? '#c3c6cf' : '#fffaf0', o: 0.9 });
+	return { ...base, wc: { wash, lines: [] } };
 }
 
 function birds(pen: Pen, p: Params): Shape {
@@ -356,7 +367,33 @@ function pillarFire(pen: Pen, p: Params): Shape {
 		const y0 = -h * (0.15 + i * 0.28);
 		lines.push(pen.curve([[-5, y0], [3, y0 - 12], [-3, y0 - 26], [4, y0 - 38]], 0.8));
 	}
-	return { lines, wash: [{ d: outline, c: COLOR.fire, o: 0.6 }] };
+	// Màu nước: 3 lớp wash (vỏ cam, thân vàng, lõi trắng ấm) và quạt tia sáng hướng lên.
+	const layer = (k: number, top: number): string => {
+		const sd: Pt[] = side.map(([x, y]) => [x * k, y * top] as Pt);
+		const s2: Pt[] = [...sd, [-5 * k, -h * top - 14 * k], [0, -h * top - 4], [5 * k, -h * top - 19 * k], ...mirror(sd).reverse()];
+		return pen.curve(s2, 0.8, true);
+	};
+	const rays: Wash[] = [];
+	for (let i = 0; i < 5; i++) {
+		const a = (-34 + i * 17 + pen.j(4)) * (Math.PI / 180);
+		const len = h * (0.75 + pen.rnd() * 0.3);
+		const wd = 7 + pen.rnd() * 5;
+		const tx = Math.sin(a) * len;
+		const ty = -h * 0.55 - Math.cos(a) * len;
+		rays.push({ d: `M${f(-wd / 2)} ${f(-h * 0.55)}L${f(tx)} ${f(ty)}L${f(wd / 2)} ${f(-h * 0.55)}Z`, c: '#ffe9ad', o: 0.22, flat: true });
+	}
+	return {
+		lines,
+		wash: [{ d: outline, c: COLOR.fire, o: 0.6 }],
+		wc: {
+			wash: [
+				...rays,
+				{ d: layer(1, 1), c: '#e87030', o: 0.72 },
+				{ d: layer(0.62, 0.97), c: '#f7c452', o: 0.85 },
+				{ d: layer(0.3, 0.9), c: '#fff8dc', o: 0.96 }
+			]
+		}
+	};
 }
 
 /** Bức tường nước; mặt nước ở x = 0, thân kéo sang trái. flip để làm bức bên phải. */
@@ -374,12 +411,31 @@ function waveWall(pen: Pen, p: Params): Shape {
 		lines.push(pen.curve([[x0, y], [-w * 0.12, y - 5], [-w * 0.26, y + 3], [-w * 0.42, y - 4], [-w * 0.6, y + 2]], 1.2));
 	}
 	for (let i = 0; i < 6; i++) lines.push(pen.ellipse(2 + pen.rnd() * 24, -h * (0.84 + pen.rnd() * 0.16), 1.8, 1.8, 0.2, 0, 6));
+	const faceD = pen.curve([[0, 0], [3, -h * 0.3], [-2, -h * 0.6], [4, -h * 0.82], [-10, -h * 0.8], [-14, -h * 0.4], [-10, 0]], 0.5, true);
+	// Màu nước: thân xanh trong, dải sáng ngọc cong theo tường nước, bọt kem dọc đỉnh và chấm bọt đặc.
+	const band = pen.curve([[-4, -h * 0.55], [-w * 0.12, -h * 0.62], [-w * 0.3, -h * 0.5], [-w * 0.55, -h * 0.58], [-w * 0.55, -h * 0.4], [-w * 0.3, -h * 0.34], [-w * 0.1, -h * 0.42], [-4, -h * 0.36]], 1, true);
+	const foam: Wash[] = [];
+	for (let i = 0; i < 14; i++) {
+		const x = 26 - i * (w * 0.062) + pen.j(3);
+		const y = -h * (i === 0 ? 0.95 : 0.99) + pen.j(2.5);
+		foam.push({ d: pen.ellipse(x, y, 6 + pen.rnd() * 5, 3 + pen.rnd() * 2, 0.5, 0.1, 8), c: '#f8f5ec', o: 0.95, flat: true });
+	}
+	for (let i = 0; i < 9; i++) foam.push({ d: pen.ellipse(6 + pen.rnd() * 22, -h * (0.78 + pen.rnd() * 0.2), 1.6, 1.4, 0.2, 0, 6), c: '#fffdf7', o: 0.95, flat: true });
 	return {
 		lines,
 		wash: [
 			{ d: body, c: '#2f6f9c', o: 0.82 },
-			{ d: pen.curve([[0, 0], [3, -h * 0.3], [-2, -h * 0.6], [4, -h * 0.82], [-10, -h * 0.8], [-14, -h * 0.4], [-10, 0]], 0.5, true), c: '#9fd0ea', o: 0.55 }
-		]
+			{ d: faceD, c: '#9fd0ea', o: 0.55 }
+		],
+		wc: {
+			wash: [
+				{ d: body, c: '#4a93be', o: 0.74 },
+				{ d: band, c: '#7ec2da', o: 0.14, flat: true },
+				{ d: faceD, c: '#a9d8ee', o: 0.4, flat: true },
+				...foam
+			],
+			lines
+		}
 	};
 }
 

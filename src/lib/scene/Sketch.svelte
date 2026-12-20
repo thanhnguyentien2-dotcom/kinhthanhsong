@@ -3,7 +3,7 @@
 	import type { Scene } from '#lib/content/schema.ts';
 	import { Pen, PRIMS } from './prims.ts';
 	import { VIEW, place, restOf, hash } from './motion.ts';
-	import { SCENE_STYLE, CRISP_KINDS, WATER_KINDS, GLOW_KINDS, GRAIN_URI, type SceneStyle } from './style.ts';
+	import { SCENE_STYLE, CRISP_KINDS, WATER_KINDS, GLOW_KINDS, NO_SHADE_KINDS, GRAIN_URI, type SceneStyle } from './style.ts';
 
 	let {
 		scene,
@@ -85,9 +85,9 @@
 				<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11" result="t" />
 				<feDisplacementMap in="SourceGraphic" in2="t" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="d" />
 				<feGaussianBlur in="d" stdDeviation="0.45" result="b" />
-				<feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="g0" />
+				<feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="2" seed="4" result="g0" />
 				<feColorMatrix in="g0" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="g" />
-				<feComposite in="b" in2="g" operator="arithmetic" k1="0.5" k2="0.76" k3="0" k4="0" />
+				<feComposite in="b" in2="g" operator="arithmetic" k1="0.16" k2="0.9" k3="0" k4="0" />
 			</filter>
 			<filter id="{uid}-wcfig" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
 				<feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="12" result="t" />
@@ -96,11 +96,11 @@
 			</filter>
 			<filter id="{uid}-wcbig" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
 				<feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="3" seed="8" result="t" />
-				<feDisplacementMap in="SourceGraphic" in2="t" scale="9" xChannelSelector="R" yChannelSelector="G" result="d" />
-				<feGaussianBlur in="d" stdDeviation="1.6" result="b" />
-				<feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="6" result="g0" />
+				<feDisplacementMap in="SourceGraphic" in2="t" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="d" />
+				<feGaussianBlur in="d" stdDeviation="0.8" result="b" />
+				<feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="2" seed="6" result="g0" />
 				<feColorMatrix in="g0" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="g" />
-				<feComposite in="b" in2="g" operator="arithmetic" k1="0.45" k2="0.78" k3="0" k4="0" />
+				<feComposite in="b" in2="g" operator="arithmetic" k1="0.16" k2="0.9" k3="0" k4="0" />
 			</filter>
 			<radialGradient id="{uid}-bloom">
 				<stop offset="0" stop-color={night ? '#6b5a7a' : '#f2c9a0'} stop-opacity={night ? 0.22 : 0.3} />
@@ -119,8 +119,12 @@
 			</linearGradient>
 			<linearGradient id="{uid}-shade" x1="0" y1="0" x2="0" y2="1">
 				<stop offset="0.4" stop-color="#3a2a4a" stop-opacity="0" />
-				<stop offset="1" stop-color="#3a2a4a" stop-opacity={night ? 0.2 : 0.26} />
+				<stop offset="1" stop-color="#3a2a4a" stop-opacity={night ? 0.1 : 0.12} />
 			</linearGradient>
+			<filter id="{uid}-deckle" x="-5%" y="-5%" width="110%" height="110%">
+				<feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="5" result="n" />
+				<feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
+			</filter>
 			<pattern id="{uid}-tooth" width="160" height="160" patternUnits="userSpaceOnUse">
 				<image href={GRAIN_URI} width="160" height="160" />
 			</pattern>
@@ -159,14 +163,11 @@
 						{@const big = it.k === 'ground' || it.k === 'mountain' || WATER_KINDS.has(it.k)}
 						<!-- Phần tử đang chuyển động (loop) không gắn bộ lọc: tránh raster lại mỗi khung hình. -->
 						<g class="wash-layer" filter={it.loop ? undefined : `url(#${uid}-${crisp ? 'wcfig' : big ? 'wcbig' : 'wc'})`}>
-							{#each sh.wash as w, k (k)}
+							{#each sh.wc?.wash ?? sh.wash as w, k (k)}
 								<path class="wash" d={w.d} fill={w.c} fill-opacity={(w.o ?? 0.6) * (night ? 0.8 : 0.9)} stroke={w.c} stroke-opacity={crisp ? 0.35 : 0.5} stroke-width="0.9" stroke-linejoin="round" />
-								{#if !crisp && (w.o ?? 0.6) > 0.4}
+								{#if !crisp && !NO_SHADE_KINDS.has(it.k) && !w.flat && (w.o ?? 0.6) > 0.4}
 									<path class="wash" d={w.d} fill="url(#{uid}-shade)" style:mix-blend-mode="multiply" />
 									<path class="wash" d={w.d} fill="url(#{uid}-lit)" />
-								{/if}
-								{#if WATER_KINDS.has(it.k) && k === 0}
-									<path class="wash" d={w.d} transform="translate(2 -2.5) scale(0.96)" fill={w.c} fill-opacity="0.32" style:mix-blend-mode="multiply" />
 								{/if}
 							{/each}
 						</g>
@@ -177,7 +178,7 @@
 							{/each}
 						</g>
 					{/if}
-					{#each sh.lines as d, k (k)}
+					{#each (wc ? sh.wc?.lines : undefined) ?? sh.lines as d, k (k)}
 						{#if !wc}<path class="ghost" {d} />{/if}
 						<path class="ln" {d} pathLength="1" style:--k={k} />
 					{/each}
@@ -188,6 +189,14 @@
 	{#if wc}
 		<rect class="paper-tooth" x="-800" y="-600" width="2000" height="1400" fill="url(#{uid}-tooth)" />
 		{#if night}<rect class="lamp-wash" x="-800" y="-600" width="2000" height="1400" />{/if}
+		<!-- Viền giấy xé: khung kem ôm tranh, mép trong lởm chởm; phần ngoài rất xa là mảng phẳng không lọc. -->
+		<g class="deckle" aria-hidden="true">
+			<path filter="url(#{uid}-deckle)" fill-rule="evenodd" d="M-60 -60H{VIEW.w + 60}V{VIEW.h + 60}H-60ZM6 6V{VIEW.h - 6}H{VIEW.w - 6}V6Z" />
+			<rect x="-800" y="-600" width="2000" height="540" />
+			<rect x="-800" y={VIEW.h + 60} width="2000" height="600" />
+			<rect x="-800" y="-60" width="740" height={VIEW.h + 120} />
+			<rect x={VIEW.w + 60} y="-60" width="740" height={VIEW.h + 120} />
+		</g>
 	{:else}
 		<rect class="paper-grain" x="0" y="0" width={VIEW.w} height={VIEW.h} filter="url(#{uid}-grain)" />
 	{/if}
@@ -223,6 +232,10 @@
 		--sky-a: #4a6b88;
 		--sky-a-o: 0.3;
 		--sky-b: #4a6b88;
+	}
+	:global(:root[data-theme='dark']) .sketch.wc:not(.night) {
+		--sky-a-o: 0.48;
+		--sky-b-o: 0.22;
 	}
 	:global(:root[data-theme='dark']) .sketch.night {
 		--sky-a: #121c36;
@@ -267,11 +280,23 @@
 	}
 	.paper-tooth {
 		pointer-events: none;
-		opacity: 0.36;
+		opacity: 0.11;
 		mix-blend-mode: multiply;
 	}
 	.sketch.night .paper-tooth {
-		opacity: 0.24;
+		opacity: 0.07;
+	}
+	.deckle {
+		fill: #f7f3e8;
+		pointer-events: none;
+	}
+	:global(:root[data-theme='dark']) .deckle {
+		fill: #201b16;
+	}
+	@media (prefers-color-scheme: dark) {
+		:global(:root:not([data-theme='light'])) .deckle {
+			fill: #201b16;
+		}
 	}
 	/* Đèn dầu: một lớp ấm, dịu phủ cuối để bản đêm bớt gắt và bớt bão hòa. */
 	.lamp-wash {
@@ -286,18 +311,25 @@
 	}
 	/* Nét mực mảnh, ấm, nằm dưới màu; đêm thì dịu đi cho khỏi chói. */
 	.wc .ln {
-		stroke-width: calc(var(--sw) * 0.8);
-		opacity: 0.85;
+		stroke-width: calc(var(--sw) * 0.65);
+		opacity: 0.45;
 	}
-	/* Nét sóng trên nước sẫm: trắng bọt thay vì mực đen. */
+	/* Nét sóng trên nước: trắng bọt thay vì mực đen. */
 	.wc .k-waveWall .ln,
 	.wc .k-river .ln,
 	.wc .k-pool .ln {
-		stroke: #dcecf2;
-		opacity: 0.6;
+		stroke: #eef6f8;
+		opacity: 0.38;
+	}
+	.wc .k-cloud .ln {
+		opacity: 0.2;
+	}
+	.wc .k-pillarFire .ln {
+		opacity: 0.15;
+		stroke: #ffe4a0;
 	}
 	.sketch.night.wc .ln {
-		opacity: 0.6;
+		opacity: 0.4;
 	}
 	.sketch.night.wc .wash-layer {
 		opacity: 0.88;
