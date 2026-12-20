@@ -1,4 +1,5 @@
 import { isLocale, type Locale } from '#lib/content/locale.ts';
+import { COMPANION_DEFAULT, parseCompanion } from '#lib/features/companion/moments.ts';
 
 /**
  * Tùy chọn của người đọc, lưu cục bộ. Áp dụng bằng thuộc tính trên <html> để CSS tự đổi;
@@ -14,7 +15,7 @@ const KEY = 'settings';
 export const READING_SIZES = 5;
 const DEFAULT_SIZE = 1;
 
-type Stored = { theme?: ThemePref; size?: number; font?: ReadingFont; locale?: Locale; translation?: string };
+type Stored = { theme?: ThemePref; size?: number; font?: ReadingFont; locale?: Locale; translation?: string; companion?: boolean };
 
 export class Settings {
 	theme = $state<ThemePref>('system');
@@ -22,6 +23,8 @@ export class Settings {
 	readingFont = $state<ReadingFont>('serif');
 	locale = $state<Locale>('vi');
 	translation = $state<TranslationPref>('auto');
+	/** Nhân vật đồng hành bên lề chữ; tắt mặc định. */
+	companion = $state(COMPANION_DEFAULT);
 
 	/** Đọc lại sau khi hydrate, để HTML prerender (tiếng Việt, giao diện mặc định) khớp. */
 	init() {
@@ -33,6 +36,7 @@ export class Settings {
 			if (isLocale(s.locale)) this.locale = s.locale;
 			else if (navigator.language && !navigator.language.startsWith('vi')) this.locale = 'en';
 			if (typeof s.translation === 'string' && /^(auto|[a-z0-9]+|yv:\d+)$/.test(s.translation)) this.translation = s.translation;
+			this.companion = parseCompanion(s.companion);
 		} catch {}
 		document.documentElement.lang = this.locale;
 	}
@@ -58,8 +62,13 @@ export class Settings {
 		this.#commit();
 	}
 
+	setCompanion(on: boolean) {
+		this.companion = on;
+		this.#commit();
+	}
+
 	#commit() {
-		const s = { theme: this.theme, size: this.readingSize, font: this.readingFont, locale: this.locale, translation: this.translation };
+		const s = { theme: this.theme, size: this.readingSize, font: this.readingFont, locale: this.locale, translation: this.translation, companion: this.companion };
 		apply(s);
 		try {
 			localStorage.setItem(KEY, JSON.stringify(s));

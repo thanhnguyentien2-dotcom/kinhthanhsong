@@ -48,6 +48,13 @@
 				<h3>{t('typeface')}</h3>
 				<Segmented label={t('typeface')} options={fonts} value={settings.readingFont} onchange={(v) => settings.setReadingFont(v)} size="sm" full />
 			</section>
+			<section class="toggle">
+				<div>
+					<h3 id="companion-label">{t('companion')}</h3>
+					<p id="companion-hint">{t('companionHint')}</p>
+				</div>
+				<button type="button" role="switch" class="switch" aria-checked={settings.companion} aria-labelledby="companion-label" aria-describedby="companion-hint" onclick={() => settings.setCompanion(!settings.companion)}><span></span></button>
+			</section>
 			<section>
 				<h3>{t('textSize')}</h3>
 				<div class="sizes" role="radiogroup" aria-label={t('textSize')} tabindex="-1" onkeydown={sizeKey}>
@@ -86,6 +93,54 @@
 	section {
 		padding: 0.875rem 1rem 1rem;
 		border-top: 1px solid var(--border);
+	}
+	.toggle {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+	.toggle h3 {
+		margin: 0;
+	}
+	.toggle p {
+		margin: 0.125rem 0 0;
+		font: 0.75rem/1.45 var(--font-ui);
+		color: var(--text-3);
+	}
+	.switch {
+		position: relative;
+		flex: none;
+		width: 44px;
+		height: 26px;
+		padding: 0;
+		border: 1px solid var(--border-strong);
+		border-radius: 13px;
+		background: var(--surface-2);
+		cursor: pointer;
+		transition: background-color 0.15s, border-color 0.15s;
+	}
+	.switch span {
+		position: absolute;
+		top: 2px;
+		left: 2px;
+		width: 20px;
+		height: 20px;
+		border-radius: 50%;
+		background: var(--text-2);
+		transition: translate 0.15s, background-color 0.15s;
+	}
+	.switch[aria-checked='true'] {
+		border-color: var(--text);
+		background: var(--text);
+	}
+	.switch[aria-checked='true'] span {
+		translate: 18px 0;
+		background: var(--surface);
+	}
+	.switch:focus-visible {
+		outline: 2px solid var(--text);
+		outline-offset: 2px;
 	}
 	h3 {
 		margin: 0 0 0.5rem;

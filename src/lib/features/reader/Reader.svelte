@@ -7,6 +7,7 @@
 	import { toUrl, pinLabel, type Pin, type Anchor, nearestVerse } from '#lib/engine/persist.ts';
 	import { settings } from '#lib/app/settings.svelte.ts';
 	import VerseBar from './VerseBar.svelte';
+	import Companion from '#lib/features/companion/Companion.svelte';
 	import Sketch from '#lib/scene/Sketch.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import { t } from '#lib/app/i18n.svelte.ts';
@@ -571,6 +572,8 @@
 		{/if}
 	</footer>
 </div>
+
+<Companion host={() => scroller} scroller book={bundle.meta.id} rev={text} />
 
 {#if bar}
 	<VerseBar

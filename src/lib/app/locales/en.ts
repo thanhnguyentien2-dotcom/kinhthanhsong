@@ -34,6 +34,8 @@ export const en: Record<MessageKey, string> = {
 	textSize: 'Text size',
 	smaller: 'Smaller text',
 	larger: 'Larger text',
+	companion: 'Reading companion',
+	companionHint: 'A small sparrow keeps you company in the margin as you read.',
 	sample: 'In the beginning God created the heavens and the earth.',
 	typeface: 'Typeface',
 	serif: 'Serif',

@@ -32,6 +32,8 @@ export const vi = {
 	textSize: 'Cỡ chữ đọc',
 	smaller: 'Chữ nhỏ hơn',
 	larger: 'Chữ lớn hơn',
+	companion: 'Nhân vật đồng hành',
+	companionHint: 'Chú sẻ nhỏ đi bên lề theo câu bạn đang đọc.',
 	sample: 'Ban đầu Đức Chúa Trời dựng nên trời đất.',
 	typeface: 'Kiểu chữ',
 	serif: 'Có chân',
