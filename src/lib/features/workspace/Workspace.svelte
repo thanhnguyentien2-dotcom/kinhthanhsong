@@ -93,6 +93,7 @@
 			events: (n) => t('nEvents', { n }),
 			ready: t('bookReady'),
 			soon: t('bookSoon'),
+			goTo: t('searchGoTo'),
 			bookName
 		})
 	);

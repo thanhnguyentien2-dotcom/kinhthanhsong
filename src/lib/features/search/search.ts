@@ -19,12 +19,15 @@ export type SearchLabels = {
 	events: (n: number) => string;
 	ready: string;
 	soon: string;
+	/** Dòng phụ của kết quả "đi tới câu ở sách khác". */
+	goTo: string;
 	bookName: (id: string, name: string) => string;
 };
 const VI: SearchLabels = {
 	events: (n) => `${n} sự kiện`,
 	ready: 'Có bản đồ và tranh',
 	soon: 'Đang soạn',
+	goTo: 'Mở câu này',
 	bookName: (_, name) => name
 };
 
@@ -42,7 +45,8 @@ export function normalize(s: string): string {
 const compact = (s: string) => s.replace(/ /g, '');
 
 type RefBook = { id: string; title: string; subtitle: string };
-export type SearchIndex = { books: Map<string, RefBook>; entries: Entry[]; bundle: BookBundle; text?: string[][] };
+/** Khóa tên sách → sách; null khi hai sách khác nhau trùng khóa (mơ hồ, không đoán). */
+export type SearchIndex = { books: Map<string, RefBook | null>; entries: Entry[]; bundle: BookBundle; text?: string[][] };
 
 export function buildIndex(bundle: BookBundle, library: LibraryBook[] = [], text?: string[][], l: SearchLabels = VI): SearchIndex {
 	const entries: Entry[] = [];
@@ -70,17 +74,27 @@ export function buildIndex(bundle: BookBundle, library: LibraryBook[] = [], text
 		if (!at) continue;
 		add({ kind: 'person', key: `c:${id}`, title: c.name, subtitle: countLabel(at, events, l), event: at[0] }, (c.aliases ?? []).join(' '), 2);
 	}
-	const books = new Map<string, RefBook>();
+	const books = new Map<string, RefBook | null>();
+	const setBook = (alias: string, target: RefBook) => {
+		const k = compact(normalize(alias));
+		const prev = books.get(k);
+		books.set(k, prev === undefined || prev?.id === target.id ? target : null);
+	};
 	for (const b of library) {
 		const title = l.bookName(b.id, b.name);
-		const target = { id: b.id, title, subtitle: b.ready ? l.ready : l.soon };
+		const target = { id: b.id, title, subtitle: l.goTo };
 		for (const alias of [b.id, b.name, b.englishName, b.abbr, title]) {
-			if (alias) books.set(compact(normalize(alias)), target);
+			if (!alias) continue;
+			setBook(alias, target);
+			// "I Giăng" cũng gõ được là "1 Giăng".
+			const roman = /^(I{1,3})\s+(.+)$/.exec(alias);
+			if (roman) setBook(`${roman[1].length} ${roman[2]}`, target);
 		}
-		add({ kind: 'book', key: `b:${b.id}`, title, subtitle: target.subtitle, book: b.id, ready: b.ready }, `${b.name} ${b.id}`, b.ready ? 1 : 0);
+		add({ kind: 'book', key: `b:${b.id}`, title, subtitle: b.ready ? l.ready : l.soon, book: b.id, ready: b.ready }, `${b.name} ${b.id}`, b.ready ? 1 : 0);
 	}
 	for (const alias of [meta.id, meta.abbr, meta.title, meta.shortTitle]) {
-		if (alias) books.set(compact(normalize(alias)), { id: meta.id, title: meta.title, subtitle: l.ready });
+		// Sách đang đọc luôn thắng khi trùng khóa.
+		if (alias) books.set(compact(normalize(alias)), { id: meta.id, title: meta.title, subtitle: l.goTo });
 	}
 	return { entries, books, bundle, text };
 }
@@ -91,7 +105,7 @@ const countLabel = (at: number[], events: BookBundle['events'], l: SearchLabels)
 
 /** Chỉ kiểm tra giới hạn chương/câu bằng văn bản của chính sách đang đọc. */
 export function parseRef(q: string, index: SearchIndex): { c: number; v: number; target?: RefBook } | null {
-	const m = /^(?:(.+?)\s+)?(\d{1,3})(?:\s*[:.,]\s*(\d{1,3}))?$/.exec(q.trim());
+	const m = /^(?:(.*?[^\d\s:.,])\s*)?(\d{1,3})(?:\s*[:.,]\s*(\d{1,3}))?$/.exec(q.trim());
 	if (!m) return null;
 	const c = +m[2];
 	const v = m[3] ? +m[3] : 1;

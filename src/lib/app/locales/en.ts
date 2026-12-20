@@ -24,6 +24,7 @@ export const en: Record<MessageKey, string> = {
 	nEvents: '{n} events',
 	bookReady: 'Maps and illustrations',
 	bookSoon: 'Coming soon',
+	searchGoTo: 'Open this verse',
 	display: 'Display options',
 	language: 'Language',
 	theme: 'Theme',

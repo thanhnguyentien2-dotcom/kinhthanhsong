@@ -27,7 +27,9 @@ const index = buildIndex(bundle, [
 	{ id: 'Exod', name: 'Xuất Ê-díp-tô Ký', englishName: 'Exodus', abbr: 'Xuất', ready: true },
 	{ id: 'Lev', name: 'Lê-vi Ký', englishName: 'Leviticus', abbr: 'Lê', ready: true },
 	{ id: 'John', name: 'Giăng', abbr: 'Gi', ready: false },
-	{ id: '1John', name: 'I Giăng', englishName: '1 John', ready: false }
+	{ id: '1John', name: 'I Giăng', englishName: '1 John', ready: false },
+	{ id: 'Joel', name: 'Giô-ên', abbr: 'Gi', ready: false },
+	{ id: 'Jonah', name: 'Giô-na', abbr: 'Gi', ready: false }
 ], text);
 
 test('normalize bỏ dấu, đ và gạch nối', () => {
@@ -97,4 +99,21 @@ test('tìm cả tên sách trong thư viện', () => {
 
 test('truy vấn rỗng không trả gì', () => {
 	assert.deepEqual(search(index, '   '), []);
+});
+
+test('sách đánh số gõ bằng chữ số, không cần khoảng trắng', () => {
+	assert.equal(parseRef('1 Giăng 3:16', index)?.target?.id, '1John');
+	assert.equal(parseRef('1 giang 3:16', index)?.target?.id, '1John');
+	assert.equal(parseRef('Giăng3:16', index)?.target?.id, 'John');
+	assert.deepEqual(parseRef('Xuất14:5', index), { c: 14, v: 5 });
+});
+
+test('khóa trùng giữa hai sách thì không đoán', () => {
+	assert.equal(parseRef('Gi 1:1', index), null);
+	assert.equal(parseRef('Giô-na 1:1', index)?.target?.id, 'Jonah');
+});
+
+test('kết quả sang sách khác có dòng phụ là hành động', () => {
+	const hit = search(index, 'Giăng 3:16')[0];
+	assert.equal(hit.subtitle, 'Mở câu này');
 });

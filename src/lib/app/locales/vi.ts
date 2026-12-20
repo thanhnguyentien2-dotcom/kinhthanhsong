@@ -22,6 +22,7 @@ export const vi = {
 	nEvents: '{n} sự kiện',
 	bookReady: 'Có bản đồ và tranh',
 	bookSoon: 'Đang soạn',
+	searchGoTo: 'Mở câu này',
 	display: 'Tùy chọn hiển thị',
 	language: 'Ngôn ngữ',
 	theme: 'Giao diện',
