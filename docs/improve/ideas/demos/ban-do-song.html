@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo 3 · Bản đồ sống: nét mực hành trình Xuất Hành</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#F7F1E5;--surface:#FFFDF8;--ink:#332920;--ink-soft:#6A5B4C;--ink-muted:#8C7C6B;
+  --cerulean:#2F6882;--cerulean-soft:#5E98B0;--terracotta:#C25E3E;--ochre:#D9A243;--rule:#E2D6C3;
+  --serif:'Literata',Georgia,'Times New Roman',serif;--ui:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ar:1.57;
+}
+html{background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;scroll-behavior:auto}
+body{font-family:var(--serif);font-size:18px;line-height:1.75;min-height:100vh;overflow-x:hidden}
+button{font:inherit;cursor:pointer;color:inherit}
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--terracotta);transform:scaleX(0);transform-origin:0 50%;z-index:50;opacity:.8}
+@supports (animation-timeline:scroll()){
+  .prog{animation:prog linear both;animation-timeline:scroll(root)}
+  @keyframes prog{to{transform:scaleX(1)}}
+}
+
+/* ---------- thanh điều khiển ---------- */
+.bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:center;padding:12px 14px;font-family:var(--ui);font-size:13px;border-bottom:1px solid var(--rule);background:var(--surface)}
+.bar .t{font-weight:600;color:var(--ink-soft);margin-right:6px}
+.btn{border:1px solid var(--rule);background:var(--paper);border-radius:999px;padding:6px 13px;line-height:1.2;color:var(--ink-soft);transition:background .15s,color .15s,border-color .15s}
+.btn:hover{border-color:var(--terracotta)}
+.btn[aria-pressed=true]{background:var(--terracotta);border-color:var(--terracotta);color:#fff}
+.btn.var{font-weight:700;color:var(--cerulean);border-color:var(--cerulean-soft);padding:7px 16px}
+.btn.var b{display:inline-block;min-width:1.2em;color:var(--terracotta);font-size:15px}
+.seg{display:inline-flex;gap:0;border:1px solid var(--rule);border-radius:999px;overflow:hidden;background:var(--paper)}
+.seg .btn{border:0;border-radius:0}
+.seg .btn[aria-pressed=true]{background:var(--cerulean);color:#fff}
+
+/* ---------- bố cục ---------- */
+.layout{position:relative}
+.stage{background:var(--paper);z-index:20}
+.mapbox{position:relative;aspect-ratio:var(--ar);width:min(100%,880px,calc(46vh * var(--ar)));margin:0 auto}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:hidden}
+.cap{display:flex;justify-content:space-between;gap:10px;align-items:center;font-family:var(--ui);font-size:12px;color:var(--ink-soft);padding:5px 12px 7px;max-width:880px;margin:0 auto;min-height:30px}
+.cap .now{font-weight:600;color:var(--ink)}
+.cap .lg{display:flex;gap:12px;align-items:center;white-space:nowrap}
+.cap i{display:inline-block;width:26px;height:0;vertical-align:middle;margin-right:5px}
+.cap i.s{border-top:3px solid #B04A2E}
+.cap i.d{border-top:3px dashed #B04A2E}
+[data-v=A] .stage{position:sticky;top:0;border-bottom:1px solid var(--rule);box-shadow:0 8px 14px -12px rgba(51,41,32,.4)}
+.col{width:min(100%,660px);margin:0 auto;padding:0 20px 20vh}
+@media(min-width:1000px){
+  [data-v=B] .layout{display:grid;grid-template-columns:minmax(0,660px) minmax(380px,560px);gap:56px;justify-content:center;padding:0 28px}
+  [data-v=B] .stage{order:2;position:sticky;top:18px;align-self:start;margin-top:28px;background:transparent}
+  [data-v=B] .mapbox{width:100%;border-radius:4px;box-shadow:0 10px 36px -14px rgba(51,41,32,.45),0 0 0 1px var(--rule)}
+  [data-v=B] .col{padding:0 0 30vh;width:100%}
+  [data-v=B] .cap{padding-left:0;padding-right:0}
+}
+@media(max-width:999px){
+  [data-v=B] .stage{position:sticky;top:0;border-bottom:1px solid var(--rule);box-shadow:0 8px 14px -12px rgba(51,41,32,.4)}
+}
+@media(max-width:560px){.col{padding:0 18px 20vh}body{font-size:17px}.cap .lg span.lt{display:none}}
+
+/* ---------- chữ ---------- */
+.intro{padding:34px 0 18px}
+.eyebrow{font-family:var(--ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--terracotta);font-weight:600}
+h1{font-size:clamp(26px,5.4vw,36px);line-height:1.2;margin:8px 0 12px;font-weight:600}
+.intro p{color:var(--ink-soft)}
+.hyp-note{margin-top:14px;padding:11px 14px;border-left:3px solid var(--cerulean-soft);background:rgba(94,152,176,.1);font-family:var(--ui);font-size:14px;line-height:1.55;color:var(--ink-soft)}
+.hyp-note b{color:var(--cerulean)}
+.sec{padding:34px 0 40px;border-top:1px solid var(--rule);opacity:.5;transition:opacity .35s}
+.sec.act{opacity:1}
+.rm .sec,.rm .sec.act{opacity:1}
+.sec .num{font-family:var(--ui);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted)}
+.sec h2{font-size:25px;line-height:1.3;font-weight:600;margin:4px 0 6px}
+.sec .sum{color:var(--ink-soft);font-size:16px;line-height:1.65;margin-bottom:14px}
+.sec blockquote{border-left:2px solid var(--rule);padding:2px 0 2px 16px;margin:0 0 16px}
+.sec blockquote p{margin:0 0 8px}
+.sec blockquote sup{font-family:var(--ui);font-size:11px;color:var(--terracotta);font-weight:700;margin-right:5px;vertical-align:.45em}
+.sec .ref{font-family:var(--ui);font-size:12px;color:var(--ink-muted);margin:-8px 0 14px}
+.dest{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-family:var(--ui);font-size:14px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:10px 13px}
+.dest b{color:var(--ink);font-weight:600}
+.dest small{flex-basis:100%;font-size:12.5px;color:var(--ink-muted);line-height:1.5}
+.cert{font-size:11px;font-weight:600;border-radius:999px;padding:1px 9px;border:1px solid}
+.c-medium,.c-high{color:#4C7A52;border-color:#9CBF9F;background:#EAF2E6}
+.c-region{color:#7A6A44;border-color:#D8C79A;background:#F6EED6}
+.c-low{color:#9C4A2F;border-color:#E2A98E;background:#FBEBE2}
+.notes{margin-top:50px;padding:20px 22px;background:var(--surface);border:1px solid var(--rule);border-radius:10px;font-family:var(--ui);font-size:14px;line-height:1.65;color:var(--ink-soft)}
+.notes h3{font-family:var(--serif);font-size:19px;color:var(--ink);margin:0 0 8px}
+.notes h4{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--terracotta);margin:14px 0 4px}
+.notes ul{padding-left:19px}.notes li{margin:3px 0}
+.notes code{font-size:12.5px;background:var(--paper);padding:1px 5px;border-radius:4px}
+
+/* ---------- SVG ---------- */
+svg text{font-family:var(--serif)}
+.geo{font-style:italic;fill:#2F6882;opacity:.8;font-size:calc(13px*var(--u,1))}
+.geo.big{font-size:calc(20px*var(--u,1));letter-spacing:calc(7px*var(--u,1));fill:#8C7C6B;opacity:.45;font-style:normal}
+.lab{font-size:calc(12.5px*var(--u,1));fill:#332920;paint-order:stroke;stroke:#F7F1E5;stroke-width:calc(3.2px*var(--u,1));stroke-linejoin:round;opacity:0;transition:opacity .5s}
+.lab.on{opacity:1}
+.tag{font-size:calc(11.5px*var(--u,1));font-style:italic;fill:#B04A2E;paint-order:stroke;stroke:#F7F1E5;stroke-width:calc(3px*var(--u,1));opacity:0;transition:opacity .6s}
+.tag.on{opacity:1}
+.stopdot{fill:#F7F1E5;stroke:#8C7C6B;stroke-width:calc(1.3px*var(--u,1));transition:fill .4s,stroke .4s}
+.stopdot.on{fill:#C25E3E;stroke:#5a2f1c}
+.tents{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .5s,transform .6s cubic-bezier(.2,1.4,.4,1)}
+.tents.on{opacity:1;transform:scale(1)}
+.bloom{fill:none;stroke:#C25E3E;stroke-width:calc(2px*var(--u,1));opacity:0;transform-box:fill-box;transform-origin:center}
+.bloom.on{animation:bloom 1.4s ease-out 1}
+@keyframes bloom{0%{opacity:.8;transform:scale(.2)}100%{opacity:0;transform:scale(3.2)}}
+.pv{fill:none;stroke:#8C7C6B;stroke-linecap:round;stroke-width:calc(1.5px*var(--u,1));opacity:.75}
+.wash{fill:none;stroke:#C25E3E;stroke-linecap:round;stroke-linejoin:round;opacity:.17;stroke-width:calc(16px*var(--u,1))}
+.ink{fill:none;stroke:#B04A2E;stroke-linecap:round;stroke-linejoin:round;stroke-width:calc(3.4px*var(--u,1));opacity:.92;transition:stroke .8s,opacity .8s}
+.line{fill:none;stroke:#3a2214;stroke-linecap:round;stroke-linejoin:round;stroke-width:calc(1.1px*var(--u,1));opacity:.65}
+.sgm.done .ink{stroke:#8F4A32;opacity:.78}
+.ghost{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.print{fill:#4a2c1a;opacity:0}
+.head-halo{fill:#D9A243;opacity:.35;transform-box:fill-box;transform-origin:center;animation:halo 1.8s ease-in-out infinite}
+@keyframes halo{0%,100%{transform:scale(.8);opacity:.5}50%{transform:scale(1.5);opacity:.12}}
+.head-core{fill:#C25E3E;stroke:#3a2214;stroke-width:calc(1.2px*var(--u,1))}
+svg.fg[data-hyp=south] .h-arabia,svg.fg[data-hyp=arabia] .h-south{display:none}
+.rm .bloom.on,.rm .head-halo{animation:none}
+.rm .tents,.rm .lab,.rm .tag,.rm .stopdot,.rm .ink{transition:none}
+@media(prefers-reduced-motion:reduce){.bloom.on,.head-halo{animation:none}.tents,.lab,.tag,.stopdot,.ink,.sec{transition:none}}
+</style>
+</head>
+<body data-v="A">
+<div class="prog" id="prog"></div>
+
+<div class="bar" role="toolbar" aria-label="Điều khiển demo">
+  <span class="t">Demo 3 · Bản đồ sống</span>
+  <button class="btn var" id="bVar" aria-label="Đổi phương án">Phương án <b id="vLab">A</b> <span id="vDesc">dải bản đồ cuộn</span> ⇄</button>
+  <span class="seg" role="group" aria-label="Giả thuyết tuyến đường">
+    <button class="btn" id="hSouth" aria-pressed="true">Tuyến phía nam</button>
+    <button class="btn" id="hArabia" aria-pressed="false">Tuyến Ả Rập</button>
+  </span>
+  <button class="btn" id="bRm" aria-pressed="false">Giảm chuyển động</button>
+  <button class="btn" id="bSnd" aria-pressed="false">Tiếng bước chân: tắt</button>
+</div>
+
+<div class="layout" id="layout">
+  <div class="stage" id="stage">
+    <div class="mapbox" id="mapbox">
+      <svg class="bg" id="bg" role="img" aria-label="Bản đồ giản lược châu thổ sông Nin, vịnh Suez, vịnh A-ca-ba và bán đảo Si-na-i"></svg>
+      <svg class="fg" id="fg" data-hyp="south" aria-hidden="true"></svg>
+    </div>
+    <div class="cap">
+      <span class="now" id="now">Chặng 0/7 · Ram-se</span>
+      <span class="lg"><span><i class="s"></i><span class="lt">khá chắc</span></span><span><i class="d"></i>phỏng đoán</span></span>
+    </div>
+  </div>
+
+  <main class="col" id="col">
+    <header class="intro">
+      <div class="eyebrow">Xuất Ê-díp-tô Ký · Truyền Thống 1925</div>
+      <h1>Từ Ram-se đến núi Si-na-i</h1>
+      <p id="introTxt"></p>
+      <div class="hyp-note" id="hypNote"></div>
+    </header>
+    <div id="secs"></div>
+    <section class="notes" id="notes">
+      <h3>Ghi chú của bản demo</h3>
+      <h4>Cách làm</h4>
+      <ul>
+        <li>Hai lớp SVG chồng nhau cùng <code>viewBox</code>. Lớp nền tĩnh (biển, sông Nin, núi, vân giấy bằng <code>feTurbulence</code>) chỉ vẽ một lần. Lớp mực ở trên là phần duy nhất chuyển động.</li>
+        <li>Mỗi chặng có ba nét đồng tâm: vệt thấm rộng, nét mực đất son, lõi nâu mảnh. Cả ba tự vẽ bằng <code>stroke-dashoffset</code> (<code>pathLength=1</code>). Vệt thấm đuổi theo sau đầu mực, nên nước loang ra sau nét bút. Nét đứt (tuyến phỏng đoán) được hiện dần qua một <code>mask</code>.</li>
+        <li>Đầu mực, dấu chân (mờ dần theo quãng đường đã đi), trại ba lều, vòng loang ở điểm dừng chỉ dùng <code>transform</code> và <code>opacity</code>. Không animate filter.</li>
+        <li>Phương án A: tiến độ liên tục = tổng phần đã đọc của các chặng tại dòng đọc, làm mượt bằng nội suy, cuộn ngược thì nét mực rút lại. Phương án B: mỗi chặng đọc xong thì đầu mực tự đi hết chặng đó trong 1–2 giây (lên xuống theo hướng cuộn).</li>
+        <li>Thanh tiến độ trên cùng dùng CSS <code>animation-timeline: scroll()</code> khi trình duyệt hỗ trợ. Phần còn lại dùng scroll listener + <code>requestAnimationFrame</code> nên Safari chạy như nhau. <code>prefers-reduced-motion</code> hoặc nút "Giảm chuyển động": hiện luôn trạng thái cuối, tĩnh.</li>
+        <li>Dữ liệu thật: tọa độ, tên, độ chắc từ <code>content/places.json</code>; sự kiện và tuyến từ <code>content/books/Exod/events.json</code> và <code>routes.geojson</code>; câu trích nguyên văn từ <code>static/text/vi1925/Exod.json</code>. Bờ biển và sông Nin chỉ là phác họa giản lược. Tuyến Môi-se trốn sang Ma-đi-an và trở về không đưa vào demo.</li>
+        <li>Tiếng bước chân (Web Audio, mặc định tắt): một xung nhiễu lọc thấp rất nhẹ mỗi khi thêm một dấu chân; không tải tệp âm thanh nào.</li>
+      </ul>
+      <h4>Chi phí khi đưa vào app</h4>
+      <ul>
+        <li>Không thêm thư viện: MapLibre, turf đã có. Trong <code>src/lib/features/stage/MapView.svelte</code>: nét mực = ba layer <code>line</code> (độ rộng/độ mờ khác nhau) với <code>line-gradient</code> + <code>line-progress</code>; đầu mực = layer <code>circle</code> hoặc Marker HTML; dấu chân = layer <code>symbol</code> đặt dọc <code>along()</code>; trại = sprite SVG nhỏ.</li>
+        <li>Tiến độ lấy từ <code>src/lib/engine/journey.svelte.ts</code> (A: tiến độ liên tục theo cuộn; B: chặng đã đọc xong). Cờ giảm chuyển động nên đi chung với <code>src/lib/scene/motion.ts</code>.</li>
+        <li>Ước lượng: 250–350 dòng, khoảng 0 kB gói thêm; âm thanh khoảng 1 kB. Nếu muốn nét cọ thật hơn (đầu nét nhọn, mép loang) có thể thêm GSAP + DrawSVG (~25–30 kB gz) nhưng bản này không cần.</li>
+        <li>Nền giấy màu nước của bản đồ thật cần style MapLibre riêng (tile raster hoặc vector tô lại), việc này lớn hơn phần mực.</li>
+      </ul>
+      <h4>Rủi ro</h4>
+      <ul>
+        <li>Cập nhật layer MapLibre mỗi khung hình có thể giật trên máy yếu: giới hạn 30 fps, tắt vệt thấm trên điện thoại cũ.</li>
+        <li>Tọa độ tuyến trong <code>routes.geojson</code> mới là phác thảo (ghi chú trong chính tệp), cần vẽ lại trước khi hiển thị cho người đọc. Mọi điểm "thấp" phải luôn có nhãn "phỏng đoán".</li>
+        <li>Nhãn địa danh dày ở đầu tuyến (Ram-se, Su-cốt, Ê-tam cách nhau chưa tới 40 px) và ở cuối tuyến Ả Rập: trên điện thoại chỉ hiện nhãn điểm hiện tại.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<script>
+const D = {"intro": "Từ ách nô lệ ở Ai Cập đến núi Si-na-i: đi theo dân Y-sơ-ra-ên qua biển và đồng vắng.", "hyps": [{"id": "south", "label": "Tuyến phía nam", "description": "Vượt biển ở đầu vịnh Suez, núi Si-na-i là Jebel Musa. Quan điểm truyền thống.", "default": true}, {"id": "arabia", "label": "Tuyến Ả Rập", "description": "Vượt vịnh Aqaba tại Nuweiba, núi Si-na-i ở tây bắc Ả Rập. Ít học giả ủng hộ."}], "events": [{"id": "ex-passover", "title": "Lễ Vượt Qua và ra đi", "summary": "Đêm Vượt Qua, dân ra khỏi Ram-se và đến Su-cốt, khoảng sáu mươi vạn người đàn ông đi bộ.", "places": {"*": "sukkot"}, "refLabel": "Xuất 12:31, 37", "verses": [[12, 31, "Trong đêm đó, Pha-ra-ôn bèn đòi Môi-se và A-rôn mà phán rằng: Hai ngươi và dân Y-sơ-ra-ên hãy chờ dậy, ra khỏi giữa vòng dân ta mà đi hầu việc Đức Giê-hô-va, như các ngươi đã nói."], [12, 37, "Dân Y-sơ-ra-ên đi từ Ram-se đến Su-cốt, số không kể con nít, được chừng sáu mươi vạn người đàn ông đi bộ."]]}, {"id": "ex-pillar", "title": "Trụ mây, trụ lửa", "summary": "Đức Chúa Trời dẫn dân đi vòng đường đồng vắng, ban ngày trong trụ mây, ban đêm trong trụ lửa. Họ đóng trại tại Ê-tam.", "places": {"*": "etham"}, "refLabel": "Xuất 13:18, 20, 21", "verses": [[13, 18, "Cho nên Đức Chúa Trời dẫn chúng đi vòng theo đường trong đồng vắng, về hướng Biển-đỏ. Dân Y-sơ-ra-ên cầm khí giới ra khỏi xứ Ê-díp-tô."], [13, 20, "Vả, chúng đi khỏi Su-cốt, đóng trại tại Ê-tam, ở cuối đầu đồng vắng."], [13, 21, "Đức Giê-hô-va đi trước dân sự, ban ngày ở trong một trụ mây, để dẫn đường đi; ban đêm trong một trụ lửa, để soi sáng cho chúng, hầu cho được đi luôn ngày và đêm."]]}, {"id": "ex-red-sea", "title": "Vượt Biển Đỏ", "summary": "Bị quân Pha-ra-ôn đuổi theo, dân đi qua giữa biển trên đất khô. Nước trở lại phủ lấp xe binh Ai Cập.", "places": {"south": "ayun-musa", "arabia": "midian-coast"}, "refLabel": "Xuất 14:21, 22", "verses": [[14, 21, "Vả, Môi-se giơ tay ra trên biển, Đức Giê-hô-va dẫn trận gió đông thổi mạnh đến đùa biển lại trọn cả đêm; Ngài làm cho biển bày ra khô, nước phân rẽ."], [14, 22, "Dân Y-sơ-ra-ên xuống biển, đi như trên đất cạn; còn nước làm thành một tấm vách ngăn bên hữu và bên tả."]]}, {"id": "ex-marah-elim", "title": "Ma-ra và Ê-lim", "summary": "Ba ngày không có nước. Nước Ma-ra đắng được làm cho ngọt; rồi họ đến Ê-lim có mười hai suối và bảy mươi cây chà là.", "places": {"south": "elim-south", "arabia": "elim-arabia"}, "refLabel": "Xuất 15:22, 23, 27", "verses": [[15, 22, "Đoạn, Môi-se đem dân Y-sơ-ra-ên đi khỏi Biển đỏ, đến nơi đồng vắng Su-rơ; trọn ba ngày đi trong đồng vắng, kiếm chẳng được nước đâu cả."], [15, 23, "Kế đến đất Ma-ra, nhưng vì nước tại đó đắng, uống chẳng được, nên chi chỗ nầy gọi là Ma-ra."], [15, 27, "Đoạn, dân sự đến đất Ê-lim; nơi đó có mười hai suối nước, và bảy mươi cây chà là; dân sự đóng trại tại đó, gần bên suối nước."]]}, {"id": "ex-manna", "title": "Ma-na và chim cút", "summary": "Trong đồng vắng Sin, dân lằm bằm vì đói. Chiều có chim cút, sáng có ma-na suốt bốn mươi năm.", "places": {"south": "sin-south", "arabia": "sin-arabia"}, "refLabel": "Xuất 16:1, 14, 15", "verses": [[16, 1, "Nhằm ngày mười lăm tháng hai, sau khi ra khỏi xứ Ê-díp-tô, cả hội chúng Y-sơ-ra-ên ở nơi Ê-lim đi đến đồng vắng Sin, nằm về giữa khoảng Ê-lim và Si-na-i."], [16, 14, "Lớp sương đó tan đi, trên mặt đồng vắng thấy có vật chi nhỏ, tròn, như hột sương đóng trên mặt đất."], [16, 15, "Khi dân Y-sơ-ra-ên thấy, bèn hỏi nhau rằng: Cái chi vậy? Vì chẳng biết vật đó là gì. Môi-se bèn nói cùng dân sự rằng: Ấy là bánh mà Đức Giê-hô-va ban cho các ngươi làm lương thực đó."]]}, {"id": "ex-rephidim", "title": "Nước từ hòn đá, trận A-ma-léc", "summary": "Môi-se đập hòn đá và nước chảy ra. Giô-suê đánh A-ma-léc trong khi A-rôn và Hu-rơ đỡ tay Môi-se.", "places": {"south": "rephidim-south", "arabia": "rephidim-arabia"}, "refLabel": "Xuất 17:1, 6", "verses": [[17, 1, "Cả hội chúng Y-sơ-ra-ên đi từ đồng vắng Sin, đi từng trạm, tùy theo lịnh Đức Giê-hô-va, đóng trại tại Rê-phi-đim; ở đó chẳng có nước cho dân sự uống."], [17, 6, "Nầy ta sẽ đứng đằng trước ngươi, ở trên hòn đá tại Hô-rếp kia, ngươi hãy đập hòn đá, thì nước từ đó chảy ra, dân sự sẽ uống lấy. Môi-se bèn làm như vậy trước mặt các trưởng lão Y-sơ-ra-ên."]]}, {"id": "ex-sinai", "title": "Đến núi Si-na-i, Mười Điều Răn", "summary": "Tháng thứ ba, dân đóng trại trước núi. Đức Chúa Trời ngự xuống trong lửa và ban Mười Điều Răn.", "places": {"south": "sinai-south", "arabia": "sinai-arabia"}, "refLabel": "Xuất 19:1, 2, 20", "verses": [[19, 1, "Tháng thứ ba, sau khi ra khỏi xứ Ê-díp-tô, trong ngày đó dân Y-sơ-ra-ên đến nơi đồng vắng Si-na-i."], [19, 2, "Từ Rê-phi-đim ra đi, đến nơi đồng vắng Si-na-i, đóng trại tại đó, đối diện cùng núi."], [19, 20, "Đức Giê-hô-va giáng-lâm trên chót núi Si-na-i, đòi Môi-se lên, Môi-se bèn lên."]]}], "places": {"sin-south": {"name": "Đồng vắng Sin", "coords": [33.2, 28.98], "certainty": "low", "note": "Đồng bằng ven biển tây nam bán đảo Sinai."}, "etham": {"name": "Ê-tam", "coords": [32.3, 30.43], "certainty": "low", "note": "“Ở đầu đồng vắng” (Xuất 13:20); vị trí chưa rõ."}, "rameses": {"name": "Ram-se", "coords": [31.834, 30.799], "certainty": "medium", "note": "Thường đồng nhất với Pi-Ramesses gần Qantir ngày nay."}, "sinai-south": {"name": "Núi Si-na-i", "coords": [33.975, 28.539], "certainty": "low", "note": "Vị trí truyền thống từ thế kỷ 4 (Jebel Musa)."}, "rephidim-arabia": {"name": "Rê-phi-đim", "coords": [35.22, 28.62], "certainty": "low", "note": "Theo giả thuyết Ả Rập."}, "midian-coast": {"name": "Bờ biển Ma-đi-an", "coords": [34.82, 28.9], "certainty": "low", "note": "Nơi lên bờ theo giả thuyết Ả Rập."}, "elim-arabia": {"name": "Ê-lim", "coords": [35.0, 28.48], "certainty": "low", "note": "Theo giả thuyết Ả Rập; Ma-ra cũng được đặt quanh đây."}, "sinai-arabia": {"name": "Núi Si-na-i", "coords": [35.305, 28.654], "certainty": "low", "note": "Giả thuyết Jabal al-Lawz (tây bắc Ả Rập Xê Út)."}, "rephidim-south": {"name": "Rê-phi-đim", "coords": [33.64, 28.71], "certainty": "low", "note": "Ứng viên: Wadi Feiran."}, "sin-arabia": {"name": "Đồng vắng Sin", "coords": [35.12, 28.56], "certainty": "low", "note": "Theo giả thuyết Ả Rập."}, "elim-south": {"name": "Ê-lim", "coords": [33.0, 29.29], "certainty": "low", "note": "Ứng viên truyền thống: Wadi Gharandel."}, "ayun-musa": {"name": "Bờ đông vịnh Suez", "coords": [32.65, 29.88], "certainty": "low", "note": "Nơi lên bờ theo giả thuyết phía nam."}, "sukkot": {"name": "Su-cốt", "coords": [32.098, 30.552], "certainty": "medium", "note": "Ứng viên: Tell el-Maskhuta."}}, "routes": {"ex-passover": {"*": [[31.834, 30.799], [31.95, 30.7], [32.098, 30.552]]}, "ex-pillar": {"*": [[32.098, 30.552], [32.2, 30.5], [32.3, 30.43]]}, "ex-red-sea": {"south": [[32.3, 30.43], [32.42, 30.2], [32.55, 29.98], [32.6, 29.93], [32.65, 29.88]], "arabia": [[32.3, 30.43], [33.0, 30.0], [33.8, 29.6], [34.3, 29.2], [34.65, 28.975], [34.74, 28.94], [34.82, 28.9]]}, "ex-marah-elim": {"south": [[32.65, 29.88], [32.8, 29.65], [32.96, 29.4], [33.0, 29.29]], "arabia": [[34.82, 28.9], [34.92, 28.7], [35.0, 28.48]]}, "ex-manna": {"south": [[33.0, 29.29], [33.1, 29.1], [33.2, 28.98]], "arabia": [[35.0, 28.48], [35.12, 28.56]]}, "ex-rephidim": {"south": [[33.2, 28.98], [33.4, 28.85], [33.64, 28.71]], "arabia": [[35.12, 28.56], [35.22, 28.62]]}, "ex-sinai": {"south": [[33.64, 28.71], [33.85, 28.62], [33.975, 28.539]], "arabia": [[35.22, 28.62], [35.305, 28.654]]}}, "labels": {"rameses": {"t": "Ram-se", "dx": -9, "dy": -7, "a": "end"}, "sukkot": {"t": "Su-cốt", "dx": 9, "dy": -8, "a": "start"}, "etham": {"t": "Ê-tam", "dx": 10, "dy": 13, "a": "start"}, "ayun-musa": {"t": "Bờ vịnh Suez", "dx": -10, "dy": -1, "a": "end"}, "elim-south": {"t": "Ê-lim", "dx": 11, "dy": 0, "a": "start"}, "sin-south": {"t": "Đồng vắng Sin", "dx": 11, "dy": 0, "a": "start"}, "rephidim-south": {"t": "Rê-phi-đim", "dx": 11, "dy": 0, "a": "start"}, "sinai-south": {"t": "Núi Si-na-i", "dx": 11, "dy": 6, "a": "start"}, "midian-coast": {"t": "Bờ Ma-đi-an", "dx": -11, "dy": -4, "a": "end"}, "elim-arabia": {"t": "Ê-lim", "dx": -10, "dy": 15, "a": "end"}, "sin-arabia": {"t": "Sin", "dx": -11, "dy": -1, "a": "end"}, "rephidim-arabia": {"t": "Rê-phi-đim", "dx": -6, "dy": -17, "a": "start"}, "sinai-arabia": {"t": "Núi Si-na-i", "dx": 11, "dy": 5, "a": "start"}}};
+(function(){
+'use strict';
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=t=>t*t*(3-2*t);
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e};
+const P=(lon,lat)=>[(lon-30.7)*150,(31.7-lat)*160];
+const N=7;
+const CERT={high:'chắc chắn',medium:'khá chắc',low:'phỏng đoán',region:'chỉ một vùng'};
+const q=new URLSearchParams(location.search);
+const S={v:q.get('v')==='B'?'B':'A',hyp:q.get('hyp')==='arabia'?'arabia':'south',rm:q.get('rm')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches,snd:false,p:0,pw:0,target:0,u:1,mode:'wide'};
+
+/* ---- đường cong mượt (Catmull-Rom → Bézier) ---- */
+function smooth(pts,move=true){
+  let d=move?`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`:'';
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
+    d+=`C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+const proj=a=>a.map(c=>P(c[0],c[1]));
+
+/* ---------- NỀN TĨNH ---------- */
+const bg=$('#bg'),fg=$('#fg');
+function buildBg(){
+  const defs=el('defs',{},bg);
+  defs.innerHTML=`
+  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.024" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="grain" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1000" height="800"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.42  0 0 0 0 0.33  0 0 0 0 0.24  1.6 0 0 0 -0.62"/></filter>`;
+  el('rect',{x:-100,y:-100,width:1000,height:800,fill:'#F4EBD7'},bg);
+  // mảng loang đất
+  const blot=(lon,lat,rx,ry,c,o)=>{const [x,y]=P(lon,lat);el('ellipse',{cx:x,cy:y,rx,ry,fill:c,opacity:o,filter:'url(#soft)'},bg)};
+  blot(31.3,31.0,120,70,'#9DB58A',.5);blot(31.0,30.2,60,90,'#9DB58A',.28);
+  blot(33.3,30.2,170,90,'#E3C27A',.42);blot(33.9,28.6,120,80,'#C98A5E',.3);blot(35.5,29.2,110,150,'#E0B77A',.38);
+  blot(32.0,29.0,60,100,'#E3C27A',.3);blot(34.3,31.0,140,50,'#EAD39A',.4);
+  // chấm cát
+  let s=11;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
+  const dots=el('g',{fill:'#9A7A4A',opacity:.5},bg);
+  for(let i=0;i<150;i++){const lon=32.6+rnd()*2.6,lat=29.3+rnd()*1.35;const [x,y]=P(lon,lat);el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:(.7+rnd()*.9).toFixed(1)},dots)}
+  // núi
+  const mt=(lon,lat,k)=>{const [x,y]=P(lon,lat);el('path',{d:`M${x-8*k} ${y+5*k}L${x-2*k} ${y-6*k}L${x+2*k} ${y-2*k}L${x+5*k} ${y-9*k}L${x+11*k} ${y+5*k}Z`,fill:'rgba(194,94,62,.14)',stroke:'#8A6A4E','stroke-width':1.1,'stroke-linejoin':'round'},bg);el('path',{d:`M${x-1*k} ${y-3*k}L${x+1*k} ${y+4*k}M${x+4*k} ${y-6*k}L${x+6*k} ${y+3*k}`,stroke:'#8A6A4E','stroke-width':.8,fill:'none',opacity:.7},bg)};
+  [[33.8,28.35,1],[34.1,28.3,.9],[34.25,28.7,1],[33.85,28.85,.8],[34.4,28.45,.8],[33.55,28.2,.8],[33.95,28.1,.8],[35.5,28.75,.9],[35.6,28.4,.9],[35.4,28.2,.8],[35.35,28.95,.8],[33.9,28.6,1.5],[35.3,28.7,1.4]].forEach(m=>mt(m[0],m[1],m[2]));
+  // sông Nin
+  const river=(pts,w)=>{const d=smooth(proj(pts));el('path',{d,fill:'none',stroke:'#5E98B0','stroke-width':w,'stroke-linecap':'round',opacity:.75,filter:'url(#rough)'},bg)};
+  river([[30.85,27.9],[30.9,28.4],[31.0,29.0],[31.15,29.7],[31.25,30.1]],4);
+  river([[31.25,30.1],[30.9,30.5],[30.72,30.9],[30.6,31.15]],3);
+  river([[31.25,30.1],[31.3,30.5],[31.45,30.9],[31.7,31.4],[31.85,31.6]],3);
+  river([[31.45,30.55],[31.8,30.8],[32.05,31.05],[32.25,31.28]],2.2);
+  {const [x,y]=P(32.1,31.25);el('ellipse',{cx:x,cy:y,rx:34,ry:10,fill:'#5E98B0',opacity:.45,filter:'url(#rough)'},bg)}
+  // biển
+  const seas=el('g',{filter:'url(#rough)'},bg);
+  const sea=(d)=>{el('path',{d,fill:'#5E98B0','fill-opacity':.5,stroke:'#2F6882','stroke-width':2.4,'stroke-opacity':.5,'stroke-linejoin':'round'},seas);el('path',{d,fill:'#9CC3D4','fill-opacity':.3,transform:'translate(1.5 1.5)'},seas)};
+  const med=[[30.6,31.45],[31.0,31.56],[31.4,31.5],[31.85,31.48],[32.2,31.32],[32.3,31.27],[32.7,31.14],[33.2,31.07],[33.7,31.1],[34.1,31.27],[34.4,31.45],[34.6,31.7]];
+  {const m=proj(med);sea(smooth(m)+`L${P(36.2,31.9)}L${P(30.4,31.9)}Z`.replace(/,/g,' '))}
+  const sW=[[32.55,29.97],[32.42,29.75],[32.45,29.55],[32.65,29.2],[32.9,28.85],[33.15,28.45],[33.3,28.1],[33.38,27.8]];
+  const sE=[[33.85,27.8],[33.7,28.2],[33.55,28.5],[33.25,28.85],[33.05,29.1],[32.85,29.4],[32.7,29.65],[32.58,29.95]];
+  sea(smooth(proj(sW))+`L${P(33.85,27.8)}`.replace(/,/g,' ')+smooth(proj(sE),false)+'Z');
+  const aW=[[34.93,29.53],[34.78,29.25],[34.66,28.98],[34.55,28.65],[34.5,28.3],[34.4,28.0],[34.33,27.8]];
+  const aE=[[35.1,27.8],[35.0,28.3],[34.88,28.65],[34.82,28.92],[34.92,29.25],[35.0,29.52]];
+  sea(smooth(proj(aW))+`L${P(35.1,27.8)}`.replace(/,/g,' ')+smooth(proj(aE),false)+'Z');
+  // chữ địa lý
+  const gt=(lon,lat,txt,cls,rot)=>{const [x,y]=P(lon,lat);const t=el('text',{x,y,class:'geo '+cls,'text-anchor':'middle'},bg);t.textContent=txt;if(rot)t.setAttribute('transform',`rotate(${rot} ${x} ${y})`)};
+  gt(33.2,31.55,'Biển Địa Trung Hải','');
+  gt(30.82,29.6,'Sông Nin','',-80);
+  gt(33.28,28.2,'Vịnh Su-ê','');
+  gt(34.85,28.2,'Vịnh A-ca-ba','');
+  gt(33.4,30.0,'ĐỒNG VẮNG','big');
+  gt(31.4,30.6,'Gô-sen','');
+  gt(35.55,29.6,'Ả RẬP','big',-70);
+  // vân giấy
+  el('rect',{x:-100,y:-100,width:1000,height:800,filter:'url(#grain)',opacity:.55,style:'mix-blend-mode:multiply'},bg);
+}
+
+/* ---------- LỚP MỰC ---------- */
+const stopsOf=h=>{const t=[ 'rameses','sukkot','etham'];D.events.forEach((e,i)=>{if(i>=2)t.push(e.places[h])});return t};
+const STOPS={south:stopsOf('south'),arabia:stopsOf('arabia')};
+const segs=[]; // {i,hyp,d,len,els,pts}
+const prints=[];
+let uid=0;
+function coordsFor(i,h){const r=D.routes[D.events[i].id];return r[h]||r['*']}
+function certOf(id){return D.places[id].certainty}
+function dashed(i,h){const st=STOPS[h];return certOf(st[i])==='low'||certOf(st[i+1])==='low'}
+function buildFg(){
+  const defs=el('defs',{},fg);
+  const gPv=el('g',{},fg),gWash=el('g',{},fg),gInk=el('g',{},fg),gPrint=el('g',{},fg),gCamp=el('g',{},fg),gTag=el('g',{},fg),gLab=el('g',{},fg);
+  const mk=(i,h,cls)=>{
+    const coords=coordsFor(i,h);const d=smooth(proj(coords));const isD=dashed(i,h);
+    const sg={i,hyp:cls,d,dashed:isD,els:{}};
+    const gp=el('g',{class:cls?'h-'+cls:''},gPv);
+    sg.els.pv=el('path',{d,class:'pv','stroke-dasharray':'1 6'},gp);
+    sg.els.pvg=gp;
+    const gw=el('g',{class:cls?'h-'+cls:''},gWash);
+    sg.els.wash=el('path',{d,class:'wash',pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':1,visibility:'hidden'},gw);
+    const gi=el('g',{class:'sgm '+(cls?'h-'+cls:'')},gInk);sg.els.g=gi;
+    if(isD){
+      const id='mk'+(uid++);
+      const m=el('mask',{id,maskUnits:'userSpaceOnUse',x:-100,y:-100,width:1000,height:800},defs);
+      sg.els.mask=el('path',{d,class:'ghost',pathLength:1,'stroke-width':14,'stroke-dasharray':'1 1','stroke-dashoffset':1,visibility:'hidden'},m);
+      const gm=el('g',{mask:`url(#${id})`},gi);
+      sg.els.ink=el('path',{d,class:'ink'},gm);sg.els.line=el('path',{d,class:'line'},gm);
+    }else{
+      sg.els.ink=el('path',{d,class:'ink',pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':1,visibility:'hidden'},gi);
+      sg.els.line=el('path',{d,class:'line',pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':1,visibility:'hidden'},gi);
+    }
+    sg.len=sg.els.ink.getTotalLength();
+    // dấu chân
+    sg.prints=[];
+    const gpr=el('g',{class:cls?'h-'+cls:''},gPrint);
+    const step=17,n=Math.floor((sg.len-14)/step);
+    for(let k=0;k<n;k++){
+      const L=10+k*step+step/2;const a=sg.els.ink.getPointAtLength(L),b=sg.els.ink.getPointAtLength(L+2);
+      const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+      const g=el('g',{class:'print'},gpr);
+      el('ellipse',{cx:0,cy:-1.6,rx:2,ry:3.3},g);el('ellipse',{cx:0,cy:2.7,rx:1.5,ry:1.7},g);
+      const pr={g,x:a.x,y:a.y,ang,side:k%2?1:-1,t:L/sg.len,seg:sg};
+      sg.prints.push(pr);prints.push(pr);
+    }
+    segs.push(sg);return sg;
+  };
+  for(let i=0;i<N;i++){
+    if(i<2)mk(i,'south','');
+    else{mk(i,'south','south');mk(i,'arabia','arabia')}
+  }
+  // tag "phỏng đoán"
+  ['south','arabia'].forEach(h=>{const sg=segs.find(s=>s.i===2&&s.hyp===h);const pt=sg.els.ink.getPointAtLength(sg.len*.5);
+    const t=el('text',{class:'tag h-'+h,x:pt.x,y:pt.y,'data-h':h,'text-anchor':h==='south'?'end':'middle'},gTag);t.textContent='phỏng đoán';sg.tag=t;sg.tagPt=pt});
+  // điểm dừng
+  S.stops=[];
+  [['south',0],['south',1],['south',2]].forEach(([h,j])=>addStop(h,j,''));
+  for(let j=3;j<=N;j++){addStop('south',j,'south');addStop('arabia',j,'arabia')}
+  function addStop(h,j,cls){
+    const id=STOPS[h][j],pl=D.places[id];const [x,y]=P(pl.coords[0],pl.coords[1]);
+    const lab=D.labels[id];
+    const g=el('g',{class:cls?'h-'+cls:''},gCamp);
+    const tr=el('g',{transform:`translate(${x} ${y})`},g);
+    const sc=el('g',{},tr);
+    const bl=el('circle',{r:12,class:'bloom'},sc);
+    const tents=el('g',{class:'tents'},sc);
+    [[-7,2,.9],[0,-2,1.1],[7,2,.9]].forEach(([dx,dy,k])=>el('path',{d:`M${dx-5*k} ${dy+4}L${dx} ${dy-6*k}L${dx+5*k} ${dy+4}Z`,fill:'#E8C27A',stroke:'#8F4A32','stroke-width':.9,'stroke-linejoin':'round'},tents));
+    const dot=el('circle',{r:3.6,class:'stopdot'},sc);
+    const gl=el('g',{class:cls?'h-'+cls:''},gLab);
+    const tx=el('text',{class:'lab','text-anchor':lab.a},gl);tx.textContent=lab.t;
+    S.stops.push({j,hyp:cls||'*',x,y,tr,sc,tents,bl,dot,tx,lab,id,wasOn:false});
+  }
+  // đầu mực
+  const head=el('g',{},fg);S.headG=head;
+  const hs=el('g',{},head);S.headS=hs;
+  el('circle',{r:10,class:'head-halo'},hs);
+  el('circle',{r:4.4,class:'head-core'},hs);
+  [[-9,4],[-14,-2],[-12,9]].forEach(([a,b])=>el('circle',{cx:a,cy:b,r:1.8,fill:'#5a2f1c',opacity:.7},hs));
+}
+
+/* ---------- vừa khít ---------- */
+function vbFor(){
+  const w=innerWidth;
+  const side=S.v==='B'&&w>=1000;
+  if(side)return{mode:'side',vb:[0,0,800,600]};
+  if(w<720)return{mode:'narrow',vb:[40,95,740,400]};
+  return{mode:'wide',vb:[0,35,800,530]};
+}
+function fit(){
+  const {mode,vb}=vbFor();S.mode=mode;
+  const v=vb.join(' ');bg.setAttribute('viewBox',v);fg.setAttribute('viewBox',v);
+  $('#mapbox').style.setProperty('--ar',(vb[2]/vb[3]).toFixed(3));
+  const r=fg.getBoundingClientRect();
+  const sc=Math.min(r.width/vb[2],r.height/vb[3])||1;
+  S.u=1/sc;
+  fg.style.setProperty('--u',S.u);bg.style.setProperty('--u',S.u);
+  const u=S.u;
+  segs.forEach(sg=>{if(sg.dashed){const a=sg.els.ink,l=sg.els.line;const da=`${9*u} ${7*u}`;a.style.strokeDasharray=da;l.style.strokeDasharray=da;sg.els.mask.style.strokeWidth=14*u}
+    sg.els.pv.style.strokeDasharray=`${1*u} ${6*u}`;
+    if(sg.tag){const off=sg.hyp==='south'?[-10,4]:[0,-11];sg.tag.setAttribute('x',sg.tagPt.x+off[0]*u);sg.tag.setAttribute('y',sg.tagPt.y+off[1]*u)}});
+  prints.forEach(p=>{p.g.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(p.ang+90).toFixed(1)}) translate(${p.side*3*u} 0) scale(${(.95*u).toFixed(3)})`)});
+  S.stops.forEach(s=>{s.sc.setAttribute('transform',`scale(${u})`);
+    const o=s.lab.dx,oy=s.lab.dy;s.tx.setAttribute('x',s.x+o*u);s.tx.setAttribute('y',s.y+oy*u+4*u)});
+  S.headS.setAttribute('transform',`scale(${u})`);
+  S.dirty=true;
+}
+
+/* ---------- vẽ ---------- */
+let lastCount=0,lastStep=0,audio=null;
+function render(){
+  const lin=S.p,pw=S.pw,hyp=S.hyp;
+  const fr=[];
+  for(let i=0;i<N;i++){let f=clamp(lin-i,0,1);if(S.v==='B'&&!S.rm)f=ease(f);fr[i]=f}
+  segs.forEach(sg=>{
+    if(sg.hyp&&sg.hyp!==hyp)return;
+    const f=fr[sg.i];let fw=clamp(pw-sg.i,0,1);
+    const show=f>.002;
+    const e=sg.els;
+    if(sg.dashed){e.mask.setAttribute('visibility',show?'visible':'hidden');e.mask.style.strokeDashoffset=1-f}
+    else{[e.ink,e.line].forEach(x=>{x.setAttribute('visibility',show?'visible':'hidden');x.style.strokeDashoffset=1-f})}
+    e.wash.setAttribute('visibility',fw>.002?'visible':'hidden');e.wash.style.strokeDashoffset=1-fw;
+    e.g.classList.toggle('done',f>=.999&&lin>sg.i+1.02);
+    if(sg.tag)sg.tag.classList.toggle('on',f>.45);
+  });
+  // đầu mực
+  const k=clamp(Math.floor(lin-1e-6),0,N-1);
+  const sg=segs.find(s=>s.i===k&&(!s.hyp||s.hyp===hyp));
+  const f=fr[k];
+  const pt=sg.els.ink.getPointAtLength(sg.len*f);
+  S.headG.style.transform=`translate(${pt.x}px,${pt.y}px)`;
+  // dấu chân
+  let cnt=0;
+  prints.forEach(pr=>{
+    const sg=pr.seg;
+    if(sg.hyp&&sg.hyp!==hyp)return;
+    const vis=fr[sg.i]>=pr.t;
+    if(!vis){pr.g.style.opacity=0;return}
+    cnt++;
+    const age=lin-(sg.i+pr.t);
+    pr.g.style.opacity=S.rm?.5:Math.max(.2,.85-age*.2).toFixed(2);
+  });
+  if(S.snd&&!S.rm&&cnt>lastCount){const now=performance.now();if(now-lastStep>110){lastStep=now;step()}}
+  lastCount=cnt;
+  // điểm dừng
+  let cur=0;
+  S.stops.forEach(s=>{
+    const hh=s.hyp==='*'||s.hyp===hyp;
+    if(!hh)return;
+    const on=lin>=s.j-.03;
+    if(on)cur=Math.max(cur,s.j);
+    s.dot.classList.toggle('on',on);
+    s.tents.classList.toggle('on',on||s.j===0);
+    if(on&&!s.wasOn&&!S.rm&&s.j>0){s.bl.classList.remove('on');void s.bl.getBoundingClientRect();s.bl.classList.add('on')}
+    if(!on)s.bl.classList.remove('on');
+    s.wasOn=on;
+  });
+  S.stops.forEach(s=>{
+    const hh=s.hyp==='*'||s.hyp===hyp;
+    if(!hh)return;
+    const on=lin>=s.j-.03||s.j===0;
+    const show=on&&(S.mode!=='narrow'||s.j===cur);
+    s.tx.classList.toggle('on',show);
+  });
+  S.cur=cur;
+  const stId=STOPS[hyp][cur];
+  const nm=D.places[stId].name;
+  $('#now').textContent=cur===0?'Chặng 0/7 · xuất phát tại Ram-se':`Chặng ${cur}/7 · tới ${nm}`;
+}
+
+/* ---------- tiếng bước chân ---------- */
+function step(){
+  if(!audio)return;
+  const c=audio.ctx,t=c.currentTime;
+  const src=c.createBufferSource();src.buffer=audio.buf;
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=380+Math.random()*160;
+  const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.1);
+  src.connect(lp);lp.connect(g);g.connect(c.destination);src.start(t,Math.random()*.2,.12);
+}
+function initAudio(){
+  if(audio)return;
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  const ctx=new AC();const buf=ctx.createBuffer(1,ctx.sampleRate*.5,ctx.sampleRate);const d=buf.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  audio={ctx,buf};
+}
+
+/* ---------- tiến độ ---------- */
+let secEls=[];
+function readLine(){
+  if(S.mode==='side')return innerHeight*.5;
+  const sb=$('#stage').getBoundingClientRect().bottom;
+  return sb+(innerHeight-sb)*.38;
+}
+function computeTarget(){
+  const rl=readLine();let tgt=0,act=-1;
+  secEls.forEach((s,i)=>{
+    const r=s.getBoundingClientRect();
+    if(S.v==='A')tgt+=clamp((rl-r.top)/r.height,0,1);
+    else if(r.bottom<=rl)tgt+=1;
+    if(r.top<=rl&&r.bottom>rl)act=i;
+  });
+  secEls.forEach((s,i)=>s.classList.toggle('act',i===act));
+  S.target=S.rm?N:tgt;
+  if(!S.jsProg){}
+  if(S.jsProg){const h=document.documentElement;$('#prog').style.transform=`scaleX(${clamp(scrollY/Math.max(1,h.scrollHeight-innerHeight),0,1)})`}
+}
+let ticking=false;
+function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;computeTarget()})}}
+let last=performance.now();
+function tick(t){
+  const dt=Math.min(.05,(t-last)/1000);last=t;
+  const op=S.p,ow=S.pw;
+  if(S.rm){S.p=S.pw=N}
+  else if(S.v==='A'){S.p+=(S.target-S.p)*(1-Math.exp(-dt*9));S.pw+=(S.p-S.pw)*(1-Math.exp(-dt*2.4));if(Math.abs(S.target-S.p)<.0008)S.p=S.target;if(Math.abs(S.p-S.pw)<.0008)S.pw=S.p}
+  else{const d=S.target-S.p,st=.55*dt;S.p=Math.abs(d)<=st?S.target:S.p+Math.sign(d)*st;S.pw+=(S.p-S.pw)*(1-Math.exp(-dt*1.5));if(Math.abs(S.p-S.pw)<.0008)S.pw=S.p}
+  if(S.p!==op||S.pw!==ow||S.dirty){S.dirty=false;render()}
+  requestAnimationFrame(tick);
+}
+
+/* ---------- phần chữ ---------- */
+function buildText(){
+  $('#introTxt').textContent=D.intro;
+  const box=$('#secs');
+  D.events.forEach((ev,i)=>{
+    const s=document.createElement('section');s.className='sec';s.id='s'+i;
+    const vs=ev.verses.map(v=>`<p><sup>${v[1]}</sup>${v[2]}</p>`).join('');
+    s.innerHTML=`<div class="num">Chặng ${i+1}/7</div><h2>${ev.title}</h2><p class="sum">${ev.summary}</p><blockquote>${vs}</blockquote><div class="ref">${ev.refLabel}</div><div class="dest"></div>`;
+    box.appendChild(s);
+  });
+  secEls=[...box.children];
+}
+function fillDest(){
+  const st=STOPS[S.hyp];
+  secEls.forEach((s,i)=>{
+    const pl=D.places[st[i+1]];const fr=D.places[st[i]];
+    s.querySelector('.dest').innerHTML=`<span>${fr.name} →</span> <b>${pl.name}</b> <span class="cert c-${pl.certainty}">${CERT[pl.certainty]}</span><small>${pl.note}</small>`;
+  });
+  const h=D.hyps.find(x=>x.id===S.hyp);
+  $('#hypNote').innerHTML=`<b>${h.label}:</b> ${h.description} Mọi điểm từ Ê-tam trở đi chỉ là ứng viên; nét đứt trên bản đồ nghĩa là <b>phỏng đoán</b>.`;
+}
+
+/* ---------- điều khiển ---------- */
+function applyV(){
+  document.body.dataset.v=S.v;
+  $('#vLab').textContent=S.v;
+  $('#vDesc').textContent=S.v==='A'?'dải bản đồ cuộn':'bản đồ cố định, mỗi chặng thấm một nét';
+  fit();computeTarget();S.dirty=true;
+}
+function applyRm(){document.documentElement.classList.toggle('rm',S.rm);$('#bRm').setAttribute('aria-pressed',S.rm);computeTarget();S.dirty=true}
+function applyHyp(){
+  fg.dataset.hyp=S.hyp;
+  $('#hSouth').setAttribute('aria-pressed',S.hyp==='south');$('#hArabia').setAttribute('aria-pressed',S.hyp==='arabia');
+  fillDest();S.dirty=true;
+}
+$('#bVar').onclick=()=>{S.v=S.v==='A'?'B':'A';applyV()};
+$('#bRm').onclick=()=>{S.rm=!S.rm;applyRm()};
+$('#hSouth').onclick=()=>{S.hyp='south';applyHyp()};
+$('#hArabia').onclick=()=>{S.hyp='arabia';applyHyp()};
+$('#bSnd').onclick=e=>{S.snd=!S.snd;if(S.snd)initAudio();e.currentTarget.setAttribute('aria-pressed',S.snd);e.currentTarget.textContent='Tiếng bước chân: '+(S.snd?'bật':'tắt');if(S.snd&&audio&&audio.ctx.state==='suspended')audio.ctx.resume()};
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',()=>{fit();computeTarget()});
+S.jsProg=!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()'));
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',e=>{if(e.matches){S.rm=true;applyRm()}});
+
+buildBg();buildText();buildFg();
+applyHyp();applyRm();applyV();
+if(S.rm){S.p=S.pw=N}
+requestAnimationFrame(tick);
+window.__demo=S;
+})();
+</script>
+</body>
+</html>
