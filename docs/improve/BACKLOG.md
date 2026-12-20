@@ -1,6 +1,6 @@
 # Cải tiến liên tục: backlog
 
-Quy trình mỗi vòng: ban cố vấn (Claude chủ tọa · Sonnet · codex · agy) chọn việc → agent con làm trên worktree riêng, có test → chủ tọa review, chạy `check` / `test` / `validate` / `build:compact` → commit, push `redesign/normal` (CI tải lên bản xem trước Cloudflare). Không push `main` (= production) khi chưa báo chủ sản phẩm.
+Quy trình mỗi vòng: ban cố vấn (Claude chủ tọa · Sonnet · codex · agy) chọn việc → agent con làm trên worktree riêng, có test → chủ tọa review, chạy `check` / `test` / `validate` / `build:compact` → commit, push `redesign/normal` (CI tải lên bản xem trước Cloudflare). Được push mọi nhánh, kể cả `main` (production) — ứng dụng đang phát triển (chủ sản phẩm, 20/12). Mỗi thay đổi qua review chéo của agent trước khi gộp.
 
 **Mục tiêu (chủ sản phẩm, 20/12/2026): ứng dụng thu hút, dễ nhìn, dễ sử dụng.** Mỗi vòng có tổ thiết kế (agy, codex) chấm điểm theo ba tiêu chí này trên ảnh chụp bản đang chạy, rồi đọc chéo và bình luận bài của nhau; chủ tọa chốt.
 
