@@ -71,9 +71,145 @@
 		}, 1000 / boilFps);
 		return () => clearInterval(h);
 	});
+
+	// Tách lớp: phần tử đang chuyển động (loop) nằm trong <svg> riêng, các đoạn tĩnh liền kề gộp vào <svg> tĩnh
+	// có lớp ghép riêng (will-change) — mỗi khung hình chỉ vẽ lại lớp động, không vẽ lại cả cảnh. Thứ tự chồng lớp giữ nguyên.
+	type Layer = { items: number[]; under: number[]; glows: number[]; kind: 'static' | 'anim' | 'glow' };
+	const layered = $derived(wc && scene.items.some((it) => it.loop));
+	// Hình tách khỏi lớp tĩnh: đang chuyển động, hoặc có quầng sáng (quầng pha màu "screen" nên cần <svg> riêng).
+	const split = (it: Scene['items'][number]) => !!it.loop || GLOW_KINDS.has(it.k);
+	const layers = $derived.by<Layer[]>(() => {
+		if (!layered) return [{ items: scene.items.map((_, i) => i), under: [], glows: [], kind: 'static' }];
+		const out: Layer[] = [];
+		const stat = () => {
+			let last = out[out.length - 1];
+			if (!last || last.kind !== 'static') out.push((last = { items: [], under: [], glows: [], kind: 'static' }));
+			return last;
+		};
+		scene.items.forEach((it, i) => {
+			if (!split(it)) {
+				stat().items.push(i);
+				return;
+			}
+			stat().under.push(i); // bóng đổ ở lớp tĩnh liền trước
+			if (GLOW_KINDS.has(it.k)) out.push({ items: [], under: [], glows: [i], kind: 'glow' });
+			// Mỗi phần tử động một lớp riêng (mỗi cái một kiểu chuyển động); phần tử tĩnh có quầng sáng thì vào lớp tĩnh kế tiếp.
+			if (it.loop) out.push({ items: [i], under: [], glows: [], kind: 'anim' });
+			else stat().items.push(i);
+		});
+		return out;
+	});
+	// Chuyển động của lớp động chạy trên chính phần tử <svg> (transform/opacity => trình ghép lớp lo, không vẽ lại):
+	// cần gốc xoay/co giãn tính bằng px và 1 đơn vị cảnh = k px.
+	const ku = $derived(Math.min((cw || 640) / VIEW.w, (ch || 400) / VIEW.h));
+	let layerEls: (SVGSVGElement | undefined)[] = [];
+	let origins = $state<string[]>([]);
+	$effect(() => {
+		if (!layered) return;
+		void [cw, ch, rest, layers];
+		const k = ku;
+		const ox = ((cw || 640) - VIEW.w * k) / 2;
+		const oy = (ch || 400) - VIEW.h * k;
+		const next: string[] = [];
+		layers.forEach((lay, li) => {
+			const g = layerEls[li]?.querySelector<SVGGraphicsElement>('.item');
+			if (lay.kind !== 'anim' || !g) return;
+			const bb = g.getBBox();
+			const m = (g.parentNode as SVGGraphicsElement).transform.baseVal.consolidate()?.matrix;
+			const mid = ['drift', 'pulse', 'buzz'].includes(String(scene.items[lay.items[0]].loop));
+			const p = new DOMPoint(bb.x + bb.width / 2, bb.y + bb.height * (mid ? 0.5 : 1));
+			const q = m ? p.matrixTransform(m) : p;
+			next[li] = `${(ox + q.x * k).toFixed(1)}px ${(oy + q.y * k).toFixed(1)}px`;
+		});
+		origins = next;
+	});
 </script>
 
-<svg class="sketch" class:night class:wc bind:clientWidth={cw} bind:clientHeight={ch} viewBox="0 0 {VIEW.w} {VIEW.h}" preserveAspectRatio="xMidYMax meet" role="img" aria-label={scene.alt}>
+{#snippet itemG(i: number, part: 'all' | 'shadow' | 'glow' | 'body')}
+	{@const it = scene.items[i]}
+			{@const at = place(it, rest)}
+			{@const sh = shapes[i]}
+			{@const groundShape = !['sun', 'moon', 'stars', 'cloud', 'birds', 'lightning', 'ground', 'veil'].includes(it.k)}
+			<g transform="translate({at.x} {at.y}) rotate({at.r}) scale({it.flip ? -at.s : at.s} {at.s})" opacity={at.o}>
+					{#if part === 'all' || part === 'shadow'}
+				{#if groundShape}
+					<ellipse class="contact-shadow" cx="0" cy="3" rx={it.k === 'mountain' ? 52 : it.k === 'house' ? 27 : it.k === 'crowd' || it.k === 'field' ? 48 : 9} ry={it.k === 'mountain' ? 6 : 2.8} />
+				{/if}
+				{/if}
+				{#if (part === 'all' || part === 'glow') && wc && GLOW_KINDS.has(it.k)}
+					<circle class="wc-glow" cx="0" cy={it.k === 'pillarFire' ? -Number(it.p?.h ?? 170) / 2 : it.k === 'flame' ? -8 : 0} r={it.k === 'pillarFire' ? Number(it.p?.h ?? 170) * 0.6 : it.k === 'flame' ? 26 : 38} fill="url(#{uid}-glow)" />
+				{/if}
+					{#if part === 'all' || part === 'body'}
+				<g
+					class="item k-{it.k} {it.loop && !layered ? `loop-${it.loop}` : ''}"
+					style:--d="{it.d ?? i * 0.18}s"
+					style:--sw={1.5 / it.s}
+					style:--ink={sh.ink}
+				>
+					{#if wc}
+						{#if it.k === 'pillarFire' && !it.p?.cloud}
+							<radialGradient id="{uid}-fan-{i}" gradientUnits="userSpaceOnUse" cx="0" cy={-Number(it.p?.h ?? 170) * 0.55} r={Number(it.p?.h ?? 170) * 1.15}>
+								<stop offset="0" stop-color="#ffe9ad" stop-opacity="1" />
+								<stop offset="0.6" stop-color="#ffe9ad" stop-opacity="0.55" />
+								<stop offset="1" stop-color="#ffe9ad" stop-opacity="0" />
+							</radialGradient>
+						{/if}
+						{@const crisp = CRISP_KINDS.has(it.k)}
+						{@const big = it.k === 'ground' || it.k === 'mountain' || WATER_KINDS.has(it.k)}
+						<!-- Phần tử đang chuyển động (loop) không gắn bộ lọc: tránh raster lại mỗi khung hình. -->
+						<g class="wash-layer" filter={it.loop ? undefined : `url(#${uid}-${crisp || it.k === 'cloud' ? 'wcfig' : big ? 'wcbig' : 'wc'})`}>
+							{#if BACKED_KINDS.has(it.k)}
+								<!-- Lót giấy đặc dưới thân hình: chặn chân trời, mép sông, tường gạch lộ xuyên qua màu trong. -->
+								{#each sh.wc?.wash ?? sh.wash as w, k (k)}
+									{#if !w.flat && (w.o ?? 0.6) >= 0.4}<path class="wash backing" d={w.d} />{/if}
+								{/each}
+							{/if}
+							{#each sh.wc?.wash ?? sh.wash as w, k (k)}
+								{#if w.soft}
+									<path class="wash" d={w.d} fill="url(#{uid}-fan-{i})" fill-opacity={w.o ?? 0.2} />
+								{:else}
+								<path class="wash" d={w.d} fill={w.c} fill-opacity={(w.o ?? 0.6) * (night ? 0.8 : 0.9)} stroke={w.c} stroke-opacity={crisp ? 0.35 : 0.5} stroke-width="0.9" stroke-linejoin="round" />
+								{/if}
+								{#if !w.soft && !crisp && !NO_SHADE_KINDS.has(it.k) && !w.flat && (w.o ?? 0.6) > 0.4}
+									<path class="wash" d={w.d} fill="url(#{uid}-shade)" style:mix-blend-mode={layered ? undefined : 'multiply'} />
+									<path class="wash" d={w.d} fill="url(#{uid}-lit)" />
+								{/if}
+							{/each}
+						</g>
+					{:else}
+						<g class="wash-layer" filter="url(#{uid}-paint)">
+							{#each sh.wash as w, k (k)}
+								<path class="wash" d={w.d} fill={w.c} fill-opacity={w.o ?? 0.6} />
+							{/each}
+						</g>
+					{/if}
+					{#each (wc ? sh.wc?.lines : undefined) ?? sh.lines as d, k (k)}
+						{#if !wc}<path class="ghost" {d} />{/if}
+						<path class="ln" {d} pathLength="1" style:--k={k} />
+					{/each}
+				</g>
+					{/if}
+			</g>
+{/snippet}
+
+{#snippet deckleG()}
+		<!-- Viền giấy xé: khung kem ôm tranh, mép trong lởm chởm; phần ngoài rất xa là mảng phẳng không lọc. -->
+		<g class="deckle" aria-hidden="true">
+			<path
+				filter="url(#{uid}-deckle)"
+				fill-rule="evenodd"
+				d="M{f(frame.x0 - frame.o)} {f(frame.y0 - frame.o)}H{f(frame.x1 + frame.o)}V{f(frame.y1 + frame.o)}H{f(frame.x0 - frame.o)}ZM{f(frame.x0 + frame.m)} {f(frame.y0 + frame.m)}V{f(frame.y1 - frame.m)}H{f(frame.x1 - frame.m)}V{f(frame.y0 + frame.m)}Z"
+			/>
+			<rect x={frame.x0 - frame.o - 2000} y={frame.y0 - frame.o - 700} width={frame.x1 - frame.x0 + 2 * frame.o + 4000} height="700" />
+			<rect x={frame.x0 - frame.o - 2000} y={frame.y1 + frame.o} width={frame.x1 - frame.x0 + 2 * frame.o + 4000} height="700" />
+			<rect x={frame.x0 - frame.o - 2000} y={frame.y0 - frame.o - 1} width="2000" height={frame.y1 - frame.y0 + 2 * frame.o + 2} />
+			<rect x={frame.x1 + frame.o} y={frame.y0 - frame.o - 1} width="2000" height={frame.y1 - frame.y0 + 2 * frame.o + 2} />
+		</g>
+{/snippet}
+
+{#each layers as lay, li (li)}
+<svg bind:this={layerEls[li]} class="sketch {lay.kind === 'anim' ? `anim-${scene.items[lay.items[0]].loop}` : ''}" class:screen={lay.kind === 'glow'} style:--d={lay.kind === 'anim' ? `${scene.items[lay.items[0]].d ?? lay.items[0] * 0.18}s` : undefined} style:--k="{ku}px" style:transform-origin={lay.kind === 'anim' ? origins[li] : undefined} class:night class:wc class:layered bind:clientWidth={cw} bind:clientHeight={ch} viewBox="0 0 {VIEW.w} {VIEW.h}" preserveAspectRatio="xMidYMax meet" role={li === 0 ? 'img' : undefined} aria-hidden={li === 0 ? undefined : true} aria-label={li === 0 ? scene.alt : undefined}>
+	{#if li === 0}
 	<defs>
 		<!-- Lớp màu trời: tính theo khung cảnh (không theo cả tấm nền) để đỉnh tranh luôn đậm nhất; màu lấy từ CSS theo giao diện. -->
 		<linearGradient id="{uid}-sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={VIEW.h}>
@@ -158,89 +294,31 @@
 	{/if}
 	{#if !night && sunAt}<circle class="sun-halo" cx={sunAt.x} cy={sunAt.y} r={sunAt.r * 3.2} />{/if}
 	<rect class="atmosphere" x={wc ? -800 : -40} y="130" width={wc ? 2000 : 480} height="210" fill="url(#{uid}-haze)" />
+	{/if}
 	<g transform={boilFps && !wc ? `translate(${[0, 0.35, -0.35][boil]} ${[0, -0.25, 0.25][boil]})` : undefined}>
-		{#each scene.items as it, i (i)}
-			{@const at = place(it, rest)}
-			{@const sh = shapes[i]}
-			{@const groundShape = !['sun', 'moon', 'stars', 'cloud', 'birds', 'lightning', 'ground', 'veil'].includes(it.k)}
-			<g transform="translate({at.x} {at.y}) rotate({at.r}) scale({it.flip ? -at.s : at.s} {at.s})" opacity={at.o}>
-				{#if groundShape}
-					<ellipse class="contact-shadow" cx="0" cy="3" rx={it.k === 'mountain' ? 52 : it.k === 'house' ? 27 : it.k === 'crowd' || it.k === 'field' ? 48 : 9} ry={it.k === 'mountain' ? 6 : 2.8} />
-				{/if}
-				{#if wc && GLOW_KINDS.has(it.k)}
-					<circle class="wc-glow" cx="0" cy={it.k === 'pillarFire' ? -Number(it.p?.h ?? 170) / 2 : it.k === 'flame' ? -8 : 0} r={it.k === 'pillarFire' ? Number(it.p?.h ?? 170) * 0.6 : it.k === 'flame' ? 26 : 38} fill="url(#{uid}-glow)" />
-				{/if}
-				<g
-					class="item k-{it.k} {it.loop ? `loop-${it.loop}` : ''}"
-					style:--d="{it.d ?? i * 0.18}s"
-					style:--sw={1.5 / it.s}
-					style:--ink={sh.ink}
-				>
-					{#if wc}
-						{#if it.k === 'pillarFire' && !it.p?.cloud}
-							<radialGradient id="{uid}-fan-{i}" gradientUnits="userSpaceOnUse" cx="0" cy={-Number(it.p?.h ?? 170) * 0.55} r={Number(it.p?.h ?? 170) * 1.15}>
-								<stop offset="0" stop-color="#ffe9ad" stop-opacity="1" />
-								<stop offset="0.6" stop-color="#ffe9ad" stop-opacity="0.55" />
-								<stop offset="1" stop-color="#ffe9ad" stop-opacity="0" />
-							</radialGradient>
-						{/if}
-						{@const crisp = CRISP_KINDS.has(it.k)}
-						{@const big = it.k === 'ground' || it.k === 'mountain' || WATER_KINDS.has(it.k)}
-						<!-- Phần tử đang chuyển động (loop) không gắn bộ lọc: tránh raster lại mỗi khung hình. -->
-						<g class="wash-layer" filter={it.loop ? undefined : `url(#${uid}-${crisp || it.k === 'cloud' ? 'wcfig' : big ? 'wcbig' : 'wc'})`}>
-							{#if BACKED_KINDS.has(it.k)}
-								<!-- Lót giấy đặc dưới thân hình: chặn chân trời, mép sông, tường gạch lộ xuyên qua màu trong. -->
-								{#each sh.wc?.wash ?? sh.wash as w, k (k)}
-									{#if !w.flat && (w.o ?? 0.6) >= 0.4}<path class="wash backing" d={w.d} />{/if}
-								{/each}
-							{/if}
-							{#each sh.wc?.wash ?? sh.wash as w, k (k)}
-								{#if w.soft}
-									<path class="wash" d={w.d} fill="url(#{uid}-fan-{i})" fill-opacity={w.o ?? 0.2} />
-								{:else}
-								<path class="wash" d={w.d} fill={w.c} fill-opacity={(w.o ?? 0.6) * (night ? 0.8 : 0.9)} stroke={w.c} stroke-opacity={crisp ? 0.35 : 0.5} stroke-width="0.9" stroke-linejoin="round" />
-								{/if}
-								{#if !w.soft && !crisp && !NO_SHADE_KINDS.has(it.k) && !w.flat && (w.o ?? 0.6) > 0.4}
-									<path class="wash" d={w.d} fill="url(#{uid}-shade)" style:mix-blend-mode="multiply" />
-									<path class="wash" d={w.d} fill="url(#{uid}-lit)" />
-								{/if}
-							{/each}
-						</g>
-					{:else}
-						<g class="wash-layer" filter="url(#{uid}-paint)">
-							{#each sh.wash as w, k (k)}
-								<path class="wash" d={w.d} fill={w.c} fill-opacity={w.o ?? 0.6} />
-							{/each}
-						</g>
-					{/if}
-					{#each (wc ? sh.wc?.lines : undefined) ?? sh.lines as d, k (k)}
-						{#if !wc}<path class="ghost" {d} />{/if}
-						<path class="ln" {d} pathLength="1" style:--k={k} />
-					{/each}
-				</g>
-			</g>
-		{/each}
+		{#each lay.items as i (i)}{@render itemG(i, layered && split(scene.items[i]) ? 'body' : 'all')}{/each}
+		{#each lay.under as i (i)}{@render itemG(i, 'shadow')}{/each}
+		{#each lay.glows as i (i)}{@render itemG(i, 'glow')}{/each}
 	</g>
+	{#if !layered && li === layers.length - 1}
 	{#if wc}
 		<rect class="paper-tooth" x="-800" y="-600" width="2000" height="1400" fill="url(#{uid}-tooth)" />
 		{#if night}<rect class="lamp-wash" x="-800" y="-600" width="2000" height="1400" />{/if}
 		<!-- Viền giấy xé: khung kem ôm tranh, mép trong lởm chởm; phần ngoài rất xa là mảng phẳng không lọc. -->
-		<g class="deckle" aria-hidden="true">
-			<path
-				filter="url(#{uid}-deckle)"
-				fill-rule="evenodd"
-				d="M{f(frame.x0 - frame.o)} {f(frame.y0 - frame.o)}H{f(frame.x1 + frame.o)}V{f(frame.y1 + frame.o)}H{f(frame.x0 - frame.o)}ZM{f(frame.x0 + frame.m)} {f(frame.y0 + frame.m)}V{f(frame.y1 - frame.m)}H{f(frame.x1 - frame.m)}V{f(frame.y0 + frame.m)}Z"
-			/>
-			<rect x={frame.x0 - frame.o - 2000} y={frame.y0 - frame.o - 700} width={frame.x1 - frame.x0 + 2 * frame.o + 4000} height="700" />
-			<rect x={frame.x0 - frame.o - 2000} y={frame.y1 + frame.o} width={frame.x1 - frame.x0 + 2 * frame.o + 4000} height="700" />
-			<rect x={frame.x0 - frame.o - 2000} y={frame.y0 - frame.o - 1} width="2000" height={frame.y1 - frame.y0 + 2 * frame.o + 2} />
-			<rect x={frame.x1 + frame.o} y={frame.y0 - frame.o - 1} width="2000" height={frame.y1 - frame.y0 + 2 * frame.o + 2} />
-		</g>
+		{@render deckleG()}
 	{:else}
 		<rect class="paper-grain" x="0" y="0" width={VIEW.w} height={VIEW.h} filter="url(#{uid}-grain)" />
 	{/if}
-	{#if !wc}<rect class="vignette" x="0" y="0" width={VIEW.w} height={VIEW.h} fill="url(#{uid}-vignette)" />{/if}
+	{/if}
+	{#if !wc && li === layers.length - 1}<rect class="vignette" x="0" y="0" width={VIEW.w} height={VIEW.h} fill="url(#{uid}-vignette)" />{/if}
 </svg>
+{/each}
+{#if layered}
+	<svg class="sketch blend" class:night class:wc viewBox="0 0 {VIEW.w} {VIEW.h}" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect class="paper-tooth" x="-800" y="-600" width="2000" height="1400" fill="url(#{uid}-tooth)" /></svg>
+	{#if night}<svg class="sketch blend" class:night class:wc viewBox="0 0 {VIEW.w} {VIEW.h}" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect class="lamp-wash" x="-800" y="-600" width="2000" height="1400" /></svg>{/if}
+	<svg class="sketch layered" class:night class:wc viewBox="0 0 {VIEW.w} {VIEW.h}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">{@render deckleG()}</svg>
+{/if}
+
 
 <style>
 	.sketch {
@@ -403,6 +481,27 @@
 	.wc-glow {
 		pointer-events: none;
 		mix-blend-mode: screen;
+	}
+	/* Cảnh tách lớp: mỗi <svg> là một lớp ghép riêng, nên bỏ pha trộn xuyên lớp (quầng sáng dùng alpha thường). */
+	.layered {
+		will-change: transform;
+	}
+	.layered .wc-glow {
+		mix-blend-mode: normal;
+	}
+	.screen {
+		mix-blend-mode: screen;
+		pointer-events: none;
+	}
+	.layered .paper-tooth,
+	.blend .paper-tooth,
+	.blend .lamp-wash {
+		mix-blend-mode: normal;
+	}
+	.blend {
+		will-change: transform;
+		pointer-events: none;
+		mix-blend-mode: multiply;
 	}
 	/* Nét mực mảnh, ấm, nằm dưới màu; đêm thì dịu đi cho khỏi chói. */
 	.wc .ln {
@@ -633,7 +732,43 @@
 		}
 	}
 
+	/* Lớp động: chuyển động nằm trên phần tử <svg> (ghép lớp trên GPU). Gốc xoay tính ở script. */
+	.anim-flicker { animation: a-flicker 0.9s ease-in-out infinite; }
+	.anim-sway { animation: a-sway 4s ease-in-out infinite alternate; }
+	.anim-drift { animation: a-drift 9s ease-in-out infinite alternate; }
+	.anim-bob { animation: a-bob 1.3s ease-in-out infinite alternate; }
+	.anim-pulse { animation: a-pulse 3s ease-in-out infinite alternate; }
+	.anim-flash { animation: flash 3.4s linear infinite; animation-delay: var(--d); }
+	.anim-fall { animation: a-fall 1.1s linear infinite; animation-delay: var(--d); }
+	.anim-hop { animation: a-hop 1.6s ease-out infinite; animation-delay: var(--d); }
+	.anim-buzz { animation: a-buzz 0.5s steps(2) infinite; animation-delay: var(--d); }
+	@keyframes a-buzz {
+		0% { transform: translate(0, 0); }
+		25% { transform: translate(calc(var(--k) * 1.5), calc(var(--k) * -1)); }
+		50% { transform: translate(calc(var(--k) * -1), calc(var(--k) * 1.5)); }
+		75% { transform: translate(calc(var(--k) * -1.5), calc(var(--k) * -0.5)); }
+	}
+	@keyframes a-fall {
+		from { transform: translateY(calc(var(--k) * -14)); opacity: 0; }
+		25%, 75% { opacity: 1; }
+		to { transform: translateY(calc(var(--k) * 14)); opacity: 0; }
+	}
+	@keyframes a-hop {
+		0%, 60%, 100% { transform: translateY(0); }
+		75% { transform: translateY(calc(var(--k) * -7)); }
+	}
+	@keyframes a-flicker {
+		0%, 100% { transform: scale(1, 1); }
+		30% { transform: scale(1.05, 0.95); }
+		65% { transform: scale(0.96, 1.06); }
+	}
+	@keyframes a-sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+	@keyframes a-drift { from { transform: translateX(calc(var(--k) * -7)); } to { transform: translateX(calc(var(--k) * 7)); } }
+	@keyframes a-bob { to { transform: translateY(calc(var(--k) * -1.6)); } }
+	@keyframes a-pulse { to { transform: scale(1.06); } }
+
 	@media (prefers-reduced-motion: reduce) {
+		.layered { animation: none !important; }
 		.ln,
 		.ghost,
 		.wash,
