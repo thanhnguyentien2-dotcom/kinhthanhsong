@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhân vật giữa các dòng chữ — Sáng-thế Ký 7 (Sonnet)</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#F7F1E5;--surface:#FFFDF8;--ink:#332920;--soft:#6A5B4C;--muted:#8C7C6B;--cer:#2F6882;--terra:#C25E3E;--ochre:#D9A243;--rule:#E2D6C3;--serif:'Literata',Georgia,'Times New Roman',serif;--ui:'Inter',system-ui,-apple-system,sans-serif;--R:-74px;--pl:0px}
+html{background:var(--paper);overflow-x:hidden}
+body{font-family:var(--ui);color:var(--ink);background:var(--paper) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .5 -.12'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.5'/></svg>");-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.col{max-width:676px;margin:0 auto;padding:0 18px}
+header.top{padding:18px 0 10px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cer)}
+h1{font-family:var(--serif);font-size:clamp(25px,6.4vw,33px);font-weight:600;line-height:1.15;letter-spacing:-.015em;margin:3px 0 4px}
+.sub{font-size:13.5px;color:var(--soft);line-height:1.5}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}
+.seg{display:inline-flex;border:1.5px solid var(--rule);border-radius:999px;background:var(--surface);overflow:hidden}
+.seg button,.off{font:600 13px/1 var(--ui);border:0;background:none;color:var(--soft);padding:10px 14px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--cer);color:#fff}
+.off{border:1.5px solid var(--rule);border-radius:999px;background:var(--surface)}
+.off[aria-pressed=true]{background:var(--ochre);color:#3a2a0c;border-color:var(--ochre)}
+button:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.legend{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.45;min-height:3em}
+article{position:relative;padding:14px 0 6px}
+body[data-v=b] article{padding-left:var(--pl)}
+.v{font-family:var(--serif);font-size:clamp(17.5px,4.6vw,18.5px);line-height:1.85;padding:5px 8px;margin:2px 0;border-radius:2px;position:relative;transition:background .35s;hyphens:manual}
+.v.cur{background:linear-gradient(90deg,rgba(217,162,67,.15),transparent 88%)}
+.v .n{font:700 10.5px/1 var(--ui);color:var(--terra);margin-right:5px;vertical-align:super}
+body[data-v=b] .v .n{display:none}
+.ark{display:block;width:170px;margin:14px auto 4px;text-align:center}
+.ark svg{display:block;width:170px;height:auto;overflow:visible}
+.ark small{font:italic 12px/1.3 var(--serif);color:var(--soft)}
+body[data-v=b] .ark{margin-left:auto;margin-right:auto}
+/* layer */
+#layer{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3}
+body.hide #layer,.rm #layer{display:none}
+.animal{position:absolute;left:0;top:0;overflow:visible;will-change:transform,opacity;transition:opacity .45s;color:#5b4b3b}
+.animal .la,.animal .lb{transform-box:fill-box;transform-origin:50% 0}
+.animal .body,.animal .wing{transform-box:fill-box}
+.animal .body{transform-origin:50% 100%;transition:transform 1.2s ease}
+.walk .la{animation:ga .56s ease-in-out infinite alternate}
+.walk .lb{animation:gb .56s ease-in-out infinite alternate}
+@keyframes ga{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+@keyframes gb{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
+.fly .wing{transform-origin:30% 80%;animation:fl .18s ease-in-out infinite alternate}
+@keyframes fl{from{transform:rotate(-8deg) scaleY(1)}to{transform:rotate(14deg) scaleY(.5)}}
+body[data-v=b].rest .animal .body{transform:scaleY(.88);animation:br 4s ease-in-out infinite alternate}
+body[data-v=b].rest .animal .la,body[data-v=b].rest .animal .lb{transform:scaleY(.5);animation:none}
+@keyframes br{from{transform:scaleY(.86)}to{transform:scaleY(.92)}}
+.rail{position:absolute;width:1.5px;background:linear-gradient(#b9a98f,#a99679);opacity:.7;border-radius:1px}
+.rung{position:absolute;height:1.5px;background:#a99679;opacity:.65;border-radius:1px}
+.rung.cur{background:var(--terra);opacity:.9}
+.lab{position:absolute;text-align:right;font:700 10.5px/1 var(--ui);color:var(--terra);opacity:.75}
+.lab.cur{opacity:1}
+.notes{margin:34px 0 60px;background:var(--surface);border:1.5px solid var(--rule);border-radius:10px;padding:18px 18px 8px}
+.notes h2{font:600 19px/1.2 var(--serif);margin-bottom:10px}
+.notes h3{font:700 11px/1 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cer);margin:14px 0 5px}
+.notes p,.notes li{font-size:14px;line-height:1.6;color:var(--soft)}
+.notes ul{padding-left:18px;margin-bottom:10px}
+.cite{font-size:12px;color:var(--muted);margin-top:14px;padding-bottom:10px}
+</style>
+</head>
+<body data-v="a">
+<div class="col">
+<header class="top">
+ <div class="eyebrow">Ý tưởng · Nhân vật giữa các dòng chữ · bản Truyền Thống 1925</div>
+ <h1>Sáng-thế Ký 7: vào tàu</h1>
+ <p class="sub">Từng cặp thú vật đi dọc theo chữ, về phía chiếc tàu ở cuối chương. Lớp này độc lập với tranh minh họa.</p>
+ <div class="ctrl">
+  <div class="seg" role="group" aria-label="Chọn phương án">
+   <button id="bA" aria-pressed="true">A · Đi trên dòng chữ</button>
+   <button id="bB" aria-pressed="false">B · Thang số câu</button>
+  </div>
+  <button class="off" id="bOff" aria-pressed="false">Tắt nhân vật</button>
+ </div>
+ <p class="legend" id="legend"></p>
+</header>
+<article id="art"><div id="layer" aria-hidden="true"></div></article>
+<div class="col" style="padding:0"></div>
+<section class="notes">
+ <h2>Ghi chú về ý tưởng</h2>
+ <h3>A · Đi trên dòng chữ</h3>
+ <ul><li>Năm cặp (chiên, bò, lạc đà, bồ câu, chiên) đi thành đoàn, đi đến cuối dòng thì nhảy xuống dòng kế, đi theo chiều ngược lại như cày ruộng. Vị trí do cuộn chỉ định, không có đồng hồ riêng.</li>
+ <li>Chúng đi trên đầu dòng chữ phía dưới, trong khoảng trống giữa hai dòng. Khi bước vào câu đang sáng, chúng mờ đi để không che chữ đang đọc.</li>
+ <li>Ở cuối chương cả đoàn tăng nhịp và lần lượt vào tàu.</li></ul>
+ <h3>B · Thang số câu</h3>
+ <ul><li>Số câu nằm ở lề trái như bậc thang. Đoàn thú đứng trên các bậc, không đè lên chữ. Câu đang đọc quyết định bậc đứng của cặp đầu; các cặp sau cách hai bậc.</li>
+ <li>Khi đổi câu, chúng bước từng bậc. Khi người đọc dừng hơn một giây, chúng nằm nghỉ và thở chậm.</li></ul>
+ <h3>Giảm chuyển động</h3>
+ <p>Khi hệ thống bật giảm chuyển động, toàn bộ lớp nhân vật (kể cả thang số câu) ẩn đi, chỉ còn chữ. Nút «Tắt nhân vật» cũng ẩn chúng.</p>
+ <p class="cite">Sáng-thế Ký 7, bản Truyền Thống 1925. Hình vẽ bằng SVG thuần, tông mực sepia.</p>
+</section>
+</div>
+<script>
+const VERSES=["Đức Giê-hô-va phán cùng Nô-ê rằng: Ngươi và cả nhà ngươi hãy vào tàu, vì về đời nầy ta thấy ngươi là công bình ở trước mặt ta.", "Trong các loài vật thanh sạch, hãy đem theo mỗi loài bảy cặp, đực và cái; còn loài vật không thanh sạch mỗi loài một cặp, đực và cái.", "Cũng hãy đem theo những chim trời, mỗi thứ bảy cặp, trống và mái, để giữ giống ở trên khắp mặt đất.", "Vì còn bảy ngày nữa, ta sẽ làm mưa xuống mặt đất, trong bốn mươi ngày và bốn mươi đêm; ta sẽ tuyệt diệt khỏi đất hết các loài của ta đã dựng nên.", "Đoạn, Nô-ê làm theo mọi điều Đức Giê-hô-va đã phán dặn mình.", "Vả, khi lụt xảy ra, và nước tràn trên mặt đất, thì Nô-ê đã được sáu trăm tuổi.", "Vì cớ nước lụt, nên Nô-ê vào tàu cùng vợ, các con trai và các dâu mình;", "loài vật thanh sạch và loài vật không thanh sạch, loài chim, loài côn trùng trên mặt đất,", "từng cặp, đực và cái, trống và mái, đều đến cùng Nô-ê mà vào tàu, y như lời Đức Chúa Trời đã phán dặn người.", "Sau bảy ngày, nước lụt xảy có trên mặt đất.", "Nhằm năm sáu trăm của đời Nô-ê, tháng hai, ngày mười bảy, chính ngày đó, các nguồn của vực lớn nổ ra, và các đập trên trời mở xuống;", "mưa sa trên mặt đất trọn bốn mươi ngày và bốn mươi đêm.", "Lại cũng trong một ngày đó, Nô-ê với vợ, ba con trai: Sem, Cham và Gia-phết, cùng ba dâu mình đồng vào tàu.", "Họ và các loài, thú rừng tùy theo loại, súc vật tùy theo loại, côn trùng trên mặt đất tùy theo loài, chim tùy theo loại, và hết thảy vật nào có cánh,", "đều từng cặp theo Nô-ê vào tàu; nghĩa là mọi xác thịt nào có sanh khí,", "một đực một cái, một trống một mái, đều đến vào tàu, y như lời Đức Chúa Trời đã phán dặn; đoạn, Đức Giê-hô-va đóng cửa tàu lại.", "Nước lụt phủ mặt đất bốn mươi ngày; nước dưng thêm nâng hỏng tàu lên khỏi mặt đất.", "Trên mặt đất nước lớn và dưng thêm nhiều lắm; chiếc tàu nổi trên mặt nước.", "Nước càng dưng lên bội phần trên mặt đất, hết thảy những ngọn núi cao ở dưới trời đều bị ngập.", "Nước dưng lên mười lăm thước cao hơn, mấy ngọn núi đều ngập.", "Các xác thịt hành động trên mặt đất đều chết ngột, nào chim, nào súc vật, nào thú rừng, nào côn trùng, và mọi người.", "Các vật có sanh khí trong lỗ mũi, các vật ở trên đất liền đều chết hết.", "Mọi loài ở trên mặt đất đều bị hủy diệt, từ loài người cho đến loài thú, loài côn trùng, cùng loài chim trời, chỉ còn Nô-ê và các loài ở với người trong tàu mà thôi.", "Nước dưng lên trên mặt đất trọn một trăm năm mươi ngày."];
+const $=s=>document.querySelector(s);
+const art=$('#art'),layer=$('#layer');
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let mode='a',off=false,lines=[],verses=[],rungs=[],arkP={x:0,y:0},N=0,cfg={},cur=-1,sS=0,sT=0,lastScroll=0,dirty=true,animals=[],groups=[],lastMove=0,vh=innerHeight;
+const KINDS=['sheep','ox','camel','dove','sheep'];
+/* ---------- silhouettes (facing right, viewBox 32x20) ---------- */
+const R_=(x,y,w,h,c)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${w/2}"/>`;
+const ANI={
+ sheep:{c:'#5b4b3b',la:[[9.5,13,1.5,6.7],[19,13,1.5,6.7]],lb:[[12.5,13,1.5,6.7],[22,13,1.5,6.7]],
+  body:'<ellipse cx="16" cy="10.5" rx="8.6" ry="4.6"/><circle cx="10.5" cy="8.4" r="4.4"/><circle cx="15.5" cy="6.8" r="5"/><circle cx="20.5" cy="8.6" r="4.3"/><circle cx="13" cy="11.5" r="3.6"/><ellipse cx="26" cy="8.3" rx="3" ry="2.6"/><ellipse cx="23.7" cy="6.2" rx="2" ry="1" transform="rotate(-35 23.7 6.2)"/>'},
+ ox:{c:'#463a30',la:[[9,13.5,1.9,6.2],[21,13.5,1.9,6.2]],lb:[[12.2,13.5,1.9,6.2],[24,13.5,1.9,6.2]],
+  body:'<ellipse cx="15" cy="10" rx="8.6" ry="4.9"/><circle cx="21" cy="7.6" r="3.6"/><ellipse cx="26.6" cy="11" rx="3" ry="2.3"/><path d="M25.2 9.2 Q23.8 6 26.2 5.2 Q25.6 7 26.6 8.8Z"/><path d="M6.6 9 Q3.5 10 4.4 15 L5.6 14.6 Q5.4 11 7.6 10Z"/>'},
+ camel:{c:'#85653a',la:[[8,13.8,1.3,6.2],[18.4,13.8,1.3,6.2]],lb:[[10.6,13.8,1.3,6.2],[21,13.8,1.3,6.2]],
+  body:'<ellipse cx="13.6" cy="11" rx="8" ry="3.9"/><circle cx="12.4" cy="6.6" r="3.5"/><path d="M19 10 Q23 8.6 23.4 4.2 L26 4 Q25 9.4 22 12.4Z"/><ellipse cx="27.6" cy="3.5" rx="3.1" ry="1.7" transform="rotate(8 27.6 3.5)"/><path d="M5.8 9.4 Q3.4 11 4.2 14.5 L5.2 14.2 Q5 11.6 6.6 10.6Z"/>'},
+ dove:{c:'#4d6878',la:[[13.2,15.5,.9,4.2]],lb:[[16.4,15.5,.9,4.2]],
+  body:'<ellipse cx="14.5" cy="12.4" rx="7" ry="3.7"/><path d="M8 11 L0.6 9.6 L2 13.2 L8.6 14.2Z"/><circle cx="21.6" cy="8.8" r="2.5"/><path d="M23.7 8.2 L26.4 9 L23.7 9.9Z"/><path class="wing" d="M9.4 10.6 Q15 4.6 20.4 11.2 Q14.4 13.4 9.4 10.6Z" opacity=".78"/>'}
+};
+function mk(kind,w,tone){
+ const a=ANI[kind],h=w*20/32,s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ s.setAttribute('viewBox','0 0 32 20');s.setAttribute('width',w);s.setAttribute('height',h);s.setAttribute('class','animal');
+ s.style.color=tone?a.c+'dd':a.c;s.style.opacity=0;
+ s.innerHTML=a.la.map(r=>R_(...r,'la')).join('')+a.lb.map(r=>R_(...r,'lb')).join('')+
+  `<g class="body"><g opacity=".28" transform="translate(.9,-.8)">${a.body}</g>${a.body}</g>`;
+ s._w=w;s._h=h;s.style.willChange='transform,opacity';
+ return s;
+}
+/* ---------- build text ---------- */
+VERSES.forEach((t,i)=>{
+ const p=document.createElement('p');p.className='v';p.id='v'+(i+1);
+ p.innerHTML=`<span class="n">${i+1}</span><span class="t"></span>`;p.querySelector('.t').textContent=t;art.insertBefore(p,layer.nextSibling&&null);art.appendChild(p);
+});
+const ark=document.createElement('div');ark.className='ark';ark.id='ark';
+ark.innerHTML=`<svg viewBox="0 0 170 78" role="img" aria-label="Chiếc tàu của Nô-ê"><defs><filter id="rough" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter></defs>
+<g filter="url(#rough)"><path d="M10 40 Q85 54 160 40 L148 62 Q85 72 22 62Z" fill="#8a6a43" opacity=".9"/><path d="M10 40 Q85 54 160 40" fill="none" stroke="#4a3a2a" stroke-width="2.2"/><rect x="48" y="22" width="76" height="22" fill="#b79062" opacity=".9"/><path d="M42 24 L86 6 L130 24Z" fill="#6b4f33"/><rect x="78" y="28" width="12" height="16" fill="#3d2f22"/><rect x="100" y="28" width="12" height="9" fill="#3d2f22" opacity=".7"/>
+<path d="M0 66 Q12 60 24 66 T48 66 T72 66 T96 66 T120 66 T144 66 T170 66" fill="none" stroke="#5E8DA1" stroke-width="3" opacity=".55"/><path d="M6 73 Q18 68 30 73 T54 73 T78 73 T102 73 T126 73 T150 73" fill="none" stroke="#8FB3C4" stroke-width="2.4" opacity=".5"/></g></svg><small>Vào tàu · Sáng-thế Ký 7:7</small>`;
+art.appendChild(ark);
+/* ---------- measure ---------- */
+function measure(){
+ vh=innerHeight;
+ const phone=innerWidth<820;
+ const w=mode==='a'?26:(phone?18:30);
+ const pairW=2*w-5;
+ cfg={phone,w,h:w*20/32,pairW};
+ if(mode==='b'){
+  const lw=phone?16:24;
+  const R=phone?lw+5:-(pairW+22);
+  cfg.R=R;
+  art.style.setProperty('--R',R+'px');
+  art.style.setProperty('--pl',(phone?R+4+pairW+10:0)+'px');
+ }else{art.style.setProperty('--pl','0px');}
+ const ar=art.getBoundingClientRect(),ax=ar.left+scrollX,ay=ar.top+scrollY;
+ cfg.ax=ax;cfg.ay=ay;
+ lines=[];verses=[];rungs=[];
+ document.querySelectorAll('.v').forEach((el,vi)=>{
+  const tn=el.querySelector('.t').firstChild,rg=document.createRange();rg.setStart(tn,0);rg.setEnd(tn,tn.length);
+  const rs=[...rg.getClientRects()].filter(r=>r.width>1).sort((a,b)=>a.top-b.top||a.left-b.left),ls=[];
+  rs.forEach(r=>{const l=ls[ls.length-1];if(l&&Math.abs(r.top-l.top)<5){l.l=Math.min(l.l,r.left);l.r=Math.max(l.r,r.right);}else ls.push({top:r.top,bottom:r.bottom,l:r.left,r:r.right});});
+  const first=ls[0];
+  verses.push({top:el.getBoundingClientRect().top+scrollY-ay,bottom:el.getBoundingClientRect().bottom+scrollY-ay});
+  rungs.push(first.bottom+scrollY-ay-4);
+  ls.forEach(l=>lines.push({v:vi,x0:l.l-ax,x1:l.r-ax,y:l.bottom+scrollY-ay+12,mid:(l.top+l.bottom)/2+scrollY-ay}));
+ });
+ N=lines.length;
+ const kr=$('#ark svg').getBoundingClientRect();
+ arkP={x:kr.left+kr.width/2-ax,y:kr.top+scrollY-ay+kr.height*0.4,top:kr.top+scrollY-ay};
+ rungs.push(arkP.y);
+ buildLayer();
+ dirty=true;
+}
+function buildLayer(){
+ layer.innerHTML='';animals=[];groups=[];
+ if(mode==='b'){
+  const R=cfg.R;
+  const rail=document.createElement('div');rail.className='rail';rail.style.left=R+'px';rail.style.top=(rungs[0]-10)+'px';rail.style.height=(rungs[rungs.length-1]-rungs[0]+10)+'px';layer.appendChild(rail);
+  rungs.forEach((y,i)=>{
+   const r=document.createElement('div');r.className='rung';r.style.left=R+'px';r.style.top=y+'px';r.style.width=(cfg.pairW+10)+'px';r.id='rg'+i;layer.appendChild(r);
+   if(i<VERSES.length){const l=document.createElement('div');l.className='lab';l.id='lb'+i;l.textContent=i+1;l.style.left=(R-(cfg.phone?20:30))+'px';l.style.width=(cfg.phone?14:24)+'px';l.style.top=(y-9)+'px';l.style.fontSize=cfg.phone?'9.5px':'';layer.appendChild(l);}
+  });
+ }
+ KINDS.forEach((k,g)=>{
+  const pair=[mk(k,cfg.w,0),mk(k,cfg.w,1)];
+  pair.forEach(e=>layer.appendChild(e));
+  animals.push(...pair);
+  groups.push({kind:k,els:pair,y:rungs[0]-34,from:rungs[0]-34,to:rungs[0]-34,t0:0,dur:1,target:-9,moving:false,bobN:1});
+ });
+}
+/* ---------- state ---------- */
+function readState(){
+ const refY=scrollY+vh*.42-cfg.ay;
+ let c=0;for(let i=0;i<verses.length;i++){if(verses[i].top<=refY)c=i;}
+ if(refY<verses[0].top)c=0;
+ let j=0;while(j<N-1&&lines[j+1].mid<=refY)j++;
+ let s=j+(j<N-1?Math.max(0,Math.min(1,(refY-lines[j].mid)/Math.max(1,lines[j+1].mid-lines[j].mid))):0);
+ if(refY<lines[0].mid)s=0;
+ const ramp=Math.max(0,Math.min(1,(s-(N-17))/16));
+ sT=s+12.5*ramp*ramp*(3-2*ramp);
+ if(c!==cur){
+  cur=c;
+  document.querySelectorAll('.v.cur').forEach(e=>e.classList.remove('cur'));
+  $('#v'+(c+1)).classList.add('cur');
+  document.querySelectorAll('.rung.cur,.lab.cur').forEach(e=>e.classList.remove('cur'));
+  const a=$('#rg'+c),b=$('#lb'+c);a&&a.classList.add('cur');b&&b.classList.add('cur');
+ }
+}
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+/* ---------- A ---------- */
+const LEAD=4,SP=3.5;
+function frameA(now,moving){
+ const arkLine={x0:arkP.x,x1:arkP.x,y:arkP.y,v:-1};
+ groups.forEach((g,gi)=>{
+  g.els.forEach((el,k)=>{
+   const p=sS+LEAD-gi*SP-k*.14;
+   let x=0,y=0,flip=1,op=1,hop=false;
+   if(p<0){op=0;const L=lines[0];x=L.x0;y=L.y;}
+   else if(p>=N){x=arkP.x+(k?10:-10);y=arkP.y;op=1-clamp((p-N)/.7);hop=false;}
+   else{
+    const i=Math.floor(p),f=p-i,L=lines[i],dir=i%2?-1:1,xs=dir>0?L.x0:L.x1,xe=dir>0?L.x1:L.x0;
+    const nx=i+1<N?lines[i+1]:arkLine,nxs=i+1<N?(dir>0?nx.x1:nx.x0):nx.x0;
+    if(f<.78){const u=f/.78;x=xs+(xe-xs)*u;y=L.y-Math.abs(Math.sin(u*(L.x1-L.x0)/9))*.9;flip=dir;}
+    else{const h=(f-.78)/.22;x=xe+(nxs-xe)*h;y=L.y+(nx.y-L.y)*h-Math.sin(Math.PI*h)*(g.kind==='dove'?15:7);flip=h<.5?dir:-dir;hop=true;}
+    op=(L.v===cur?.2:1)*clamp(p*1.5);
+    if(i===N-1&&!hop)op=Math.min(op,1);
+   }
+   el.style.transform=`translate3d(${x-el._w/2}px,${y-el._h}px,0) scaleX(${flip})`;
+   el.style.opacity=op;
+   el.classList.toggle('walk',moving&&p>=0&&p<N);
+   el.classList.toggle('fly',moving&&hop&&g.kind==='dove');
+  });
+ });
+}
+/* ---------- B ---------- */
+function targetFor(gi){
+ const atEnd=cur>=VERSES.length-1&&(arkP.top+cfg.ay-scrollY)<vh*.86;
+ if(atEnd)return VERSES.length;
+ return Math.max(cur-2*gi,-1);
+}
+function frameB(now,moving){
+ let active=false;
+ groups.forEach((g,gi)=>{
+  const t=targetFor(gi);
+  if(t!==g.target){
+   g.target=t;g.from=g.y;
+   g.to=t<0?rungs[0]-34:rungs[t];
+   const d=Math.abs(g.to-g.from);
+   g.dur=clamp(d/190,.5,1.9)*1000;
+   g.t0=now+(t===VERSES.length?gi*380:gi*90);
+   g.bobN=Math.max(1,Math.round(d/60));
+  }
+  let u=clamp((now-g.t0)/g.dur),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+  g.y=g.from+(g.to-g.from)*e;
+  const mv=now>=g.t0&&u<1;if(mv)active=true;
+  const bob=mv?Math.abs(Math.sin(u*g.bobN*Math.PI))*5:0;
+  const x0=cfg.R+5;
+  let op=1;
+  op=Math.min(clamp((g.y-(rungs[0]-30))/28),1-clamp((g.y-(rungs[rungs.length-1]-26))/22));
+  g.els.forEach((el,k)=>{
+   const b=mv?Math.abs(Math.sin(u*g.bobN*Math.PI-k*.35))*5:0;
+   el.style.transform=`translate3d(${x0+k*(cfg.w-5)}px,${g.y-el._h+1-b}px,0)`;
+   el.style.opacity=op;
+   el.classList.toggle('walk',mv);
+  });
+ });
+ return active;
+}
+/* ---------- loop ---------- */
+function setMode(m){
+ mode=m;document.body.dataset.v=m;
+ $('#bA').setAttribute('aria-pressed',m==='a');$('#bB').setAttribute('aria-pressed',m==='b');
+ $('#legend').textContent=m==='a'
+  ?'A: đoàn thú đi theo dòng chữ theo nhịp cuộn, đến cuối dòng thì nhảy xuống dòng kế, đi ngược lại. Cuối chương chúng vào tàu. Dừng cuộn thì chúng đứng yên.'
+  :'B: số câu ở lề trái là bậc thang; đoàn thú bước theo câu đang đọc. Dừng đọc hơn một giây thì chúng nằm nghỉ.';
+ cur=-1;measure();readState();sS=sT;
+ if(mode==='a'&&!RM.matches)frameA(performance.now(),false);
+}
+let active=false;
+function tick(now){
+ requestAnimationFrame(tick);
+ if(off||RM.matches)return;
+ if(dirty){readState();dirty=false;}
+ const d=sT-sS;
+ const idle=now-lastScroll>1200;
+ document.body.classList.toggle('rest',idle&&(mode==='b'||Math.abs(d)<.01));
+ if(mode==='a'){
+  const mv=Math.abs(d)>.004;
+  if(mv){sS+=d*.14;}
+  else if(sS!==sT){sS=sT;}
+  if(mv||lastMove!==0){frameA(now,mv);}
+  lastMove=mv?now:0;
+ }else{
+  const a=frameB(now,true);
+  if(!a)for(const g of groups)g.els.forEach(e=>e.classList.remove('walk'));
+ }
+}
+addEventListener('scroll',()=>{lastScroll=performance.now();dirty=true;},{passive:true});
+addEventListener('resize',()=>{measure();readState();});
+new ResizeObserver(()=>{if(art.offsetHeight!==cfg.ah){cfg.ah=art.offsetHeight;}}).observe(art);
+$('#bA').onclick=()=>{setMode('a');};
+$('#bB').onclick=()=>{setMode('b');};
+$('#bOff').onclick=e=>{off=!off;document.body.classList.toggle('hide',off);e.target.setAttribute('aria-pressed',off);e.target.textContent=off?'Bật nhân vật':'Tắt nhân vật';};
+function rmSync(){document.documentElement.classList.toggle('rm',RM.matches);}
+RM.addEventListener('change',rmSync);rmSync();
+(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{measure();readState();sS=sT;});
+setMode('a');
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
