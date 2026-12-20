@@ -42,7 +42,7 @@ def right(cur, mapimg, leg, place_note, people, prev, nxt, ptl, ptr, pc):
 <p class="kick" style="margin-top: 18px">Ở đâu</p>
 <p class="serif" style="font-weight: 600; font-size: 21px; line-height: 1.3; margin-top: 2px">Bờ đông vịnh Suez <span class="cert" style="font-size: 13px">phỏng đoán</span></p>
 <p class="small" style="margin-top: 2px">{place_note}</p>
-<button type="button" class="btn-q" style="margin-top: 10px; width: 100%; justify-content: space-between; background: var(--paper)"><span><span style="color: var(--ink3); font-weight: 400">Tuyến:</span> phía nam</span>[[i:chev-d:16]]</button>
+<div class="seg" style="display: flex; margin-top: 10px"><button type="button" class="on" style="flex: 1">Tuyến phía nam</button><button type="button" style="flex: 1">Tuyến Ả Rập</button></div>
 <p class="kick" style="margin-top: 18px; margin-bottom: 8px">Ai có mặt</p>
 <div class="ppl">{ppl}</div>
 <span style="flex: 1"></span>

@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Phác thảo Vòng 3 — Trang đọc 3 cột (1440×900 &amp; 1280×800) | Hành Trình Kinh Thánh (agy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #171513;
+    color: #EAE4D9;
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ================= STUDIO BAR (OUTSIDE APP FRAMES) ================= */
+  .studio-bar {
+    position: sticky; top: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    padding: 11px 24px;
+    background: #12100E;
+    border-bottom: 1px solid #2D2722;
+    font-size: 12.5px;
+  }
+  .studio-id { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .studio-tag {
+    padding: 3px 8px; border: 1px solid #594B3D; border-radius: 3px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #E58A70;
+  }
+  .studio-title { font-weight: 600; color: #F2ECE0; }
+  .studio-sub { color: #9A9082; font-size: 12px; }
+  .studio-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  .studio-btn {
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    height: 32px; padding: 0 13px; border: 1px solid #453C34; border-radius: 999px;
+    background: #211D19; color: #EFE8DC; font: 600 12px/1 'Be Vietnam Pro', system-ui, sans-serif;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .studio-btn:hover { background: #2D2721; border-color: #6E6053; }
+  .studio-btn.active { background: #E58A70; color: #1A1714; border-color: #E58A70; }
+  .studio-btn .swatch {
+    width: 11px; height: 11px; border-radius: 50%;
+    border: 1.5px solid currentColor; background: #FAF6EE;
+  }
+  body.is-dark .studio-btn.theme-btn .swatch { background: #1A1714; border-color: #E89B42; box-shadow: 0 0 6px #E89B42; }
+
+  .stage-wrap { padding: 30px 36px 84px; overflow-x: auto; }
+  .artboard-stack {
+    display: flex; flex-direction: column; gap: 52px; width: max-content;
+    transform-origin: top left; transition: transform 0.2s ease;
+  }
+  body.is-scaled .artboard-stack { transform: scale(0.75); margin-bottom: -440px; }
+
+  .board-col { display: flex; flex-direction: column; gap: 10px; }
+  .board-label {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 20px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #B4AA9B;
+  }
+  .board-label span:last-child {
+    font-weight: 400; letter-spacing: 0.01em; text-transform: none; color: #8A8073; font-size: 12px;
+  }
+
+  /* Optional px spec ruler bar above each frame */
+  .px-ruler {
+    display: none;
+    font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums;
+    color: #E58A70; background: #1F1B17; border: 1px dashed #4E4339; border-radius: 4px;
+    overflow: hidden;
+  }
+  body.show-rulers .px-ruler { display: grid; }
+  .px-ruler.r-1440 { width: 1440px; grid-template-columns: 212px 896px 332px; }
+  .px-ruler.r-1280 { width: 1280px; grid-template-columns: 184px 796px 300px; }
+  .px-ruler > div {
+    padding: 5px 10px; text-align: center;
+    border-right: 1px dashed #4E4339;
+  }
+  .px-ruler > div:last-child { border-right: 0; }
+
+  /* ================= DESIGN TOKENS (DESIGN.md / NOTES.md) ================= */
+  .app-frame {
+    --font-serif: 'Literata', Georgia, serif;
+    --font-ui: 'Be Vietnam Pro', system-ui, sans-serif;
+
+    --bg-desk: #EDE7DA;
+    --bg-paper: #FAF6EE;
+    --bg-plate: #F2ECE0;
+    --bg-tint: #E8E0D0;
+    --ink: #1F1B16;
+    --ink-2: #544C41;
+    --ink-3: #6B6255;
+    --rubric: #A33D29;
+    --tekhelet: #23526B;
+    --tekhelet-soft: #E1EBF0;
+    --fire: #C4731C;
+    --fire-fill: #D9822B;
+    --fire-soft: #F7E6CC;
+    --mark-gold: #F6E2A2;
+    --mark-line: #C89422;
+    --rule: #DDD4C3;
+    --rule-strong: #BBAE98;
+    --map-sea: #D4E1E6;
+    --map-land: #EAE1CE;
+    --art-bg-1: #233647;
+    --art-bg-2: #345269;
+    --art-fg: #F5EFE4;
+    --art-muted: rgba(245, 239, 228, 0.72);
+    --art-accent: #E8A64E;
+    --art-hairline: rgba(250, 246, 238, 0.34);
+
+    background: var(--bg-paper);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    border-radius: 6px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  body.is-dark .app-frame {
+    --bg-desk: #12100E;
+    --bg-paper: #1A1714;
+    --bg-plate: #211D19;
+    --bg-tint: #2B2620;
+    --ink: #EFE8DC;
+    --ink-2: #BEB4A4;
+    --ink-3: #A0968A;
+    --rubric: #E58A70;
+    --tekhelet: #86BACD;
+    --tekhelet-soft: #1D303A;
+    --fire: #EDA24C;
+    --fire-fill: #E89B42;
+    --fire-soft: #362816;
+    --mark-gold: #4A3C1A;
+    --mark-line: #B88B2E;
+    --rule: #342D26;
+    --rule-strong: #52483D;
+    --map-sea: #16232B;
+    --map-land: #2A251F;
+    --art-bg-1: #16212B;
+    --art-bg-2: #223545;
+    --art-fg: #EFE8DC;
+    --art-muted: rgba(239, 232, 220, 0.68);
+    --art-accent: #EDA24C;
+    --art-hairline: rgba(239, 232, 220, 0.2);
+  }
+
+  .frame-1440 { width: 1440px; height: 900px; }
+  .frame-1280 { width: 1280px; height: 800px; }
+
+  /* ================= FIXED 48px HEADER + 2px ACT THREAD ================= */
+  .d-header {
+    flex: none;
+    height: 48px;
+    background: var(--bg-paper);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 20;
+  }
+  .d-top {
+    height: 46px;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+  }
+  .frame-1280 .d-top { padding: 0 18px; }
+
+  .d-top-l { display: flex; align-items: center; gap: 9px; font-size: 13px; min-width: 0; }
+  .back-link { color: var(--ink-3); text-decoration: none; font-weight: 500; white-space: nowrap; }
+  .sep-slash { color: var(--rule-strong); }
+  .book-drop {
+    display: inline-flex; align-items: center; gap: 5px;
+    font: 600 15px/1 var(--font-serif); color: var(--ink); white-space: nowrap;
+  }
+  .book-drop small { font-family: var(--font-ui); font-size: 11px; color: var(--ink-3); }
+
+  .d-top-c {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 500; color: var(--ink-2); white-space: nowrap;
+  }
+  .d-top-c b {
+    color: var(--rubric); font-weight: 700; letter-spacing: 0.09em;
+    text-transform: uppercase; font-size: 10.5px;
+  }
+  .d-top-c .dot { color: var(--rule-strong); }
+  .d-top-c .num { font-variant-numeric: tabular-nums; color: var(--ink-3); font-weight: 600; }
+
+  .d-top-r { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+  .h-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    height: 30px; padding: 0 10px; border: 1px solid var(--rule); border-radius: 5px;
+    font: 500 12px/1 var(--font-ui); color: var(--ink-2); background: var(--bg-paper);
+    white-space: nowrap;
+  }
+  .h-btn.map {
+    color: var(--tekhelet); font-weight: 600;
+    border-color: color-mix(in srgb, var(--tekhelet) 38%, transparent);
+    background: var(--tekhelet-soft);
+  }
+  .h-btn .kbd {
+    font-size: 10px; color: var(--ink-3); padding: 1px 4px;
+    border: 1px solid var(--rule); border-radius: 3px;
+  }
+
+  /* 2px Segmented 6-Act Progress Thread */
+  .top-thread {
+    height: 2px; width: 100%; background: var(--bg-paper);
+    display: grid; grid-template-columns: 7fr 10fr 5fr 4fr 6fr 2fr; gap: 4px;
+  }
+  .t-seg { position: relative; height: 2px; background: var(--rule); }
+  .t-seg.done { background: var(--tekhelet); opacity: 0.62; }
+  .t-seg.now { background: var(--rule-strong); }
+  .t-seg.now::before {
+    content: ''; position: absolute; left: 0; top: 0; height: 2px;
+    background: var(--tekhelet); width: 78%;
+  }
+  .t-seg.now::after {
+    content: ''; position: absolute; left: 78%; top: -2.5px;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--fire-fill); box-shadow: 0 0 0 2px var(--bg-paper);
+    transform: translateX(-50%);
+  }
+
+  /* ================= 3-COLUMN WORKSPACE ================= */
+  .workspace {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+  }
+  .frame-1440 .workspace { grid-template-columns: 212px 1fr 332px; }
+  .frame-1280 .workspace { grid-template-columns: 184px 1fr 300px; }
+
+  /* ================= LEFT COLUMN: JOURNEY MARGIN (STICKY) ================= */
+  .col-left {
+    background: var(--bg-paper);
+    border-right: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .left-head {
+    flex: none;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 16px 12px 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .frame-1280 .left-head { padding: 13px 12px 10px 14px; }
+  .kick {
+    font: 700 10.5px/1.3 var(--font-ui); letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--ink-3);
+  }
+  .kick.rubric { color: var(--rubric); }
+  .left-count {
+    font: 600 11px/1 var(--font-ui); color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .journey-spine {
+    flex: 1;
+    min-height: 0;
+    padding: 14px 14px 12px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    position: relative;
+  }
+  .frame-1280 .journey-spine { padding: 11px 10px 10px 14px; gap: 1px; }
+
+  /* Vertical hairline spine */
+  .journey-spine::before {
+    content: '';
+    position: absolute;
+    left: 25px; top: 24px; bottom: 24px;
+    width: 1.5px;
+    background: var(--rule);
+  }
+  .frame-1280 .journey-spine::before { left: 19px; top: 20px; bottom: 20px; }
+
+  .act-item {
+    position: relative;
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 8px 7px 0;
+    font-size: 12.5px; line-height: 1.3; color: var(--ink-3);
+  }
+  .frame-1280 .act-item { padding: 5.5px 6px 5.5px 0; font-size: 11.5px; gap: 8px; }
+
+  .spine-dot {
+    position: relative; z-index: 2; flex: none;
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--bg-paper); border: 1.5px solid var(--rule-strong);
+  }
+  .act-item.done .spine-dot {
+    background: var(--tekhelet); border-color: var(--tekhelet);
+  }
+  .act-item.active {
+    color: var(--ink); font-weight: 600; padding-bottom: 5px;
+  }
+  .act-item.active .spine-dot {
+    background: var(--rubric); border-color: var(--rubric);
+    box-shadow: 0 0 0 3px var(--bg-paper);
+  }
+  .act-roman {
+    font: 700 10.5px/1 var(--font-ui); letter-spacing: 0.08em;
+    color: var(--ink-3); width: 20px; flex: none;
+  }
+  .act-item.active .act-roman { color: var(--rubric); }
+  .act-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .act-qty {
+    font: 500 10.5px/1 var(--font-ui); color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Expanded events list for active act ONLY */
+  .act-events {
+    display: flex; flex-direction: column; gap: 2px;
+    margin: 2px 0 8px;
+  }
+  .frame-1280 .act-events { margin: 1px 0 6px; gap: 1px; }
+  .ev-row {
+    position: relative;
+    display: flex; align-items: flex-start; gap: 9px;
+    padding: 5px 8px 5px 0;
+    border-radius: 4px;
+    font-size: 12px; line-height: 1.35; color: var(--ink-2);
+  }
+  .frame-1280 .ev-row { padding: 4px 6px 4px 0; font-size: 11.2px; gap: 7px; }
+  .ev-row .ev-bead {
+    position: relative; z-index: 2; flex: none;
+    width: 7px; height: 7px; border-radius: 50%;
+    margin: 4px 2px 0;
+    background: var(--bg-paper); border: 1.5px solid var(--rule-strong);
+  }
+  .ev-row.done .ev-bead { background: var(--tekhelet); border-color: var(--tekhelet); opacity: 0.72; }
+  .ev-row.done { color: var(--ink-3); }
+  .ev-row.cur {
+    background: var(--fire-soft);
+    padding: 7px 8px 7px 0;
+    margin: 2px -4px 2px 0;
+    color: var(--ink); font-weight: 600;
+  }
+  .frame-1280 .ev-row.cur { padding: 5.5px 6px 5.5px 0; }
+  .ev-row.cur .ev-bead {
+    width: 11px; height: 11px; margin: 2px 0 0;
+    background: var(--fire-fill); border: 2px solid var(--bg-paper);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--fire-fill) 35%, transparent);
+  }
+  .ev-num {
+    font: 600 11px/1.35 var(--font-ui); color: var(--ink-3);
+    font-variant-numeric: tabular-nums; flex: none; width: 16px;
+  }
+  .ev-row.cur .ev-num { color: var(--fire); }
+  .ev-txt { flex: 1; min-width: 0; }
+  .ev-txt small {
+    display: block; font-size: 10.5px; font-weight: 500; color: var(--ink-3); margin-top: 1px;
+  }
+
+  .left-foot {
+    flex: none;
+    margin-top: auto;
+    padding: 12px 16px 13px 20px;
+    border-top: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: space-between;
+    font: 500 12px/1.2 var(--font-ui); color: var(--tekhelet);
+  }
+  .frame-1280 .left-foot { padding: 10px 12px 11px 14px; font-size: 11.5px; }
+
+  /* ================= CENTER COLUMN: SCRIPTURE PAGE (SCROLLABLE) ================= */
+  .col-center {
+    background: var(--bg-paper);
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule-strong) transparent;
+  }
+  .col-center::-webkit-scrollbar { width: 6px; }
+  .col-center::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 3px; }
+  .col-center::-webkit-scrollbar-track { background: transparent; }
+
+  .center-inner {
+    padding: 20px 24px 48px;
+  }
+  .frame-1280 .center-inner { padding: 15px 18px 40px; }
+
+  /* Horizontal Editorial Opener Plate Band (keeps 4:3 art + shows 12-14 lines above fold!) */
+  .opener-plate {
+    margin: 0 auto;
+    background: var(--bg-plate);
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    box-shadow: inset 0 -3px 0 var(--bg-plate), inset 0 -4px 0 var(--rule);
+  }
+  .frame-1440 .opener-plate { max-width: 704px; padding: 18px 20px 17px; }
+  .frame-1280 .opener-plate { max-width: 656px; padding: 14px 16px 14px; }
+
+  .opener-grid {
+    display: grid;
+    align-items: start;
+  }
+  .frame-1440 .opener-grid { grid-template-columns: 312px 1fr; gap: 24px; }
+  .frame-1280 .opener-grid { grid-template-columns: 268px 1fr; gap: 20px; }
+
+  /* 4:3 Color Placeholder Block (Clean Engraved Plate — ZERO overlaid buttons!) */
+  .art-col { display: flex; flex-direction: column; gap: 6px; }
+  .art-placeholder {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 2px;
+    border: 1px solid var(--rule-strong);
+    background:
+      radial-gradient(ellipse 38% 68% at 50% 48%, rgba(232, 166, 78, 0.22), transparent 72%),
+      linear-gradient(160deg, var(--art-bg-1) 0%, var(--art-bg-2) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 18px;
+    overflow: hidden;
+  }
+  /* Fine engraved double inner frame */
+  .art-placeholder::after {
+    content: '';
+    position: absolute; inset: 6px;
+    border: 1px solid var(--art-hairline);
+    pointer-events: none;
+  }
+  /* Subtle vertical sea-parting composition lines */
+  .art-placeholder::before {
+    content: '';
+    position: absolute;
+    left: 50%; top: 14px; bottom: 14px; width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(232, 166, 78, 0.4), transparent);
+    pointer-events: none;
+  }
+  .art-ratio-tag {
+    position: relative; z-index: 1;
+    font: 700 10px/1 var(--font-ui); letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--art-accent);
+    margin-bottom: 8px;
+  }
+  .art-ph-title {
+    position: relative; z-index: 1;
+    font: 500 17px/1.3 var(--font-serif); color: var(--art-fg);
+    margin-bottom: 5px;
+  }
+  .frame-1280 .art-ph-title { font-size: 15px; }
+  .art-ph-desc {
+    position: relative; z-index: 1;
+    font: italic 400 12px/1.45 var(--font-serif); color: var(--art-muted);
+    max-width: 210px;
+  }
+  .art-caption {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 11px; color: var(--ink-3);
+  }
+  .art-caption a {
+    color: var(--tekhelet); text-decoration: none; font-weight: 600; white-space: nowrap;
+  }
+
+  /* Opener Right Side: Kicker, Title (line-height 1.24!), Lede, 1-line Route Cue */
+  .meta-col { display: flex; flex-direction: column; gap: 9px; padding-top: 2px; }
+  .frame-1280 .meta-col { gap: 7px; }
+  .ev-kicker {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    font: 700 10.5px/1.3 var(--font-ui); letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--rubric);
+  }
+  .ev-kicker .ref {
+    color: var(--ink-3); font-weight: 600; letter-spacing: 0.04em; text-transform: none;
+    font-size: 11.5px; font-variant-numeric: tabular-nums;
+  }
+  .ev-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-variation-settings: "opsz" 72;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .frame-1440 .ev-title { font-size: 32px; line-height: 1.24; }
+  .frame-1280 .ev-title { font-size: 28px; line-height: 1.24; }
+
+  .ev-lede {
+    margin: 0;
+    font-family: var(--font-serif); font-style: italic; font-weight: 400;
+    color: var(--ink-2); text-wrap: pretty;
+  }
+  .frame-1440 .ev-lede { font-size: 15.5px; line-height: 1.56; }
+  .frame-1280 .ev-lede { font-size: 14.5px; line-height: 1.52; }
+
+  /* Single-line in-flow route cue (no duplicate map box in 3-col mode!) */
+  .route-cue {
+    margin-top: 6px;
+    padding-top: 9px;
+    border-top: 1px solid var(--rule);
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px;
+    font: 500 12.5px/1.4 var(--font-ui); color: var(--ink-2);
+  }
+  .frame-1280 .route-cue { margin-top: 4px; padding-top: 7px; font-size: 12px; }
+  .cue-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--fire-fill);
+    display: inline-block; align-self: center; flex: none;
+  }
+  .cue-place { color: var(--tekhelet); border-bottom: 1px dotted var(--tekhelet); font-weight: 600; }
+  .cue-cert { font: italic 400 12px/1.3 var(--font-serif); color: var(--ink-3); }
+
+  /* Scripture Body (640px at 1440, 620px at 1280 — ≥ 600px!) */
+  .scripture-wrap { margin: 0 auto; }
+  .frame-1440 .scripture-wrap { max-width: 640px; padding-top: 18px; }
+  .frame-1280 .scripture-wrap { max-width: 620px; padding-top: 14px; }
+
+  .ch-rule {
+    display: flex; align-items: center; gap: 14px;
+    margin: 0 0 14px;
+    font: 700 10.5px/1 var(--font-ui); letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .frame-1280 .ch-rule { margin-bottom: 11px; }
+  .ch-rule::before, .ch-rule::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+
+  .verses {
+    font-family: var(--font-serif); font-weight: 400; color: var(--ink);
+    text-wrap: pretty;
+  }
+  .frame-1440 .verses { font-size: 18.5px; line-height: 1.82; font-variation-settings: "opsz" 19; }
+  .frame-1280 .verses { font-size: 18px; line-height: 1.80; font-variation-settings: "opsz" 18; }
+  .verses p { margin: 0 0 13px; }
+  .verses p:last-child { margin-bottom: 0; }
+
+  .vnum {
+    font: 600 11px/1 var(--font-ui); color: var(--rubric);
+    vertical-align: 0.36em; margin-right: 0.26em;
+    font-variant-numeric: tabular-nums;
+  }
+  .v-mark {
+    background: var(--mark-gold);
+    border-bottom: 1.5px solid var(--mark-line);
+    border-radius: 2px;
+    padding: 1px 0;
+  }
+
+  .end-stay {
+    margin-top: 26px;
+    padding: 11px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 12.5px; color: var(--ink-2);
+  }
+  .end-stay .next-lnk { color: var(--tekhelet); font-weight: 600; white-space: nowrap; }
+
+  /* ================= RIGHT COLUMN: CARTOGRAPHIC MARGINALIA (STICKY, ZERO CLIP!) ================= */
+  .col-right {
+    background: var(--bg-paper);
+    border-left: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .r-act {
+    flex: none;
+    padding: 16px 24px 12px;
+  }
+  .frame-1280 .r-act { padding: 13px 20px 10px; }
+  .r-act-top {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    margin-bottom: 3px;
+  }
+  .r-act-num {
+    font: 600 11.5px/1 var(--font-ui); color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .r-act-title {
+    margin: 0;
+    font: 600 18.5px/1.3 var(--font-serif); color: var(--ink);
+  }
+  .frame-1280 .r-act-title { font-size: 17px; }
+
+  /* Fixed-geometry Preview Map (zero layout shift, preview-only!) */
+  .r-map-block {
+    flex: none;
+    padding: 0 24px 14px;
+  }
+  .frame-1280 .r-map-block { padding: 0 20px 11px; }
+  .r-map-frame {
+    position: relative;
+    width: 100%;
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--map-sea);
+    cursor: pointer;
+  }
+  .frame-1440 .r-map-frame { height: 162px; }
+  .frame-1280 .r-map-frame { height: 144px; }
+  .r-map-frame::after {
+    content: ''; position: absolute; inset: 4px;
+    border: 1px solid rgba(31, 27, 22, 0.08); pointer-events: none;
+  }
+  body.is-dark .r-map-frame::after { border-color: rgba(239, 232, 220, 0.1); }
+
+  .r-map-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 7px;
+    font-size: 11px; color: var(--ink-3);
+  }
+  .r-map-open {
+    color: var(--tekhelet); font-weight: 600; text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* Reserved-height Where & Route section */
+  .r-sec {
+    flex: none;
+    padding: 13px 24px;
+    border-top: 1px solid var(--rule);
+  }
+  .frame-1280 .r-sec { padding: 11px 20px; }
+  .r-sec.where-sec { min-height: 96px; }
+  .r-sec.people-sec { min-height: 68px; }
+
+  .where-name-row {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px;
+    margin-top: 5px;
+  }
+  .where-name {
+    font: 600 17px/1.3 var(--font-serif); color: var(--ink);
+  }
+  .frame-1280 .where-name { font-size: 16px; }
+  .cert-pill {
+    font: italic 500 12.5px/1.2 var(--font-serif); color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .where-sub {
+    font: 400 12px/1.4 var(--font-ui); color: var(--ink-3);
+    margin-top: 2px;
+  }
+
+  /* Route hypothesis segmented toggle (changes preview only, never moves reading anchor!) */
+  .route-seg {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+    margin-top: 10px;
+    padding: 3px;
+    border-radius: 6px;
+    background: var(--bg-plate);
+    border: 1px solid var(--rule);
+  }
+  .route-opt {
+    height: 28px; border: 0; border-radius: 4px;
+    background: transparent; color: var(--ink-2);
+    font: 500 11.5px/1 var(--font-ui);
+    cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
+  }
+  .route-opt.active {
+    background: var(--bg-paper); color: var(--tekhelet); font-weight: 600;
+    box-shadow: 0 1px 2px rgba(31, 27, 22, 0.08), 0 0 0 1px var(--rule-strong);
+  }
+  .anchor-note {
+    margin-top: 6px;
+    font: 500 10.5px/1.3 var(--font-ui); color: var(--ink-3);
+    min-height: 14px;
+  }
+  .anchor-note.lit { color: var(--tekhelet); }
+
+  /* People present */
+  .people-list {
+    margin-top: 6px;
+    display: flex; flex-wrap: wrap; gap: 6px 10px;
+    font: 500 14px/1.45 var(--font-serif); color: var(--ink);
+  }
+  .frame-1280 .people-list { font-size: 13.5px; }
+  .person-link {
+    border-bottom: 1px dotted var(--rule-strong);
+    cursor: pointer;
+  }
+  .person-sep { color: var(--rule-strong); }
+
+  /* Right Footer: Prev / Next pinned cleanly at bottom */
+  .r-nav {
+    flex: none;
+    margin-top: auto;
+    border-top: 1px solid var(--rule);
+    background: var(--bg-plate);
+    padding: 11px 24px 13px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .frame-1280 .r-nav { padding: 9px 20px 11px; gap: 6px; }
+  .nav-prev {
+    display: flex; align-items: baseline; gap: 7px;
+    font: 500 12px/1.3 var(--font-ui); color: var(--ink-3);
+    padding-bottom: 7px; border-bottom: 1px solid var(--rule);
+  }
+  .nav-prev .n { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .nav-next {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .nav-next-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .nav-next-title {
+    font: 600 14.5px/1.3 var(--font-serif); color: var(--ink);
+    display: flex; align-items: baseline; gap: 6px;
+  }
+  .nav-next-title .n {
+    font: 700 11.5px/1 var(--font-ui); color: var(--rubric);
+    font-variant-numeric: tabular-nums;
+  }
+  .nav-arrow { font-size: 16px; color: var(--rubric); flex: none; }
+
+  /* SVG Route toggle styling */
+  .route-south-line { stroke: var(--tekhelet); stroke-width: 2.6; stroke-dasharray: none; opacity: 1; transition: opacity 0.25s ease; }
+  .route-arabia-line { stroke: var(--tekhelet); stroke-width: 1.4; stroke-dasharray: 4 3; opacity: 0.45; transition: opacity 0.25s ease; }
+  .pin-arabia { opacity: 0.35; transition: opacity 0.25s ease; }
+  .pin-south { opacity: 1; transition: opacity 0.25s ease; }
+
+  .app-frame[data-route="arabia"] .route-south-line { stroke-width: 1.4; stroke-dasharray: 4 3; opacity: 0.42; }
+  .app-frame[data-route="arabia"] .route-arabia-line { stroke-width: 2.6; stroke-dasharray: none; opacity: 1; }
+  .app-frame[data-route="arabia"] .pin-south { opacity: 0.35; }
+  .app-frame[data-route="arabia"] .pin-arabia { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="studio-bar">
+  <div class="studio-id">
+    <span class="studio-tag">agy · Vòng 3</span>
+    <span class="studio-title">Ấn phẩm chú giải ba cột — Sự kiện 21 "Vượt Biển Đỏ" (Xuất 14)</span>
+    <span class="studio-sub">Nền giấy thống nhất · Đầu trang 48px + sợi chỉ 2px · Tờ phụ bản ngang 4:3 · Chữ TT1925 thật · Cuộn được cột giữa</span>
+  </div>
+  <div class="studio-controls">
+    <button type="button" class="studio-btn theme-btn" id="btn-theme" aria-pressed="false">
+      <span class="swatch"></span>
+      <span id="theme-lbl">Đang xem: Sáng (Giấy Bông) → Chuyển Tối</span>
+    </button>
+    <button type="button" class="studio-btn" id="btn-rulers" aria-pressed="false">Hiện vạch đo px</button>
+    <button type="button" class="studio-btn" id="btn-scale" aria-pressed="false">Thu gọn 75%</button>
+  </div>
+</div>
+
+<div class="stage-wrap">
+  <div class="artboard-stack">
+
+    <!-- ==================== FRAME 1: 1440 x 900 ==================== -->
+    <div class="board-col">
+      <div class="board-label">
+        <span>Khung 1 · Máy tính 1440 × 900 (Ba cột: 212 · 896 [chữ 640] · 332 px)</span>
+        <span>Tranh giữ chỗ 4:3 (312×234) + 13–14 dòng Xuất 14 hiện ngay màn đầu · Cột phải dư &gt;300px, không cắt chữ</span>
+      </div>
+      <div class="px-ruler r-1440">
+        <div>Trái: 212 px (sticky)</div>
+        <div>Giữa: 896 px — Phụ bản 704 px · Vùng chữ 640 px (lề 128 px × 2)</div>
+        <div>Phải: 332 px (lõi 284 px, sticky)</div>
+      </div>
+
+      <div class="app-frame frame-1440" data-route="south">
+        <!-- Fixed 48px Header + 2px Act Thread -->
+        <div class="d-header">
+          <header class="d-top">
+            <div class="d-top-l">
+              <a class="back-link" href="#lib">← Thư viện</a>
+              <span class="sep-slash">/</span>
+              <span class="book-drop">Xuất Ê-díp-tô Ký <small>▾</small></span>
+            </div>
+            <div class="d-top-c">
+              <b>Hồi III · Ra khỏi Ai Cập</b>
+              <span class="dot">·</span>
+              <span class="num">21 / 34</span>
+              <span class="dot">·</span>
+              <span class="js-header-place">Bờ đông vịnh Suez</span>
+            </div>
+            <div class="d-top-r">
+              <span class="h-btn map">Bản đồ</span>
+              <span class="h-btn">Tìm <span class="kbd">⌘K</span></span>
+              <span class="h-btn">TT1925 ▾</span>
+              <span class="h-btn">Aa</span>
+            </div>
+          </header>
+          <div class="top-thread" aria-label="Tiến trình 6 hồi Xuất Ê-díp-tô Ký">
+            <div class="t-seg done"></div>
+            <div class="t-seg done"></div>
+            <div class="t-seg now"></div>
+            <div class="t-seg"></div>
+            <div class="t-seg"></div>
+            <div class="t-seg"></div>
+          </div>
+        </div>
+
+        <div class="workspace">
+          <!-- LEFT COLUMN (212px, sticky) -->
+          <aside class="col-left" aria-label="Hành trình theo hồi">
+            <div class="left-head">
+              <span class="kick">Hành trình</span>
+              <span class="left-count">6 hồi</span>
+            </div>
+            <div class="journey-spine">
+              <div class="act-item done">
+                <span class="spine-dot"></span>
+                <span class="act-roman">I</span>
+                <span class="act-name">Môi-se được gọi</span>
+                <span class="act-qty">7</span>
+              </div>
+              <div class="act-item done">
+                <span class="spine-dot"></span>
+                <span class="act-roman">II</span>
+                <span class="act-name">Mười tai vạ</span>
+                <span class="act-qty">10</span>
+              </div>
+              <div class="act-item active">
+                <span class="spine-dot"></span>
+                <span class="act-roman">III</span>
+                <span class="act-name">Ra khỏi Ai Cập</span>
+                <span class="act-qty">5</span>
+              </div>
+              <div class="act-events">
+                <div class="ev-row done">
+                  <span class="ev-bead"></span>
+                  <span class="ev-num">18</span>
+                  <span class="ev-txt">Lễ Vượt Qua và ra đi</span>
+                </div>
+                <div class="ev-row done">
+                  <span class="ev-bead"></span>
+                  <span class="ev-num">19</span>
+                  <span class="ev-txt">Biệt riêng con đầu lòng</span>
+                </div>
+                <div class="ev-row done">
+                  <span class="ev-bead"></span>
+                  <span class="ev-num">20</span>
+                  <span class="ev-txt">Trụ mây, trụ lửa</span>
+                </div>
+                <div class="ev-row cur">
+                  <span class="ev-bead"></span>
+                  <span class="ev-num">21</span>
+                  <span class="ev-txt">Vượt Biển Đỏ<small>Xuất 14:1–31</small></span>
+                </div>
+                <div class="ev-row">
+                  <span class="ev-bead"></span>
+                  <span class="ev-num">22</span>
+                  <span class="ev-txt">Bài ca của Môi-se</span>
+                </div>
+              </div>
+              <div class="act-item">
+                <span class="spine-dot"></span>
+                <span class="act-roman">IV</span>
+                <span class="act-name">Đồng vắng</span>
+                <span class="act-qty">4</span>
+              </div>
+              <div class="act-item">
+                <span class="spine-dot"></span>
+                <span class="act-roman">V</span>
+                <span class="act-name">Núi Si-na-i</span>
+                <span class="act-qty">6</span>
+              </div>
+              <div class="act-item">
+                <span class="spine-dot"></span>
+                <span class="act-roman">VI</span>
+                <span class="act-name">Đền Tạm</span>
+                <span class="act-qty">2</span>
+              </div>
+            </div>
+            <div class="left-foot">
+              <span>Mục lục cả sách (34)</span>
+              <span>↗</span>
+            </div>
+          </aside>
+
+          <!-- CENTER COLUMN (896px, scrollable) -->
+          <main class="col-center">
+            <div class="center-inner">
+              <!-- Horizontal Editorial Plate Opener -->
+              <section class="opener-plate">
+                <div class="opener-grid">
+                  <div class="art-col">
+                    <div class="art-placeholder" role="img" aria-label="Khung giữ chỗ tranh 4:3 — Vượt Biển Đỏ">
+                      <span class="art-ratio-tag">Khung giữ chỗ · 4 : 3</span>
+                      <div class="art-ph-title">Phụ bản XXI · Vượt Biển Đỏ</div>
+                      <div class="art-ph-desc">Tranh phác nét mực: Môi-se giơ gậy, nước rẽ hai vách, trụ lửa soi đường</div>
+                    </div>
+                    <div class="art-caption">
+                      <span>Phụ bản XXI · 312 × 234 px</span>
+                      <a href="#plate">Xem tranh lớn ↗</a>
+                    </div>
+                  </div>
+                  <div class="meta-col">
+                    <div class="ev-kicker">
+                      <span>21 · Ra khỏi Ai Cập</span>
+                      <span class="ref">Xuất 14:1–31</span>
+                    </div>
+                    <h1 class="ev-title">Vượt Biển Đỏ</h1>
+                    <p class="ev-lede">Bị quân Pha-ra-ôn đuổi theo, dân đi qua giữa biển trên đất khô. Nước trở lại phủ lấp xe binh Ai Cập.</p>
+                    <div class="route-cue">
+                      <span class="cue-dot"></span>
+                      <span>Ê-tam →</span>
+                      <span class="cue-place js-cue-place">Bờ đông vịnh Suez</span>
+                      <span class="cue-cert">· phỏng đoán</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Real Exodus 14 Text (static/text/vi1925/Exod.json) -->
+              <article class="scripture-wrap">
+                <div class="ch-rule">Chương 14 · TT1925</div>
+                <div class="verses">
+                  <p><span class="vnum">1</span>Đức Giê-hô-va phán cùng Môi-se rằng: <span class="vnum">2</span>Hãy truyền cho dân Y-sơ-ra-ên trở lại đóng trại tại trước Phi-Ha-hi-rốt, ngang Ba-anh-Sê-phôn, giữa khoảng Mít-đôn và biển. Các ngươi hãy đóng trại đối diện nơi nầy, gần biển. <span class="vnum">3</span>Chắc Pha-ra-ôn sẽ nói về dân Y-sơ-ra-ên rằng: Dân đó lạc đường bị khốn trong đồng vắng rồi. <span class="vnum">4</span>Ta sẽ làm cho Pha-ra-ôn cứng lòng, người sẽ đuổi theo dân đó; nhưng ta sẽ vì Pha-ra-ôn và cả toán binh người được rạng danh; người Ê-díp-tô sẽ biết ta là Đức Giê-hô-va. Dân Y-sơ-ra-ên bèn làm như vậy.</p>
+
+                  <p><span class="vnum">5</span>Vả, họ báo cùng vua Ê-díp-tô rằng dân Hê-bơ-rơ đã trốn đi rồi. Lòng Pha-ra-ôn và quần thần đối cùng dân đó bèn thay đổi, nói rằng: Chúng ta đã làm chi vậy, tha dân Y-sơ-ra-ên đi để khỏi phục dịch ta nữa sao? <span class="vnum">6</span>Pha-ra-ôn bèn thắng xe và đem dân mình theo. <span class="vnum">7</span>Người đem sáu trăm xe thượng hạng và hết thảy xe trong xứ Ê-díp-tô, trên mỗi xe đều có chiến binh cả. <span class="vnum">8</span>Đức Giê-hô-va làm cho Pha-ra-ôn, vua xứ Ê-díp-tô, cứng lòng, đuổi theo dân Y-sơ-ra-ên; nhưng dân nầy đã ra đi một cách dạn dĩ. <span class="vnum">9</span>Người Ê-díp-tô và cả ngựa xe, lính kỵ, cùng toán binh của Pha-ra-ôn đều đuổi theo dân Y-sơ-ra-ên, gặp đang đóng đồn nơi bờ biển, gần Phi-ha-hi-rốt, ngang Ba-anh-Sê-phôn.</p>
+
+                  <p><span class="vnum">10</span>Vả, khi Pha-ra-ôn đến gần, dân Y-sơ-ra-ên ngước mắt lên, thấy dân Ê-díp-tô đuổi theo, bèn lấy làm hãi hùng, kêu van Đức Giê-hô-va. <span class="vnum">11</span>Chúng lại nói cùng Môi-se rằng: Xứ Ê-díp-tô há chẳng có nơi mộ phần, nên nỗi người mới dẫn chúng tôi vào đồng vắng đặng chết sao? Người đưa chúng tôi ra xứ Ê-díp-tô để làm chi? <span class="vnum">12</span>Chúng tôi há chẳng có nói cùng người tại xứ Ê-díp-tô rằng: Để mặc chúng tôi phục dịch dân Ê-díp-tô, vì thà rằng phục dịch họ còn hơn phải chết nơi đồng vắng? <span class="v-mark"><span class="vnum">13</span>Môi-se đáp cùng dân sự rằng: Chớ sợ chi, hãy ở đó, rồi ngày nay xem sự giải cứu Đức Giê-hô-va sẽ làm cho các ngươi; vì người Ê-díp-tô mà các ngươi ngó thấy ngày nay, thì chẳng bao giờ ngó thấy nữa. <span class="vnum">14</span>Đức Giê-hô-va sẽ chiến cự cho, còn các ngươi cứ yên lặng.</span></p>
+
+                  <p><span class="vnum">15</span>Đức Giê-hô-va phán cùng Môi-se rằng: Sao ngươi kêu van ta? Hãy bảo dân Y-sơ-ra-ên cứ đi; <span class="vnum">16</span>còn ngươi hãy giơ gậy lên, đưa tay trên mặt biển, phân rẽ nước ra, thì dân Y-sơ-ra-ên sẽ xuống biển đi như trên đất cạn. <span class="vnum">17</span>Còn ta sẽ làm cho dân Ê-díp-tô cứng lòng theo dân Y-sơ-ra-ên xuống biển, rồi ta sẽ được rạng danh vì Pha-ra-ôn, cả đạo binh, binh xa, và lính kỵ người. <span class="vnum">18</span>Khi nào ta được rạng danh vì Pha-ra-ôn, binh xa, cùng lính kỵ người, thì người Ê-díp-tô sẽ rõ ràng ta là Đức Giê-hô-va vậy. <span class="vnum">19</span>Thiên sứ của Đức Chúa Trời đã đi trước trại quân của dân Y-sơ-ra-ên lộn lại đi sau; còn trụ mây vốn đi trước trại quân, lại ở về sau; <span class="vnum">20</span>trụ mây đứng về giữa khoảng trại người Ê-díp-tô và trại dân Y-sơ-ra-ên, làm áng mây tối tăm cho đàng nầy, soi sáng ban đêm cho đàng kia; nên trọn cả đêm hai trại chẳng hề xáp gần nhau được.</p>
+
+                  <p><span class="vnum">21</span>Vả, Môi-se giơ tay ra trên biển, Đức Giê-hô-va dẫn trận gió đông thổi mạnh đến đùa biển lại trọn cả đêm; Ngài làm cho biển bày ra khô, nước phân rẽ. <span class="vnum">22</span>Dân Y-sơ-ra-ên xuống biển, đi như trên đất cạn; còn nước làm thành một tấm vách ngăn bên hữu và bên tả. <span class="vnum">23</span>Người Ê-díp-tô bèn đuổi theo; hết thảy ngựa, binh xa cùng lính kỵ của Pha-ra-ôn đều theo xuống giữa biển. <span class="vnum">24</span>Vả, đến canh sáng, Đức Giê-hô-va ở trong lòng trụ mây và lửa, nhìn ra thấy trại quân Ê-díp-tô, bèn làm cho họ phải rối loạn. <span class="vnum">25</span>Ngài tháo bánh xe của họ, khiến dẫn dắt cực nhọc. Người Ê-díp-tô bèn nói nhau rằng: Ta hãy trốn khỏi dân Y-sơ-ra-ên đi, vì Đức Giê-hô-va thế dân đó mà chiến cự cùng chúng ta.</p>
+
+                  <p><span class="vnum">26</span>Đức Giê-hô-va phán cùng Môi-se rằng: Hãy giơ tay ngươi ra trên biển, nước sẽ trở lấp người Ê-díp-tô, binh xa và lính kỵ của chúng nó. <span class="vnum">27</span>Môi-se bèn giơ tay mình ra trên biển, lối sáng mai, nước trở lấp phủ đáy biển lại, người Ê-díp-tô chạy trốn bị nước chận; vậy Đức Giê-hô-va xô họ xuống giữa biển. <span class="vnum">28</span>Thế thì, nước trở lại bao phủ binh xa, lính kỵ của cả đạo binh Pha-ra-ôn đã theo dân Y-sơ-ra-ên xuống biển, chẳng còn sót lại một ai. <span class="vnum">29</span>Song dân Y-sơ-ra-ên đi giữa biển như trên đất cạn; nước làm thành vách ngăn bên hữu và bên tả. <span class="vnum">30</span>Trong ngày đó, Đức Giê-hô-va giải cứu dân Y-sơ-ra-ên thoát khỏi tay người Ê-díp-tô; dân ấy thấy người Ê-díp-tô chết trên bãi biển. <span class="vnum">31</span>Dân Y-sơ-ra-ên thấy việc lớn lao mà Đức Giê-hô-va đã làm cho người Ê-díp-tô, nên kính sợ Ngài, tin Ngài và Môi-se, là tôi tớ Ngài.</p>
+                </div>
+
+                <div class="end-stay">
+                  <span><span class="cue-dot" style="margin-right:6px;"></span>Vẫn ở <strong class="js-cue-place">Bờ đông vịnh Suez</strong> · <em>phỏng đoán</em></span>
+                  <span class="next-lnk">Tiếp theo: 22 · Bài ca của Môi-se →</span>
+                </div>
+              </article>
+            </div>
+          </main>
+
+          <!-- RIGHT COLUMN (332px, sticky, zero clipping) -->
+          <aside class="col-right" aria-label="Bản đồ và bối cảnh sự kiện">
+            <div class="r-act">
+              <div class="r-act-top">
+                <span class="kick rubric">Hồi III / VI</span>
+                <span class="r-act-num">21 / 34</span>
+              </div>
+              <h2 class="r-act-title">Ra khỏi Ai Cập</h2>
+            </div>
+
+            <div class="r-map-block">
+              <div class="r-map-frame" title="Mở Tờ Hải Đồ (xem trước, không đổi câu đang đọc)">
+                <svg viewBox="0 0 284 162" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                  <rect width="284" height="162" fill="var(--map-sea)" />
+                  <!-- Egypt mainland (West) -->
+                  <path d="M0,0 L88,0 L94,28 L112,68 L138,118 L162,162 L0,162 Z" fill="var(--map-land)" stroke="var(--rule-strong)" stroke-width="1" />
+                  <!-- Sinai Peninsula (Center-East) -->
+                  <path d="M108,0 L218,0 L224,36 L206,86 L186,128 L168,142 L144,104 L124,62 L106,24 Z" fill="var(--map-land)" stroke="var(--rule-strong)" stroke-width="1" />
+                  <!-- Midian / Arabia (Far East) -->
+                  <path d="M236,0 L284,0 L284,162 L198,162 L214,112 L232,56 Z" fill="var(--map-land)" stroke="var(--rule-strong)" stroke-width="1" />
+                  <!-- Subtle relief contour hints -->
+                  <g fill="none" stroke="var(--rule)" stroke-width="0.9" opacity="0.7">
+                    <path d="M18,54 Q52,60 80,82" /><path d="M148,52 Q170,66 178,96" /><path d="M244,68 Q262,88 272,118" />
+                  </g>
+                  <!-- Route lines: Southern (default solid) & Arabia (alt dashed) -->
+                  <path class="route-arabia-line" d="M74,26 Q138,34 214,72 Q226,78 238,88" fill="none" stroke-linecap="round" />
+                  <path class="route-south-line" d="M74,26 Q98,42 126,78 Q144,100 156,120" fill="none" stroke-linecap="round" />
+                  <!-- Origin: Etham -->
+                  <circle cx="74" cy="26" r="3.5" fill="var(--bg-paper)" stroke="var(--tekhelet)" stroke-width="1.8" />
+                  <text x="26" y="29" font-family="Be Vietnam Pro" font-size="9.5" font-weight="600" fill="var(--ink-3)">Ê-tam</text>
+                  <!-- Sea label -->
+                  <text x="116" y="138" font-family="Literata" font-style="italic" font-size="9.5" fill="var(--tekhelet)" opacity="0.85">Vịnh Suez</text>
+                  <!-- Pin: Southern candidate (Ayun Musa) -->
+                  <g class="pin-south">
+                    <circle cx="126" cy="78" r="12" fill="var(--fire-fill)" opacity="0.24" />
+                    <circle cx="126" cy="78" r="5" fill="var(--fire-fill)" stroke="var(--bg-paper)" stroke-width="1.8" />
+                    <rect x="135" y="67" width="128" height="20" rx="3" fill="var(--bg-paper)" stroke="var(--rule-strong)" stroke-width="0.9" opacity="0.95" />
+                    <text x="142" y="80" font-family="Be Vietnam Pro" font-size="9" font-weight="700" fill="var(--ink)">Bờ đông vịnh Suez ?</text>
+                  </g>
+                  <!-- Pin: Arabia candidate (Nuweiba / Aqaba) -->
+                  <g class="pin-arabia">
+                    <circle cx="214" cy="72" r="11" fill="var(--fire-fill)" opacity="0.22" />
+                    <circle cx="214" cy="72" r="4.8" fill="var(--fire-fill)" stroke="var(--bg-paper)" stroke-width="1.8" />
+                    <text x="180" y="56" font-family="Be Vietnam Pro" font-size="9" font-weight="700" fill="var(--ink)">Vịnh Aqaba ?</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="r-map-bar">
+                <span>Xem trước · không đổi chỗ đọc</span>
+                <a class="r-map-open" href="#atlas">Tờ Hải Đồ ↗</a>
+              </div>
+            </div>
+
+            <div class="r-sec where-sec">
+              <span class="kick">Ở đâu</span>
+              <div class="where-name-row">
+                <span class="where-name js-where-name">Bờ đông vịnh Suez</span>
+                <span class="cert-pill">· phỏng đoán</span>
+              </div>
+              <div class="where-sub js-where-sub">Từ Ê-tam · Ứng viên Ayun Musa</div>
+              <div class="route-seg" role="group" aria-label="Giả thuyết tuyến đường">
+                <button type="button" class="route-opt active" data-set-route="south">Tuyến phía nam</button>
+                <button type="button" class="route-opt" data-set-route="arabia">Tuyến Ả Rập</button>
+              </div>
+              <div class="anchor-note js-anchor-note">Đang neo câu: Xuất 14:13</div>
+            </div>
+
+            <div class="r-sec people-sec">
+              <span class="kick">Ai có mặt</span>
+              <div class="people-list">
+                <span class="person-link">Môi-se</span>
+                <span class="person-sep">·</span>
+                <span class="person-link">Pha-ra-ôn</span>
+                <span class="person-sep">·</span>
+                <span class="person-link">Dân Y-sơ-ra-ên</span>
+              </div>
+            </div>
+
+            <div class="r-nav">
+              <div class="nav-prev">
+                <span>‹</span>
+                <span class="n">20</span>
+                <span>Trụ mây, trụ lửa</span>
+              </div>
+              <div class="nav-next">
+                <div class="nav-next-meta">
+                  <span class="kick rubric">Tiếp theo</span>
+                  <div class="nav-next-title"><span class="n">22</span><span>Bài ca của Môi-se</span></div>
+                </div>
+                <span class="nav-arrow">→</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== FRAME 2: 1280 x 800 ==================== -->
+    <div class="board-col">
+      <div class="board-label">
+        <span>Khung 2 · Máy tính xách tay 1280 × 800 (Ba cột thu gọn: 184 · 796 [chữ 620] · 300 px)</span>
+        <span>Tranh 4:3 (268×201) + 11–12 dòng Xuất 14 ngay màn đầu · Cột phải cao ~518/752px, hoàn toàn không cắt cụt</span>
+      </div>
+      <div class="px-ruler r-1280">
+        <div>Trái: 184 px (sticky)</div>
+        <div>Giữa: 796 px — Phụ bản 656 px · Vùng chữ 620 px (lề 88 px × 2)</div>
+        <div>Phải: 300 px (lõi 260 px, sticky)</div>
+      </div>
+
+      <div class="app-frame frame-1280" data-route="south">
+        <div class="d-header">
+          <header class="d-top">
+            <div class="d-top-l">
+              <a class="back-link" href="#lib">← Thư viện</a>
+              <span class="sep-slash">/</span>
+              <span class="book-drop">Xuất Ê-díp-tô Ký <small>▾</small></span>
+            </div>
+            <div class="d-top-c">
+              <b>Hồi III · Ra khỏi Ai Cập</b>
+              <span class="dot">·</span>
+              <span class="num">21 / 34</span>
+              <span class="dot">·</span>
+              <span class="js-header-place">Bờ đông vịnh Suez</span>
+            </div>
+            <div class="d-top-r">
+              <span class="h-btn map">Bản đồ</span>
+              <span class="h-btn">Tìm</span>
+              <span class="h-btn">TT1925 ▾</span>
+              <span class="h-btn">Aa</span>
+            </div>
+          </header>
+          <div class="top-thread" aria-label="Tiến trình 6 hồi Xuất Ê-díp-tô Ký">
+            <div class="t-seg done"></div>
+            <div class="t-seg done"></div>
+            <div class="t-seg now"></div>
+            <div class="t-seg"></div>
+            <div class="t-seg"></div>
+            <div class="t-seg"></div>
+          </div>
+        </div>
+
+        <div class="workspace">
+          <!-- LEFT COLUMN (184px) -->
+          <aside class="col-left" aria-label="Hành trình theo hồi">
+            <div class="left-head">
+              <span class="kick">Hành trình</span>
+              <span class="left-count">6 hồi</span>
+            </div>
+            <div class="journey-spine">
+              <div class="act-item done">
+                <span class="spine-dot"></span>
+                <span class="act-roman">I</span>
+                <span class="act-name">Môi-se được gọi</span>
+              </div>
+              <div class="act-item done">
+                <span class="spine-dot"></span>
+                <span class="act-roman">II</span>
+                <span class="act-name">Mười tai vạ</span>
+              </div>
+              <div class="act-item active">
+                <span class="spine-dot"></span>
+                <span class="act-roman">III</span>
+                <span class="act-name">Ra khỏi Ai Cập</span>
+              </div>
+              <div class="act-events">
+                <div class="ev-row done">
+                  <span class="ev-bead"></span>
+                  <span class="ev-num">18</span>
+                  <span class="ev-txt">Lễ Vượt Qua</span>
+                </div>
+                <div class="ev-row done">
+                  <span class="ev-bead"></span>
+                  <span class="ev-num">19</span>
+                  <span class="ev-txt">Con đầu lòng</span>
+                </div>
+                <div class="ev-row done">
+                  <span class="ev-bead"></span>
+                  <span class="ev-num">20</span>
+                  <span class="ev-txt">Trụ mây, trụ lửa</span>
+                </div>
+                <div class="ev-row cur">
+                  <span class="ev-bead"></span>
+                  <span class="ev-num">21</span>
+                  <span class="ev-txt">Vượt Biển Đỏ<small>Xuất 14</small></span>
+                </div>
+                <div class="ev-row">
+                  <span class="ev-bead"></span>
+                  <span class="ev-num">22</span>
+                  <span class="ev-txt">Bài ca Môi-se</span>
+                </div>
+              </div>
+              <div class="act-item">
+                <span class="spine-dot"></span>
+                <span class="act-roman">IV</span>
+                <span class="act-name">Đồng vắng</span>
+              </div>
+              <div class="act-item">
+                <span class="spine-dot"></span>
+                <span class="act-roman">V</span>
+                <span class="act-name">Núi Si-na-i</span>
+              </div>
+              <div class="act-item">
+                <span class="spine-dot"></span>
+                <span class="act-roman">VI</span>
+                <span class="act-name">Đền Tạm</span>
+              </div>
+            </div>
+            <div class="left-foot">
+              <span>Mục lục (34)</span>
+              <span>↗</span>
+            </div>
+          </aside>
+
+          <!-- CENTER COLUMN (796px, text 620px, scrollable) -->
+          <main class="col-center">
+            <div class="center-inner">
+              <section class="opener-plate">
+                <div class="opener-grid">
+                  <div class="art-col">
+                    <div class="art-placeholder" role="img" aria-label="Khung giữ chỗ tranh 4:3 — Vượt Biển Đỏ">
+                      <span class="art-ratio-tag">Khung giữ chỗ · 4 : 3</span>
+                      <div class="art-ph-title">Phụ bản XXI · Vượt Biển Đỏ</div>
+                      <div class="art-ph-desc">Tranh phác nét mực: Môi-se giơ gậy, nước rẽ hai vách</div>
+                    </div>
+                    <div class="art-caption">
+                      <span>268 × 201 px (4:3)</span>
+                      <a href="#plate">Xem tranh lớn ↗</a>
+                    </div>
+                  </div>
+                  <div class="meta-col">
+                    <div class="ev-kicker">
+                      <span>21 · Ra khỏi Ai Cập</span>
+                      <span class="ref">Xuất 14:1–31</span>
+                    </div>
+                    <h1 class="ev-title">Vượt Biển Đỏ</h1>
+                    <p class="ev-lede">Bị quân Pha-ra-ôn đuổi theo, dân đi qua giữa biển trên đất khô. Nước trở lại phủ lấp xe binh Ai Cập.</p>
+                    <div class="route-cue">
+                      <span class="cue-dot"></span>
+                      <span>Ê-tam →</span>
+                      <span class="cue-place js-cue-place">Bờ đông vịnh Suez</span>
+                      <span class="cue-cert">· phỏng đoán</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <article class="scripture-wrap">
+                <div class="ch-rule">Chương 14 · TT1925</div>
+                <div class="verses">
+                  <p><span class="vnum">1</span>Đức Giê-hô-va phán cùng Môi-se rằng: <span class="vnum">2</span>Hãy truyền cho dân Y-sơ-ra-ên trở lại đóng trại tại trước Phi-Ha-hi-rốt, ngang Ba-anh-Sê-phôn, giữa khoảng Mít-đôn và biển. Các ngươi hãy đóng trại đối diện nơi nầy, gần biển. <span class="vnum">3</span>Chắc Pha-ra-ôn sẽ nói về dân Y-sơ-ra-ên rằng: Dân đó lạc đường bị khốn trong đồng vắng rồi. <span class="vnum">4</span>Ta sẽ làm cho Pha-ra-ôn cứng lòng, người sẽ đuổi theo dân đó; nhưng ta sẽ vì Pha-ra-ôn và cả toán binh người được rạng danh; người Ê-díp-tô sẽ biết ta là Đức Giê-hô-va. Dân Y-sơ-ra-ên bèn làm như vậy.</p>
+
+                  <p><span class="vnum">5</span>Vả, họ báo cùng vua Ê-díp-tô rằng dân Hê-bơ-rơ đã trốn đi rồi. Lòng Pha-ra-ôn và quần thần đối cùng dân đó bèn thay đổi, nói rằng: Chúng ta đã làm chi vậy, tha dân Y-sơ-ra-ên đi để khỏi phục dịch ta nữa sao? <span class="vnum">6</span>Pha-ra-ôn bèn thắng xe và đem dân mình theo. <span class="vnum">7</span>Người đem sáu trăm xe thượng hạng và hết thảy xe trong xứ Ê-díp-tô, trên mỗi xe đều có chiến binh cả. <span class="vnum">8</span>Đức Giê-hô-va làm cho Pha-ra-ôn, vua xứ Ê-díp-tô, cứng lòng, đuổi theo dân Y-sơ-ra-ên; nhưng dân nầy đã ra đi một cách dạn dĩ. <span class="vnum">9</span>Người Ê-díp-tô và cả ngựa xe, lính kỵ, cùng toán binh của Pha-ra-ôn đều đuổi theo dân Y-sơ-ra-ên, gặp đang đóng đồn nơi bờ biển, gần Phi-ha-hi-rốt, ngang Ba-anh-Sê-phôn.</p>
+
+                  <p><span class="vnum">10</span>Vả, khi Pha-ra-ôn đến gần, dân Y-sơ-ra-ên ngước mắt lên, thấy dân Ê-díp-tô đuổi theo, bèn lấy làm hãi hùng, kêu van Đức Giê-hô-va. <span class="vnum">11</span>Chúng lại nói cùng Môi-se rằng: Xứ Ê-díp-tô há chẳng có nơi mộ phần, nên nỗi người mới dẫn chúng tôi vào đồng vắng đặng chết sao? Người đưa chúng tôi ra xứ Ê-díp-tô để làm chi? <span class="vnum">12</span>Chúng tôi há chẳng có nói cùng người tại xứ Ê-díp-tô rằng: Để mặc chúng tôi phục dịch dân Ê-díp-tô, vì thà rằng phục dịch họ còn hơn phải chết nơi đồng vắng? <span class="v-mark"><span class="vnum">13</span>Môi-se đáp cùng dân sự rằng: Chớ sợ chi, hãy ở đó, rồi ngày nay xem sự giải cứu Đức Giê-hô-va sẽ làm cho các ngươi; vì người Ê-díp-tô mà các ngươi ngó thấy ngày nay, thì chẳng bao giờ ngó thấy nữa. <span class="vnum">14</span>Đức Giê-hô-va sẽ chiến cự cho, còn các ngươi cứ yên lặng.</span></p>
+
+                  <p><span class="vnum">15</span>Đức Giê-hô-va phán cùng Môi-se rằng: Sao ngươi kêu van ta? Hãy bảo dân Y-sơ-ra-ên cứ đi; <span class="vnum">16</span>còn ngươi hãy giơ gậy lên, đưa tay trên mặt biển, phân rẽ nước ra, thì dân Y-sơ-ra-ên sẽ xuống biển đi như trên đất cạn. <span class="vnum">17</span>Còn ta sẽ làm cho dân Ê-díp-tô cứng lòng theo dân Y-sơ-ra-ên xuống biển, rồi ta sẽ được rạng danh vì Pha-ra-ôn, cả đạo binh, binh xa, và lính kỵ người. <span class="vnum">18</span>Khi nào ta được rạng danh vì Pha-ra-ôn, binh xa, cùng lính kỵ người, thì người Ê-díp-tô sẽ rõ ràng ta là Đức Giê-hô-va vậy. <span class="vnum">19</span>Thiên sứ của Đức Chúa Trời đã đi trước trại quân của dân Y-sơ-ra-ên lộn lại đi sau; còn trụ mây vốn đi trước trại quân, lại ở về sau; <span class="vnum">20</span>trụ mây đứng về giữa khoảng trại người Ê-díp-tô và trại dân Y-sơ-ra-ên, làm áng mây tối tăm cho đàng nầy, soi sáng ban đêm cho đàng kia; nên trọn cả đêm hai trại chẳng hề xáp gần nhau được.</p>
+
+                  <p><span class="vnum">21</span>Vả, Môi-se giơ tay ra trên biển, Đức Giê-hô-va dẫn trận gió đông thổi mạnh đến đùa biển lại trọn cả đêm; Ngài làm cho biển bày ra khô, nước phân rẽ. <span class="vnum">22</span>Dân Y-sơ-ra-ên xuống biển, đi như trên đất cạn; còn nước làm thành một tấm vách ngăn bên hữu và bên tả. <span class="vnum">23</span>Người Ê-díp-tô bèn đuổi theo; hết thảy ngựa, binh xa cùng lính kỵ của Pha-ra-ôn đều theo xuống giữa biển. <span class="vnum">24</span>Vả, đến canh sáng, Đức Giê-hô-va ở trong lòng trụ mây và lửa, nhìn ra thấy trại quân Ê-díp-tô, bèn làm cho họ phải rối loạn. <span class="vnum">25</span>Ngài tháo bánh xe của họ, khiến dẫn dắt cực nhọc. Người Ê-díp-tô bèn nói nhau rằng: Ta hãy trốn khỏi dân Y-sơ-ra-ên đi, vì Đức Giê-hô-va thế dân đó mà chiến cự cùng chúng ta.</p>
+
+                  <p><span class="vnum">26</span>Đức Giê-hô-va phán cùng Môi-se rằng: Hãy giơ tay ngươi ra trên biển, nước sẽ trở lấp người Ê-díp-tô, binh xa và lính kỵ của chúng nó. <span class="vnum">27</span>Môi-se bèn giơ tay mình ra trên biển, lối sáng mai, nước trở lấp phủ đáy biển lại, người Ê-díp-tô chạy trốn bị nước chận; vậy Đức Giê-hô-va xô họ xuống giữa biển. <span class="vnum">28</span>Thế thì, nước trở lại bao phủ binh xa, lính kỵ của cả đạo binh Pha-ra-ôn đã theo dân Y-sơ-ra-ên xuống biển, chẳng còn sót lại một ai. <span class="vnum">29</span>Song dân Y-sơ-ra-ên đi giữa biển như trên đất cạn; nước làm thành vách ngăn bên hữu và bên tả. <span class="vnum">30</span>Trong ngày đó, Đức Giê-hô-va giải cứu dân Y-sơ-ra-ên thoát khỏi tay người Ê-díp-tô; dân ấy thấy người Ê-díp-tô chết trên bãi biển. <span class="vnum">31</span>Dân Y-sơ-ra-ên thấy việc lớn lao mà Đức Giê-hô-va đã làm cho người Ê-díp-tô, nên kính sợ Ngài, tin Ngài và Môi-se, là tôi tớ Ngài.</p>
+                </div>
+
+                <div class="end-stay">
+                  <span><span class="cue-dot" style="margin-right:6px;"></span>Vẫn ở <strong class="js-cue-place">Bờ đông vịnh Suez</strong> · <em>phỏng đoán</em></span>
+                  <span class="next-lnk">Tiếp theo: 22 · Bài ca của Môi-se →</span>
+                </div>
+              </article>
+            </div>
+          </main>
+
+          <!-- RIGHT COLUMN (300px, sticky, zero clipping!) -->
+          <aside class="col-right" aria-label="Bản đồ và bối cảnh sự kiện">
+            <div class="r-act">
+              <div class="r-act-top">
+                <span class="kick rubric">Hồi III / VI</span>
+                <span class="r-act-num">21 / 34</span>
+              </div>
+              <h2 class="r-act-title">Ra khỏi Ai Cập</h2>
+            </div>
+
+            <div class="r-map-block">
+              <div class="r-map-frame" title="Mở Tờ Hải Đồ (xem trước, không đổi câu đang đọc)">
+                <svg viewBox="0 0 260 144" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                  <rect width="260" height="144" fill="var(--map-sea)" />
+                  <path d="M0,0 L80,0 L86,25 L102,60 L126,105 L148,144 L0,144 Z" fill="var(--map-land)" stroke="var(--rule-strong)" stroke-width="1" />
+                  <path d="M98,0 L200,0 L206,32 L189,76 L170,114 L154,126 L132,92 L113,55 L97,22 Z" fill="var(--map-land)" stroke="var(--rule-strong)" stroke-width="1" />
+                  <path d="M216,0 L260,0 L260,144 L181,144 L196,100 L212,50 Z" fill="var(--map-land)" stroke="var(--rule-strong)" stroke-width="1" />
+                  <path class="route-arabia-line" d="M68,23 Q126,30 196,64 Q208,70 218,78" fill="none" stroke-linecap="round" />
+                  <path class="route-south-line" d="M68,23 Q90,37 115,69 Q132,89 143,106" fill="none" stroke-linecap="round" />
+                  <circle cx="68" cy="23" r="3.2" fill="var(--bg-paper)" stroke="var(--tekhelet)" stroke-width="1.7" />
+                  <text x="23" y="26" font-family="Be Vietnam Pro" font-size="9" font-weight="600" fill="var(--ink-3)">Ê-tam</text>
+                  <g class="pin-south">
+                    <circle cx="115" cy="69" r="11" fill="var(--fire-fill)" opacity="0.24" />
+                    <circle cx="115" cy="69" r="4.6" fill="var(--fire-fill)" stroke="var(--bg-paper)" stroke-width="1.7" />
+                    <rect x="123" y="59" width="122" height="19" rx="3" fill="var(--bg-paper)" stroke="var(--rule-strong)" stroke-width="0.9" opacity="0.95" />
+                    <text x="129" y="71.5" font-family="Be Vietnam Pro" font-size="8.6" font-weight="700" fill="var(--ink)">Bờ đông vịnh Suez ?</text>
+                  </g>
+                  <g class="pin-arabia">
+                    <circle cx="196" cy="64" r="10" fill="var(--fire-fill)" opacity="0.22" />
+                    <circle cx="196" cy="64" r="4.4" fill="var(--fire-fill)" stroke="var(--bg-paper)" stroke-width="1.7" />
+                    <text x="162" y="50" font-family="Be Vietnam Pro" font-size="8.6" font-weight="700" fill="var(--ink)">Vịnh Aqaba ?</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="r-map-bar">
+                <span>Xem trước · không đổi chỗ</span>
+                <a class="r-map-open" href="#atlas">Tờ Hải Đồ ↗</a>
+              </div>
+            </div>
+
+            <div class="r-sec where-sec">
+              <span class="kick">Ở đâu</span>
+              <div class="where-name-row">
+                <span class="where-name js-where-name">Bờ đông vịnh Suez</span>
+                <span class="cert-pill">· phỏng đoán</span>
+              </div>
+              <div class="where-sub js-where-sub">Từ Ê-tam · Ứng viên Ayun Musa</div>
+              <div class="route-seg" role="group" aria-label="Giả thuyết tuyến đường">
+                <button type="button" class="route-opt active" data-set-route="south">Tuyến phía nam</button>
+                <button type="button" class="route-opt" data-set-route="arabia">Tuyến Ả Rập</button>
+              </div>
+              <div class="anchor-note js-anchor-note">Đang neo câu: Xuất 14:13</div>
+            </div>
+
+            <div class="r-sec people-sec">
+              <span class="kick">Ai có mặt</span>
+              <div class="people-list">
+                <span class="person-link">Môi-se</span>
+                <span class="person-sep">·</span>
+                <span class="person-link">Pha-ra-ôn</span>
+                <span class="person-sep">·</span>
+                <span class="person-link">Dân Y-sơ-ra-ên</span>
+              </div>
+            </div>
+
+            <div class="r-nav">
+              <div class="nav-prev">
+                <span>‹</span>
+                <span class="n">20</span>
+                <span>Trụ mây, trụ lửa</span>
+              </div>
+              <div class="nav-next">
+                <div class="nav-next-meta">
+                  <span class="kick rubric">Tiếp theo</span>
+                  <div class="nav-next-title"><span class="n">22</span><span>Bài ca của Môi-se</span></div>
+                </div>
+                <span class="nav-arrow">→</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  (function () {
+    const body = document.body;
+    const btnTheme = document.getElementById('btn-theme');
+    const themeLbl = document.getElementById('theme-lbl');
+    const btnRulers = document.getElementById('btn-rulers');
+    const btnScale = document.getElementById('btn-scale');
+
+    btnTheme.addEventListener('click', () => {
+      const dark = body.classList.toggle('is-dark');
+      btnTheme.setAttribute('aria-pressed', String(dark));
+      themeLbl.textContent = dark
+        ? 'Đang xem: Tối (Đèn Dầu) → Chuyển Sáng'
+        : 'Đang xem: Sáng (Giấy Bông) → Chuyển Tối';
+    });
+
+    btnRulers.addEventListener('click', () => {
+      const on = body.classList.toggle('show-rulers');
+      btnRulers.classList.toggle('active', on);
+      btnRulers.setAttribute('aria-pressed', String(on));
+    });
+
+    btnScale.addEventListener('click', () => {
+      const on = body.classList.toggle('is-scaled');
+      btnScale.classList.toggle('active', on);
+      btnScale.setAttribute('aria-pressed', String(on));
+    });
+
+    const routeCopy = {
+      south: {
+        place: 'Bờ đông vịnh Suez',
+        sub: 'Từ Ê-tam · Ứng viên Ayun Musa',
+        note: 'Đã đổi tuyến phía nam · Giữ nguyên câu Xuất 14:13'
+      },
+      arabia: {
+        place: 'Bờ vịnh Aqaba (Nuweiba)',
+        sub: 'Từ Ê-tam · Giả thuyết vượt sang Ma-đi-an',
+        note: 'Đã đổi tuyến Ả Rập · Giữ nguyên câu Xuất 14:13'
+      }
+    };
+
+    document.querySelectorAll('.app-frame').forEach((frame) => {
+      frame.querySelectorAll('[data-set-route]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const r = btn.getAttribute('data-set-route');
+          const info = routeCopy[r];
+          frame.setAttribute('data-route', r);
+          frame.querySelectorAll('[data-set-route]').forEach((b) => {
+            b.classList.toggle('active', b === btn);
+          });
+          frame.querySelectorAll('.js-where-name, .js-header-place, .js-cue-place').forEach((el) => {
+            el.textContent = info.place;
+          });
+          frame.querySelectorAll('.js-where-sub').forEach((el) => {
+            el.textContent = info.sub;
+          });
+          frame.querySelectorAll('.js-anchor-note').forEach((el) => {
+            el.textContent = info.note;
+            el.classList.add('lit');
+          });
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

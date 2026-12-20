@@ -25,3 +25,5 @@ Chủ sản phẩm chọn lại bố cục cơ bản của bản cũ cho máy t�
 Kích thước chốt ở 1440: trái 232, giữa 888 (cột chữ 660), phải 320. Ở 1280: trái 200, chữ 620–640, phải 288.
 
 Phép thử nghiệm thu cập nhật theo [codex](codex/ROUND-3.md#tám-phép-thử); hai phép "dan so" và "Giăng 3:16" chuyển sang bộ hồi quy chung.
+
+Từ phác thảo [sketch3-reading.html](agy/sketch3-reading.html) của agy, nhận thêm: chọn tuyến là hai nút liền nhau ngay dưới "Ở đâu" thay cho ô thả xuống.
