@@ -26,7 +26,7 @@ export type SearchLabels = {
 const VI: SearchLabels = {
 	events: (n) => `${n} sự kiện`,
 	ready: 'Có bản đồ và tranh',
-	soon: 'Đang soạn',
+	soon: 'Chỉ có văn bản',
 	goTo: 'Mở câu này',
 	bookName: (_, name) => name
 };

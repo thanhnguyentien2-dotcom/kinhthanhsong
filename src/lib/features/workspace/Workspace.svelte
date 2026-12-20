@@ -229,7 +229,7 @@
 			return;
 		}
 		if (hit.kind === 'book') {
-			navigate(hit.ready ? `/${hit.book}` : '/');
+			navigate(`/${hit.book}`);
 			return;
 		}
 		if (hit.kind === 'verse') {
