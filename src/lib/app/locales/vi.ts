@@ -83,6 +83,12 @@ export const vi = {
 	// Trang chủ
 	heroKicker: 'Atlas Kinh Thánh minh họa',
 	heroTitle: 'Đọc Kinh Thánh,\nthấy lịch sử hiện ra',
+	homeSearch: 'Tìm sách hoặc câu, ví dụ Giăng 3:16',
+	homeSearchLong: 'Tìm sách hoặc câu Kinh Thánh (vd Giăng 3:16)',
+	homeSuggestions: 'Giăng 3:16|Sáng Thế Ký|Thi Thiên 23:1|Rô-ma 8:28',
+	homeSearchHint: 'Gõ không dấu cũng được: “giang 3:16”, “sang the ky”.',
+	allBooksLink: 'Mục lục đủ 66 sách',
+	journeysOf: '{n} hành trình có tranh và bản đồ',
 	continue: 'Đọc tiếp',
 	startWith: 'Bắt đầu với {b}',
 	explore: 'Khám phá thư viện',
