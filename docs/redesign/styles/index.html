@@ -39,6 +39,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 tr.win td{font-weight:600;color:var(--acc)}
 .scroll{overflow-x:auto}
 .note{color:var(--mute);font-size:14px;margin-top:10px}
+h3{font-size:17px;margin:22px 0 10px}
+figure.wide{margin:0}figure.wide img{width:100%;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
 dialog{border:0;padding:0;background:transparent;max-width:96vw}
 dialog img{max-width:96vw;max-height:92vh;display:block;border-radius:8px}
 dialog::backdrop{background:rgb(0 0 0/.75)}
@@ -46,7 +48,7 @@ dialog::backdrop{background:rgb(0 0 0/.75)}
 </head>
 <body>
 <main>
-<h1>Sáu cách vẽ, ba cách kể bằng chuyển động</h1>
+<h1>Sáu cách vẽ, ba cách kể bằng chuyển động, ba lối nhân vật đồng hành</h1>
 <p class="lede">Ban cố vấn của ứng dụng đọc Kinh Thánh (Sonnet, agy, codex) dựng cùng một bộ thành phần theo sáu phong cách: tranh sự kiện 4:3, khối đọc Xuất 14:21–23, bản đồ nhỏ hai tuyến, thẻ Đọc tiếp, tám biểu tượng, bản ngày và bản đêm. Bố cục ba cột đã chốt giữ nguyên; chỉ ngôn ngữ đồ họa thay đổi. Bấm tranh để phóng to.</p>
 
 <div class="grid" id="plates"></div>
@@ -54,7 +56,7 @@ dialog::backdrop{background:rgb(0 0 0/.75)}
 <section>
 <h2>Điểm chấm chéo</h2>
 <div class="scroll"><table id="votes"><thead><tr><th>Phong cách</th><th>Sonnet</th><th>agy</th><th>codex</th><th>Trung bình</th></tr></thead><tbody></tbody></table></div>
-<p class="note"><b>Cả ba người chấm đều đề xuất lai:</b> dựng tranh bằng mảng phẳng của Tối giản hiện đại (rẻ nhất khi vẽ 200+ tranh), lấy khí chất trầm và khung viền của Hải đồ cổ (Sonnet, agy) hoặc ánh sáng, chất giấy của Màu nước (codex). Hai bản lai đang được dựng để so tiếp.</p>
+<p class="note"><b>Cả ba người chấm đều đề xuất lai:</b> dựng tranh bằng mảng phẳng của Tối giản hiện đại (rẻ nhất khi vẽ 200+ tranh), lấy khí chất trầm và khung viền của Hải đồ cổ (Sonnet, agy) hoặc ánh sáng, chất giấy của Màu nước (codex). Hai bản lai đã dựng xong, xem ở mục "Xem trọn từng bản": Lai hải đồ (codex) và Lai màu nước (agy).</p>
 <p class="note" id="vnote">Mỗi người chấm 1–10 theo sáu tiêu chí: thu hút, dễ nhìn, trang nghiêm, nhất quán, chi phí 200+ tranh, đọc lâu ban đêm; cột là trung bình sáu tiêu chí. Mỗi người chấm cả bài của chính mình.</p>
 </section>
 
@@ -63,6 +65,37 @@ dialog::backdrop{background:rgb(0 0 0/.75)}
 <p class="lede">Ba ý được Sonnet và codex cùng chọn trong xưởng ý tưởng (36 ý từ ba bên). Mỗi demo có hai phương án, chuyển bằng nút A/B ở đầu trang. Hãy cuộn như đang đọc. Nút "Giảm chuyển động" cho xem trạng thái tĩnh.</p>
 <div class="tabs" id="dtabs" role="group" aria-label="Chọn demo"></div>
 <div class="frame"><iframe id="dview" title="Demo hoạt hình" loading="lazy"></iframe></div>
+<h3>Điểm chấm chéo (trung bình 5 tiêu chí, 1–10)</h3>
+<div class="scroll"><table><thead><tr><th>Phương án</th><th>Sonnet</th><th>agy</th><th>codex</th><th>Trung bình</th></tr></thead><tbody>
+<tr class="win"><td>Ru-tơ B · khoảnh khắc ở lề</td><td class="n">8.0</td><td class="n">7.8</td><td class="n">8.8</td><td class="n">8.20</td></tr>
+<tr><td>Bản đồ sống B · từng chặng</td><td class="n">7.2</td><td class="n">8.8</td><td class="n">8.0</td><td class="n">8.00</td></tr>
+<tr><td>Biển rẽ B · từng câu</td><td class="n">7.8</td><td class="n">7.4</td><td class="n">7.8</td><td class="n">7.67</td></tr>
+<tr><td>Biển rẽ A · theo cuộn</td><td class="n">7.0</td><td class="n">7.0</td><td class="n">8.2</td><td class="n">7.40</td></tr>
+<tr><td>Bản đồ sống A · dải cuộn</td><td class="n">5.8</td><td class="n">8.0</td><td class="n">7.4</td><td class="n">7.07</td></tr>
+<tr><td>Ru-tơ A · cảnh ngang</td><td class="n">6.4</td><td class="n">6.4</td><td class="n">7.0</td><td class="n">6.60</td></tr>
+</tbody></table></div>
+<p class="note">Tiêu chí: hấp dẫn, phục vụ việc đọc, trang nghiêm, khả thi trên điện thoại, chi phí đưa vào app. Cả ba chọn B cho Ru-tơ và Bản đồ sống; Biển rẽ chia đôi (codex chọn A, Sonnet và agy chọn B, agy đề nghị lai thêm tua ngược của A). Lỗi điện thoại cần sửa trước khi đưa vào: Ru-tơ A che câu đang đọc, Bản đồ sống cắt nhãn địa danh, tranh Biển rẽ chiếm gần nửa màn hình.</p>
+</section>
+<section>
+<h2>Nhân vật giữa các dòng chữ</h2>
+<p class="lede">Lớp nhân vật nhỏ độc lập với tranh, sống cùng cột chữ khi đọc. Ba bên mỗi bên một chương, mỗi chương hai phương án A/B. Có nút "Tắt nhân vật"; khi máy bật giảm chuyển động, nhân vật đứng yên hoặc ẩn.</p>
+<div class="tabs" id="ntabs" role="group" aria-label="Chọn demo nhân vật"></div>
+<div class="frame"><iframe id="nview" title="Demo nhân vật" loading="lazy"></iframe></div>
+<h3>Điểm chấm chéo (trung bình 5 tiêu chí, 1–10)</h3>
+<div class="scroll"><table><thead><tr><th>Phương án</th><th>codex</th><th>agy</th><th>Trung bình</th></tr></thead><tbody>
+<tr class="win"><td>agy B · một chú sẻ ở lề, hoa huệ nở cuối đoạn</td><td class="n">8.8</td><td class="n">8.6</td><td class="n">8.70</td></tr>
+<tr><td>codex B · chiên ngồi cạnh câu đang đọc</td><td class="n">8.2</td><td class="n">8.0</td><td class="n">8.10</td></tr>
+<tr><td>agy A · đàn sẻ</td><td class="n">7.0</td><td class="n">7.0</td><td class="n">7.00</td></tr>
+<tr><td>codex A · chiên và người chăn</td><td class="n">7.2</td><td class="n">6.4</td><td class="n">6.80</td></tr>
+<tr><td>Sonnet B · thú leo thang số câu</td><td class="n">6.4</td><td class="n">6.6</td><td class="n">6.50</td></tr>
+<tr><td>Sonnet A · thú đi trên dòng chữ</td><td class="n">5.0</td><td class="n">4.0</td><td class="n">4.50</td></tr>
+</tbody></table></div>
+<p class="note"><b>Hai người chấm cùng kết luận:</b> không cho nhân vật chạy cắt ngang dòng chữ (dấu tiếng Việt chồng tầng, khoảng dòng hẹp, dễ mỏi mắt). Nên làm bản lai: một nhân vật ở lề và họa tiết nở cuối đoạn (agy B), cơ chế nhẹ theo câu (codex B), thêm vài khoảnh khắc riêng cho chương hợp ý như chim bay lên ở Ma-thi-ơ 6:26. Đưa vào app như tùy chọn "Nhân vật đồng hành", mặc định tắt.</p>
+</section>
+<section>
+<h2>Lớp màu nước trong ứng dụng thật: ký sự, v2, v3</h2>
+<p class="lede">Lớp màu nước vẽ lại tranh có sẵn của ứng dụng; mặc định vẫn là nét ký sự. Xem thử trên ứng dụng bằng <code>?scene=watercolor</code>. v3 sửa năm điểm agy nêu ở v2: bỏ lưới chấm, nền lót cho nhân vật, khung giấy xé ôm đều thẻ, bọt sóng và tia lửa mềm, chế độ tối thành trời chạng vạng.</p>
+<figure class="wide"><img src="shots/W3-compare.png" alt="So sánh nét ký sự, màu nước v2 và v3 trên bốn cảnh" data-zoom></figure>
 </section>
 <section>
 <h2>Xem trọn từng bản</h2>
@@ -82,6 +115,7 @@ const S=[
  {id:'hai-do-co',name:'Hải đồ cổ',by:'codex',feel:'Trầm mặc, ký vĩ, hoài cổ'},
  {id:'toi-gian',name:'Tối giản hiện đại',by:'codex',feel:'Tĩnh lặng, mạnh mẽ, khoáng đạt'}
 ];
+const H=[{id:'lai-hai-do',name:'Lai hải đồ · codex'},{id:'lai-mau-nuoc',name:'Lai màu nước · agy'}];
 const V=window.VOTES||{};
 const avg=a=>a.filter(x=>x!=null).reduce((s,x,_,r)=>s+x/r.length,0);
 document.getElementById('plates').innerHTML=S.map(s=>{
@@ -91,7 +125,7 @@ const rows=S.map(s=>({s,v:V[s.id]||[],a:avg(V[s.id]||[])})).sort((x,y)=>y.a-x.a)
 const best=rows[0]?.a||0;
 document.querySelector('#votes tbody').innerHTML=Object.keys(V).length?rows.map(r=>`<tr class="${r.a===best?'win':''}"><td>${r.s.name}</td>${[0,1,2].map(i=>`<td class="n">${r.v[i]!=null?r.v[i].toFixed(1):'—'}</td>`).join('')}<td class="n">${r.a.toFixed(2)}</td></tr>`).join(''):'<tr><td colspan="5">Đang chờ ba bài chấm.</td></tr>';
 const tabs=document.getElementById('tabs'),view=document.getElementById('view');
-tabs.innerHTML=S.map(s=>`<button type="button" data-id="${s.id}" aria-pressed="false">${s.name}</button>`).join('');
+tabs.innerHTML=[...S,...H].map(s=>`<button type="button" data-id="${s.id}" aria-pressed="false">${s.name}</button>`).join('');
 const show=id=>{view.src=id+'.html';for(const b of tabs.children)b.setAttribute('aria-pressed',b.dataset.id===id)};
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id)});
 show('hai-do-co');
@@ -101,9 +135,15 @@ dt.innerHTML=D.map(d=>`<button type="button" data-id="${d.id}" aria-pressed="fal
 const dshow=id=>{dv.src='demos/'+id+'.html';for(const b of dt.children)b.setAttribute('aria-pressed',b.dataset.id===id)};
 dt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)dshow(b.dataset.id)});
 dshow('bien-re');
+const N=[{id:'nhan-vat-agy',name:'Chim sẻ, hoa huệ · agy'},{id:'nhan-vat-codex',name:'Chiên lạc · codex'},{id:'nhan-vat-sonnet',name:'Thú vào tàu · Sonnet'}];
+const nt=document.getElementById('ntabs'),nv=document.getElementById('nview');
+nt.innerHTML=N.map(d=>`<button type="button" data-id="${d.id}" aria-pressed="false">${d.name}</button>`).join('');
+const nshow=id=>{nv.src='demos/'+id+'.html';for(const b of nt.children)b.setAttribute('aria-pressed',b.dataset.id===id)};
+nt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)nshow(b.dataset.id)});
+nshow('nhan-vat-agy');
 
 const z=document.getElementById('zoom'),zi=document.getElementById('zimg');
-document.getElementById('plates').addEventListener('click',e=>{const i=e.target.closest('img');if(!i)return;zi.src=i.src;zi.alt=i.alt;z.showModal()});
+document.addEventListener('click',e=>{const i=e.target.closest('#plates img,img[data-zoom]');if(!i)return;zi.src=i.src;zi.alt=i.alt;z.showModal()});
 z.addEventListener('click',()=>z.close());
 }
 </script>
