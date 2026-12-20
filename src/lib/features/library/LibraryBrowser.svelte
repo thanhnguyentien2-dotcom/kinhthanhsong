@@ -81,18 +81,12 @@
 					<ul>
 						{#each g.books as b (b.id)}
 							<li>
-								{#if b.ready}
-									<a class="book ready" href="/{b.id}" title={t('bookReady')}>
-										<span class="name">{bookName(b.id, b.name)}</span>
-										<span class="dots" aria-hidden="true"></span>
-										<Icon name="arrow-right" size={15} />
-									</a>
-								{:else}
-									<span class="book" title={t('bookSoon')}>
-										<span class="name">{bookName(b.id, b.name)}</span>
-										<span class="sr-only">({t('bookSoon')})</span>
-									</span>
-								{/if}
+								<a class="book" class:ready={b.ready} href="/{b.id}" title={b.ready ? t('bookReady') : t('bookSoon')}>
+									<span class="name">{bookName(b.id, b.name)}</span>
+									<span class="dots" aria-hidden="true"></span>
+									{#if b.ready}<span class="sr-only">({t('bookReady')})</span>{/if}
+									<Icon name="arrow-right" size={15} />
+								</a>
 							</li>
 						{/each}
 					</ul>
@@ -134,13 +128,15 @@
 	.book { position:relative; display:flex; align-items:baseline; gap:0.5rem; min-height:40px; padding:8px 0; font:400 1rem/1.5 var(--font-serif); color:var(--text-2); border-radius:6px; }
 	.book.ready { color:var(--text); font-weight:700; text-decoration:none; }
 	/* Vùng chạm của dòng có liên kết nới ra 44px mà không làm lệch nhịp dòng. */
-	.book.ready::before { content:''; position:absolute; inset:-4px 0; }
+	.book::before { content:''; position:absolute; inset:-4px 0; }
 	.dots { flex:1; min-width:1rem; border-bottom:1.5px dotted var(--border-strong); translate:0 -4px; }
+	.book { text-decoration:none; }
+	.book :global(svg) { flex:none; color:var(--text-3); }
 	.book.ready :global(svg) { flex:none; align-self:center; color:var(--rubric); transition:translate 0.2s var(--ease); }
-	.book.ready:hover .name { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
-	.book.ready:hover { padding-left:6px; padding-right:6px; background:color-mix(in srgb,var(--accent-soft) 55%,transparent); }
-	.book.ready:hover .dots { border-color:var(--text-2); }
-	.book.ready:hover :global(svg) { translate:4px 0; }
+	.book:hover .name { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
+	.book:hover { padding-left:6px; padding-right:6px; background:color-mix(in srgb,var(--accent-soft) 55%,transparent); }
+	.book:hover .dots { border-color:var(--text-2); }
+	.book:hover :global(svg) { translate:4px 0; }
 
 	@media (max-width:999px) {
 		.group { grid-template-columns:8.5rem minmax(0,1fr); gap:0 1.5rem; }
