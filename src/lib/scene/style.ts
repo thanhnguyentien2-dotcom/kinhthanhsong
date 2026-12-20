@@ -30,5 +30,5 @@ export const NO_SHADE_KINDS: ReadonlySet<string> = new Set(['cloud']);
 /** Vật/người tiền cảnh được lót giấy đặc dưới lớp màu trong. */
 export const BACKED_KINDS: ReadonlySet<string> = new Set([
 	'person', 'crowd', 'baby', 'altar', 'tabernacle', 'house', 'temple', 'tent', 'pyramid', 'bricks', 'ark', 'menorah',
-	'laver', 'table', 'sheep', 'cow', 'calf', 'goat', 'donkey'
+	'laver', 'table', 'waveWall', 'sheep', 'cow', 'calf', 'goat', 'donkey'
 ]);

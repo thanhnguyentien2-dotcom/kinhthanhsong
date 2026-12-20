@@ -682,7 +682,7 @@ function tabernacle(pen: Pen, p: Params): Shape {
 	wash.push({ d: tent, c: '#8c5a7a', o: 0.75 }, { d: fenceFront, c: '#f1ebdc', o: 0.85 });
 	// Cửa sân màu xanh, tím, đỏ.
 	wash.push({ d: `M-14 0L14 0L14 -12L-14 -12Z`, c: '#3f5a9a', o: 0.7 });
-	return { lines, wash };
+	return { lines, wash, wc: { wash: wash.map((w) => (w.d === tent ? { ...w, o: 0.97 } : w)), lines } };
 }
 
 /** Ma-na: những hạt nhỏ trắng trên mặt đất (Xuất 16:14). */

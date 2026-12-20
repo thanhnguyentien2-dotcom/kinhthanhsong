@@ -204,6 +204,7 @@ export const vi = {
 	actN: 'Phần {i}: {t}',
 	nextEvent: 'Sự kiện tiếp theo: {t}',
 	turnLabel: 'Sự kiện trước và sau',
+	startReading: 'Bắt đầu đọc',
 	scrollCue: 'Cuộn trang để đi theo hành trình',
 	skipToContent: 'Đi thẳng tới nội dung',
 	clearSearch: 'Xóa ô tìm',
