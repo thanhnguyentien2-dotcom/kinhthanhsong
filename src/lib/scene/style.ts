@@ -4,8 +4,8 @@
  * / `?scene=watercolor` để xem thử không cần build lại.
  */
 export type SceneStyle = 'watercolor' | 'sketch';
-// Mặc định giữ nét ký sự trong lúc ban cố vấn so sánh; xem thử màu nước bằng ?scene=watercolor.
-export const SCENE_STYLE: SceneStyle = 'sketch';
+// Mặc định màu nước (v3, agy chấm vượt nét ký sự 4/4 tiêu chí); xem lại nét ký sự bằng ?scene=sketch.
+export const SCENE_STYLE: SceneStyle = 'watercolor';
 
 /** Hình giữ nét cứng, rõ viền (người, vật nuôi, cột lửa/mây): màu loang rất ít. */
 export const CRISP_KINDS: ReadonlySet<string> = new Set([
