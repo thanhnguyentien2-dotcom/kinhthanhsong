@@ -8,6 +8,7 @@
 	import { t, bookName } from '#lib/app/i18n.svelte.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
+	import Companion from '#lib/features/companion/Companion.svelte';
 	import * as persist from '#lib/engine/persist.ts';
 	import { settings } from '#lib/app/settings.svelte.ts';
 
@@ -238,7 +239,7 @@
 				</header>
 				<p class="text">
 					{#each verses as verse, i (i)}
-						<span id="v{i + 1}" class="verse" class:pinned={pin === i + 1}><sup>{i + 1}</sup>{verse}{' '}</span>
+						<span id="v{i + 1}" data-c={chapter} data-v={i + 1} class="verse" class:pinned={pin === i + 1}><sup>{i + 1}</sup>{verse}{' '}</span>
 					{/each}
 				</p>
 				<nav class="turn" aria-label={t('chapters')}>
@@ -264,6 +265,8 @@
 		</main>
 	</div>
 </div>
+
+<Companion host={() => article} book={book.id} rev={`${chapter}:${shown.length}:${verses.length}:${bookText.shown}`} />
 
 <Sheet bind:open={pickerOpen} side="bottom" label={t('pickChapter')} width={520}>
 	{#snippet children({ close })}
