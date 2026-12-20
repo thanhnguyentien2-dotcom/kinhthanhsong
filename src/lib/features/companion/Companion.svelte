@@ -9,6 +9,8 @@
 	 */
 	let { host, scroller = false, book, rev = '' }: { host: () => HTMLElement | undefined; scroller?: boolean; book: string; rev?: unknown } = $props();
 
+	/** Khoảnh khắc đã chạy: giữ theo trang sách này, mở sách lại thì chạy lại một lần. */
+	const played = new Set<string>();
 	let reduced = $state(false);
 	$effect(() => {
 		const mq = matchMedia('(prefers-reduced-motion: reduce)');
@@ -21,13 +23,16 @@
 	$effect(() => {
 		if (!settings.companion || reduced) return;
 		void rev;
+		// Đổi cỡ chữ hoặc phông chữ làm chữ dàn lại: dựng lại lớp nhân vật.
+		void settings.readingSize;
+		void settings.readingFont;
 		const el = host();
 		if (!el) return;
 		let stop: (() => void) | undefined;
 		let dead = false;
 		// Chờ chữ dựng xong (đổi chương, đổi bản dịch) rồi mới đo.
 		tick().then(() => {
-			if (!dead) stop = startCompanion({ host: el, scroller: scroller ? el : null, book });
+			if (!dead) stop = startCompanion({ host: el, scroller: scroller ? el : null, book, played });
 		});
 		return () => {
 			dead = true;
@@ -52,11 +57,11 @@
 		top: 0;
 		width: var(--cmp-size, 20px);
 		height: var(--cmp-size, 20px);
-		color: color-mix(in srgb, var(--text-2) 82%, var(--rubric));
+		color: color-mix(in srgb, var(--text) 78%, var(--rubric));
 	}
 	:global(.cmp-bird) {
 		opacity: 0;
-		transition: transform 0.36s cubic-bezier(0.3, 0.7, 0.25, 1), opacity 0.4s;
+		transition: opacity 0.4s;
 	}
 	:global(.cmp-bird.on) {
 		opacity: 0.92;
@@ -100,8 +105,8 @@
 	}
 	:global(.cmp-stage) {
 		position: absolute;
-		overflow: visible;
-		color: color-mix(in srgb, var(--text-2) 82%, var(--rubric));
+		overflow: hidden;
+		color: color-mix(in srgb, var(--text) 78%, var(--rubric));
 	}
 	:global(.cmp-sprite) {
 		position: absolute;
@@ -109,8 +114,11 @@
 		top: 0;
 		opacity: 0;
 	}
+	:global(.cmp-sprite svg) {
+		height: auto;
+	}
 	:global(.cmp-sprite.dove) {
-		color: var(--text-3);
+		color: var(--text-2);
 	}
 	:global(.cmp-sprite.wave) {
 		height: 26px;
