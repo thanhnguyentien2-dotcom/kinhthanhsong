@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo 2 — Ru-tơ mót lúa (Ru-tơ 2:1–17)</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#F7F1E5;--surface:#FFFDF8;--ink:#332920;--soft:#6A5B4C;--muted:#8C7C6B;--cer:#2F6882;--terra:#C25E3E;--ochre:#D9A243;--rule:#E2D6C3;--serif:'Literata',Georgia,'Times New Roman',serif;--ui:'Inter',system-ui,-apple-system,sans-serif}
+html{background:var(--paper)}
+body{font-family:var(--ui);color:var(--ink);background:var(--paper) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .5 -.12'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.5'/></svg>");-webkit-font-smoothing:antialiased}
+.col{max-width:660px;margin:0 auto;padding:0 18px}
+header.top{padding:18px 0 10px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cer)}
+h1{font-family:var(--serif);font-size:clamp(25px,6.4vw,33px);font-weight:600;line-height:1.15;letter-spacing:-.015em;margin:3px 0 4px}
+.sub{font-size:13.5px;color:var(--soft);line-height:1.5}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}
+.seg{display:inline-flex;border:1.5px solid var(--rule);border-radius:999px;background:var(--surface);overflow:hidden}
+.seg button,.rmbtn{font:600 13px/1 var(--ui);border:0;background:none;color:var(--soft);padding:10px 14px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--cer);color:#fff}
+.rmbtn{border:1.5px solid var(--rule);border-radius:999px;background:var(--surface)}
+.rmbtn[aria-pressed=true]{background:var(--ochre);color:#3a2a0c;border-color:var(--ochre)}
+button:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.legend{font-size:12.5px;color:var(--muted);margin-top:6px;min-height:2.4em;line-height:1.45}
+/* stage */
+.stagewrap{position:sticky;top:0;z-index:5;background:var(--paper);padding:8px 0 10px}
+.stage{position:relative;width:min(100%,69vh);aspect-ratio:4/3;margin:0 auto;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1.5px var(--rule),0 8px 20px -8px rgba(60,40,20,.35);background:#cfe0e3}
+.stage svg{display:block;width:100%;height:100%}
+.chip{position:absolute;left:10px;bottom:10px;font:600 12px/1 var(--ui);background:rgba(255,253,248,.82);color:var(--ink);padding:6px 10px;border-radius:999px;border:1px solid var(--rule)}
+body[data-v=b] .stagewrap{position:static}
+body[data-v=b] .chip{display:none}
+/* sun strip (B) */
+.sunstrip{display:none;position:sticky;top:0;z-index:6;height:34px;background:var(--paper);border-bottom:1px solid var(--rule)}
+body[data-v=b] .sunstrip{display:block}
+.sunstrip .line{position:absolute;left:18px;right:18px;top:17px;height:2px;background:linear-gradient(90deg,#F2B27A,#8FBBD0 45%,#F2B27A 70%,#B8618A);border-radius:2px;opacity:.7}
+.sunstrip .dot{position:absolute;left:18px;top:8px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff4cf,#F2B24E 70%);box-shadow:0 0 10px 2px rgba(242,178,78,.6);will-change:transform}
+.sunstrip .lbl{position:absolute;right:18px;top:-1px;font:600 10.5px/1 var(--ui);color:var(--muted);display:none}
+/* text */
+article{padding:14px 0 10px}
+.v{font-family:var(--serif);font-size:clamp(17.5px,4.6vw,20px);line-height:1.78;padding:6px 10px 6px 12px;margin:2px 0;border-left:3px solid transparent;position:relative;border-radius:2px;transition:background .3s,border-color .3s}
+.v.cur{border-left-color:var(--ochre);background:linear-gradient(90deg,rgba(217,162,67,.13),transparent 85%)}
+.v .n{font:700 11px/1 var(--ui);color:var(--terra);margin-right:5px;vertical-align:super}
+/* moments (B) */
+.moment{display:none}
+body[data-v=b] .moment{display:block;width:150px;margin:6px 0 4px auto;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .7s ease,transform .7s ease}
+body[data-v=b] .moment.on{opacity:1;transform:none}
+.moment svg{display:block;width:150px;height:auto;overflow:visible}
+.moment figcaption{font:italic 12px/1.35 var(--serif);color:var(--soft);text-align:center;margin-top:2px}
+@media(min-width:1180px){
+ body[data-v=b] .moment{position:absolute;left:calc(100% + 26px);top:2px;margin:0}
+ body[data-v=b] .moment.l{left:auto;right:calc(100% + 26px)}
+}
+.moment .fall{animation:none}
+.moment.on .fall{animation:fall 2.2s cubic-bezier(.5,0,.8,.5) .5s both}
+.moment.on .rise{animation:rise 1.8s ease-out .4s both;transform-origin:0 0}
+.moment.on .walkin{animation:walkin 1.6s ease-out .2s both}
+.moment.on .drip{animation:drip 1.6s ease-in .6s infinite}
+.moment .rise{transform:scaleY(.06)}
+@keyframes fall{from{transform:translateY(0) rotate(-10deg)}to{transform:translateY(62px) rotate(70deg)}}
+@keyframes rise{from{transform:scaleY(.06)}to{transform:scaleY(1)}}
+@keyframes walkin{from{transform:translateX(-36px);opacity:0}to{transform:none;opacity:1}}
+@keyframes drip{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(34px);opacity:0}}
+/* scene animation */
+.reaper .torso{animation:bend 3.4s ease-in-out infinite alternate}
+@keyframes bend{from{transform:rotate(16deg)}to{transform:rotate(58deg)}}
+.ruth .torso{transition:transform .22s linear}
+#ruth,#boaz,#reapers>g{will-change:transform}
+.clouds{animation:drift 90s linear infinite alternate}
+@keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(50px)}}
+.sway{animation:sway 4.6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.8deg)}to{transform:rotate(2.2deg)}}
+.drop{animation:dropear 2.4s ease-in infinite}
+@keyframes dropear{0%{transform:translate(0,-100px) rotate(-20deg);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate(8px,-4px) rotate(70deg);opacity:0}}
+.rm *{animation:none !important;transition:none !important}
+.rm body[data-v=b] .moment,body[data-v=b].rm .moment{opacity:1;transform:none}
+/* notes */
+.notes{margin:34px 0 60px;background:var(--surface);border:1.5px solid var(--rule);border-radius:10px;padding:18px 18px 8px}
+.notes h2{font:600 19px/1.2 var(--serif);margin-bottom:10px}
+.notes h3{font:700 11px/1 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cer);margin:14px 0 5px}
+.notes p,.notes li{font-size:14px;line-height:1.6;color:var(--soft)}
+.notes ul{padding-left:18px;margin-bottom:10px}
+.notes code{font-size:12.5px;background:#F1E8D7;padding:1px 5px;border-radius:4px;color:var(--ink)}
+.cite{font-size:12px;color:var(--muted);margin-top:14px;padding-bottom:10px}
+</style>
+</head>
+<body data-v="a">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="wc-edge" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="10"/></filter>
+<filter id="wc-soft" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter>
+<filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="8"/><feColorMatrix values="0 0 0 0 .36  0 0 0 0 .27  0 0 0 0 .17  1.5 0 0 0 -.62"/></filter>
+</defs></svg>
+
+<div class="col">
+<header class="top">
+ <div class="eyebrow">Demo ý tưởng số 2 · bản Truyền Thống 1925</div>
+ <h1>Ru-tơ mót lúa</h1>
+ <p class="sub">Ru-tơ 2:1–17. Cuộn xuống để đọc. Tranh vẽ màu nước bằng SVG, chạy theo nhịp đọc.</p>
+ <div class="ctrl">
+  <div class="seg" role="group" aria-label="Chọn phương án">
+   <button id="bA" aria-pressed="true">A · Cảnh ngang theo cuộn</button>
+   <button id="bB" aria-pressed="false">B · Tranh tĩnh + khoảnh khắc</button>
+  </div>
+  <button class="rmbtn" id="bRM" aria-pressed="false">Giảm chuyển động</button>
+ </div>
+ <p class="legend" id="legend"></p>
+</header>
+</div>
+
+<div class="sunstrip" aria-hidden="true"><div class="line"></div><div class="dot" id="sdot"></div></div>
+
+<div class="col">
+<div class="stagewrap"><div class="stage">
+<svg id="scene" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tranh màu nước: Ru-tơ mót lúa sau các con gặt, Bô-ô đến ruộng">
+<defs>
+ <linearGradient id="gDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86B6CE"/><stop offset=".7" stop-color="#DCEAE2"/><stop offset="1" stop-color="#F3EBCF"/></linearGradient>
+ <linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9B6D6"/><stop offset=".55" stop-color="#F6C6A2"/><stop offset="1" stop-color="#FBE3B8"/></linearGradient>
+ <linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6D74A6"/><stop offset=".6" stop-color="#E49A6C"/><stop offset="1" stop-color="#F5C27C"/></linearGradient>
+ <linearGradient id="gGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCC57F"/><stop offset=".5" stop-color="#C9A752"/><stop offset="1" stop-color="#A9823A"/></linearGradient>
+ <radialGradient id="gHalo"><stop offset="0" stop-color="#FFF1C2" stop-opacity=".95"/><stop offset=".35" stop-color="#FBD88A" stop-opacity=".45"/><stop offset="1" stop-color="#FBD88A" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gWarm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8905A" stop-opacity=".0"/><stop offset="1" stop-color="#E8905A" stop-opacity=".55"/></linearGradient>
+</defs>
+<rect width="800" height="600" fill="url(#gDay)"/>
+<rect id="dawn" width="800" height="600" fill="url(#gDawn)"/>
+<rect id="dusk" width="800" height="600" fill="url(#gDusk)" opacity="0"/>
+<g id="sun"><circle r="150" fill="url(#gHalo)"/><circle r="30" fill="#F2B24E" id="sunWarm"/><circle r="24" fill="#FFF3CC"/></g>
+<g class="clouds" filter="url(#wc-soft)" opacity=".8">
+ <ellipse cx="190" cy="96" rx="90" ry="17" fill="#fff" opacity=".75"/><ellipse cx="238" cy="84" rx="56" ry="15" fill="#fff" opacity=".8"/>
+ <ellipse cx="560" cy="140" rx="100" ry="15" fill="#fff" opacity=".65"/><ellipse cx="520" cy="128" rx="52" ry="13" fill="#fff" opacity=".75"/>
+ <ellipse cx="700" cy="70" rx="60" ry="10" fill="#fff" opacity=".6"/>
+</g>
+<path d="M-20 340 Q70 292 170 322 T360 306 T560 326 T820 298 L820 360 L-20 360Z" fill="#A8BD98" opacity=".75" filter="url(#wc-edge)"/>
+<path d="M-20 350 Q120 322 260 344 T520 336 T820 340 L820 380 L-20 380Z" fill="#C7B772" opacity=".8" filter="url(#wc-edge)"/>
+<path d="M-20 346 Q150 326 330 350 T820 344 L820 640 L-20 640Z" fill="url(#gGround)" filter="url(#wc-edge)"/>
+<g id="distantWheat"></g>
+<g id="hut"><g transform="translate(105,392)"><ellipse cx="2" cy="2" rx="40" ry="5" fill="#6a5430" opacity=".28"/><path d="M-30 0 L-26 -34 M30 0 L26 -34" stroke="#6B4E2C" stroke-width="3" stroke-linecap="round"/><path d="M-42 -30 L0 -58 L42 -30Z" fill="#D6A94E"/><path d="M-30 -33 L0 -52 M-14 -38 L8 -52 M6 -34 L24 -44" stroke="#B88433" stroke-width="1.6" fill="none"/></g></g>
+<g id="stubble"></g>
+<g id="sheaves"></g>
+<g id="reapers"></g>
+<g id="boaz" style="opacity:0"></g>
+<g id="ruth" class="ruth"></g>
+<g id="fgwheat"></g>
+<rect id="warm" y="300" width="800" height="300" fill="url(#gWarm)" opacity="0"/>
+<rect width="800" height="600" filter="url(#paper)" opacity=".55"/>
+</svg>
+<div class="chip" id="chip">Sáng</div>
+</div></div>
+
+<article id="text">
+<p class="v" id="v1"><sup class="n">1</sup>Na-ô-mi có một người bà con bên chồng, người có quyền thế và giàu, về họ hàng Ê-li-mê-léc; tên người là Bô-ô.</p>
+<p class="v" id="v2"><sup class="n">2</sup>Ru-tơ, người Mô-áp, thưa cùng Na-ô-mi rằng: Xin để cho con đi ra ngoài ruộng, đặng mót gié lúa theo sau kẻ sẵn lòng cho con mót. Na-ô-mi đáp: Hỡi con, hãy đi đi.</p>
+<p class="v" id="v3"><sup class="n">3</sup>Vậy, Ru-tơ đi theo sau các con gặt mà mót trong một ruộng kia. Té ra may cho nàng gặp sở đất của Bô-ô, về họ hàng Ê-li-mê-léc.</p>
+<p class="v" id="v4"><sup class="n">4</sup>Vả, nầy Bô-ô ở Bết-lê-hem đến, nói cùng các con gặt rằng: Nguyện Đức Giê-hô-va ở cùng các ngươi! Chúng đáp: Nguyện Đức Giê-hô-va ban phước cho ông!</p>
+<p class="v" id="v5"><sup class="n">5</sup>Đoạn, Bô-ô nói cùng đầy tớ coi sóc các con gặt rằng: Người gái trẻ này là con của ai?</p>
+<p class="v" id="v6"><sup class="n">6</sup>Người đầy tớ coi sóc các con gặt đáp rằng: Ấy là người gái trẻ Mô-áp ở từ xứ Mô-áp trở về cùng Na-ô-mi;</p>
+<p class="v" id="v7"><sup class="n">7</sup>nàng có nói cùng chúng tôi rằng: Xin cho phép tôi đi sau các con gặt mà mót và lượm nơi giữa các bó lúa. Nàng đã đến từ sáng, đứng mót cho đến bây giờ, trừ ra có nghỉ dưới chòi một chút.</p>
+<p class="v" id="v8"><sup class="n">8</sup>Bô-ô nói cùng Ru-tơ rằng: Hỡi con gái ta, hãy nghe, chớ đi mót trong ruộng khác và cũng đừng xa khỏi chỗ này. Hãy ở cùng các tớ gái ta;</p>
+<p class="v" id="v9"><sup class="n">9</sup>Xem người ta gặt trong ruộng ở nơi nào, thì hãy đi theo đó. Ta đã cấm các đầy tớ ta đụng đến nàng. Nếu có khát, hãy đi uống nước nơi bình của chúng sẽ múc cho.</p>
+<p class="v" id="v10"><sup class="n">10</sup>Ru-tơ bèn sấp mình xuống dưới chân người, cúi đầu đến đất, mà thưa rằng: Vì duyên cớ nào tôi được ơn trước mặt ông, đến đỗi ông đoái xem tôi, vốn là một người ngoại bang?</p>
+<p class="v" id="v11"><sup class="n">11</sup>Bô-ô đáp: Người ta có thuật cho ta nghe mọi điều nàng đã làm cho mẹ chồng nàng, từ khi chồng nàng chết, và cách nào nàng đã lìa cha mẹ, xứ sở sanh của nàng, đặng đi đến một dân tộc mà nàng không biết trước.</p>
+<p class="v" id="v12"><sup class="n">12</sup>Nguyện Đức Giê-hô-va báo đáp điều nàng đã làm; nàng đã đến núp dưới cánh Giê-hô-va Đức Chúa Trời của Y-sơ-ra-ên; cầu xin Ngài thưởng cho nàng cách trọn vẹn.</p>
+<p class="v" id="v13"><sup class="n">13</sup>Nàng thưa rằng: Hỡi chúa! chúa đã an ủi và giục lòng kẻ tôi tớ chúa, cầu chúa lấy lòng ân huệ đãi tôi, dẫu rằng tôi không đồng bực cùng các tớ gái chúa!</p>
+<p class="v" id="v14"><sup class="n">14</sup>Trong bữa ăn, Bô-ô lại nói cùng nàng rằng: Hãy lại gần, ăn bánh này và nhúng miếng nàng trong giấm. Vậy, nàng ngồi gần bên các con gặt. Người đưa cho nàng hột mạch rang, nàng ăn cho đến no nê, rồi để dành phần dư lại.</p>
+<p class="v" id="v15"><sup class="n">15</sup>Đoạn, nàng đứng dậy đặng mót. Bô-ô truyền lịnh cho các đầy tớ mình rằng: Hãy để cho nàng mót, dẫu ở giữa các bó lúa, chớ làm xấu hổ nàng.</p>
+<p class="v" id="v16"><sup class="n">16</sup>Cũng hãy rút vài gié trong bó lúa, bỏ rớt cho nàng lượm lấy, và chớ trách móc nàng chút nào.</p>
+<p class="v" id="v17"><sup class="n">17</sup>Vậy, Ru-tơ mót trong ruộng cho đến chiều tối, đập lúa mình đã mót, hứng được chừng một ê-pha lúa mạch.</p>
+</article>
+
+<section class="notes" aria-label="Ghi chú kỹ thuật">
+<h2>Ghi chú của bản demo</h2>
+<h3>Cách làm</h3>
+<ul>
+<li>Một SVG duy nhất (800×600). Hai nhân vật chính và ba người gặt dùng chung một hàm vẽ: váy cố định, thân trên xoay quanh hông. Cúi nhặt lúa chỉ là một phép <code>rotate</code>.</li>
+<li>Vị trí đọc lấy từ độ cao các câu: câu nào chạm "dòng đọc" thì tiến độ <code>t = (số câu đã qua + phần câu đang đọc) / 17</code>. Từ <code>t</code> suy ra mặt trời, màu trời, vị trí Ru-tơ, Bô-ô, độ đầy của giỏ. Mỗi khung hình chỉ ghi <code>transform</code> và <code>opacity</code>.</li>
+<li>Không dùng CSS scroll-driven animation vì các câu dài ngắn khác nhau, tuyến tính theo thanh cuộn sẽ lệch nhịp chữ. Dùng một scroll listener thụ động + <code>requestAnimationFrame</code>, chạy được cả Safari.</li>
+<li>Màu nước: lớp loang (bộ lọc <code>feTurbulence</code> + <code>feDisplacementMap</code>) chỉ áp lên các lớp nền tĩnh. Nhân vật là hình tô phẳng, viền rõ, không lọc. Vân giấy là một lớp nhiễu tĩnh.</li>
+<li>A: Ru-tơ đi từ trái sang phải, mặt trời đi từ bình minh tới chiều tối, Bô-ô đi vào từ bên phải ở câu 4, giỏ đầy dần, bông lúa rơi ở câu 15–16, Ru-tơ cúi sát đất ở câu 10. B: tranh tĩnh; các "khoảnh khắc nhỏ" ở lề (màn hình rộng) hoặc ngay dưới câu (điện thoại) hiện ra khi câu chạm dòng đọc.</li>
+<li>Chú thích dưới mỗi khoảnh khắc là lời dẫn của ứng dụng, không phải câu Kinh Thánh.</li>
+</ul>
+<h3>Chi phí đưa vào app</h3>
+<ul>
+<li>Không thêm thư viện. Nếu muốn dùng GSAP ScrollTrigger thì thêm khoảng 30 kB gzip; không cần cho ý này.</li>
+<li><code>src/lib/scene/prims.ts</code>: thêm tư thế <code>gather</code> (thân xoay quanh hông, tay xuống), thêm vật <code>sheaf</code> và tách <code>grainBasket</code> thành "giỏ + đống lúa" có tham số đầy.</li>
+<li><code>src/lib/features/stage</code>: thêm bộ đo "dòng đọc" ra biến <code>--p</code> (0..1) theo câu; ghi <code>--p</code> mỗi khung hình bằng rAF. Hoạt cảnh B cần thêm danh sách khoảnh khắc gắn theo số câu.</li>
+<li>Dữ liệu: <code>content/books/Ruth/scenes.json</code>, cảnh <code>ru-gleaning</code>, mốc theo câu (4 = Bô-ô vào, 10 = cúi lạy, 15–16 = lúa rơi, 17 = giỏ đầy). Ước tính 2–3 ngày làm cho bản A, thêm 1–2 ngày cho bản B.</li>
+</ul>
+<h3>Rủi ro</h3>
+<ul>
+<li>Tranh dính (sticky) chiếm gần 1/3 màn hình điện thoại; cần nút thu nhỏ hoặc chỉ dính khi người đọc bật.</li>
+<li>Tư thế người vẽ bằng xoay khớp đơn giản sẽ hơi "cứng"; cần họa sĩ duyệt dáng trước khi nhân rộng cho sách khác.</li>
+<li>Lọc loang trên thiết bị yếu: nên xuất lớp nền thành ảnh WebP thay vì dựng bộ lọc lúc chạy.</li>
+<li>Cuộn nhanh làm dáng cúi đứt nhịp; đã làm mượt bằng transition ngắn nhưng cần thử trên máy thật.</li>
+<li>Hiệu ứng nên dừng khi người đọc tắt "Giảm chuyển động" của hệ điều hành (demo đã xử lý).</li>
+</ul>
+<p class="cite">Văn bản: Kinh Thánh bản Truyền Thống 1925, Ru-tơ 2:1–17, nguyên văn từ <code>static/text/vi1925/Ruth.json</code>.</p>
+</section>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,k)=>a+(b-a)*k;
+const sm=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+let seed=11;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+
+/* ---------- figure builder ---------- */
+function fig(o){
+ const skin=o.skin||'#C98B62';
+ return `<ellipse cx="2" cy="1" rx="22" ry="4" fill="#5b4630" opacity=".25"/>
+<path d="M-15 0Q-14 -30 -11 -58L12 -58Q16 -30 21 0Z" fill="${o.robe}"/>
+<path d="M-15 0Q-14 -30 -11 -58L-2 -58Q-6 -30 -4 0Z" fill="${o.shade}" opacity=".5"/>
+<path d="M-12 0L21 0" stroke="${o.hem||o.shade}" stroke-width="2.5" opacity=".7"/>
+<g transform="translate(0,-58)"><g class="torso" style="${o.torsoStyle||''}"><g transform="translate(0,58)">
+<path d="M-11 -58Q-14 -80 -6 -91L8 -91Q14 -80 12 -58Z" fill="${o.robe}"/>
+<path d="M-12 -64L13 -64L13 -59L-12 -59Z" fill="${o.sash}"/>
+<path d="M1 -85Q9 -74 15 -63" stroke="${o.robe}" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+<circle cx="16" cy="-61.5" r="3.2" fill="${skin}"/>
+${o.tool?`<path d="M16 -61Q27 -62 29 -52" stroke="#8a8f94" stroke-width="2" fill="none" stroke-linecap="round"/>`:''}
+<rect x="-1.5" y="-95" width="6" height="7" fill="${skin}"/>
+<circle cx="1.5" cy="-100" r="9.5" fill="${skin}"/>
+${o.beard?`<path d="M4 -98Q12 -97 10 -88Q5 -84 0 -90Z" fill="#4a3a2c"/>`:''}
+${o.cloth?`<path d="M10 -103Q9 -113 -1 -113Q-12 -112 -11 -99Q-13 -88 -6 -84Q2 -88 0 -96Q5 -100 10 -103Z" fill="${o.cloth}"/>`:''}
+${o.hat?`<ellipse cx="1.5" cy="-107" rx="17" ry="4.5" fill="${o.hat}"/><path d="M-7 -108Q1.5 -119 10 -108Z" fill="${o.hat}"/>`:''}
+${o.turban?`<path d="M-9 -103Q-9 -114 2 -114Q12 -113 11 -103Q4 -107 -9 -103Z" fill="${o.turban}"/>`:''}
+</g></g></g>`;
+}
+const RUTH={robe:'#2F6882',shade:'#1d4a5e',sash:'#D9A243',cloth:'#C25E3E'};
+const BOAZ={robe:'#A6482F',shade:'#6e2c1d',sash:'#D9A243',beard:1,turban:'#F1E6CB',hem:'#D9A243'};
+const REAP=[{robe:'#8F7A4A',shade:'#5f4e2a',sash:'#B36A44',hat:'#E3C06A',tool:1},{robe:'#6F8A5A',shade:'#44593a',sash:'#8F7A4A',hat:'#D9B65E',tool:1},{robe:'#B07A55',shade:'#74492c',sash:'#6F8A5A',hat:'#E0BA62',tool:1}];
+
+/* ---------- wheat helpers ---------- */
+function ear(x,y,r,s=1,c='#D9A243'){return `<g transform="translate(${x},${y}) rotate(${r}) scale(${s})"><ellipse cx="0" cy="-8" rx="3.4" ry="9" fill="${c}"/><path d="M0 -17L0 -24M-3 -12L-8 -18M3 -12L8 -18" stroke="#B8832F" stroke-width=".9" fill="none"/></g>`}
+(()=>{ // distant wheat + stubble
+ let s='';for(let i=0;i<150;i++){const x=rnd()*800,y=352+rnd()*46,h=10+rnd()*8,lean=(rnd()-.5)*5;
+  s+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${lean.toFixed(1)} ${-h.toFixed(1)}" stroke="#A98A3A" stroke-width="1.3" fill="none"/><ellipse cx="${(x+lean).toFixed(1)}" cy="${(y-h-3).toFixed(1)}" rx="1.7" ry="4.4" fill="#E0B24E"/>`}
+ $('#distantWheat').innerHTML=s;
+ let t='';for(let i=0;i<110;i++){const x=rnd()*800,y=420+rnd()*180,l=6+rnd()*9;t+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)}l${((rnd()-.5)*6).toFixed(1)} ${-l.toFixed(0)}" stroke="#8E6A2A" stroke-width="1.4" opacity=".42" fill="none" stroke-linecap="round"/>`}
+ $('#stubble').innerHTML=t;
+ // sheaves
+ let h='';[[250,398,.8],[330,386,.65],[620,392,.75],[700,402,.9],[455,382,.55]].forEach(([x,y,k])=>{
+  h+=`<g transform="translate(${x},${y}) scale(${k})"><ellipse cx="0" cy="2" rx="20" ry="4" fill="#5b4630" opacity=".25"/><path d="M-16 0L-3 -40L3 -40L16 0Z" fill="#D8AE52"/><path d="M-9 0L-1 -38M0 0L0 -40M9 0L2 -38" stroke="#B8832F" stroke-width="1.4"/><path d="M-9 -16L9 -16" stroke="#8d4a2e" stroke-width="3"/><ellipse cx="0" cy="-42" rx="9" ry="6" fill="#E3B955"/></g>`});
+ $('#sheaves').innerHTML=h;
+ // foreground wheat in sway groups
+ let f='';[[18,3],[70,4],[690,3],[760,4],[730,2]].forEach(([x0,n],gi)=>{
+  let g='';for(let i=0;i<n*3;i++){const x=(i-n)*9+(rnd()-.5)*6,h=90+rnd()*55,l=(rnd()-.5)*18;
+   g+=`<path d="M${x.toFixed(0)} 0Q${(x+l/3).toFixed(0)} ${-h/2} ${(x+l).toFixed(0)} ${-h.toFixed(0)}" stroke="#A27C2C" stroke-width="2.2" fill="none"/>${ear(x+l,-h,l*1.4,1.15,i%2?'#E0B24E':'#D9A243')}`}
+  f+=`<g transform="translate(${x0+ (gi>1?0:0)},604)"><g class="sway" style="animation-delay:-${gi*1.3}s">${g}</g></g>`});
+ $('#fgwheat').innerHTML=f;
+})();
+$('#reapers').innerHTML=REAP.map((o,i)=>`<g class="reaper" data-i="${i}" style="animation-delay:0s">${fig({...o,torsoStyle:`animation-delay:-${i*1.1}s`})}</g>`).join('');
+$('#boaz').innerHTML=fig(BOAZ);
+const ruthG=$('#ruth');
+ruthG.innerHTML=`<g id="ruthBody">${fig({...RUTH,torsoStyle:'transform:rotate(0deg)'})}</g>
+<g id="basket" transform="translate(30,0)"><ellipse cx="0" cy="2" rx="22" ry="4" fill="#5b4630" opacity=".25"/>
+<g transform="translate(0,-21)"><g id="heap" style="transform:scaleY(.06)"><path d="M-14 0Q-12 -16 0 -19Q12 -16 14 0Z" fill="#DDB04E"/>${ear(-8,-8,-30,1)}${ear(0,-10,-4,1.1)}${ear(8,-8,28,1)}${ear(-3,-6,-14,.9,'#E8C468')}${ear(4,-5,14,.9,'#E8C468')}</g></g>
+<path d="M-17 -21L17 -21L13 0L-13 0Z" fill="#A87238"/><path d="M-16 -14L16 -14M-14.5 -7L14.5 -7M-6 -21L-4 0M4 -21L5 0" stroke="#7a4f22" stroke-width="1.2" fill="none"/><path d="M-17 -21L17 -21" stroke="#6b4318" stroke-width="2.4"/></g>
+<g id="drops" style="opacity:0;transition:opacity .5s"><g class="drop" style="animation-delay:0s" transform="translate(30,0)">${ear(0,0,0,1.1)}</g><g class="drop" style="animation-delay:-.8s" transform="translate(44,0)">${ear(0,0,0,1)}</g><g class="drop" style="animation-delay:-1.6s" transform="translate(54,0)">${ear(0,0,0,1.15)}</g></g>`;
+const ruthTorso=ruthG.querySelector('.torso'), heap=$('#heap'), drops=$('#drops');
+const reapers=$$('#reapers>g'), boaz=$('#boaz'), sun=$('#sun'), dawn=$('#dawn'), dusk=$('#dusk'), warm=$('#warm'), sunWarm=$('#sunWarm');
+
+/* ---------- scene render ---------- */
+const N=17;
+function render(t,o={}){
+ const i=Math.min(N-1,Math.floor(t*N));
+ sun.style.transform=`translate(${(80+640*t).toFixed(1)}px,${(345-275*Math.sin(Math.PI*t)).toFixed(1)}px)`;
+ sunWarm.style.opacity=(1-.75*Math.pow(Math.sin(Math.PI*t),.7)).toFixed(2);
+ dawn.style.opacity=(1-sm(0,.32,t)).toFixed(2);
+ dusk.style.opacity=sm(.6,1,t).toFixed(2);
+ warm.style.opacity=(sm(.68,1,t)*.9).toFixed(2);
+ const rx=70+500*t;
+ // Ruth
+ let ang;
+ if(o.stoop!=null)ang=62*o.stoop;
+ else if(i<2)ang=0;
+ else if(i===9)ang=80;
+ else if(i>=10&&i<=12)ang=0;
+ else if(i===13)ang=10;
+ else ang=62*(.5+.5*Math.sin(t*N*8.5));
+ const bob=(i<2&&!o.still)?Math.abs(Math.sin(t*N*14))*-2.2:0;
+ ruthG.style.transform=`translate(${rx.toFixed(1)}px,${(528+bob).toFixed(1)}px) scale(1.5)`;
+ ruthTorso.style.transform=`rotate(${ang.toFixed(1)}deg)`;
+ const fill=o.fill!=null?o.fill:.06+.94*sm(.04,.98,t);
+ heap.style.transform=`scaleY(${fill.toFixed(3)})`;
+ drops.style.opacity=(!o.noDrops&&(i===14||i===15))||o.still&&t>.99?'1':'0';
+ // reapers drift right with the day
+ reapers.forEach((g,k)=>{const x=290+k*68+150*t, y=440+(k===1?-6:0);g.style.transform=`translate(${x.toFixed(1)}px,${y}px) scale(${(.95-(k===1?.07:0)).toFixed(2)})`});
+ // Boaz
+ if(o.noBoaz){boaz.style.opacity='0';}
+ else{const ap=sm(3/N,6/N,t), bx=lerp(930,rx+160,ap);
+  boaz.style.opacity=ap>.01?'1':'0';
+  boaz.style.transform=`translate(${bx.toFixed(1)}px,490px) scale(-1.4,1.4)`;}
+ const label=t<.3?'Sáng':t<.62?'Giữa ngày':t<.86?'Xế chiều':'Chiều tối';
+ chip.textContent=label;
+}
+const chip=$('#chip');
+
+/* ---------- moments (variant B) ---------- */
+const mbg=(c='#F2D9A0',c2='#CFE0D2')=>`<ellipse cx="70" cy="60" rx="64" ry="44" fill="${c}" opacity=".55" filter="url(#wc-edge)"/><ellipse cx="80" cy="66" rx="48" ry="34" fill="${c2}" opacity=".5" filter="url(#wc-edge)"/>`;
+const MOM={
+3:{c:'Một gié lúa rơi theo chân nàng',s:`${mbg()}<path d="M20 98Q70 92 120 98" stroke="#8E6A2A" stroke-width="2" fill="none"/><path d="M36 98Q38 66 56 40" stroke="#A98A3A" stroke-width="2.4" fill="none"/>${ear(56,40,32,1.3)}<path d="M92 98Q92 70 82 48" stroke="#A98A3A" stroke-width="2.2" fill="none"/>${ear(82,48,-22,1.2)}<g class="fall">${ear(106,30,0,1.1,'#E3B955')}</g>`},
+4:{c:'Bô-ô từ Bết-lê-hem đến ruộng',s:`${mbg('#F4C9A0','#CFE0D2')}<path d="M10 100Q70 94 130 100" stroke="#8E6A2A" stroke-width="2" fill="none"/><g class="walkin"><g transform="translate(78,100) scale(1.1)">${fig(BOAZ)}</g></g><circle cx="26" cy="26" r="9" fill="#F2B24E"/>`},
+7:{c:'Nghỉ dưới chòi một chút',s:`${mbg('#EAD9A8','#C7D6C0')}<path d="M18 102Q70 96 122 102" stroke="#8E6A2A" stroke-width="2" fill="none"/><ellipse cx="72" cy="101" rx="38" ry="5" fill="#5b4630" opacity=".22"/><path d="M34 102L38 56M106 102L102 56" stroke="#6B4E2C" stroke-width="3.4" stroke-linecap="round"/><path d="M20 60L70 26L120 60Z" fill="#D6A94E"/><path d="M34 58L70 34M52 60L84 40M76 58L102 46" stroke="#B88433" stroke-width="1.8" fill="none"/><g transform="translate(70,100) scale(.62)">${fig({...RUTH,torsoStyle:'transform:rotate(12deg)'})}</g>`},
+9:{c:'Khát thì uống nước nơi bình',s:`${mbg('#CFE0E6','#F2E3BC')}<path d="M18 100Q70 94 122 100" stroke="#8E6A2A" stroke-width="2" fill="none"/><ellipse cx="60" cy="99" rx="26" ry="4" fill="#5b4630" opacity=".25"/><path d="M52 26Q48 40 40 52Q32 70 42 88Q52 100 60 100Q74 100 80 88Q90 70 80 52Q72 40 68 26Z" fill="#C25E3E"/><path d="M52 26L68 26" stroke="#8c3a22" stroke-width="3"/><path d="M42 58Q60 66 80 58" stroke="#E5B060" stroke-width="3" fill="none"/><path d="M82 46Q100 52 90 74" stroke="#8c3a22" stroke-width="3" fill="none"/><g fill="#5E98B0"><circle class="drip" cx="98" cy="62" r="3.2"/><circle class="drip" cx="106" cy="66" r="2.6" style="animation-delay:.5s"/></g>`},
+14:{c:'Bánh, giấm và hột mạch rang',s:`${mbg('#F2D9A0','#E8C9B0')}<path d="M14 100Q70 94 126 100" stroke="#8E6A2A" stroke-width="2" fill="none"/><ellipse cx="46" cy="86" rx="30" ry="13" fill="#D9A258"/><path d="M30 80Q46 70 62 80M34 90Q46 84 58 90" stroke="#A8702E" stroke-width="2" fill="none"/><path d="M78 68H122Q120 98 100 98Q80 98 78 68Z" fill="#2F6882"/><ellipse cx="100" cy="68" rx="22" ry="4.6" fill="#7A2E2A" opacity=".85"/><g fill="#C9922F"><circle cx="30" cy="62" r="2.4"/><circle cx="38" cy="58" r="2.4"/><circle cx="46" cy="63" r="2.4"/><circle cx="54" cy="58" r="2.4"/><circle cx="42" cy="53" r="2.4"/></g>`},
+16:{c:'Vài gié được bỏ rớt cho nàng lượm',s:`${mbg('#F2D9A0','#CFE0D2')}<path d="M14 100Q70 94 126 100" stroke="#8E6A2A" stroke-width="2" fill="none"/><g transform="translate(58,100)"><path d="M-20 0L-4 -56M-10 0L-1 -58M0 0L0 -60M10 0L2 -58M20 0L5 -56" stroke="#A98A3A" stroke-width="2.4"/>${ear(-4,-56,-8,1.2)}${ear(0,-60,0,1.3)}${ear(5,-56,10,1.2)}<path d="M-14 -20L14 -20" stroke="#8d4a2e" stroke-width="4"/></g><g class="fall">${ear(100,26,0,1.2,'#E3B955')}</g>`},
+17:{c:'Chừng một ê-pha lúa mạch',s:`${mbg('#F2D9A0','#E5C98C')}<path d="M14 102Q70 96 126 102" stroke="#8E6A2A" stroke-width="2" fill="none"/><ellipse cx="70" cy="101" rx="36" ry="5" fill="#5b4630" opacity=".25"/><g transform="translate(70,60)"><g class="rise"><path d="M-30 0Q-26 -26 0 -32Q26 -26 30 0Z" fill="#DDB04E"/>${ear(-18,-8,-34,1.5)}${ear(-6,-14,-10,1.6)}${ear(8,-14,10,1.6)}${ear(20,-6,34,1.5)}${ear(0,-6,0,1.3,'#E8C468')}</g></g><path d="M34 60L106 60L96 100L44 100Z" fill="#A87238"/><path d="M38 72L102 72M41 85L99 85M54 60L52 100M70 60L70 100M86 60L88 100" stroke="#7a4f22" stroke-width="1.5" fill="none"/><path d="M34 60L106 60" stroke="#6b4318" stroke-width="3.5"/>`}
+};
+const verses=$$('.v');
+Object.entries(MOM).forEach(([n,m],k)=>{
+ const f=document.createElement('figure');f.className='moment'+(k%2?' l':'');f.setAttribute('data-for',n);
+ f.innerHTML=`<svg viewBox="0 0 140 110" aria-hidden="true" focusable="false">${m.s}</svg><figcaption>${m.c}</figcaption>`;
+ verses[n-1].appendChild(f);
+});
+const moments=$$('.moment');
+
+/* ---------- state + loop ---------- */
+const body=document.body, stage=$('.stage'), sdot=$('#sdot'), strip=$('.sunstrip');
+let rm=matchMedia('(prefers-reduced-motion: reduce)').matches, variant='a', raf=0, stripW=300;
+const LEG={a:'Cuộn chữ: Ru-tơ đi theo sau các con gặt, mặt trời đi từ sáng đến chiều, giỏ đầy dần. Bô-ô vào ở câu 4.',b:'Tranh đứng yên. Những khoảnh khắc nhỏ hiện ở lề (hoặc dưới câu) khi bạn đọc tới câu tương ứng.'};
+function setVariant(v){variant=v;body.dataset.v=v;$('#bA').setAttribute('aria-pressed',v==='a');$('#bB').setAttribute('aria-pressed',v==='b');$('#legend').textContent=LEG[v];measureStrip();schedule()}
+function setRM(on){rm=on;document.documentElement.classList.toggle('rm',on);body.classList.toggle('rm',on);$('#bRM').setAttribute('aria-pressed',on);schedule()}
+function measureStrip(){stripW=Math.max(40,strip.clientWidth-36-18)}
+function schedule(){if(!raf)raf=requestAnimationFrame(update)}
+function update(){
+ raf=0;
+ const rl=variant==='a'?stage.getBoundingClientRect().bottom+70:innerHeight*.45;
+ let idx=-1;for(let k=0;k<verses.length;k++){if(verses[k].getBoundingClientRect().top<=rl)idx=k;else break}
+ let t=0;if(idx>=0){const r=verses[idx].getBoundingClientRect();t=(idx+clamp((rl-r.top)/r.height))/N}
+ verses.forEach((e,k)=>e.classList.toggle('cur',k===idx));
+ if(rm){
+  if(variant==='a')render(1,{still:1,stoop:.62});
+  else render(.42,{still:1,stoop:.6,fill:.4,noBoaz:1,noDrops:1});
+  moments.forEach(m=>m.classList.add('on'));
+  sdot.style.transform=`translateX(${(stripW*t).toFixed(1)}px)`;
+  return;
+ }
+ if(variant==='a')render(t);
+ else render(.42,{still:1,stoop:.55,fill:.4,noBoaz:1,noDrops:1});
+ moments.forEach(m=>{const n=+m.dataset.for;m.classList.toggle('on',idx>=n-1)});
+ sdot.style.transform=`translateX(${(stripW*t).toFixed(1)}px)`;
+}
+addEventListener('scroll',schedule,{passive:true});
+addEventListener('resize',()=>{measureStrip();schedule()});
+$('#bA').onclick=()=>setVariant('a');$('#bB').onclick=()=>setVariant('b');
+$('#bRM').onclick=()=>setRM(!rm);
+const q=new URLSearchParams(location.search);
+setRM(rm||q.get('rm')==='1');setVariant(q.get('v')==='b'?'b':'a');
+})();
+</script>
+</body>
+</html>
