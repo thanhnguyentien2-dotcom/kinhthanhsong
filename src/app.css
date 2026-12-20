@@ -35,24 +35,25 @@
 	--accent-soft: #e1ebf0;
 	--accent-text: #23526b;
 	--fire: #d9822b;
+	--fire-text: #b9670f;
 	--fire-soft: #f7e6cc;
 	--success: #2a6e4b;
 	--wash: rgb(53 82 196 / 0.07);
 	--mark: #f6e2a2;
 	--mark-line: #c89422;
-	--overlay: rgb(36 28 20 / 0.45);
+	--overlay: rgb(31 24 16 / 0.5);
 	--shadow-sm: 0 1px 2px rgb(35 32 23 / 0.08);
 	--shadow: 0 1px 2px rgb(35 32 23 / 0.06), 0 16px 34px -18px rgb(35 32 23 / 0.32);
 	--shadow-lg: 0 2px 4px rgb(35 32 23 / 0.08), 0 28px 64px -18px rgb(35 32 23 / 0.38);
 
 	/* Giấy cho tranh phác (dùng trong scene/). */
-	--paper: #f5eddb;
+	--paper: #f2ece0;
 	--paper-dot: #e4d8be;
 	--paper-edge: #fffaf0;
 	--sketch-ink: #3a3025;
 
 	/* Sổ tay hành trình: mặt bàn, mực son cho đề mục (như chữ son trong bản chép tay), vân giấy. */
-	--desk: #d4cbb8;
+	--desk: #ede7da;
 	--rubric: #a33d29;
 	--gutter: rgb(42 37 28 / 0.12);
 	--edge: #ece4d5;
@@ -93,25 +94,26 @@
 		--accent-hover: #a6cfdd;
 		--on-accent: #12100e;
 		--accent-soft: #1d303a;
-		--accent-text: #9cc7d7;
+		--accent-text: #86bacd;
 		--fire-soft: #3a2a15;
 		--success: #78c79b;
 		--wash: rgb(134 186 205 / 0.08);
 		--mark: #4a3c1a;
 		--mark-line: #b88b2e;
-		--overlay: rgb(0 0 0 / 0.55);
+		--overlay: rgb(0 0 0 / 0.62);
 		--shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
 		--shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 20px -6px rgb(0 0 0 / 0.5);
 		--shadow-lg: 0 2px 4px rgb(0 0 0 / 0.4), 0 22px 48px -12px rgb(0 0 0 / 0.7);
-		--paper: #2b2620;
+		--paper: #211d19;
 		--paper-dot: #3a332b;
 		--paper-edge: #4a4137;
 		--sketch-ink: #eee5d2;
-		--desk: #0d0b0a;
+		--desk: #12100e;
 		--rubric: #e58a70;
 		--gutter: rgb(0 0 0 / 0.4);
 		--edge: #2a2520;
 		--fire: #e89b42;
+		--fire-text: #eda24c;
 		color-scheme: dark;
 	}
 }
@@ -129,25 +131,26 @@
 	--accent-hover: #a6cfdd;
 	--on-accent: #12100e;
 	--accent-soft: #1d303a;
-	--accent-text: #9cc7d7;
+	--accent-text: #86bacd;
 	--fire-soft: #3a2a15;
 	--success: #78c79b;
 	--wash: rgb(134 186 205 / 0.08);
 	--mark: #4a3c1a;
 	--mark-line: #b88b2e;
-	--overlay: rgb(0 0 0 / 0.55);
+	--overlay: rgb(0 0 0 / 0.62);
 	--shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
 	--shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 20px -6px rgb(0 0 0 / 0.5);
 	--shadow-lg: 0 2px 4px rgb(0 0 0 / 0.4), 0 22px 48px -12px rgb(0 0 0 / 0.7);
-	--paper: #2b2620;
+	--paper: #211d19;
 	--paper-dot: #3a332b;
 	--paper-edge: #4a4137;
 	--sketch-ink: #eee5d2;
-	--desk: #0d0b0a;
+	--desk: #12100e;
 	--rubric: #e58a70;
 	--gutter: rgb(0 0 0 / 0.4);
 	--edge: #2a2520;
 	--fire: #e89b42;
+	--fire-text: #eda24c;
 	color-scheme: dark;
 }
 

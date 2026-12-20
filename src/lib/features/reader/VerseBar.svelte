@@ -35,9 +35,9 @@
 <style>
 	/* Viên thuốc tối màu nổi gần câu đang chọn. */
 	.bar {
-		--bar-bg: var(--text);
-		--bar-ink: var(--surface);
-		--bar-ink-2: color-mix(in srgb, var(--surface) 78%, var(--text));
+		--bar-bg: var(--surface-3);
+		--bar-ink: var(--text);
+		--bar-ink-2: var(--text-2);
 		position: fixed;
 		z-index: 40;
 		display: flex;
@@ -46,6 +46,7 @@
 		padding: 5px;
 		border-radius: 999px;
 		background: var(--bar-bg);
+		border: 1px solid var(--border-strong);
 		color: var(--bar-ink);
 		box-shadow: var(--shadow-lg);
 		animation: pop 0.16s var(--ease);

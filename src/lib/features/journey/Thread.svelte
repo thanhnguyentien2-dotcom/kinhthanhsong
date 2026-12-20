@@ -193,11 +193,12 @@
 	}
 
 	/* ---- Điện thoại: cây thước nằm ngang ngay dưới thanh trên ---- */
-	.flat { position:relative; z-index:1; flex:none; height:7px; margin-top:6px; border-top:1px solid var(--border-strong); }
-	.flat i { position:absolute; top:0; width:1px; height:6px; background:var(--border-strong); }
+	.flat { position:relative; z-index:1; flex:none; height:14px; background:var(--surface); }
+	.flat::before { content:''; position:absolute; left:0; right:0; top:7px; border-top:1px solid var(--border-strong); }
+	.flat i { position:absolute; top:7px; width:1px; height:6px; background:var(--border-strong); }
 	.flat i.done { background:var(--text); }
-	.flat .walked { position:absolute; left:0; top:-1.5px; height:2px; background:var(--text); transition:width .5s var(--ease); }
-	.flat .here { position:absolute; top:-0.5px; width:9px; height:9px; margin:-4.5px 0 0 -4.5px; border-radius:50%; background:var(--fire); box-shadow:0 0 0 2px var(--surface); transition:left .5s var(--ease); }
+	.flat .walked { position:absolute; left:0; top:5.5px; height:2px; background:var(--text); transition:width .5s var(--ease); }
+	.flat .here { position:absolute; top:7.5px; width:9px; height:9px; margin:-4.5px 0 0 -4.5px; border-radius:50%; background:var(--fire); box-shadow:0 0 0 1.5px var(--surface); transition:left .5s var(--ease); }
 
 	@media (prefers-reduced-motion:reduce) {
 		.here.playing::after { animation:none; }
