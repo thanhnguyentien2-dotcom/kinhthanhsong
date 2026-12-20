@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hải đồ trầm · Hành Trình Kinh Thánh</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:1440px;min-height:1700px;background:#F2EBDE;color:#402919;font:15px/1.5 'Inter', system-ui, sans-serif;--accent:#903F21;--bg:#FAF6EE;--fg:#402919;--radius:0px}
+header,main,footer{margin:0 60px;display:flex;justify-content:space-between}
+header{padding:45px 0 32px;border-bottom:1px solid currentColor;align-items:center}
+header>div{width:610px}h1,h2,h3{font-family:'Literata', Georgia, serif;margin:0;letter-spacing:-.035em;line-height:1.2}
+h1{font-size:56px;margin:10px 0}h2{font-size:38px;margin-bottom:7px}h3{font-size:25px;margin-top:6px}
+small,aside{display:block;color:var(--accent);font:700 13px 'Inter', system-ui, sans-serif;letter-spacing:.1em;text-transform:uppercase}
+nav{display:flex;gap:9px;font-size:12px;font-weight:600;margin:21px 0 8px}i{display:block;height:32px;width:66px;margin-bottom:5px;border-radius:var(--radius)}
+li{margin:7px 0}ul{padding-left:18px;margin-bottom:0}
+main{padding:32px 0 40px}main small,section small{margin-bottom:20px}
+svg{display:block;max-width:100%;height:auto}main>div>svg,article{outline:1px solid #75513147;outline-offset:-1px;border-radius:var(--radius);overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 0;font-size:13px;text-align:center}.grid svg{margin:0 auto 6px}
+.note{margin-top:30px;padding:20px 0;border-top:1px solid #84644070;width:320px}
+.night{--bg:#1A1714;--fg:#F1E6D3;--accent:#E4B976}
+section{width:720px;padding:32px 30px;background:var(--bg);color:var(--fg)}
+section:nth-child(n+3){border-top:1px solid #95785866}
+b{color:var(--accent);font-weight:600}p{font:21px/1.63 'Literata', Georgia, serif;margin:15px 0}sup{font:700 14px 'Inter', system-ui, sans-serif;vertical-align:5px;margin-right:9px;color:var(--accent)}
+aside{margin-top:25px;font-size:12px}article{display:flex;align-items:center;gap:20px;padding:14px;background:#B8864215;font-size:14px}
+article svg{border-radius:calc(var(--radius)*.5)}.night svg{filter:brightness(.78)}
+button{border:0;padding:14px 18px;margin-left:auto;background:var(--accent);color:var(--bg);font:700 15px 'Inter', system-ui, sans-serif;border-radius:var(--radius)}
+footer{padding:32px 0;align-items:center;font-size:14px}strong{display:block;font: bold 26px 'Literata', Georgia, serif}
+@media(min-width:1440px){
+header{height:300px;padding:26px 0}main{height:535px}
+section{height:515px;padding-block:26px}section:nth-child(n+3){height:230px}
+footer{height:120px;padding:20px 0}}
+@media(max-width:1439px){body{width:auto}header,main,footer{margin:0 4%;flex-wrap:wrap;gap:30px}section{width:min(100%,720px);margin:auto}nav{flex-wrap:wrap}i{width:58px}header>div,main>div,.note{max-width:100%}h1{font-size:40px}article{flex-wrap:wrap;gap:10px}article svg{width:100%;height:auto}section{padding:26px 5%}button{margin:0}p{font-size:20px}}
+
+.night{--cloud:none;--fire:inline}
+.night svg,.dusk{filter:brightness(.76) saturate(.72)}
+.grid svg{stroke-linecap:square;stroke-linejoin:miter}
+.grid div:nth-child(2){color:var(--accent);font-weight:700}
+.grid div:nth-child(2)::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin:2px 0 2px 5px}
+article{border:1px solid #aa845440;outline:none}
+button{cursor:pointer}
+main>div:last-child{width:320px}
+.note small{margin-bottom:12px}
+@media(min-width:1440px){header>div:last-child{width:640px}}
+</style>
+<header><div><small>Hành trình Kinh Thánh　 /　 Phòng thử phong cách</small>
+<h1>Hải đồ trầm</h1>Trầm mặc　 ·　 Kỳ vĩ　 ·　 Tĩnh tại
+<nav><div><i style="background:#FAF6EE"></i>#FAF6EE</div><div><i style="background:#402919"></i>#402919</div><div><i style="background:#903F21"></i>#903F21</div><div><i style="background:#C79450"></i>#C79450</div><div><i style="background:#E9CB90"></i>#E9CB90</div><div><i style="background:#A6C6C5"></i>#A6C6C5</div><div><i style="background:#23526B"></i>#23526B</div><div><i style="background:#152F40"></i>#152F40</div></nav>
+<span style="font:20px Literata, Georgia, serif">Literata</span>　 /　 Inter</div>
+<div><small>Ghi chú triển khai</small><ul>
+<li>Dự kiến 3–5 giờ mỗi tranh, 102–170 giờ cho 34 tranh Xuất và 600–1.000 giờ cho 5 sách nếu có 200 tranh. Cần đo lại sau 5 cảnh thử.</li>
+<li>SVG tĩnh, không cần thư viện. Dùng lại khung, bóng người, vách nước và lối đi. Thay lớp trụ mây bằng trụ lửa khi chuyển sang đêm.</li>
+<li>Vùng sáng dễ gây lóa khi đọc lâu. Giữ nền chữ trơn, giảm sáng tranh đêm 24% và giảm độ bão hòa. Cần thử đọc liên tục 30 phút.</li>
+</ul></div></header>
+<main><div><small>01　Tranh sự kiện 21　 /　 Vượt Biển Đỏ　 ·　 Ban ngày</small>
+<svg viewBox="0 0 560 420" width="560" height="420" role="img" aria-label="Môi-se giơ gậy, dân Y-sơ-ra-ên đi trên đất khô giữa hai vách nước, trụ mây phía xa">
+<defs>
+<g id="corner">
+<path d="M0 0H59Q20 6 0 59Z" fill="#402919"/>
+<path d="M4 4Q33 7 30 16T19 12Q22 17 25 13Q22 9 12 10L28 28L10 12Q9 22 13 25Q17 22 12 19Q23 22 16 30T4 4" fill="#E9CB90"/></g>
+<g id="traveller">
+<path d="M-6 -3L-30 10H-16L7 -2Z" fill="#402919" opacity=".42"/>
+<path d="M-5 -13V0H-2L0 -9L4 -2L7 -4L4 -16Z" fill="#402919"/>
+<path d="M-5 -34Q0 -38 6 -34L11 -17L6 -21L10 -6L-10 -6L-6 -20L-12 -13Z"/>
+<path d="M-5 -35Q-5 -47 4 -43L7 -31L0 -33L-7 -22Z" fill="currentColor"/>
+<path d="M4 -34L-6 -8L-2 -12Z" fill="#E9CB90" opacity=".6"/></g>
+<g id="scene">
+<g style="display:var(--cloud,inline)">
+<rect width="560" height="420" fill="#C79450"/>
+<circle cx="263" cy="218" r="150" fill="#E9CB90"/>
+<circle cx="263" cy="218" r="94" fill="#FAF6EE" opacity=".52"/>
+<path d="M105 0H432Q428 35 373 32Q365 66 322 57Q340 87 292 100C318 137 274 152 293 181Q278 201 287 232H235C243 210 219 192 237 163Q205 141 226 116Q181 111 193 77Q146 81 149 44Q106 44 105 0Z" fill="#FAF6EE"/>
+<path d="M105 0Q135 46 178 24Q160 68 223 57Q190 96 254 104Q221 127 252 159Q233 186 258 228H234Q243 208 235 199Q217 178 237 163Q205 141 226 116Q181 111 193 77Q146 81 149 44Q106 44 105 0" fill="#A6C6C5" opacity=".65"/>
+</g>
+<g style="display:var(--fire,none)">
+<rect width="560" height="420" fill="#152F40"/>
+<circle cx="263" cy="218" r="148" fill="#23526B"/>
+<circle cx="263" cy="218" r="98" fill="#C79450"/>
+<path d="M235 234C204 195 262 172 226 114Q253 124 252 149C283 103 203 61 283 24C254 65 334 94 279 158Q304 148 306 129C320 177 265 189 288 234Z" fill="#903F21"/>
+<path d="M249 233C222 192 276 196 249 160Q266 165 264 178Q293 139 283 114C310 156 253 190 278 233Z" fill="#E9CB90"/>
+<path d="M255 234Q244 211 267 187L265 234Z" fill="#FAF6EE"/></g>
+<g >
+<path d="M-8 0Q86 6 141 72C175 115 139 165 188 219L232 246L-8 373Z" fill="#23526B"/><g transform="translate(0 0) scale(1 1)">
+<path d="M-35 0C50 18 88 6 132 74C165 124 116 174 220 245Q56 281 -35 383Z" fill="#152F40"/>
+<path d="M-26 30Q95 6 128 103T192 233Q118 200 103 146T-26 117Z" fill="#23526B"/>
+<path d="M-35 0C50 18 88 6 132 74Q149 104 145 137C130 76 114 66 86 56L103 70Q38 34 -35 56Z" fill="#54818B"/>
+<path d="M-35 0C50 18 88 6 132 74Q90 25 42 31L63 24L-35 30Z" fill="#A6C6C5"/></g><g transform="translate(22 61) scale(0.905 0.905)">
+<path d="M-35 0C50 18 88 6 132 74C165 124 116 174 220 245Q56 281 -35 383Z" fill="#152F40"/>
+<path d="M-26 30Q95 6 128 103T192 233Q118 200 103 146T-26 117Z" fill="#23526B"/>
+<path d="M-35 0C50 18 88 6 132 74Q149 104 145 137C130 76 114 66 86 56L103 70Q38 34 -35 56Z" fill="#54818B"/>
+<path d="M-35 0C50 18 88 6 132 74Q90 25 42 31L63 24L-35 30Z" fill="#A6C6C5"/></g><g transform="translate(-18 117) scale(0.81 0.81)">
+<path d="M-35 0C50 18 88 6 132 74C165 124 116 174 220 245Q56 281 -35 383Z" fill="#152F40"/>
+<path d="M-26 30Q95 6 128 103T192 233Q118 200 103 146T-26 117Z" fill="#23526B"/>
+<path d="M-35 0C50 18 88 6 132 74Q149 104 145 137C130 76 114 66 86 56L103 70Q38 34 -35 56Z" fill="#54818B"/>
+<path d="M-35 0C50 18 88 6 132 74Q90 25 42 31L63 24L-35 30Z" fill="#A6C6C5"/></g><g transform="translate(4 180) scale(0.715 0.715)">
+<path d="M-35 0C50 18 88 6 132 74C165 124 116 174 220 245Q56 281 -35 383Z" fill="#152F40"/>
+<path d="M-26 30Q95 6 128 103T192 233Q118 200 103 146T-26 117Z" fill="#23526B"/>
+<path d="M-35 0C50 18 88 6 132 74Q149 104 145 137C130 76 114 66 86 56L103 70Q38 34 -35 56Z" fill="#54818B"/>
+<path d="M-35 0C50 18 88 6 132 74Q90 25 42 31L63 24L-35 30Z" fill="#A6C6C5"/></g><g transform="translate(-26 242) scale(0.62 0.62)">
+<path d="M-35 0C50 18 88 6 132 74C165 124 116 174 220 245Q56 281 -35 383Z" fill="#152F40"/>
+<path d="M-26 30Q95 6 128 103T192 233Q118 200 103 146T-26 117Z" fill="#23526B"/>
+<path d="M-35 0C50 18 88 6 132 74Q149 104 145 137C130 76 114 66 86 56L103 70Q38 34 -35 56Z" fill="#54818B"/>
+<path d="M-35 0C50 18 88 6 132 74Q90 25 42 31L63 24L-35 30Z" fill="#A6C6C5"/></g><circle cx="135" cy="40" r="1" fill="#A6C6C5" stroke="none"/><circle cx="166" cy="77" r="2" fill="#A6C6C5" stroke="none"/><circle cx="135" cy="114" r="3" fill="#A6C6C5" stroke="none"/><circle cx="166" cy="151" r="1" fill="#A6C6C5" stroke="none"/><circle cx="135" cy="188" r="2" fill="#A6C6C5" stroke="none"/><circle cx="166" cy="65" r="3" fill="#A6C6C5" stroke="none"/><circle cx="135" cy="102" r="1" fill="#A6C6C5" stroke="none"/><circle cx="166" cy="139" r="2" fill="#A6C6C5" stroke="none"/><circle cx="135" cy="176" r="3" fill="#A6C6C5" stroke="none"/></g><g transform="translate(560 0) scale(-1 1) translate(-15 -27) scale(1.12 1.15)">
+<path d="M-8 0Q86 6 141 72C175 115 139 165 211 219L232 246L-8 373Z" fill="#23526B"/><g transform="translate(0 0) scale(1 1)">
+<path d="M-35 0C50 18 88 6 132 74C165 124 116 174 220 245Q56 281 -35 383Z" fill="#152F40"/>
+<path d="M-26 30Q95 6 128 103T192 233Q118 200 103 146T-26 117Z" fill="#23526B"/>
+<path d="M-35 0C50 18 88 6 132 74Q149 104 145 137C130 76 114 66 86 56L103 70Q38 34 -35 56Z" fill="#54818B"/>
+<path d="M-35 0C50 18 88 6 132 74Q90 25 42 31L63 24L-35 30Z" fill="#A6C6C5"/></g><g transform="translate(22 61) scale(0.905 0.905)">
+<path d="M-35 0C50 18 88 6 132 74C165 124 116 174 220 245Q56 281 -35 383Z" fill="#152F40"/>
+<path d="M-26 30Q95 6 128 103T192 233Q118 200 103 146T-26 117Z" fill="#23526B"/>
+<path d="M-35 0C50 18 88 6 132 74Q149 104 145 137C130 76 114 66 86 56L103 70Q38 34 -35 56Z" fill="#54818B"/>
+<path d="M-35 0C50 18 88 6 132 74Q90 25 42 31L63 24L-35 30Z" fill="#A6C6C5"/></g><g transform="translate(-18 117) scale(0.81 0.81)">
+<path d="M-35 0C50 18 88 6 132 74C165 124 116 174 220 245Q56 281 -35 383Z" fill="#152F40"/>
+<path d="M-26 30Q95 6 128 103T192 233Q118 200 103 146T-26 117Z" fill="#23526B"/>
+<path d="M-35 0C50 18 88 6 132 74Q149 104 145 137C130 76 114 66 86 56L103 70Q38 34 -35 56Z" fill="#54818B"/>
+<path d="M-35 0C50 18 88 6 132 74Q90 25 42 31L63 24L-35 30Z" fill="#A6C6C5"/></g><g transform="translate(4 180) scale(0.715 0.715)">
+<path d="M-35 0C50 18 88 6 132 74C165 124 116 174 220 245Q56 281 -35 383Z" fill="#152F40"/>
+<path d="M-26 30Q95 6 128 103T192 233Q118 200 103 146T-26 117Z" fill="#23526B"/>
+<path d="M-35 0C50 18 88 6 132 74Q149 104 145 137C130 76 114 66 86 56L103 70Q38 34 -35 56Z" fill="#54818B"/>
+<path d="M-35 0C50 18 88 6 132 74Q90 25 42 31L63 24L-35 30Z" fill="#A6C6C5"/></g><g transform="translate(-26 242) scale(0.62 0.62)">
+<path d="M-35 0C50 18 88 6 132 74C165 124 116 174 220 245Q56 281 -35 383Z" fill="#152F40"/>
+<path d="M-26 30Q95 6 128 103T192 233Q118 200 103 146T-26 117Z" fill="#23526B"/>
+<path d="M-35 0C50 18 88 6 132 74Q149 104 145 137C130 76 114 66 86 56L103 70Q38 34 -35 56Z" fill="#54818B"/>
+<path d="M-35 0C50 18 88 6 132 74Q90 25 42 31L63 24L-35 30Z" fill="#A6C6C5"/></g><circle cx="135" cy="40" r="1" fill="#A6C6C5" stroke="none"/><circle cx="166" cy="77" r="2" fill="#A6C6C5" stroke="none"/><circle cx="135" cy="114" r="3" fill="#A6C6C5" stroke="none"/><circle cx="166" cy="151" r="1" fill="#A6C6C5" stroke="none"/><circle cx="135" cy="188" r="2" fill="#A6C6C5" stroke="none"/><circle cx="166" cy="65" r="3" fill="#A6C6C5" stroke="none"/><circle cx="135" cy="102" r="1" fill="#A6C6C5" stroke="none"/><circle cx="166" cy="139" r="2" fill="#A6C6C5" stroke="none"/><circle cx="135" cy="176" r="3" fill="#A6C6C5" stroke="none"/></g>
+<path d="M235 225L289 225L350 257L398 270L480 327L560 354V420H0V360L100 318L168 260L204 251Z" fill="#E9CB90"/>
+<path d="M235 225L72 420H0V360L100 318L168 260L204 251ZM289 225L480 327L560 354V420H523Z" fill="#C79450"/>
+<path d="M264 225L174 420H274Z" fill="#F6EACF"/><use href="#traveller" transform="translate(236 232) scale(0.22)" fill="#152F40" color="#23526B"/>
+<use href="#traveller" transform="translate(248 235) scale(0.28)" fill="#152F40" color="#23526B"/>
+<use href="#traveller" transform="translate(264 233) scale(0.24)" fill="#402919" color="#23526B"/>
+<use href="#traveller" transform="translate(278 235) scale(0.26)" fill="#152F40" color="#23526B"/>
+<use href="#traveller" transform="translate(224 240) scale(0.3)" fill="#152F40" color="#23526B"/>
+<use href="#traveller" transform="translate(255 244) scale(0.32)" fill="#402919" color="#C79450"/>
+<use href="#traveller" transform="translate(286 246) scale(0.35)" fill="#903F21" color="#23526B"/>
+<use href="#traveller" transform="translate(209 250) scale(0.43)" fill="#152F40" color="#C79450"/>
+<use href="#traveller" transform="translate(235 254) scale(0.48)" fill="#903F21" color="#C79450"/>
+<use href="#traveller" transform="translate(267 256) scale(0.48)" fill="#402919" color="#C79450"/>
+<use href="#traveller" transform="translate(294 265) scale(0.54)" fill="#402919" color="#23526B"/>
+<use href="#traveller" transform="translate(189 268) scale(0.58)" fill="#402919" color="#C79450"/>
+<use href="#traveller" transform="translate(218 277) scale(0.69)" fill="#152F40" color="#23526B"/>
+<use href="#traveller" transform="translate(252 282) scale(0.7)" fill="#402919" color="#23526B"/>
+<use href="#traveller" transform="translate(271 278) scale(0.47)" fill="#903F21" color="#C79450"/>
+<use href="#traveller" transform="translate(157 296) scale(0.89)" fill="#903F21" color="#C79450"/>
+<use href="#traveller" transform="translate(196 308) scale(0.9)" fill="#903F21" color="#23526B"/>
+<use href="#traveller" transform="translate(235 325) scale(1.16)" fill="#903F21" color="#C79450"/>
+<use href="#traveller" transform="translate(122 339) scale(1.25)" fill="#152F40" color="#23526B"/>
+<use href="#traveller" transform="translate(153 346) scale(0.78)" fill="#402919" color="#C79450"/>
+<use href="#traveller" transform="translate(85 388) scale(1.64)" fill="#903F21" color="#C79450"/>
+<use href="#traveller" transform="translate(49 406) scale(1.17)" fill="#903F21" color="#C79450"/>
+<g transform="translate(12 -12)">
+<path d="M336 388L218 432H337L415 391L431 389L350 432H388L425 384Z" fill="#402919" opacity=".42"/>
+<path d="M342 362L335 389L319 398L344 397L363 361M395 355L411 391L430 392L418 357Z" fill="#402919"/>
+<path d="M359 223Q380 202 408 222C438 250 461 232 493 262L465 261Q499 278 534 273Q478 315 447 297Q460 319 493 323Q439 340 404 306L365 294Z" fill="#903F21"/>
+<path d="M399 229Q442 262 477 253Q454 264 437 257L479 285L413 261L466 315L398 286Z" fill="#672D1D"/>
+<path d="M353 217L381 210L405 230L410 274L442 365L400 373L375 368L329 378L304 369L343 279Z" fill="#402919"/>
+<path d="M357 237L318 366L352 349L378 264L362 359L402 365L393 242Z" fill="#23526B"/>
+<path d="M356 224L326 203L307 162L291 160L310 214L305 250L343 244L359 258Z" fill="#402919"/>
+<path d="M293 166L288 153L298 144L307 151L305 166Z" fill="#402919"/>
+<path d="M331 337L284 99L288 86" fill="none" stroke="#402919" stroke-width="6"/>
+<path d="M330 331L283 99" fill="none" stroke="#C79450" stroke-width="1.4"/>
+<path d="M352 210L347 195L352 178L371 172L383 188L384 211L402 227L377 234L345 226Z" fill="#402919"/>
+<path d="M345 193Q349 165 374 172Q385 176 388 198L400 222L372 213L364 189Z" fill="#402919"/>
+<path d="M347 189Q358 179 376 182L360 186L373 209L365 204L359 190Z" fill="#C79450"/>
+<path d="M333 211Q364 199 401 218L414 260L393 245L379 224L352 259L331 290L343 240L318 223Z" fill="#903F21"/>
+<path d="M333 211Q364 199 401 218L371 213L342 233L318 223Z" fill="#C79450"/></g>
+<rect x="6" y="6" width="548" height="408" fill="none" stroke="#402919" stroke-width="4"/>
+<rect x="7" y="7" width="546" height="406" fill="none" stroke="#E9CB90"/>
+<use href="#corner" x="8" y="8"/><use href="#corner" transform="translate(552 8) scale(-1 1)"/>
+<use href="#corner" transform="translate(8 412) scale(1 -1)"/><use href="#corner" transform="translate(552 412) scale(-1)"/>
+<rect x="476" y="375" width="48" height="24" fill="#903F21" stroke="#E9CB90"/>
+<text x="500" y="393" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#FAF6EE">XXI</text>
+</g></defs><use href="#scene"/></svg></div>
+<div><small>02　Bản đồ hành trình</small><svg width="320" height="220" viewBox="0 0 320 220" role="img" aria-label="Châu thổ Nin và vịnh Suez"><rect width="320" height="220" fill="#FAF6EE"/>
+<path d="M0 0H266L231 29L190 45L138 39L112 30L94 35L76 28L45 41L0 44ZM146 72L166 91L180 121L203 154L214 157L248 95L233 151L226 174L239 188H185L178 150L158 111Z" fill="#A6C6C5"/>
+<path d="M76 28L100 86L125 35L95 34Z" fill="#89A89D"/>
+<path d="M80 188Q81 116 100 84L76 28M100 84L116 32M100 83L96 34M101 76L55 37" fill="none" stroke="#23526B" stroke-width="1.6"/>
+<g transform="translate(284 34)" fill="#402919">
+<circle r="16" stroke="#C79450" fill="none"/>
+<path d="M0 -25L4 -4L23 0L4 4L0 23L-4 4L-23 0L-4 -4Z"/>
+<path d="M0 -25V0L-4 -4Z" fill="#903F21"/><circle r="2" fill="#E9CB90"/></g>
+<path d="M119 60L148 77L180 96L205 143L218 120" fill="none" stroke="#903F21" stroke-width="3"/>
+<path d="M148 77L187 66L217 77L244 111L293 133" fill="none" stroke="#152F40" stroke-width="3" stroke-dasharray="6 4"/>
+<circle cx="119" cy="60" r="4" fill="#402919"/>
+<path d="M148 77Q128 51 148 51Q168 51 148 77" fill="#903F21" stroke="#FAF6EE"/>
+<circle cx="148" cy="61" r="3" fill="#FAF6EE"/>
+<g fill="#402919" font-size="14">
+<text x="10" y="108">Sông Nin</text><text x="14" y="156" letter-spacing="2">AI CẬP</text>
+<text x="179" y="59">Si-na-i</text><text transform="translate(107 114) rotate(56)">Vịnh Suez</text>
+<path d="M148 51V34" stroke="#402919"/>
+<rect x="94" y="3" width="108" height="41" fill="#402919"/>
+<text x="148" y="19" text-anchor="middle" font-weight="700" fill="#FAF6EE">Biển Đỏ</text>
+<text x="148" y="37" text-anchor="middle" fill="#FAF6EE">phỏng đoán</text>
+<rect y="184" width="320" height="36" fill="#FAF6EE"/>
+<path d="M12 202h24" stroke="#903F21" stroke-width="3"/><text x="42" y="206">Tuyến phía nam</text>
+<path d="M170 202h24" stroke="#402919" stroke-width="3" stroke-dasharray="5 3"/><text x="202" y="206">Tuyến Ả Rập</text></g></svg><div class="note"><small>Xuất Ê-díp-tô Ký　 /　 14</small><h3>Ê-tam → Biển Đỏ</h3><br>Vị trí vượt biển và cả hai tuyến đường đều là phỏng đoán.</div></div>
+<div><small>05　Biểu tượng　 /　 24 px</small><div class="grid"><div><svg width="24" height="24" stroke-linejoin="miter">
+<path d="M16 16L22 22M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10Z" fill="none" stroke="#402919" stroke-width="2"/></svg>Tìm</div><div><svg width="24" height="24" stroke-linejoin="miter">
+<path d="M2 5L9 2L15 5L22 2V19L15 22L9 19L2 22ZM9 2V19M15 5V22" fill="none" stroke="#402919" stroke-width="2"/></svg>Bản đồ</div><div><svg width="24" height="24" stroke-linejoin="miter">
+<path d="M12 6Q7 3 2 4V19Q7 18 12 21Q17 18 22 19V4Q17 3 12 6V21" fill="none" stroke="#402919" stroke-width="2"/></svg>Sách</div><div><svg width="24" height="24" stroke-linejoin="miter">
+<path d="M21 12H3L11 4M3 12L11 20" fill="none" stroke="#402919" stroke-width="2"/></svg>Trước</div><div><svg width="24" height="24" stroke-linejoin="miter">
+<path d="M3 12H21L13 4M21 12L13 20" fill="none" stroke="#402919" stroke-width="2"/></svg>Sau</div><div><svg width="24" height="24" stroke-linejoin="miter">
+<path d="M2 19L8 4L14 19M4 14H12M16 11Q22 8 22 14V19M22 14Q14 13 16 18Q18 21 22 18" fill="none" stroke="#402919" stroke-width="2"/></svg>Cỡ chữ</div><div><svg width="24" height="24" stroke-linejoin="miter">
+<path d="M5 3H19V22L12 17L5 22Z" fill="none" stroke="#402919" stroke-width="2"/></svg>Đánh dấu</div><div><svg width="24" height="24" stroke-linejoin="miter">
+<path d="M4 4L20 20M4 20L20 4" fill="none" stroke="#402919" stroke-width="2"/></svg>Đóng</div></div><div class="note"><small>06　Trụ lửa　 /　 Ban đêm</small>
+<svg class="night dusk" width="296" height="222" viewBox="0 0 560 420" role="img" aria-label="Trụ lửa soi đường ban đêm"><use href="#scene"/></svg>
+</div></div></main>
+<div style="display:flex;flex-wrap:wrap">
+<section class="day" id="day"><small>03　Khối đọc　 /　Ban ngày</small><h2>Vượt Biển Đỏ</h2><b>Ê-tam → Biển Đỏ · phỏng đoán</b><p><sup>21</sup>Vả, Môi-se giơ tay ra trên biển, Đức Giê-hô-va dẫn trận gió đông thổi mạnh đến đùa biển lại trọn cả đêm; Ngài làm cho biển bày ra khô, nước phân rẽ.</p><p><sup>22</sup>Dân Y-sơ-ra-ên xuống giữa biển, đi như trên đất cạn; còn nước làm thành một tấm vách ngăn bên hữu và bên tả.</p><p><sup>23</sup>Người Ê-díp-tô đuổi theo; các ngựa, binh xa, cùng lính kỵ của Pha-ra-ôn đều theo xuống giữa biển.</p><aside>Xuất 14:21–23　 ·　 Truyền Thống 1925</aside></section>
+<section class="night" id="night"><small>03　Khối đọc　 /　Ban đêm</small><h2>Vượt Biển Đỏ</h2><b>Ê-tam → Biển Đỏ · phỏng đoán</b><p><sup>21</sup>Vả, Môi-se giơ tay ra trên biển, Đức Giê-hô-va dẫn trận gió đông thổi mạnh đến đùa biển lại trọn cả đêm; Ngài làm cho biển bày ra khô, nước phân rẽ.</p><p><sup>22</sup>Dân Y-sơ-ra-ên xuống giữa biển, đi như trên đất cạn; còn nước làm thành một tấm vách ngăn bên hữu và bên tả.</p><p><sup>23</sup>Người Ê-díp-tô đuổi theo; các ngựa, binh xa, cùng lính kỵ của Pha-ra-ôn đều theo xuống giữa biển.</p><aside>Xuất 14:21–23　 ·　 Truyền Thống 1925</aside></section>
+<section class="day"><small>04　Thẻ Đọc tiếp　 /　Ban ngày</small><article><svg viewBox="0 0 560 420" width="144" height="108"><use href="#scene"/></svg><div>Xuất Ê-díp-tô Ký · Sự kiện 21/34<h3>Vượt Biển Đỏ</h3></div><button onclick="location.hash='day'">Đọc tiếp　→</button></article></section>
+<section class="night"><small>04　Thẻ Đọc tiếp　 /　Ban đêm</small><article><svg viewBox="0 0 560 420" width="144" height="108"><use href="#scene"/></svg><div>Xuất Ê-díp-tô Ký · Sự kiện 21/34<h3>Vượt Biển Đỏ</h3></div><button onclick="location.hash='night'">Đọc tiếp　→</button></article></section></div>
+<footer><small>Tiêu chí đối chiếu</small><div>Thu hút</div><div>Dễ nhìn</div><div>Trang nghiêm</div><div>Nhất quán</div><div>Chi phí 200+ tranh</div><div>Đọc lâu ban đêm</div></footer></html>
