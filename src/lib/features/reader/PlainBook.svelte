@@ -8,6 +8,8 @@
 	import { t, bookName } from '#lib/app/i18n.svelte.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
+	import * as persist from '#lib/engine/persist.ts';
+	import { settings } from '#lib/app/settings.svelte.ts';
 
 	/**
 	 * Sách chưa có tranh và bản đồ: chỉ đọc văn bản. Một thanh đầu trang 48px, lưới chương (cột trái ở
@@ -47,9 +49,63 @@
 		} catch {}
 	}
 
-	async function goChapter(c: number, verse: number | null = null) {
+	// ---- Neo theo câu: nhớ câu ở dòng đọc (một phần ba từ trên xuống) ----
+	let at = 0;
+	let anchorTimer: ReturnType<typeof setTimeout> | undefined;
+	let settling = 0;
+	const lineY = () => Math.min(innerHeight * 0.34, 320);
+	function sampleAnchor() {
+		if (!restored || settling > 0 || !article) return;
+		const y = lineY();
+		// Câu cuối cùng bắt đầu ở hoặc trên dòng đọc (khớp với cách đặt câu lên dòng đọc).
+		const list = [...article.querySelectorAll<HTMLElement>('.verse')];
+		const el = list.filter((v) => v.getBoundingClientRect().top <= y + 4).at(-1) ?? list[0];
+		const n = el ? +el.id.slice(1) : 0;
+		if (!n || n === at) return;
+		at = n;
+		persist.savePlain(book.id, { c: chapter, v: n });
+	}
+	function scheduleAnchor() {
+		clearTimeout(anchorTimer);
+		anchorTimer = setTimeout(sampleAnchor, 300);
+	}
+	/** Đặt câu `v` của chương hiện tại ở dòng đọc; chữ có thể còn dàn lại nên đo lại vài lần. */
+	async function placeVerse(v: number) {
+		const mine = ++settling;
+		const n = Math.min(v, verses.length);
+		await tick();
+		// Cỡ chữ và bản dịch áp dụng trễ một nhịp: đo lại sau vài khoảng chờ thay vì dừng ở lần đầu.
+		for (const ms of [0, 80, 250, 500]) {
+			if (mine !== settling) return;
+			await new Promise((r) => setTimeout(r, ms));
+			const el = n >= 1 ? article?.querySelector<HTMLElement>(`#v${n}`) : null;
+			if (!el) continue;
+			const off = el.getBoundingClientRect().top - lineY();
+			if (Math.abs(off) > 3) scrollBy({ top: off, behavior: 'instant' });
+		}
+		at = n;
+		if (mine === settling) {
+			settling = 0;
+			scheduleAnchor();
+		}
+	}
+	onDestroy(() => clearTimeout(anchorTimer));
+	// Đổi bản dịch hoặc cỡ chữ: giữ nguyên câu đang đọc.
+	// svelte-ignore state_referenced_locally
+	let lastShown = shown;
+	// svelte-ignore state_referenced_locally
+	let lastSize = settings.readingSize;
+	$effect(() => {
+		const [sh, size] = [shown, settings.readingSize];
+		if (sh === lastShown && size === lastSize) return;
+		lastShown = sh;
+		lastSize = size;
+		if (restored && at) untrack(() => placeVerse(at));
+	});
+
+	async function goChapter(c: number, verse: number | null = null, resume = false) {
 		chapter = clamp(c);
-		pin = verse && verse <= (text[chapter - 1]?.length ?? 0) ? verse : null;
+		pin = !resume && verse && verse <= (text[chapter - 1]?.length ?? 0) ? verse : null;
 		pickerOpen = false;
 		try {
 			localStorage.setItem(KEY, String(chapter));
@@ -63,7 +119,15 @@
 			go();
 			setTimeout(go, 150);
 			setTimeout(() => (pin = null), 4200);
-		} else scrollTo({ top: 0 });
+		} else if (resume && verse) {
+			// Mở lại sách: đặt câu đã đọc dở ở dòng đọc (SvelteKit đặt lại cuộn sau khi hydrate nên lặp lại).
+			placeVerse(verse);
+			setTimeout(() => placeVerse(verse), 200);
+		} else {
+			scrollTo({ top: 0 });
+			at = 0;
+			scheduleAnchor();
+		}
 	}
 
 	onMount(() => {
@@ -74,8 +138,18 @@
 			saved = +(localStorage.getItem(KEY) ?? 0);
 		} catch {}
 		if (m) goChapter(+m[1], +m[2]);
-		else if (q.get('c')) goChapter(+q.get('c')!);
-		else if (saved > 1) goChapter(saved);
+		else if (q.get('c')) {
+			// Địa chỉ ghi sẵn chương (do chính trang này viết ra khi tải lại): nếu trùng chương đã đọc dở thì về đúng câu.
+			const a = persist.loadPlain(book.id);
+			const c = clamp(+q.get('c')!);
+			if (a && a.c === c && a.v <= (text[c - 1]?.length ?? 0)) goChapter(c, a.v, true);
+			else goChapter(c);
+		}
+		else if (saved > 1 || persist.loadPlain(book.id)) {
+			const a = persist.loadPlain(book.id);
+			if (a && a.c <= text.length) goChapter(a.c, a.v <= text[a.c - 1].length ? a.v : null, true);
+			else if (saved > 1) goChapter(saved);
+		}
 		restored = true;
 		// Bản dịch: tải lại khi người đọc đổi bản hoặc đổi ngôn ngữ (với lựa chọn "tự động").
 		$effect.root(() => {
@@ -98,7 +172,7 @@
 	const chapters = $derived(Array.from({ length: total }, (_, i) => i + 1));
 </script>
 
-<svelte:window onkeydown={keys} />
+<svelte:window onkeydown={keys} onscroll={scheduleAnchor} />
 <svelte:head>
 	<title>{title}</title>
 	<meta name="description" content={`${name}: ${verses[0] ?? ''}`.slice(0, 200)} />

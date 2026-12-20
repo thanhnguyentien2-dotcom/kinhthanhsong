@@ -4,7 +4,8 @@
 	import { actRanges, placeOf, refLabel, verseIndex } from '#lib/content/resolve.ts';
 	import { prefersReducedMotion, type Journey } from '#lib/engine/journey.svelte.ts';
 	import type { Marks } from '#lib/engine/marks.svelte.ts';
-	import { toUrl, pinLabel, type Pin } from '#lib/engine/persist.ts';
+	import { toUrl, pinLabel, type Pin, type Anchor } from '#lib/engine/persist.ts';
+	import { settings } from '#lib/app/settings.svelte.ts';
 	import VerseBar from './VerseBar.svelte';
 	import Sketch from '#lib/scene/Sketch.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -17,6 +18,8 @@
 		text,
 		marks,
 		pin = null,
+		anchor = null,
+		onanchor,
 		ready = true,
 		translation = builtIn,
 		boilFps = 0,
@@ -29,6 +32,10 @@
 		marks: Marks;
 		/** Câu được liên kết chia sẻ trỏ tới: cuộn tới và nhấn mạnh một lúc. */
 		pin?: Pin | null;
+		/** Câu đã đọc dở lần trước: mở lại đặt câu này ở dòng đọc (một phần ba từ trên xuống). */
+		anchor?: Anchor | null;
+		/** Báo câu đang ở dòng đọc (đã chờ cuộn xong). */
+		onanchor?: (a: Anchor) => void;
 		ready?: boolean;
 		/** Bản dịch đang hiển thị, để ghi nguồn và bản quyền. */
 		translation?: TranslationInfo;
@@ -74,7 +81,19 @@
 	/** Cuộn tới câu đầu tiên của sự kiện `i`, rồi kiểm tra lại cho khớp. */
 	let revealToken = 0;
 	let revealed = false;
-	async function reveal(i: number, smooth: boolean, verseId?: string) {
+	let revealing = 0;
+	async function reveal(i: number, smooth: boolean, verseId?: string, atLine = false) {
+		revealing++;
+		try {
+			await doReveal(i, smooth, verseId, atLine);
+		} finally {
+			revealing--;
+			scheduleAnchor();
+		}
+	}
+	/** Khoảng cách từ đầu khung tới dòng đọc. */
+	const lineY = () => Math.min(scroller.clientHeight * 0.34, 320);
+	async function doReveal(i: number, smooth: boolean, verseId?: string, atLine = false) {
 		const r = bundle.events[i].refs[0];
 		const id = verseId ?? `c${r.c}v${r.v?.[0] ?? 1}`;
 		// Lần cuộn mới thay thế lần cũ đang dở (đổi sự kiện liên tục, liên kết trỏ tới câu cụ thể…).
@@ -86,7 +105,7 @@
 		const section = el?.closest<HTMLElement>('.chapter');
 		if (!el || !section) return;
 		// Sự kiện đầu tiên: về hẳn đầu sách để thấy trang tựa.
-		const target = () => (i === 0 && !verseId ? 0 : el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 16);
+		const target = () => (i === 0 && !verseId ? 0 : el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - (atLine ? lineY() : 16));
 		programmaticUntil = performance.now() + 1500;
 		// Chương ngoài màn hình chưa được dựng (content-visibility), nên tới chương trước
 		// rồi mới đo vị trí câu.
@@ -109,15 +128,54 @@
 		}
 	}
 
-	// Đổi bản dịch: giữ nguyên khung đọc, cuộn lại tới đầu sự kiện đang đọc.
+	// ---- Neo theo câu: nhớ câu ở dòng đọc, đổi bản dịch hay cỡ chữ thì đặt lại đúng câu đó ----
+	let at: Anchor | null = null;
+	/** Sự kiện vừa được mở lại đúng câu đã neo. */
+	let anchorEvent = -1;
+	let anchorTimer: ReturnType<typeof setTimeout> | undefined;
+	function sampleAnchor() {
+		if (!scroller || revealing > 0 || performance.now() < programmaticUntil) return;
+		const r = scroller.getBoundingClientRect();
+		const y = r.top + lineY();
+		const probe = document.elementFromPoint(r.left + r.width / 2, y);
+		// Câu ở dòng đọc = câu cuối cùng bắt đầu ở hoặc trên dòng đó (khớp với cách đặt câu lên dòng đọc).
+		const ch = probe?.closest<HTMLElement>('.chapter');
+		const list = ch ? [...ch.querySelectorAll<HTMLElement>('.verse')] : [];
+		const above = list.filter((v) => v.getBoundingClientRect().top <= y + 4);
+		const el = above.at(-1) ?? list[0] ?? null;
+		if (!el) return;
+		const a = { c: +el.dataset.c!, v: +el.dataset.v! };
+		if (at && at.c === a.c && at.v === a.v) return;
+		at = a;
+		onanchor?.(a);
+	}
+	function scheduleAnchor() {
+		clearTimeout(anchorTimer);
+		anchorTimer = setTimeout(sampleAnchor, 150);
+	}
+	/** Đặt lại câu đã neo sau khi chữ dàn lại (bản dịch hoặc cỡ chữ đổi). */
+	function reanchor() {
+		focusKey = '';
+		fromScroll = -1;
+		const a = at ?? (untrack(() => anchor));
+		const v = a && text[a.c - 1] ? { c: a.c, v: Math.min(a.v, text[a.c - 1].length) } : null;
+		if (v && v.v >= 1) reveal(untrack(() => current), false, `c${v.c}v${v.v}`, true);
+		else reveal(untrack(() => current), false);
+	}
 	// svelte-ignore state_referenced_locally
 	let lastText = text;
 	$effect(() => {
 		if (text === lastText || !ready) return;
 		lastText = text;
-		focusKey = '';
-		fromScroll = -1;
-		reveal(untrack(() => current), false);
+		reanchor();
+	});
+	// svelte-ignore state_referenced_locally
+	let lastSize = settings.readingSize;
+	$effect(() => {
+		const size = settings.readingSize;
+		if (size === lastSize) return;
+		lastSize = size;
+		if (ready) untrack(reanchor);
 	});
 	const frames = (n: number) =>
 		new Promise<void>((done) => {
@@ -167,10 +225,21 @@
 		}
 		const hit = pin && !pinDone && table[pin.c - 1]?.[pin.a - 1] === current;
 		if (hit && pin) pinDone = true;
+		// Lần mở đầu: về đúng câu đã đọc dở (nếu còn thuộc sự kiện này), đặt ở dòng đọc.
+		// Dữ liệu dựng lại (chữ tải xong…) mà vẫn đang ở sự kiện đã khôi phục: giữ câu đang neo, không nhảy về đầu sự kiện.
+		const back =
+			current === anchorEvent && at && table[at.c - 1]?.[at.v - 1] === current
+				? at
+				: !revealed && !pin && anchor && table[anchor.c - 1]?.[anchor.v - 1] === current
+					? anchor
+					: null;
+		anchorEvent = back ? current : -1;
+		if (back) at = back;
 		focusKey = '';
 		const smooth = revealed && !hit;
 		revealed = true;
-		reveal(current, smooth, hit && pin ? `c${pin.c}v${pin.a}` : undefined);
+		if (back) reveal(current, false, `c${back.c}v${back.v}`, true);
+		else reveal(current, smooth, hit && pin ? `c${pin.c}v${pin.a}` : undefined);
 	});
 
 	// Người dùng cuộn → câu ở đầu khung đọc thuộc sự kiện nào thì bản đồ nhảy tới đó.
@@ -183,6 +252,7 @@
 		pendingScene = -1;
 	}
 	function onScroll() {
+		scheduleAnchor();
 		// Người đọc cuộn thì thanh của cú chạm biến mất; còn cuộn do code (thẻ đổi chiều cao…) thì thanh bám theo câu.
 		if (bar) {
 			if (bar.via === 'click' && performance.now() >= programmaticUntil) bar = null;
@@ -376,6 +446,7 @@
 		revealToken++;
 		if (typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(raf);
 		clearTimeout(selTimer);
+		clearTimeout(anchorTimer);
 		clearTimeout(noticeTimer);
 	});
 </script>
