@@ -1,0 +1,368 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-20T14:20:31Z"
+ },
+ "title": "Hành Trình Kinh Thánh: thiết kế lại",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "screens",
+   "name": "Màn hình chính"
+  },
+  {
+   "id": "lookup",
+   "name": "Tra cứu và trạng thái"
+  },
+  {
+   "id": "night",
+   "name": "Ban đêm"
+  },
+  {
+   "id": "system",
+   "name": "Hệ thiết kế"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 260,
+   "w": 1440,
+   "h": 2600,
+   "title": "Thư viện · máy tính",
+   "page": "screens"
+  },
+  "HomePhone.dc.html": {
+   "x": 1520,
+   "y": 260,
+   "w": 390,
+   "h": 1980,
+   "title": "Thư viện · điện thoại",
+   "page": "screens"
+  },
+  "MoSach.dc.html": {
+   "x": 0,
+   "y": 3280,
+   "w": 1440,
+   "h": 1590,
+   "title": "Mở sách · trang bìa và mục lục",
+   "page": "screens"
+  },
+  "MoSachPhone.dc.html": {
+   "x": 1520,
+   "y": 3280,
+   "w": 390,
+   "h": 1290,
+   "title": "Mở sách · điện thoại",
+   "page": "screens"
+  },
+  "Doc.dc.html": {
+   "x": 0,
+   "y": 5290,
+   "w": 1440,
+   "h": 1240,
+   "title": "Đọc · sự kiện 21 · máy tính",
+   "page": "screens"
+  },
+  "DocChuyen.dc.html": {
+   "x": 1520,
+   "y": 5290,
+   "w": 1440,
+   "h": 1620,
+   "title": "Đọc · chuyển sự kiện 21, 22, 23",
+   "page": "screens"
+  },
+  "DocPhone.dc.html": {
+   "x": 3040,
+   "y": 5290,
+   "w": 390,
+   "h": 1420,
+   "title": "Đọc · sự kiện 21 · điện thoại",
+   "page": "screens"
+  },
+  "HaiDo.dc.html": {
+   "x": 0,
+   "y": 7330,
+   "w": 1440,
+   "h": 900,
+   "title": "Tờ hải đồ · máy tính",
+   "page": "screens"
+  },
+  "HaiDoPhone.dc.html": {
+   "x": 1520,
+   "y": 7330,
+   "w": 390,
+   "h": 844,
+   "title": "Tờ hải đồ · điện thoại",
+   "page": "screens"
+  },
+  "Tranh.dc.html": {
+   "x": 0,
+   "y": 8650,
+   "w": 1440,
+   "h": 900,
+   "title": "Xem tranh lớn · máy tính",
+   "page": "screens"
+  },
+  "ChiTiet.dc.html": {
+   "x": 1520,
+   "y": 8650,
+   "w": 1440,
+   "h": 900,
+   "title": "Chi tiết ghim cạnh chữ · Lê-vi Ký",
+   "page": "screens"
+  },
+  "ChiTietPhone.dc.html": {
+   "x": 3040,
+   "y": 8650,
+   "w": 390,
+   "h": 844,
+   "title": "Chi tiết từng bước · điện thoại",
+   "page": "screens"
+  },
+  "Tim.dc.html": {
+   "x": 0,
+   "y": 260,
+   "w": 1440,
+   "h": 900,
+   "title": "Tìm · tham chiếu sang sách khác",
+   "page": "lookup"
+  },
+  "TimPhone.dc.html": {
+   "x": 1520,
+   "y": 260,
+   "w": 390,
+   "h": 844,
+   "title": "Tìm · từ khóa · điện thoại",
+   "page": "lookup"
+  },
+  "MucLuc.dc.html": {
+   "x": 1990,
+   "y": 260,
+   "w": 390,
+   "h": 844,
+   "title": "Mục lục theo chương · phiếu kéo lên",
+   "page": "lookup"
+  },
+  "Nguoi.dc.html": {
+   "x": 2460,
+   "y": 260,
+   "w": 1440,
+   "h": 900,
+   "title": "Phiếu nhân vật · máy tính",
+   "page": "lookup"
+  },
+  "NoiPhone.dc.html": {
+   "x": 3980,
+   "y": 260,
+   "w": 390,
+   "h": 844,
+   "title": "Phiếu nơi chốn · điện thoại",
+   "page": "lookup"
+  },
+  "TuyChon.dc.html": {
+   "x": 0,
+   "y": 1580,
+   "w": 390,
+   "h": 844,
+   "title": "Tùy chọn hiển thị và bản dịch",
+   "page": "lookup"
+  },
+  "DanhDau.dc.html": {
+   "x": 470,
+   "y": 1580,
+   "w": 390,
+   "h": 844,
+   "title": "Chọn câu: chép, chia sẻ, đánh dấu",
+   "page": "lookup"
+  },
+  "ChiChu.dc.html": {
+   "x": 940,
+   "y": 1580,
+   "w": 1440,
+   "h": 820,
+   "title": "Sách chỉ có chữ · Dân-số Ký 1",
+   "page": "lookup"
+  },
+  "ChiChuPhone.dc.html": {
+   "x": 2460,
+   "y": 1580,
+   "w": 390,
+   "h": 844,
+   "title": "Sách chỉ có chữ · điện thoại",
+   "page": "lookup"
+  },
+  "TrangThai.dc.html": {
+   "x": 0,
+   "y": 2844,
+   "w": 1440,
+   "h": 760,
+   "title": "Trạng thái: tải, lỗi, ngoại tuyến, cập nhật, 404",
+   "page": "lookup"
+  },
+  "Main-dark.dc.html": {
+   "x": 0,
+   "y": 260,
+   "w": 1440,
+   "h": 2600,
+   "title": "Thư viện · máy tính (tối)",
+   "page": "night"
+  },
+  "Doc-dark.dc.html": {
+   "x": 1520,
+   "y": 260,
+   "w": 1440,
+   "h": 1240,
+   "title": "Đọc · sự kiện 21 · máy tính (tối)",
+   "page": "night"
+  },
+  "DocPhone-dark.dc.html": {
+   "x": 3040,
+   "y": 260,
+   "w": 390,
+   "h": 1420,
+   "title": "Đọc · sự kiện 21 · điện thoại (tối)",
+   "page": "night"
+  },
+  "HaiDo-dark.dc.html": {
+   "x": 3510,
+   "y": 260,
+   "w": 1440,
+   "h": 900,
+   "title": "Tờ hải đồ · máy tính (tối)",
+   "page": "night"
+  },
+  "HaiDoPhone-dark.dc.html": {
+   "x": 5030,
+   "y": 260,
+   "w": 390,
+   "h": 844,
+   "title": "Tờ hải đồ · điện thoại (tối)",
+   "page": "night"
+  },
+  "HeThietKe.dc.html": {
+   "x": 0,
+   "y": 260,
+   "w": 1440,
+   "h": 1500,
+   "title": "Hệ thiết kế",
+   "page": "system"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "HomePhone.dc.html",
+  "MoSach.dc.html",
+  "MoSachPhone.dc.html",
+  "Doc.dc.html",
+  "DocChuyen.dc.html",
+  "DocPhone.dc.html",
+  "HaiDo.dc.html",
+  "HaiDoPhone.dc.html",
+  "Tranh.dc.html",
+  "ChiTiet.dc.html",
+  "ChiTietPhone.dc.html",
+  "Tim.dc.html",
+  "TimPhone.dc.html",
+  "MucLuc.dc.html",
+  "Nguoi.dc.html",
+  "NoiPhone.dc.html",
+  "TuyChon.dc.html",
+  "DanhDau.dc.html",
+  "ChiChu.dc.html",
+  "ChiChuPhone.dc.html",
+  "TrangThai.dc.html",
+  "Main-dark.dc.html",
+  "Doc-dark.dc.html",
+  "DocPhone-dark.dc.html",
+  "HaiDo-dark.dc.html",
+  "HaiDoPhone-dark.dc.html",
+  "HeThietKe.dc.html"
+ ],
+ "notes": {
+  "t-screens-0": {
+   "x": 0,
+   "y": 0,
+   "text": "Thư viện",
+   "kind": "title1",
+   "maxW": 2400,
+   "page": "screens"
+  },
+  "t-screens-1": {
+   "x": 0,
+   "y": 3020,
+   "text": "Mở sách",
+   "kind": "title1",
+   "maxW": 2400,
+   "page": "screens"
+  },
+  "t-screens-2": {
+   "x": 0,
+   "y": 5030,
+   "text": "Đọc",
+   "kind": "title1",
+   "maxW": 2400,
+   "page": "screens"
+  },
+  "t-screens-3": {
+   "x": 0,
+   "y": 7070,
+   "text": "Tờ hải đồ",
+   "kind": "title1",
+   "maxW": 2400,
+   "page": "screens"
+  },
+  "t-screens-4": {
+   "x": 0,
+   "y": 8390,
+   "text": "Xem lớn",
+   "kind": "title1",
+   "maxW": 2400,
+   "page": "screens"
+  },
+  "t-lookup-0": {
+   "x": 0,
+   "y": 0,
+   "text": "Tra cứu",
+   "kind": "title1",
+   "maxW": 2400,
+   "page": "lookup"
+  },
+  "t-lookup-1": {
+   "x": 0,
+   "y": 1320,
+   "text": "Tùy chọn và đánh dấu",
+   "kind": "title1",
+   "maxW": 2400,
+   "page": "lookup"
+  },
+  "t-lookup-2": {
+   "x": 0,
+   "y": 2584,
+   "text": "Trạng thái",
+   "kind": "title1",
+   "maxW": 2400,
+   "page": "lookup"
+  },
+  "t-night-0": {
+   "x": 0,
+   "y": 0,
+   "text": "Đèn dầu",
+   "kind": "title1",
+   "maxW": 2400,
+   "page": "night"
+  },
+  "t-system-0": {
+   "x": 0,
+   "y": 0,
+   "text": "Hệ thiết kế",
+   "kind": "title1",
+   "maxW": 2400,
+   "page": "system"
+  }
+ },
+ "designSystems": []
+}

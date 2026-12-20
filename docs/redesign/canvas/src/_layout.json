@@ -1,0 +1,20 @@
+{
+ "pages": [
+  {"id": "screens", "name": "Màn hình chính"},
+  {"id": "lookup", "name": "Tra cứu và trạng thái"},
+  {"id": "night", "name": "Ban đêm"},
+  {"id": "system", "name": "Hệ thiết kế"}
+ ],
+ "titles": {
+  "screens/0": "Thư viện",
+  "screens/1": "Mở sách",
+  "screens/2": "Đọc",
+  "screens/3": "Tờ hải đồ",
+  "screens/4": "Xem lớn",
+  "lookup/0": "Tra cứu",
+  "lookup/1": "Tùy chọn và đánh dấu",
+  "lookup/2": "Trạng thái",
+  "night/0": "Đèn dầu",
+  "system/0": "Hệ thiết kế"
+ }
+}

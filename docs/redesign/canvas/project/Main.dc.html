@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thư viện · máy tính</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.kts{--desk:#EDE7DA;--paper:#FAF6EE;--plate:#F2ECE0;--tint:#E8E0D0;--ink:#1F1B16;--ink2:#544C41;--ink3:#6B6255;--rubric:#A33D29;--tek:#23526B;--tek-soft:#E1EBF0;--fire:#B9670F;--fire-fill:#D9822B;--fire-soft:#F7E6CC;--rule:#DDD4C3;--rule2:#BBAE98;--mark:#F6E2A2;--mark-line:#C89422;--sea:#D4E1E6;--land:#EAE1CE;--ok:#2A6E4B;--ok-soft:#E2F0E8;--warn:#9E472A;--warn-soft:#F9EAE4;--shadow:0 1px 2px rgb(40 30 15 / .08),0 14px 34px -16px rgb(40 30 15 / .34);--shadow-lg:0 2px 6px rgb(40 30 15 / .1),0 34px 70px -22px rgb(40 30 15 / .5);--scrim:rgb(31 24 16 / .5);
+--serif:'Literata','Noto Serif',Georgia,serif;--ui:'Be Vietnam Pro','Segoe UI',system-ui,sans-serif;
+box-sizing:border-box;position:relative;overflow:hidden;background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.kts.t-dark,.kts .t-dark{--desk:#12100E;--paper:#1A1714;--plate:#211D19;--tint:#2B2620;--ink:#EFE8DC;--ink2:#BEB4A4;--ink3:#A0968A;--rubric:#E58A70;--tek:#86BACD;--tek-soft:#1D303A;--fire:#EDA24C;--fire-fill:#E89B42;--fire-soft:#3A2A15;--rule:#342D26;--rule2:#52483D;--mark:#4A3C1A;--mark-line:#B88B2E;--sea:#16232B;--land:#2A251F;--ok:#78C79B;--ok-soft:#1B3126;--warn:#F09A7E;--warn-soft:#36211B;--shadow:0 1px 2px rgb(0 0 0 / .5),0 14px 34px -14px rgb(0 0 0 / .8);--shadow-lg:0 2px 6px rgb(0 0 0 / .5),0 34px 70px -20px rgb(0 0 0 / .9);--scrim:rgb(0 0 0 / .62)}
+.kts *{box-sizing:border-box}
+.kts h1,.kts h2,.kts h3,.kts h4,.kts p,.kts figure,.kts ul,.kts ol{margin:0;padding:0}
+.kts ul,.kts ol{list-style:none}
+.kts a{color:inherit;text-decoration:none}
+.kts button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+.kts img{display:block}
+.serif{font-family:var(--serif)}
+.kick{font:700 11px/1.4 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--rubric)}
+.kick.mute{color:var(--ink3)}
+.lede{font:italic 400 19px/1.6 var(--serif);color:var(--ink2);text-wrap:pretty}
+.scr{font:400 18.5px/1.85 var(--serif);color:var(--ink);text-wrap:pretty;hanging-punctuation:first}
+.scr sup,.vn{font:600 11px/1 var(--ui);color:var(--rubric);vertical-align:.5em;margin-right:.3em;letter-spacing:0}
+.meta{font:500 13.5px/1.45 var(--ui);color:var(--ink2)}
+.small{font:400 13px/1.5 var(--ui);color:var(--ink3)}
+.num{font-variant-numeric:tabular-nums}
+.sc{font:600 11.5px/1.3 var(--serif);letter-spacing:.14em;text-transform:uppercase}
+.hr{height:1px;background:var(--rule);border:0;margin:0}
+.rule2{border-top:1.5px solid var(--ink);position:relative;height:5px}
+.rule2::after{content:'';position:absolute;left:0;right:0;top:3px;border-top:1px solid var(--rule2)}
+.orn{display:flex;align-items:center;gap:14px;color:var(--rule2)}
+.orn::before,.orn::after{content:'';flex:1;height:1px;background:var(--rule)}
+.kts .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:6px;background:var(--ink);color:var(--paper);font:600 15px/1 var(--ui)}
+.kts button.btn,.kts a.btn{background:var(--ink);color:var(--paper)}
+.kts button.btn-q,.kts a.btn-q{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:6px;border:1px solid var(--rule2);font:500 14px/1 var(--ui);color:var(--ink)}
+.kts button.ico,.kts a.ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;color:var(--ink2)}
+.kts button.lnk,.kts a.lnk{color:var(--tek);border-bottom:1px solid color-mix(in srgb,var(--tek) 45%,transparent);min-height:0}
+.kts .chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--rule2);font:500 13.5px/1 var(--ui);color:var(--ink)}
+.kts .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.kbd{font:500 11.5px/1 var(--ui);color:var(--ink3);border:1px solid var(--rule2);border-radius:4px;padding:4px 6px}
+.plate{position:relative;background:var(--plate);border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px var(--rule2)}
+.plate>img{width:100%;height:100%;object-fit:cover}
+.plate::after{content:'';position:absolute;inset:6px;border:1px solid rgb(255 250 240 / .55);pointer-events:none}
+.t-dark .plate>img{filter:brightness(.82) saturate(.9)}
+.t-dark .plate::after{border-color:rgb(255 240 215 / .16)}
+.map{position:relative;overflow:hidden;background:var(--sea);border-radius:2px;box-shadow:0 0 0 1px var(--rule2)}
+.map>img{position:absolute;max-width:none}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:var(--paper);border:1.5px solid var(--tek);font:700 11px/1 var(--ui);color:var(--tek)}
+.pin.done{background:var(--tek);color:var(--paper)}
+.pin.here{width:34px;height:34px;background:var(--fire-fill);border:3px solid var(--paper);color:#1F1B16;font-size:13px;box-shadow:0 0 0 8px color-mix(in srgb,var(--fire-fill) 24%,transparent)}
+.lbl{position:absolute;font:italic 500 13px/1.2 var(--serif);color:var(--ink);white-space:nowrap;text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 6px var(--land)}
+.lbl.big{font:600 11px/1.2 var(--serif);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);text-shadow:none}
+.lbl.sea{color:var(--tek);font-style:italic;text-shadow:none;opacity:.8}
+.seal{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 16px 6px 6px;border-radius:999px;background:var(--paper);box-shadow:0 0 0 1px var(--rule2),var(--shadow);font:500 13.5px/1.25 var(--ui);color:var(--ink)}
+.seal .dot{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;background:var(--fire-fill);color:#1F1B16;font:700 13px/1 var(--ui)}
+.sheet{background:var(--paper);box-shadow:0 0 0 1px var(--rule2),var(--shadow-lg);border-radius:10px}
+.scrim{position:absolute;inset:0;background:var(--scrim)}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--rule2);margin:10px auto 6px}
+.hl{background:var(--mark);box-shadow:0 2px 0 var(--mark-line);border-radius:2px;padding:1px 0}
+.seg{display:inline-flex;padding:3px;border-radius:8px;background:var(--tint);gap:2px}
+.kts .seg>*{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:6px;font:500 13.5px/1 var(--ui);color:var(--ink2)}
+.kts .seg>.on{background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--rule2)}
+.kts a.tag,.tag{position:absolute;display:flex;flex-direction:column;gap:1px;min-height:44px;justify-content:center;padding:6px 12px 7px;background:var(--paper);box-shadow:0 0 0 1px var(--rule2),var(--shadow);border-radius:3px;font:600 14.5px/1.25 var(--serif);color:var(--ink);white-space:nowrap}
+.tag b{font:700 10.5px/1 var(--ui);letter-spacing:.12em;color:var(--rubric);margin-right:6px}
+.tag small{font:400 12px/1.3 var(--ui);color:var(--ink3)}
+.tag.here{box-shadow:0 0 0 1.5px var(--fire-fill),var(--shadow)}
+.tag.here small{color:var(--fire);font-weight:600}
+.idx>h3{font-weight:600;font-size:24px;line-height:1.3;padding-bottom:10px;border-bottom:1px solid var(--rule2);display:flex;align-items:baseline;justify-content:space-between}
+.idx>h3 small{font:500 13px/1 var(--ui);color:var(--ink3)}
+.idx>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.idx h4{font:700 11px/1.4 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);padding-top:13px}
+.idx p{display:flex;flex-wrap:wrap;gap:0 4px}
+.idx p a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;border-radius:4px;font:400 16.5px/1.2 var(--serif);color:var(--ink)}
+.idx p a.ill{font-weight:600}
+.idx p a.ill::before{content:'◆';font-size:9px;color:var(--rubric)}
+.idx p a i{font:600 11px/1 var(--ui);font-style:normal;color:var(--ink3)}
+.rh{position:relative;display:flex;align-items:center;gap:6px;height:48px;padding:0 16px;background:var(--paper);border-bottom:1px solid var(--rule)}
+.rh .thread{position:absolute;left:0;right:0;bottom:-1px;height:2px;display:flex;gap:4px;background:var(--paper)}
+.rh .thread i{background:var(--rule2)}
+.rh .thread i.done{background:color-mix(in srgb,var(--tek) 62%,var(--paper))}
+.kts button.rhb,.kts a.rhb{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 10px;border-radius:6px;font:500 14px/1 var(--ui);color:var(--ink)}
+.kts .rhb.pri{color:var(--tek);font-weight:600}
+.leg{display:flex;align-items:stretch;border:1px solid var(--rule2);border-radius:2px;background:var(--paper);overflow:hidden}
+.leg .map{flex:none;box-shadow:none;border-radius:0;border-right:1px solid var(--rule2)}
+.leg .t{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:8px 16px}
+.cert{white-space:nowrap;font:500 12.5px/1.3 var(--ui);color:var(--ink3);font-style:normal}
+.cert::before{content:'· '}
+.stay{display:flex;align-items:center;gap:12px;font:500 13.5px/1.4 var(--ui);color:var(--ink2)}
+.stay::before,.stay::after{content:'';flex:1;height:1px;background:var(--rule)}
+.stay i{width:8px;height:8px;border-radius:9px;background:var(--fire-fill);flex:none}
+.who{border-bottom:1px dotted var(--ink3)}
+.where{color:var(--tek);border-bottom:1px dotted var(--tek)}
+.row{display:flex;align-items:center;gap:14px;min-height:52px;padding:8px 16px;border-bottom:1px solid var(--rule)}
+.row .n{flex:none;width:28px;font:600 13px/1 var(--ui);color:var(--ink3);font-variant-numeric:tabular-nums;text-align:right}
+.row.cur{background:var(--fire-soft)}
+.row.cur .n{color:var(--fire)}
+.row b{font:600 16px/1.3 var(--serif);display:block}
+.row span.s{font:400 12.5px/1.35 var(--ui);color:var(--ink3);display:block}
+.anno{font:500 12.5px/1.45 var(--ui);color:var(--ink2);background:var(--tint);border-left:3px solid var(--rubric);padding:10px 14px;border-radius:0 4px 4px 0}
+.fold{position:absolute;right:0;width:230px;border-top:1px dashed var(--rubric);pointer-events:none}
+.fold span{position:absolute;right:8px;top:-22px;font:600 11px/1 var(--ui);letter-spacing:.08em;color:var(--rubric);background:var(--paper);padding:4px 6px;border-radius:3px}
+.opener{background:var(--plate);border-bottom:1px solid var(--rule2);box-shadow:0 3px 0 var(--plate),0 4px 0 var(--rule)}
+.chap{display:flex;flex-direction:column;align-items:center;gap:2px;padding:26px 0 14px}
+.chap b{font:600 13px/1.3 var(--serif);letter-spacing:.2em;text-transform:uppercase;color:var(--rubric)}
+.chap span{font:400 12px/1.3 var(--ui);color:var(--ink3)}
+.scr p+p{margin-top:.55em}
+.drop{float:left;font:600 62px/.86 var(--serif);color:var(--rubric);padding:6px 10px 0 0}
+.mg{position:absolute;width:190px;font:400 12.5px/1.5 var(--ui);color:var(--ink3);border-top:1px solid var(--rule2);padding-top:8px}
+.mg b{display:block;font:600 14px/1.3 var(--serif);color:var(--tek)}
+.ppl{display:flex;flex-wrap:wrap;gap:6px 8px}
+.kts a.per,.kts button.per{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 6px;border-radius:999px;font:500 13.5px/1 var(--ui);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule2)}
+.per i{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:99px;background:var(--tint);font:600 13px/1 var(--serif);font-style:normal;color:var(--ink2)}
+.dotp{position:absolute;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:9px;background:var(--paper);border:2px solid var(--tek)}
+.dotp.end{width:14px;height:14px;background:var(--fire-fill);border:2px solid var(--paper);box-shadow:0 0 0 1.5px var(--fire-fill)}
+.ring{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:99px;border:2px solid var(--tek);background:color-mix(in srgb,var(--tek) 14%,transparent)}
+.endmark{display:flex;justify-content:center;gap:10px;color:var(--rule2);font-size:10px;padding:26px 0}
+.kts button.cn,.kts a.cn{display:flex;align-items:center;justify-content:center;height:46px;border-radius:5px;box-shadow:inset 0 0 0 1px var(--rule2);font:500 15px/1 var(--ui);font-variant-numeric:tabular-nums;color:var(--ink)}
+.kts .cn.rd{background:var(--tek-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tek) 45%,transparent);color:var(--tek)}
+.kts .cn.now{background:var(--fire-fill);box-shadow:none;color:#1F1B16;font-weight:700}
+.kts .opt{display:flex;text-align:left;align-items:center;gap:14px;min-height:56px;padding:8px 20px;border-bottom:1px solid var(--rule)}
+.opt>span:first-child{flex:1;font:500 15px/1.3 var(--ui)}
+.opt small{display:block;font:400 12.5px/1.4 var(--ui);color:var(--ink3)}
+.radio{flex:none;width:22px;height:22px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--rule2)}
+.radio.on{box-shadow:inset 0 0 0 7px var(--tek)}
+.note{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:6px;font:400 14px/1.5 var(--ui);color:var(--ink)}
+.note.ok{background:var(--ok-soft);box-shadow:inset 3px 0 0 var(--ok)}
+.note.warn{background:var(--warn-soft);box-shadow:inset 3px 0 0 var(--warn)}
+.note.info{background:var(--tek-soft);box-shadow:inset 3px 0 0 var(--tek)}
+.note b{display:block;font-weight:600}
+.sk{display:block;height:14px;border-radius:3px;background:var(--tint);margin-top:14px}
+.sw{display:flex;flex-direction:column;gap:6px;font:500 12px/1.3 var(--ui);color:var(--ink2)}
+.sw i{display:block;height:56px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--rule2)}
+.sw code{font:400 11.5px/1 ui-monospace,Menlo,monospace;color:var(--ink3)}
+.spec{font:500 11.5px/1.3 var(--ui);letter-spacing:.04em;color:var(--ink3)}
+.kts button.act{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:60px;border-radius:6px;font:500 12.5px/1.2 var(--ui);color:var(--ink)}
+</style>
+</helmet>
+<div class="kts t-light" style="width: 1440px; height: 2600px">
+<header style="display: flex; align-items: center; gap: 24px; height: 64px; padding: 0 40px; border-bottom: 1px solid var(--rule)">
+<a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 44px">
+<svg aria-hidden="true" width="22" height="26" viewBox="0 0 22 26" fill="none"><path d="M11 1.5c3.2 4 5.2 7.2 5.2 11.2 0 4.300-2.300 7.300-5.200 9.300-2.900-2-5.200-5-5.200-9.300 0-4 2-7.200 5.200-11.200z" fill="var(--fire-fill)"/><path d="M2 24.500h18" stroke="var(--ink)" stroke-width="1.600" stroke-linecap="round"/></svg>
+<span class="sc" style="font-size: 13px">Hành Trình Kinh Thánh</span>
+</a>
+<span style="flex: 1"></span>
+<button type="button" style="display: flex; align-items: center; gap: 10px; width: 360px; height: 44px; padding: 0 12px 0 14px; border-radius: 6px; border: 1px solid var(--rule2); background: var(--paper); color: var(--ink3); font-size: 14px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span style="flex: 1">Tìm sách, sự kiện, địa danh, câu</span><span class="kbd">⌘K</span></button>
+<a href="#" class="btn-q">Mục lục 66 sách</a>
+<button type="button" class="btn-q" style="padding: 0 12px" aria-label="Ngôn ngữ: Tiếng Việt">VI</button>
+<button type="button" class="btn-q" style="padding: 0 12px" aria-label="Tùy chọn hiển thị"><span class="serif" style="font-size: 17px">Aa</span></button>
+</header>
+
+<section style="display: flex; gap: 56px; padding: 56px 40px 64px 72px; border-bottom: 1px solid var(--rule)">
+<div style="flex: none; width: 496px; display: flex; flex-direction: column; gap: 22px; padding-top: 18px">
+<p class="kick">Atlas Kinh Thánh minh họa</p>
+<h1 class="serif" style="font-weight: 600; font-size: 60px; line-height: 1.16; letter-spacing: -0.015em">Đọc Kinh Thánh, <em style="font-weight: 400; color: var(--rubric)">thấy lịch sử hiện ra</em></h1>
+<p class="lede" style="max-width: 440px">Mỗi sách là một hành trình: chữ Kinh Thánh tĩnh lặng, bên cạnh là tranh vẽ phác, nơi chốn và con đường câu chuyện đã đi qua.</p>
+<div style="margin-top: 22px; display: flex; flex-direction: column; gap: 18px">
+<div class="rule2"></div>
+<a href="Doc.dc.html" style="display: flex; gap: 20px; align-items: stretch">
+<div class="plate" style="flex: none; width: 152px; height: 114px"><img src="/_blob/15bec572b913b2f1eee5be0c51838244" alt="Môi-se giơ gậy, nước Biển Đỏ rẽ thành hai bức tường"></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+<p class="kick">Đọc tiếp · Xuất Ê-díp-tô Ký</p>
+<h2 class="serif" style="font-weight: 600; font-size: 28px; line-height: 1.25">Vượt Biển Đỏ</h2>
+<p class="meta">Xuất 14:21 · Bờ đông vịnh Suez <span style="color: var(--ink3)">(phỏng đoán)</span></p>
+</div>
+</a>
+<div style="display: flex; align-items: center; gap: 16px">
+<div aria-hidden="true" style="flex: 1; display: flex; gap: 3px; height: 4px">
+<span style="flex: 7; background: var(--tek)"></span><span style="flex: 10; background: var(--tek)"></span><span style="flex: 5; background: linear-gradient(90deg, var(--tek) 80%, var(--rule2) 80%)"></span><span style="flex: 4; background: var(--rule2)"></span><span style="flex: 6; background: var(--rule2)"></span><span style="flex: 2; background: var(--rule2)"></span>
+</div>
+<span class="meta num">Đang ở 21 / 34</span>
+</div>
+<a href="Doc.dc.html" class="btn" style="align-self: flex-start">Đọc tiếp từ câu 21 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 12h15M13.5 6.5L19 12l-5.5 5.5"/></svg></a>
+</div>
+</div>
+
+<figure style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="map" style="height: 600px" role="img" aria-label="Hải đồ năm hành trình đã minh họa trên vùng đất Kinh Thánh">
+<img src="/_blob/b51e4ffabc4015c8d934c8f086037c91" alt="" style="width: 840px; left: -14px; top: -180px">
+<span class="lbl big" style="left: 110px; top: 110px">Địa Trung Hải</span>
+<span class="lbl big" style="left: 30px; top: 480px">Ai Cập</span>
+<span class="lbl big" style="left: 520px; top: 76px">A-ram</span>
+<span class="lbl big" style="left: 560px; top: 480px">Ả Rập</span>
+<span class="lbl sea" style="left: 222px; top: 528px; transform: rotate(58deg)">Biển Đỏ</span>
+<a href="#" class="tag" style="left: 468px; top: 130px"><b>I</b> Sáng-thế Ký<small>từ Cha-ran đến Ai Cập</small></a>
+<a href="#" class="tag here" style="left: 232px; top: 426px"><b>II</b> Xuất Ê-díp-tô Ký<small>đang ở 21 / 34</small></a>
+<a href="#" class="tag" style="left: 322px; top: 524px"><b>III</b> Lê-vi Ký<small>tại núi Si-na-i</small></a>
+<a href="#" class="tag" style="left: 448px; top: 302px"><b>IV</b> Ru-tơ<small>Mô-áp về Bết-lê-hem</small></a>
+<a href="#" class="tag" style="left: 96px; top: 236px"><b>V</b> Ma-thi-ơ<small>Bết-lê-hem, Ga-li-lê, Giê-ru-sa-lem</small></a>
+<span class="pin here" style="left: 204px; top: 444px" aria-hidden="true"></span>
+</div>
+<figcaption class="small" style="display: flex; justify-content: space-between; gap: 24px"><span>Hải đồ năm hành trình đã minh họa. Chọn một tuyến để mở sách.</span><span style="display: flex; gap: 20px"><span style="display: flex; align-items: center; gap: 8px"><i style="width: 22px; height: 3px; background: var(--tek)"></i>Tuyến có dữ liệu đường đi</span><span style="display: flex; align-items: center; gap: 8px"><i style="width: 22px; border-top: 3px dotted var(--tek)"></i>Tuyến ước lượng</span></span></figcaption>
+</figure>
+</section>
+
+<section style="padding: 56px 72px 0">
+<div class="rule2"></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; padding: 14px 0 28px"><h2 class="kick" style="color: var(--ink)">Năm hành trình đã minh họa</h2><p class="small">139 sự kiện, mỗi sự kiện một tranh vẽ phác và một vị trí trên bản đồ</p></div>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 32px">
+
+<a href="MoSach.dc.html" style="grid-column: span 7; display: flex; gap: 28px; align-self: start; height: 285px">
+<div class="plate" style="flex: none; width: 380px; height: 285px"><img src="/_blob/15bec572b913b2f1eee5be0c51838244" alt="Vượt Biển Đỏ"></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 4px">
+<p class="kick">Tập II · Cựu Ước</p>
+<h3 class="serif" style="font-weight: 600; font-size: 32px; line-height: 1.22">Xuất Ê-díp-tô Ký</h3>
+<p class="serif" style="font-style: italic; font-size: 16px; line-height: 1.6; color: var(--ink2)">Từ ách nô lệ ở Ai Cập đến núi Si-na-i: đi theo dân Y-sơ-ra-ên qua biển và đồng vắng.</p>
+<p class="meta">6 hồi · 34 sự kiện · 2 giả thuyết tuyến đường</p>
+<span style="flex: 1"></span>
+<div style="display: flex; align-items: center; gap: 14px"><div aria-hidden="true" style="flex: 1; height: 3px; background: linear-gradient(90deg, var(--tek) 62%, var(--rule2) 62%)"></div><span class="meta num" style="color: var(--fire)">Đang ở 21 / 34</span></div>
+</div>
+</a>
+
+<a href="#" style="grid-column: span 5; display: flex; flex-direction: column; gap: 14px">
+<div class="plate" style="height: 285px"><img src="/_blob/6d23e6946e08f34855839b5f6a3dec5d" alt="Đức Chúa Trời dựng nên trời đất"></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><div><p class="kick">Tập I · Cựu Ước</p><h3 class="serif" style="font-weight: 600; font-size: 26px; line-height: 1.3">Sáng-thế Ký</h3></div><span class="meta num">Đang ở 4 / 26</span></div>
+</a>
+
+<a href="#" style="grid-column: span 4; display: flex; flex-direction: column; gap: 14px">
+<div class="plate" style="height: 236px"><img src="/_blob/863df6170e696b8e28f07fce20328e16" alt="Ngày chuộc tội"></div>
+<div><p class="kick">Tập III · Cựu Ước</p><h3 class="serif" style="font-weight: 600; font-size: 26px; line-height: 1.3">Lê-vi Ký</h3><p class="meta" style="margin-top: 4px">7 hồi · 26 sự kiện · có phần Chi tiết từng bước</p></div>
+</a>
+<a href="#" style="grid-column: span 4; display: flex; flex-direction: column; gap: 14px">
+<div class="plate" style="height: 236px"><img src="/_blob/9174ab15372c1f8554c65d6ecb6e9748" alt="Ru-tơ mót lúa trong ruộng Bô-ô"></div>
+<div><p class="kick">Tập IV · Cựu Ước</p><h3 class="serif" style="font-weight: 600; font-size: 26px; line-height: 1.3">Ru-tơ</h3><p class="meta" style="margin-top: 4px">4 hồi · 12 sự kiện</p></div>
+</a>
+<a href="#" style="grid-column: span 4; display: flex; flex-direction: column; gap: 14px">
+<div class="plate" style="height: 236px"><img src="/_blob/14ae8b19a0eb46bc1bb58703d5a7344d" alt="Bài giảng trên núi"></div>
+<div><p class="kick">Tập V · Tân Ước</p><h3 class="serif" style="font-weight: 600; font-size: 26px; line-height: 1.3">Ma-thi-ơ</h3><p class="meta" style="margin-top: 4px">6 hồi · 41 sự kiện</p></div>
+</a>
+</div>
+</section>
+
+<section style="padding: 72px 72px 0">
+<div class="rule2"></div>
+<div style="display: flex; align-items: center; gap: 20px; padding: 14px 0 26px">
+<h2 class="kick" style="color: var(--ink)">Mục lục 66 sách</h2>
+<span style="flex: 1"></span>
+<label style="display: flex; align-items: center; gap: 10px; width: 300px; height: 44px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--rule2); color: var(--ink3)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="text" placeholder="Lọc tên sách, không cần dấu" aria-label="Lọc tên sách" style="flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; color: var(--ink)"></label>
+<div class="seg"><button type="button" class="on">Tất cả</button><button type="button">Cựu Ước</button><button type="button">Tân Ước</button><button type="button">Có minh họa</button></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px">
+<div class="idx">
+<h3 class="serif">Cựu Ước <small>39 sách</small></h3>
+<div><h4>Ngũ Kinh</h4><p><a href="#" class="ill">Sáng-thế Ký<i>26</i></a><a href="MoSach.dc.html" class="ill">Xuất Ê-díp-tô Ký<i>34</i></a><a href="#" class="ill">Lê-vi Ký<i>26</i></a><a href="ChiChu.dc.html">Dân-số Ký</a><a href="#">Phục-truyền Luật-lệ Ký</a></p></div>
+<div><h4>Lịch sử</h4><p><a href="#">Giô-suê</a><a href="#">Các Quan Xét</a><a href="#" class="ill">Ru-tơ<i>12</i></a><a href="#">I Sa-mu-ên</a><a href="#">II Sa-mu-ên</a><a href="#">I Các Vua</a><a href="#">II Các Vua</a><a href="#">I Sử-ký</a><a href="#">II Sử-ký</a><a href="#">E-xơ-ra</a><a href="#">Nê-hê-mi</a><a href="#">Ê-xơ-tê</a></p></div>
+<div><h4>Văn thơ</h4><p><a href="#">Gióp</a><a href="#">Thi-thiên</a><a href="#">Châm-ngôn</a><a href="#">Truyền-đạo</a><a href="#">Nhã-ca</a></p></div>
+<div><h4>Tiên tri</h4><p><a href="#">Ê-sai</a><a href="#">Giê-rê-mi</a><a href="#">Ca-thương</a><a href="#">Ê-xê-chi-ên</a><a href="#">Đa-ni-ên</a><a href="#">Ô-sê</a><a href="#">Giô-ên</a><a href="#">A-mốt</a><a href="#">Áp-đia</a><a href="#">Giô-na</a><a href="#">Mi-chê</a><a href="#">Na-hum</a><a href="#">Ha-ba-cúc</a><a href="#">Sô-phô-ni</a><a href="#">A-ghê</a><a href="#">Xa-cha-ri</a><a href="#">Ma-la-chi</a></p></div>
+</div>
+<div class="idx">
+<h3 class="serif">Tân Ước <small>27 sách</small></h3>
+<div><h4>Phúc Âm</h4><p><a href="#" class="ill">Ma-thi-ơ<i>41</i></a><a href="#">Mác</a><a href="#">Lu-ca</a><a href="#">Giăng</a></p></div>
+<div><h4>Công vụ</h4><p><a href="#">Công-vụ các Sứ-đồ</a></p></div>
+<div><h4>Thư tín</h4><p><a href="#">Rô-ma</a><a href="#">I Cô-rinh-tô</a><a href="#">II Cô-rinh-tô</a><a href="#">Ga-la-ti</a><a href="#">Ê-phê-sô</a><a href="#">Phi-líp</a><a href="#">Cô-lô-se</a><a href="#">I Tê-sa-lô-ni-ca</a><a href="#">II Tê-sa-lô-ni-ca</a><a href="#">I Ti-mô-thê</a><a href="#">II Ti-mô-thê</a><a href="#">Tít</a><a href="#">Phi-lê-môn</a><a href="#">Hê-bơ-rơ</a><a href="#">Gia-cơ</a><a href="#">I Phi-e-rơ</a><a href="#">II Phi-e-rơ</a><a href="#">I Giăng</a><a href="#">II Giăng</a><a href="#">III Giăng</a><a href="#">Giu-đe</a></p></div>
+<div><h4>Khải huyền</h4><p><a href="#">Khải-huyền</a></p></div>
+<p class="small" style="margin-top: 22px; display: flex; gap: 8px; align-items: baseline"><span style="color: var(--rubric)">◆</span>Sách có tranh và bản đồ, kèm số sự kiện. Các sách còn lại đọc trọn văn bản; phần minh họa đang được soạn.</p>
+</div>
+</div>
+</section>
+
+<footer style="margin: 72px 72px 0; padding: 20px 0 40px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 24px" class="small">
+<span>Văn bản: Bản Truyền Thống 1925 và King James 1769 (phạm vi công cộng). Bản đồ nền: Natural Earth.</span>
+<span style="display: flex; align-items: center; gap: 8px; color: var(--ok)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Năm sách minh họa đã lưu để đọc khi không có mạng</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
