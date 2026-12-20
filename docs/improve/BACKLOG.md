@@ -2,6 +2,8 @@
 
 Quy trình mỗi vòng: ban cố vấn (Claude chủ tọa · Sonnet · codex · agy) chọn việc → agent con làm trên worktree riêng, có test → chủ tọa review, chạy `check` / `test` / `validate` / `build:compact` → commit, push `redesign/normal` (CI tải lên bản xem trước Cloudflare). Không push `main` (= production) khi chưa báo chủ sản phẩm.
 
+**Mục tiêu (chủ sản phẩm, 20/12/2026): ứng dụng thu hút, dễ nhìn, dễ sử dụng.** Mỗi vòng có tổ thiết kế (agy, codex) chấm điểm theo ba tiêu chí này trên ảnh chụp bản đang chạy, rồi đọc chéo và bình luận bài của nhau; chủ tọa chốt.
+
 Nguồn việc: [../redesign/DESIGN.md](../redesign/DESIGN.md) (thiết kế đã chốt, tám phép thử nghiệm thu) và báo cáo của từng vòng trong `cycle-N/`.
 
 ## Đang làm (vòng 1)
@@ -12,6 +14,8 @@ Nguồn việc: [../redesign/DESIGN.md](../redesign/DESIGN.md) (thiết kế đ�
 | 2 | Bỏ chú thích lẫn vào chữ KJV | Sonnet | đang làm |
 | 3 | `parseRef` bỏ qua tên sách ("Giăng 3:16" khi đang ở Xuất) — phép thử 7 | codex | đang làm |
 | 4 | Rà soát QA, lập backlog vòng 2 | agy | đang làm |
+| 5 | Chấm thiết kế bản đang chạy (thu hút, dễ nhìn, dễ dùng) | agy, codex | đang làm |
+| 6 | Đọc chéo, bình luận bài chấm của nhau | agy ↔ codex | chờ 5 |
 
 ## Chờ
 
