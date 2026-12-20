@@ -71,7 +71,7 @@ test('tham chiếu không có tên sách hoặc đúng sách hiện tại', () =
 });
 
 test('Giăng 3:16 đứng đầu và không trả câu trong Xuất', () => {
-	for (const q of ['Giăng 3:16', 'giang 3:16', 'John 3:16', 'Gi 3:16']) {
+	for (const q of ['Giăng 3:16', 'giang 3:16', 'John 3:16']) {
 		const hits = search(index, q);
 		const hit = hits[0];
 		assert.ok(hit.kind === 'reference', q);

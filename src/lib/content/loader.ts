@@ -82,7 +82,7 @@ export function libraryList() {
 		name,
 		ready: !!metas[id],
 		englishName: canonTexts.en?.books[id],
-		abbr: metas[id]?.abbr ?? (id === 'John' ? 'Gi' : undefined)
+		abbr: metas[id]?.abbr
 	}));
 }
 
