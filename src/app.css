@@ -18,7 +18,8 @@
 	--ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
 	/* Cỡ chữ đọc: 5 mức, đổi trong Cài đặt. */
-	--reading-size: 1.0625rem;
+	--reading-size: 1.15625rem; /* 18,5 px */
+	--reading-leading: 1.85;
 
 	--bg: #ede7da;
 	--surface: #faf6ee;
@@ -73,10 +74,10 @@
 	color-scheme: light;
 	box-sizing: border-box;
 }
-:root[data-reading-size='0'] { --reading-size: 0.9375rem; }
-:root[data-reading-size='2'] { --reading-size: 1.1875rem; }
-:root[data-reading-size='3'] { --reading-size: 1.3125rem; }
-:root[data-reading-size='4'] { --reading-size: 1.5rem; }
+:root[data-reading-size='0'] { --reading-size: 1rem; }
+:root[data-reading-size='2'] { --reading-size: 1.3125rem; }
+:root[data-reading-size='3'] { --reading-size: 1.5rem; }
+:root[data-reading-size='4'] { --reading-size: 1.75rem; }
 :root[data-reading-font='sans'] { --font-reading: var(--font-ui); }
 
 /* Tối: hai khối giống hệt nhau, một cho "theo hệ thống", một cho chọn tay. */
