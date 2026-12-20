@@ -223,6 +223,10 @@
 	const flush = () => restored && persist.save(bundle, snapshot());
 
 	function onSearch(hit: SearchHit) {
+		if (hit.kind === 'reference') {
+			navigate(`/${hit.book}?v=${hit.c}:${hit.v}`);
+			return;
+		}
 		if (hit.kind === 'book') {
 			navigate(hit.ready ? `/${hit.book}` : '/');
 			return;

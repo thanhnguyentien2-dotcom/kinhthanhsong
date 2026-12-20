@@ -8,7 +8,8 @@ const bundle = {
 	events: [
 		{ id: 'a', title: 'Bị áp bức ở Ai Cập', refs: [{ c: 1, v: [1, 22] }], summary: 'Dân bị bắt làm nô lệ.', places: { '*': 'goshen' }, characters: ['israel'] },
 		{ id: 'b', title: 'Môi-se chào đời', refs: [{ c: 2, v: [1, 10] }], summary: 'Được công chúa nhận nuôi.', places: { '*': 'goshen' }, characters: ['moses'] },
-		{ id: 'c', title: 'Vượt Biển Đỏ', refs: [{ c: 14 }], summary: 'Đi qua biển trên đất khô.', places: { south: 'suez', arabia: 'nuweiba' }, characters: ['moses', 'israel'] }
+		{ id: 'c', title: 'Vượt Biển Đỏ', refs: [{ c: 14 }], summary: 'Đi qua biển trên đất khô.', places: { south: 'suez', arabia: 'nuweiba' }, characters: ['moses', 'israel'] },
+		{ id: 'd', title: 'Môi-se được gọi', refs: [{ c: 3 }], summary: '', places: {}, characters: [] }
 	],
 	places: {
 		goshen: { id: 'goshen', name: 'Gô-sen', aliases: ['Goshen'] },
@@ -22,7 +23,12 @@ const bundle = {
 } as unknown as BookBundle;
 
 const text = Array.from({ length: 14 }, () => Array.from({ length: 31 }, () => '…'));
-const index = buildIndex(bundle, [{ id: 'Lev', name: 'Lê-vi Ký', ready: true }], text);
+const index = buildIndex(bundle, [
+	{ id: 'Exod', name: 'Xuất Ê-díp-tô Ký', englishName: 'Exodus', abbr: 'Xuất', ready: true },
+	{ id: 'Lev', name: 'Lê-vi Ký', englishName: 'Leviticus', abbr: 'Lê', ready: true },
+	{ id: 'John', name: 'Giăng', abbr: 'Gi', ready: false },
+	{ id: '1John', name: 'I Giăng', englishName: '1 John', ready: false }
+], text);
 
 test('normalize bỏ dấu, đ và gạch nối', () => {
 	assert.equal(normalize('Đức Giê-hô-va'), 'duc gie ho va');
@@ -48,12 +54,40 @@ test('tiêu đề khớp đầu được xếp trước', () => {
 });
 
 test('tham chiếu câu mở đúng sự kiện', () => {
-	assert.deepEqual(parseRef('14:5', text), { c: 14, v: 5 });
-	assert.deepEqual(parseRef('Xuất 2', text), { c: 2, v: 1 });
-	assert.equal(parseRef('99:1', text), null);
+	assert.deepEqual(parseRef('14:5', index), { c: 14, v: 5 });
+	assert.deepEqual(parseRef('Xuất 2', index), { c: 2, v: 1 });
+	assert.equal(parseRef('99:1', index), null);
 	const hit = search(index, '14:5')[0];
 	assert.equal(hit.kind, 'verse');
 	assert.equal('event' in hit && hit.event, 2);
+});
+
+test('tham chiếu không có tên sách hoặc đúng sách hiện tại', () => {
+	for (const q of ['3:16', 'Xuất 14:5', 'Xuat 14', 'Xuất Ê-díp-tô Ký 14:5', 'Exodus 14:5']) {
+		const hit = search(index, q)[0];
+		assert.ok(hit.kind === 'verse', q);
+		assert.equal(hit.title, q === '3:16' ? 'Xuất 3:16' : q === 'Xuat 14' ? 'Xuất 14:1' : 'Xuất 14:5');
+	}
+});
+
+test('Giăng 3:16 đứng đầu và không trả câu trong Xuất', () => {
+	for (const q of ['Giăng 3:16', 'giang 3:16', 'John 3:16', 'Gi 3:16']) {
+		const hits = search(index, q);
+		const hit = hits[0];
+		assert.ok(hit.kind === 'reference', q);
+		assert.deepEqual([hit.book, hit.c, hit.v, hit.title], ['John', 3, 16, 'Giăng 3:16']);
+		assert.ok(!hits.some((h) => h.kind === 'verse'), q);
+	}
+});
+
+test('sách khác dùng giới hạn riêng, tên lạ không dẫn tới sách hiện tại', () => {
+	const hit = search(index, 'Leviticus 20')[0];
+	assert.ok(hit.kind === 'reference');
+	assert.deepEqual([hit.book, hit.c, hit.v], ['Lev', 20, 1]);
+	assert.equal(parseRef('1 John 3:16', index)?.target?.id, '1John');
+	for (const q of ['Unknown 3:16', 'Giăng 0:1', 'John 3:0', 'Xuất 3:32']) {
+		assert.equal(parseRef(q, index), null, q);
+	}
 });
 
 test('tìm cả tên sách trong thư viện', () => {

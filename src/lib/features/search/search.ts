@@ -9,9 +9,10 @@ export type SearchHit =
 	| { kind: 'place'; key: string; title: string; subtitle: string; event: number }
 	| { kind: 'person'; key: string; title: string; subtitle: string; event: number }
 	| { kind: 'verse'; key: string; title: string; subtitle: string; event: number; c: number; v: number }
+	| { kind: 'reference'; key: string; title: string; subtitle: string; book: string; c: number; v: number }
 	| { kind: 'book'; key: string; title: string; subtitle: string; book: string; ready: boolean };
 
-export type LibraryBook = { id: string; name: string; ready: boolean };
+export type LibraryBook = { id: string; name: string; englishName?: string; abbr?: string; ready: boolean };
 
 /** Chữ dùng trong dòng phụ của kết quả, theo ngôn ngữ giao diện. */
 export type SearchLabels = {
@@ -40,7 +41,8 @@ export function normalize(s: string): string {
 }
 const compact = (s: string) => s.replace(/ /g, '');
 
-export type SearchIndex = { entries: Entry[]; bundle: BookBundle; text?: string[][] };
+type RefBook = { id: string; title: string; subtitle: string };
+export type SearchIndex = { books: Map<string, RefBook>; entries: Entry[]; bundle: BookBundle; text?: string[][] };
 
 export function buildIndex(bundle: BookBundle, library: LibraryBook[] = [], text?: string[][], l: SearchLabels = VI): SearchIndex {
 	const entries: Entry[] = [];
@@ -68,25 +70,38 @@ export function buildIndex(bundle: BookBundle, library: LibraryBook[] = [], text
 		if (!at) continue;
 		add({ kind: 'person', key: `c:${id}`, title: c.name, subtitle: countLabel(at, events, l), event: at[0] }, (c.aliases ?? []).join(' '), 2);
 	}
+	const books = new Map<string, RefBook>();
 	for (const b of library) {
 		const title = l.bookName(b.id, b.name);
-		// Tìm được bằng cả tên tiếng Việt lẫn tên đang hiển thị.
-		add({ kind: 'book', key: `b:${b.id}`, title, subtitle: b.ready ? l.ready : l.soon, book: b.id, ready: b.ready }, `${b.name} ${b.id}`, b.ready ? 1 : 0);
+		const target = { id: b.id, title, subtitle: b.ready ? l.ready : l.soon };
+		for (const alias of [b.id, b.name, b.englishName, b.abbr, title]) {
+			if (alias) books.set(compact(normalize(alias)), target);
+		}
+		add({ kind: 'book', key: `b:${b.id}`, title, subtitle: target.subtitle, book: b.id, ready: b.ready }, `${b.name} ${b.id}`, b.ready ? 1 : 0);
 	}
-	return { entries, bundle, text };
+	for (const alias of [meta.id, meta.abbr, meta.title, meta.shortTitle]) {
+		if (alias) books.set(compact(normalize(alias)), { id: meta.id, title: meta.title, subtitle: l.ready });
+	}
+	return { entries, books, bundle, text };
 }
 
 const refText = (abbr: string, r: { c: number; v?: [number, number] }) => `${abbr} ${r.c}${r.v ? `:${r.v[0]}–${r.v[1]}` : ''}`;
 const countLabel = (at: number[], events: BookBundle['events'], l: SearchLabels) =>
 	at.length > 1 ? `${l.events(at.length)} · ${events[at[0]].title}` : events[at[0]].title;
 
-/** "14:5", "14", "Xuất 14:5" → chương/câu, nếu có trong sách. */
-export function parseRef(q: string, text?: string[][]): { c: number; v: number } | null {
-	const m = /^(?:[^\d\s][^\s]*\s+)?(\d{1,3})(?:\s*[:.,]\s*(\d{1,3}))?$/.exec(q.trim());
+/** Chỉ kiểm tra giới hạn chương/câu bằng văn bản của chính sách đang đọc. */
+export function parseRef(q: string, index: SearchIndex): { c: number; v: number; target?: RefBook } | null {
+	const m = /^(?:(.+?)\s+)?(\d{1,3})(?:\s*[:.,]\s*(\d{1,3}))?$/.exec(q.trim());
 	if (!m) return null;
-	const c = +m[1];
-	const v = m[2] ? +m[2] : 1;
-	if (text && (!text[c - 1] || v < 1 || v > text[c - 1].length)) return null;
+	const c = +m[2];
+	const v = m[3] ? +m[3] : 1;
+	if (c < 1 || v < 1) return null;
+	if (m[1]) {
+		const target = index.books.get(compact(normalize(m[1])));
+		if (!target) return null;
+		if (target.id !== index.bundle.meta.id) return { c, v, target };
+	}
+	if (index.text && v > (index.text[c - 1]?.length ?? 0)) return null;
 	return { c, v };
 }
 
@@ -95,8 +110,19 @@ export function search(index: SearchIndex, query: string, limit = 6): SearchHit[
 	if (!q) return [];
 	const out: SearchHit[] = [];
 
-	const ref = parseRef(query, index.text);
-	if (ref) {
+	const ref = parseRef(query, index);
+	if (ref?.target) {
+		const { target, c, v } = ref;
+		out.push({
+			kind: 'reference',
+			key: `v:${target.id}:${c}:${v}`,
+			title: `${target.title} ${c}:${v}`,
+			subtitle: target.subtitle,
+			book: target.id,
+			c,
+			v
+		});
+	} else if (ref) {
 		const ev = index.bundle.events.findIndex((e) =>
 			e.refs.some((r) => r.c === ref.c && (!r.v || (ref.v >= r.v[0] && ref.v <= r.v[1])))
 		);

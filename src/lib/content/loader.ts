@@ -75,6 +75,17 @@ const metas = Object.fromEntries(
 
 export const availableBookIds = (): string[] => Object.keys(metas);
 
+/** Tên và viết tắt dùng để tra cứu dù giao diện đang hiển thị ngôn ngữ nào. */
+export function libraryList() {
+	return canon.books.map(({ id, name }) => ({
+		id,
+		name,
+		ready: !!metas[id],
+		englishName: canonTexts.en?.books[id],
+		abbr: metas[id]?.abbr ?? (id === 'John' ? 'Gi' : undefined)
+	}));
+}
+
 export async function loadBook(id: string): Promise<BookBundle | null> {
 	const meta = metas[id];
 	if (!meta) return null;
