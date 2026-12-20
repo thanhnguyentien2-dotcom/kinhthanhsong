@@ -687,7 +687,7 @@
 		.m-only { display:contents; }
 		.back { padding:0 4px; }
 		.back span { display:none; }
-		.short { display:block; }
+		.short { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; white-space:normal; font-size:0.9375rem; line-height:1.15; text-wrap:balance; }
 
 		.dock { display:none; }
 		:global(html:has(nav.dock)) { --dock-h:0px; }

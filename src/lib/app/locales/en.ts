@@ -201,6 +201,7 @@ export const en: Record<MessageKey, string> = {
 	actN: 'Part {i}: {t}',
 	nextEvent: 'Next event: {t}',
 	turnLabel: 'Previous and next event',
+	startReading: 'Start reading',
 	scrollCue: 'Scroll to follow the journey',
 	skipToContent: 'Skip to content',
 	clearSearch: 'Clear search',

@@ -94,6 +94,13 @@
 			if (revealing === 0) scheduleAnchor(true);
 		}
 	}
+	/** Nút ở bìa: cuộn tới sự kiện đầu tiên. */
+	function startReading() {
+		const el = scroller?.querySelector<HTMLElement>('#ev-0') ?? scroller?.querySelector<HTMLElement>('.chapter');
+		if (!el) return;
+		const top = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 8;
+		scroller.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+	}
 	/** Khoảng cách từ đầu khung tới dòng đọc. */
 	const lineY = () => Math.min(scroller.clientHeight * 0.34, 320);
 	async function doReveal(i: number, smooth: boolean, verseId?: string, atLine = false) {
@@ -113,8 +120,8 @@
 		const el = (!verseId && scroller?.querySelector<HTMLElement>(`#ev-${i}`)) || scroller?.querySelector<HTMLElement>(`#${id}`);
 		const section = el?.closest<HTMLElement>('.chapter');
 		if (!el || !section) return;
-		// Sự kiện đầu tiên: về hẳn đầu sách để thấy trang tựa.
-		const target = () => (i === 0 && !verseId ? 0 : el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - (atLine ? lineY() : 16));
+		// Sự kiện đầu tiên khi mở sách: về hẳn đầu sách để thấy bìa. Đi tới nó bằng tay thì vào thẳng bài.
+		const target = () => (i === 0 && !verseId && !smooth ? 0 : el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - (atLine ? lineY() : 16));
 		programmaticUntil = performance.now() + 1500;
 		// Chương ngoài màn hình chưa được dựng (content-visibility), nên tới chương trước
 		// rồi mới đo vị trí câu.
@@ -482,6 +489,23 @@
 	});
 </script>
 
+{#snippet evnav(ei: number)}
+	<nav class="evnav" aria-label={t('turnLabel')}>
+		{#if ei > 0}
+			<button type="button" class="ev-prev" onclick={() => journey.goto(ei - 1, true)} aria-label={t('prevEvent', { t: bundle.events[ei - 1].title })}>
+				<Icon name="chevron-left" size={18} />
+			</button>
+		{/if}
+		{#if ei < bundle.events.length - 1}
+			<button type="button" class="ev-next" onclick={() => journey.goto(ei + 1, true)} aria-label={t('nextEvent', { t: bundle.events[ei + 1].title })}>
+				<small>{t('nextShort')}</small>
+				<strong><b>{ei + 2}</b>{bundle.events[ei + 1].title}</strong>
+				<Icon name="arrow-right" size={18} />
+			</button>
+		{/if}
+	</nav>
+{/snippet}
+
 <svelte:document onselectionchange={onSelectionChange} />
 <svelte:window onkeydown={(e) => e.key === 'Escape' && bar && closeBar()} />
 
@@ -503,11 +527,13 @@
 		<h1>{bundle.meta.title}</h1>
 		<span class="orn" aria-hidden="true"></span>
 		<p>{bundle.meta.intro}</p>
+		<button type="button" class="start" onclick={startReading}>{t('startReading')}<Icon name="chevron-down" size={18} /></button>
 	</header>
 	{#each text as verses, ci (ci)}
 		<section class="chapter" data-ch={ci + 1} aria-label={t('chapter', { n: ci + 1 })}>
 			{#each segments[ci] as seg, si (seg.from)}
 				{#if seg.header}
+					{#if seg.ei > 0}{@render evnav(seg.ei - 1)}{/if}
 					{@const e = bundle.events[seg.ei]}
 					{@const pl = placeOf(bundle, e, journey.hypothesis)}
 					{@const sc = e.scene ? bundle.scenes[e.scene] : undefined}
@@ -521,6 +547,7 @@
 								{/if}
 								<span class="zoom"><Icon name="layers" size={15} />{t('plateOpen')}</span>
 							</button>
+							<span class="cap" aria-hidden="true">{t('plateOpen')}</span>
 						{/if}
 						<span class="eyebrow"><b>{seg.ei + 1}</b>{#if actOf(seg.ei)}{actOf(seg.ei)}{/if}</span>
 						<h2>{e.title}</h2>
@@ -556,6 +583,7 @@
 			{/each}
 		</section>
 	{/each}
+	{@render evnav(bundle.events.length - 1)}
 	<footer class="source">
 		<strong>{translation.title}</strong>
 		{#if translation.copyright}
@@ -615,8 +643,8 @@
 		max-width: 42rem;
 		justify-content: center;
 		/* Bìa là một trang riêng: chiếm trọn khung nhìn, phần đọc bắt đầu ở trang kế. */
-		min-height: calc(100% - 3rem);
-		margin: 0 auto 3rem;
+		min-height: calc(100dvh - 48px);
+		margin: 0 auto 2.5rem;
 		padding: 3rem 0;
 		border-bottom: 1px solid var(--border);
 		text-align: center;
@@ -632,6 +660,26 @@
 		font: 650 clamp(3.25rem, 7vw, 5.75rem) / .98 var(--font-serif);
 		letter-spacing: -0.025em;
 		text-wrap: balance;
+	}
+	.start {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 48px;
+		margin-top: 2.25rem;
+		padding: 0 1.5rem;
+		border: 1px solid var(--text);
+		border-radius: 999px;
+		background: none;
+		color: var(--text);
+		font: 600 0.875rem var(--font-ui);
+		letter-spacing: 0.06em;
+		cursor: pointer;
+		transition: background-color 0.15s, color 0.15s;
+	}
+	.start:hover {
+		background: var(--text);
+		color: var(--surface);
 	}
 	.orn {
 		width: 9px;
@@ -651,7 +699,7 @@
 		display: flex;
 		align-items: center;
 		gap: 0.875rem;
-		margin: 2.25rem 0 0.875rem;
+		margin: 1.25rem 0 0.625rem;
 		font: 600 0.6875rem/1 var(--font-ui);
 		letter-spacing: 0.16em;
 		text-transform: uppercase;
@@ -668,7 +716,7 @@
 	.event-head {
 		display: flex;
 		flex-direction: column;
-		margin: clamp(4rem, 11vh, 7rem) 0 1.5rem;
+		margin: clamp(2rem, 6vh, 4rem) 0 1rem;
 		scroll-margin-top: 0.5rem;
 	}
 	.chapter:first-of-type .event-head:first-child {
@@ -677,9 +725,9 @@
 	.plate {
 		position: relative;
 		display: block;
-		width: 100%;
+		width: min(100%, calc(44vh * 4 / 3));
 		aspect-ratio: 4 / 3;
-		margin: 0 0 2rem;
+		margin: 0 auto 1.25rem;
 		padding: 0;
 		overflow: hidden;
 		border: 1px solid color-mix(in srgb,var(--border-strong) 78%,transparent);
@@ -738,21 +786,21 @@
 	}
 	.event-head h2 {
 		margin: 0.5rem 0 0;
-		font: 650 clamp(2.15rem, 4.4vw, 3.15rem) / 1.04 var(--font-serif);
+		font: 650 clamp(2rem, 3.6vw, 2.6rem) / 1.06 var(--font-serif);
 		letter-spacing: -0.02em;
 		text-wrap: balance;
 	}
 	.event-head .lead {
-		margin-top: 1rem;
-		font: italic 400 1.22rem/1.65 var(--font-serif);
+		margin-top: 0.625rem;
+		font: italic 400 1.15rem/1.55 var(--font-serif);
 		color: var(--text-2);
 	}
 	.event-head .where {
 		display: flex;
 		flex-wrap: wrap;
 		gap: .4rem .7rem;
-		margin-top: 1.15rem;
-		padding-top: 0;
+		margin-top: 0.875rem;
+		padding-top: 0.65rem;
 		border-top: 1px solid var(--border);
 		font: 500 0.8125rem/1.5 var(--font-ui);
 		color: var(--text-3);
@@ -855,7 +903,78 @@
 		opacity: 1;
 		transform: translate(-50%, 0);
 	}
+	.cap,
+	.evnav {
+		display: none;
+	}
+	.cap {
+		margin: -0.5rem 0 1.25rem;
+		font: italic 400 0.8125rem/1.4 var(--font-serif);
+		color: var(--text-3);
+		text-align: center;
+	}
 	@media (max-width: 767px) {
+		.zoom {
+			display: none;
+		}
+		.cap {
+			display: block;
+		}
+		.evnav {
+			display: flex;
+			align-items: stretch;
+			gap: 0.5rem;
+			max-width: 42em;
+			margin: 2.5rem auto 0;
+			padding-top: 0.75rem;
+			border-top: 1px solid var(--border);
+		}
+		.evnav button {
+			display: flex;
+			align-items: center;
+			min-height: 56px;
+			border: 1px solid var(--border-strong);
+			border-radius: 10px;
+			background: none;
+			color: var(--text);
+			text-align: left;
+			cursor: pointer;
+		}
+		.ev-prev {
+			flex: none;
+			justify-content: center;
+			width: 56px;
+		}
+		.ev-next {
+			flex: 1;
+			display: grid !important;
+			grid-template-columns: minmax(0, 1fr) auto;
+			column-gap: 10px;
+			padding: 8px 14px;
+		}
+		.ev-next small {
+			grid-column: 1;
+			font: 600 0.6875rem/1.4 var(--font-ui);
+			letter-spacing: 0.14em;
+			text-transform: uppercase;
+			color: var(--rubric);
+		}
+		.ev-next strong {
+			grid-column: 1;
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			font: 600 1rem/1.3 var(--font-serif);
+		}
+		.ev-next b {
+			margin-right: 0.5em;
+			font: 600 0.6875rem/1 var(--font-ui);
+			color: var(--rubric);
+		}
+		.ev-next :global(svg) {
+			grid-area: 1 / 2 / 3 / 3;
+			color: var(--rubric);
+		}
 		.reader {
 			padding-inline: 1.125rem;
 		}
