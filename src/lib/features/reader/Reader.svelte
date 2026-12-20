@@ -489,9 +489,7 @@
 		position: relative;
 		overflow-y: auto;
 		padding: 0 clamp(1.25rem,4vw,3.5rem) 30vh;
-		background:
-			linear-gradient(90deg, color-mix(in srgb,var(--border) 30%,transparent) 1px, transparent 1px) 0 0 / 48px 100%,
-			var(--surface);
+		background: var(--surface);
 		overscroll-behavior: contain;
 		scroll-padding-top: 0.5rem;
 		scrollbar-width: thin;

@@ -554,7 +554,7 @@
 	@keyframes draw-down { 0% { transform:scaleY(0); opacity:1; } 55% { transform:scaleY(1); opacity:1; } 100% { transform:scaleY(1); opacity:0; } }
 
 	/* ---- Ghi chú bên lề ---- */
-	.margin { display:none; flex-direction:column; min-height:0; border-left:1px solid var(--border); background:color-mix(in srgb,var(--surface-2) 90%,var(--accent) 10%); }
+	.margin { display:none; flex-direction:column; min-height:0; border-left:1px solid var(--border); background:var(--surface-2); }
 	.notes { display:flex; flex-direction:column; gap:22px; flex:1; min-height:0; overflow-y:auto; padding:26px var(--mx) 28px; scrollbar-width:thin; -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent); mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent); }
 	.label, dt { margin:0; font:600 0.6875rem/1.5 var(--font-ui); letter-spacing:.14em; text-transform:uppercase; color:var(--rubric); }
 	.label { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }

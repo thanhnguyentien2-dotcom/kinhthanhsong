@@ -22,6 +22,14 @@
 	const shapes = $derived(scene.items.map((it, i) => PRIMS[it.k](new Pen(hash(id) + i * 977), it.p)));
 	const rest = $derived(restOf(t));
 	const night = $derived(scene.time === 'night');
+	// Quầng nắng nằm đúng tâm mặt trời của cảnh (nếu cảnh không có mặt trời thì không vẽ).
+	const sunAt = $derived.by(() => {
+		const it = scene.items.find((i) => i.k === 'sun');
+		if (!it) return null;
+		const a = place(it, rest);
+		const r = Number((it.p as Record<string, unknown> | undefined)?.r ?? 16) * a.s;
+		return { x: a.x, y: a.y, r };
+	});
 
 	// Rung nhẹ bằng transform, tránh raster hóa lại bộ lọc nhiễu trên toàn cảnh.
 	let boil = $state(0);
@@ -59,7 +67,7 @@
 		</filter>
 	</defs>
 	<rect x="-800" y="-600" width="2000" height="1000" fill="url(#{uid}-sky)" />
-	{#if !night}<ellipse class="sun-halo" cx="330" cy="58" rx="62" ry="48" />{/if}
+	{#if !night && sunAt}<circle class="sun-halo" cx={sunAt.x} cy={sunAt.y} r={sunAt.r * 3.2} />{/if}
 	<rect class="atmosphere" x="-40" y="130" width="480" height="210" fill="url(#{uid}-haze)" />
 	<g transform={boilFps ? `translate(${[0, 0.35, -0.35][boil]} ${[0, -0.25, 0.25][boil]})` : undefined}>
 		{#each scene.items as it, i (i)}
