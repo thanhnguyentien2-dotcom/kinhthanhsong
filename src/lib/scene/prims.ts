@@ -6,7 +6,8 @@ import type { SceneKind } from '#lib/content/schema.ts';
  * Nét được làm lệch ngẫu nhiên theo seed cố định, nên cùng cảnh luôn ra cùng hình (khớp prerender).
  */
 /** flat: không phủ lớp sáng/bóng (bọt sóng, tia sáng, dải sáng). */
-export type Wash = { d: string; c: string; o?: number; flat?: boolean };
+/** soft: tia quạt không viền, tô bằng gradient hướng tâm (Sketch gắn gradient riêng cho trụ lửa). */
+export type Wash = { d: string; c: string; o?: number; flat?: boolean; soft?: boolean };
 /** ink: màu nét riêng (vd sao trên nền trời đêm). */
 /** wc: bản vẽ riêng cho lớp màu nước (thay wash/lines của bản phác khi có); bản phác không bị ảnh hưởng. */
 export type Shape = { lines: string[]; wash: Wash[]; ink?: string; wc?: { wash: Wash[]; lines?: string[] } };
@@ -373,14 +374,26 @@ function pillarFire(pen: Pen, p: Params): Shape {
 		const s2: Pt[] = [...sd, [-5 * k, -h * top - 14 * k], [0, -h * top - 4], [5 * k, -h * top - 19 * k], ...mirror(sd).reverse()];
 		return pen.curve(s2, 0.8, true);
 	};
+	// Tia sáng: quạt mềm không viền, mỗi tia là 3 lớp chồng hẹp dần để mép tan, gradient hướng tâm làm mờ về phía xa.
 	const rays: Wash[] = [];
-	for (let i = 0; i < 5; i++) {
-		const a = (-34 + i * 17 + pen.j(4)) * (Math.PI / 180);
-		const len = h * (0.75 + pen.rnd() * 0.3);
-		const wd = 7 + pen.rnd() * 5;
+	for (let i = 0; i < 7; i++) {
+		const a = (-42 + i * 14 + pen.j(3)) * (Math.PI / 180);
+		const len = h * (0.8 + pen.rnd() * 0.3);
+		const wd = 20 + pen.rnd() * 10;
 		const tx = Math.sin(a) * len;
 		const ty = -h * 0.55 - Math.cos(a) * len;
-		rays.push({ d: `M${f(-wd / 2)} ${f(-h * 0.55)}L${f(tx)} ${f(ty)}L${f(wd / 2)} ${f(-h * 0.55)}Z`, c: '#ffe9ad', o: 0.22, flat: true });
+		const nx = Math.cos(a);
+		const ny = Math.sin(a);
+		for (const k of [1, 0.62, 0.3]) {
+			const hw = (wd / 2) * k;
+			rays.push({
+				d: `M${f(-hw * 0.2)} ${f(-h * 0.55)}L${f(tx - nx * hw)} ${f(ty - ny * hw)}L${f(tx + nx * hw)} ${f(ty + ny * hw)}L${f(hw * 0.2)} ${f(-h * 0.55)}Z`,
+				c: '#ffe9ad',
+				o: 0.13,
+				flat: true,
+				soft: true
+			});
+		}
 	}
 	return {
 		lines,
@@ -413,14 +426,34 @@ function waveWall(pen: Pen, p: Params): Shape {
 	for (let i = 0; i < 6; i++) lines.push(pen.ellipse(2 + pen.rnd() * 24, -h * (0.84 + pen.rnd() * 0.16), 1.8, 1.8, 0.2, 0, 6));
 	const faceD = pen.curve([[0, 0], [3, -h * 0.3], [-2, -h * 0.6], [4, -h * 0.82], [-10, -h * 0.8], [-14, -h * 0.4], [-10, 0]], 0.5, true);
 	// Màu nước: thân xanh trong, dải sáng ngọc cong theo tường nước, bọt kem dọc đỉnh và chấm bọt đặc.
-	const band = pen.curve([[-4, -h * 0.55], [-w * 0.12, -h * 0.62], [-w * 0.3, -h * 0.5], [-w * 0.55, -h * 0.58], [-w * 0.55, -h * 0.4], [-w * 0.3, -h * 0.34], [-w * 0.1, -h * 0.42], [-4, -h * 0.36]], 1, true);
+	// Dải sáng ngọc ôm theo độ cong vách nước (mép trong sát mặt tường, mép ngoài cách ~15 đơn vị), thon dần ở hai đầu.
+	const fx: Pt[] = [[-1, -h * 0.04], [2, -h * 0.3], [-3, -h * 0.6], [3, -h * 0.82], [8, -h * 0.92]];
+	const gap = [4, 12, 15, 11, 5];
+	const band = pen.curve([...fx.map(([x, y]) => [x - 1, y] as Pt), ...fx.map(([x, y], i) => [x - gap[i], y + (i === 4 ? 6 : 0)] as Pt).reverse()], 0.5, true);
+	// Bọt: dải uốn lượn dày ở mép tách đôi (x ~ 26), mỏng và nhạt dần về phía thân sóng; mỗi đoạn là một dải kín có độ dày biến thiên.
 	const foam: Wash[] = [];
-	for (let i = 0; i < 14; i++) {
-		const x = 26 - i * (w * 0.062) + pen.j(3);
-		const y = -h * (i === 0 ? 0.95 : 0.99) + pen.j(2.5);
-		foam.push({ d: pen.ellipse(x, y, 6 + pen.rnd() * 5, 3 + pen.rnd() * 2, 0.5, 0.1, 8), c: '#f8f5ec', o: 0.95, flat: true });
+	const segs = 5;
+	for (let i = 0; i < segs; i++) {
+		const t0 = i / segs;
+		const t1 = (i + 1.35) / segs;
+		const xa = 26 - t0 * w * 0.8;
+		const xb = 26 - Math.min(t1, 1) * w * 0.8;
+		const th = (t: number) => 9 * (1 - t) ** 1.4 + 1.6;
+		const top: Pt[] = [];
+		const bot: Pt[] = [];
+		const m = 5;
+		for (let j = 0; j <= m; j++) {
+			const u = j / m;
+			const t = t0 + (Math.min(t1, 1) - t0) * u;
+			const x = xa + (xb - xa) * u;
+			const yc = -h * 0.975 + Math.sin(t * 17 + pen.j(0.6)) * 3.2 + pen.j(0.8);
+			const tk = th(t) * (0.75 + pen.rnd() * 0.5) * (j === 0 || j === m ? 0.55 : 1);
+			top.push([x, yc - tk * 0.55]);
+			bot.push([x, yc + tk * 0.45]);
+		}
+		foam.push({ d: pen.curve([...top, ...bot.reverse()], 0.5, true), c: '#f8f5ec', o: 0.95 - t0 * 0.5, flat: true });
 	}
-	for (let i = 0; i < 9; i++) foam.push({ d: pen.ellipse(6 + pen.rnd() * 22, -h * (0.78 + pen.rnd() * 0.2), 1.6, 1.4, 0.2, 0, 6), c: '#fffdf7', o: 0.95, flat: true });
+	for (let i = 0; i < 7; i++) foam.push({ d: pen.ellipse(8 + pen.rnd() * 20, -h * (0.8 + pen.rnd() * 0.16), 1.5, 1.3, 0.2, 0, 6), c: '#fffdf7', o: 0.8, flat: true });
 	return {
 		lines,
 		wash: [
@@ -430,7 +463,7 @@ function waveWall(pen: Pen, p: Params): Shape {
 		wc: {
 			wash: [
 				{ d: body, c: '#4a93be', o: 0.74 },
-				{ d: band, c: '#7ec2da', o: 0.14, flat: true },
+				{ d: band, c: '#8fd0e0', o: 0.2, flat: true },
 				{ d: faceD, c: '#a9d8ee', o: 0.4, flat: true },
 				...foam
 			],

@@ -3,7 +3,7 @@
 	import type { Scene } from '#lib/content/schema.ts';
 	import { Pen, PRIMS } from './prims.ts';
 	import { VIEW, place, restOf, hash } from './motion.ts';
-	import { SCENE_STYLE, CRISP_KINDS, WATER_KINDS, GLOW_KINDS, NO_SHADE_KINDS, GRAIN_URI, type SceneStyle } from './style.ts';
+	import { SCENE_STYLE, CRISP_KINDS, WATER_KINDS, GLOW_KINDS, NO_SHADE_KINDS, BACKED_KINDS, GRAIN_URI, type SceneStyle } from './style.ts';
 
 	let {
 		scene,
@@ -20,6 +20,7 @@
 	} = $props();
 
 	const uid = $props.id();
+	const f = (n: number) => Math.round(n * 10) / 10;
 	const shapes = $derived(scene.items.map((it, i) => PRIMS[it.k](new Pen(hash(id) + i * 977), it.p)));
 	const rest = $derived(restOf(t));
 	const night = $derived(scene.time === 'night');
@@ -45,6 +46,22 @@
 		return [0, 1, 2].map((i) => ({ cx: 60 + i * 140 + pen.j(50), cy: 20 + pen.rnd() * 70, rx: 90 + pen.rnd() * 70, ry: 40 + pen.rnd() * 30, o: 0.5 + pen.rnd() * 0.5 }));
 	});
 
+	// Khung giấy xé bám đúng thẻ: đo kích thước thật của svg rồi đổi ra tọa độ cảnh (cảnh 4:3 nằm giữa-đáy thẻ).
+	let cw = $state(0);
+	let ch = $state(0);
+	const FRAME_PX = 12;
+	const frame = $derived.by(() => {
+		const w = cw || 640;
+		const h = ch || 400;
+		const k = Math.min(w / VIEW.w, h / VIEW.h);
+		const x0 = VIEW.w / 2 - w / (2 * k);
+		const x1 = VIEW.w / 2 + w / (2 * k);
+		const y1 = VIEW.h;
+		const y0 = VIEW.h - h / k;
+		const m = FRAME_PX / k;
+		return { x0, x1, y0, y1, m, o: m + 24 / k };
+	});
+
 	// Rung nhẹ bằng transform, tránh raster hóa lại bộ lọc nhiễu trên toàn cảnh.
 	let boil = $state(0);
 	$effect(() => {
@@ -56,7 +73,7 @@
 	});
 </script>
 
-<svg class="sketch" class:night class:wc viewBox="0 0 {VIEW.w} {VIEW.h}" preserveAspectRatio="xMidYMax meet" role="img" aria-label={scene.alt}>
+<svg class="sketch" class:night class:wc bind:clientWidth={cw} bind:clientHeight={ch} viewBox="0 0 {VIEW.w} {VIEW.h}" preserveAspectRatio="xMidYMax meet" role="img" aria-label={scene.alt}>
 	<defs>
 		<!-- Lớp màu trời: tính theo khung cảnh (không theo cả tấm nền) để đỉnh tranh luôn đậm nhất; màu lấy từ CSS theo giao diện. -->
 		<linearGradient id="{uid}-sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={VIEW.h}>
@@ -130,6 +147,7 @@
 			</pattern>
 		{/if}
 	</defs>
+	{#if wc}<rect class="paper-bg" x="-800" y="-600" width="2000" height="1400" />{/if}
 	<rect x="-800" y="-600" width="2000" height="1000" fill="url(#{uid}-sky)" />
 	{#if wc}
 		<g class="wc-sky" aria-hidden="true">
@@ -159,13 +177,30 @@
 					style:--ink={sh.ink}
 				>
 					{#if wc}
+						{#if it.k === 'pillarFire' && !it.p?.cloud}
+							<radialGradient id="{uid}-fan-{i}" gradientUnits="userSpaceOnUse" cx="0" cy={-Number(it.p?.h ?? 170) * 0.55} r={Number(it.p?.h ?? 170) * 1.15}>
+								<stop offset="0" stop-color="#ffe9ad" stop-opacity="1" />
+								<stop offset="0.6" stop-color="#ffe9ad" stop-opacity="0.55" />
+								<stop offset="1" stop-color="#ffe9ad" stop-opacity="0" />
+							</radialGradient>
+						{/if}
 						{@const crisp = CRISP_KINDS.has(it.k)}
 						{@const big = it.k === 'ground' || it.k === 'mountain' || WATER_KINDS.has(it.k)}
 						<!-- Phần tử đang chuyển động (loop) không gắn bộ lọc: tránh raster lại mỗi khung hình. -->
 						<g class="wash-layer" filter={it.loop ? undefined : `url(#${uid}-${crisp ? 'wcfig' : big ? 'wcbig' : 'wc'})`}>
+							{#if BACKED_KINDS.has(it.k)}
+								<!-- Lót giấy đặc dưới thân hình: chặn chân trời, mép sông, tường gạch lộ xuyên qua màu trong. -->
+								{#each sh.wc?.wash ?? sh.wash as w, k (k)}
+									{#if !w.flat && (w.o ?? 0.6) >= 0.4}<path class="wash backing" d={w.d} />{/if}
+								{/each}
+							{/if}
 							{#each sh.wc?.wash ?? sh.wash as w, k (k)}
+								{#if w.soft}
+									<path class="wash" d={w.d} fill="url(#{uid}-fan-{i})" fill-opacity={w.o ?? 0.2} />
+								{:else}
 								<path class="wash" d={w.d} fill={w.c} fill-opacity={(w.o ?? 0.6) * (night ? 0.8 : 0.9)} stroke={w.c} stroke-opacity={crisp ? 0.35 : 0.5} stroke-width="0.9" stroke-linejoin="round" />
-								{#if !crisp && !NO_SHADE_KINDS.has(it.k) && !w.flat && (w.o ?? 0.6) > 0.4}
+								{/if}
+								{#if !w.soft && !crisp && !NO_SHADE_KINDS.has(it.k) && !w.flat && (w.o ?? 0.6) > 0.4}
 									<path class="wash" d={w.d} fill="url(#{uid}-shade)" style:mix-blend-mode="multiply" />
 									<path class="wash" d={w.d} fill="url(#{uid}-lit)" />
 								{/if}
@@ -191,11 +226,15 @@
 		{#if night}<rect class="lamp-wash" x="-800" y="-600" width="2000" height="1400" />{/if}
 		<!-- Viền giấy xé: khung kem ôm tranh, mép trong lởm chởm; phần ngoài rất xa là mảng phẳng không lọc. -->
 		<g class="deckle" aria-hidden="true">
-			<path filter="url(#{uid}-deckle)" fill-rule="evenodd" d="M-60 -60H{VIEW.w + 60}V{VIEW.h + 60}H-60ZM6 6V{VIEW.h - 6}H{VIEW.w - 6}V6Z" />
-			<rect x="-800" y="-600" width="2000" height="540" />
-			<rect x="-800" y={VIEW.h + 60} width="2000" height="600" />
-			<rect x="-800" y="-60" width="740" height={VIEW.h + 120} />
-			<rect x={VIEW.w + 60} y="-60" width="740" height={VIEW.h + 120} />
+			<path
+				filter="url(#{uid}-deckle)"
+				fill-rule="evenodd"
+				d="M{f(frame.x0 - frame.o)} {f(frame.y0 - frame.o)}H{f(frame.x1 + frame.o)}V{f(frame.y1 + frame.o)}H{f(frame.x0 - frame.o)}ZM{f(frame.x0 + frame.m)} {f(frame.y0 + frame.m)}V{f(frame.y1 - frame.m)}H{f(frame.x1 - frame.m)}V{f(frame.y0 + frame.m)}Z"
+			/>
+			<rect x={frame.x0 - frame.o - 2000} y={frame.y0 - frame.o - 700} width={frame.x1 - frame.x0 + 2 * frame.o + 4000} height="700" />
+			<rect x={frame.x0 - frame.o - 2000} y={frame.y1 + frame.o} width={frame.x1 - frame.x0 + 2 * frame.o + 4000} height="700" />
+			<rect x={frame.x0 - frame.o - 2000} y={frame.y0 - frame.o - 1} width="2000" height={frame.y1 - frame.y0 + 2 * frame.o + 2} />
+			<rect x={frame.x1 + frame.o} y={frame.y0 - frame.o - 1} width="2000" height={frame.y1 - frame.y0 + 2 * frame.o + 2} />
 		</g>
 	{:else}
 		<rect class="paper-grain" x="0" y="0" width={VIEW.w} height={VIEW.h} filter="url(#{uid}-grain)" />
@@ -233,9 +272,20 @@
 		--sky-a-o: 0.3;
 		--sky-b: #4a6b88;
 	}
+	/* Cảnh ngày trên giao diện tối: trời chạng vạng phủ kín, không để mảng đen trống. */
 	:global(:root[data-theme='dark']) .sketch.wc:not(.night) {
-		--sky-a-o: 0.48;
-		--sky-b-o: 0.22;
+		--sky-a: #2a3556;
+		--sky-a-o: 1;
+		--sky-b: #6d5766;
+		--sky-b-o: 1;
+		--wc-ink: #4b3828;
+		--wc-ink-o: 0.5;
+		--wc-bg-o: 0.1;
+	}
+	:global(:root[data-theme='dark']) .sketch.wc.night {
+		--wc-ink: #d6b78f;
+		--wc-ink-o: 0.42;
+		--wc-bg-o: 0.07;
 	}
 	:global(:root[data-theme='dark']) .sketch.night {
 		--sky-a: #121c36;
@@ -248,6 +298,32 @@
 			--sky-a: #4a6b88;
 			--sky-a-o: 0.3;
 			--sky-b: #4a6b88;
+		}
+		:global(:root:not([data-theme='light'])) .sketch.wc .k-cloud .wash-layer {
+			opacity: 0.5;
+			filter: blur(1.4px);
+		}
+		:global(:root:not([data-theme='light'])) .sketch.wc .atmosphere {
+			opacity: 0.35;
+		}
+		:global(:root:not([data-theme='light'])) .sketch.wc .k-waveWall .ln,
+		:global(:root:not([data-theme='light'])) .sketch.wc .k-river .ln,
+		:global(:root:not([data-theme='light'])) .sketch.wc .k-pool .ln {
+			opacity: 0.16;
+		}
+		:global(:root:not([data-theme='light'])) .sketch.wc:not(.night) {
+			--sky-a: #2a3556;
+			--sky-a-o: 1;
+			--sky-b: #6d5766;
+			--sky-b-o: 1;
+			--wc-ink: #4b3828;
+			--wc-ink-o: 0.5;
+			--wc-bg-o: 0.1;
+		}
+		:global(:root:not([data-theme='light'])) .sketch.wc.night {
+			--wc-ink: #d6b78f;
+			--wc-ink-o: 0.42;
+			--wc-bg-o: 0.07;
 		}
 		:global(:root:not([data-theme='light'])) .sketch.night {
 			--sky-a: #121c36;
@@ -272,6 +348,9 @@
 	.atmosphere {
 		pointer-events: none;
 	}
+	:global(:root[data-theme='dark']) .sketch.wc .atmosphere {
+		opacity: 0.35;
+	}
 	.contact-shadow {
 		fill: #55452f;
 		opacity: 0.13;
@@ -287,7 +366,7 @@
 		opacity: 0.07;
 	}
 	.deckle {
-		fill: #f7f3e8;
+		fill: var(--paper, #f7f3e8);
 		pointer-events: none;
 	}
 	:global(:root[data-theme='dark']) .deckle {
@@ -311,8 +390,27 @@
 	}
 	/* Nét mực mảnh, ấm, nằm dưới màu; đêm thì dịu đi cho khỏi chói. */
 	.wc .ln {
+		stroke: var(--wc-ink, var(--ink, var(--sketch-ink)));
 		stroke-width: calc(var(--sw) * 0.65);
-		opacity: 0.45;
+		opacity: var(--wc-ink-o, 0.45);
+	}
+	/* Giao diện tối: nền xa (chân trời, đồi, mép sông) gần như không nét, để mảng màu tự tách; chủ thể giữ nét mảnh ấm. */
+	.wc .k-ground .ln,
+	.wc .k-mountain .ln,
+	.wc .k-field .ln {
+		opacity: var(--wc-bg-o, 0.45);
+	}
+	.paper-bg {
+		fill: var(--paper, #f7f3e8);
+	}
+	.backing {
+		fill: var(--paper, #f7f3e8);
+		stroke: none;
+	}
+	/* Cụm mây trên trời tối: dịu và mờ, nhìn không thấy đường giao của các elip. */
+	:global(:root[data-theme='dark']) .sketch.wc .k-cloud .wash-layer {
+		opacity: 0.5;
+		filter: blur(1.4px);
 	}
 	/* Nét sóng trên nước: trắng bọt thay vì mực đen. */
 	.wc .k-waveWall .ln,
@@ -321,6 +419,11 @@
 		stroke: #eef6f8;
 		opacity: 0.38;
 	}
+	:global(:root[data-theme='dark']) .sketch.wc .k-waveWall .ln,
+	:global(:root[data-theme='dark']) .sketch.wc .k-river .ln,
+	:global(:root[data-theme='dark']) .sketch.wc .k-pool .ln {
+		opacity: 0.16;
+	}
 	.wc .k-cloud .ln {
 		opacity: 0.2;
 	}
@@ -328,9 +431,7 @@
 		opacity: 0.15;
 		stroke: #ffe4a0;
 	}
-	.sketch.night.wc .ln {
-		opacity: 0.4;
-	}
+
 	.sketch.night.wc .wash-layer {
 		opacity: 0.88;
 	}

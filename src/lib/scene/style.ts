@@ -26,3 +26,9 @@ export const GRAIN_URI = `data:image/svg+xml,${encodeURIComponent(grainSvg)}`;
 
 /** Hình không bị lớp bóng tím (multiply) phủ: mây phải giữ trắng ấm. */
 export const NO_SHADE_KINDS: ReadonlySet<string> = new Set(['cloud']);
+
+/** Vật/người tiền cảnh được lót giấy đặc dưới lớp màu trong. */
+export const BACKED_KINDS: ReadonlySet<string> = new Set([
+	'person', 'crowd', 'baby', 'altar', 'tabernacle', 'house', 'temple', 'tent', 'pyramid', 'bricks', 'ark', 'menorah',
+	'laver', 'table', 'sheep', 'cow', 'calf', 'goat', 'donkey'
+]);
