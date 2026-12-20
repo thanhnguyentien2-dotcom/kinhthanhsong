@@ -2,6 +2,8 @@
 
 Quy trình mỗi vòng: ban cố vấn (Claude chủ tọa · Sonnet · codex · agy) chọn việc → agent con làm trên worktree riêng, có test → chủ tọa review, chạy `check` / `test` / `validate` / `build:compact` → commit, push `redesign/normal` (CI tải lên bản xem trước Cloudflare). Được push mọi nhánh, kể cả `main` (production) — ứng dụng đang phát triển (chủ sản phẩm, 20/12). Mỗi thay đổi qua review chéo của agent trước khi gộp.
 
+**Nguyên tắc (chủ sản phẩm, 20/12/2026): cải tiến liên tục và luôn review nhiều phương án.** Việc thiết kế hay trải nghiệm nào cũng dựng ít nhất 2–3 phương án (bản mẫu chạy được hoặc ảnh), để ban cố vấn chấm chéo và chủ sản phẩm xem trước rồi mới triển khai. Không chốt cứng một hướng duy nhất; phương án thắng ở vòng này vẫn bị thách thức ở vòng sau.
+
 **Mục tiêu (chủ sản phẩm, 20/12/2026): ứng dụng thu hút, dễ nhìn, dễ sử dụng.** Mỗi vòng có tổ thiết kế (agy, codex) chấm điểm theo ba tiêu chí này trên ảnh chụp bản đang chạy, rồi đọc chéo và bình luận bài của nhau; chủ tọa chốt.
 
 Nguồn việc: [../redesign/DESIGN.md](../redesign/DESIGN.md) (thiết kế đã chốt, tám phép thử nghiệm thu) và báo cáo của từng vòng trong `cycle-N/`.
