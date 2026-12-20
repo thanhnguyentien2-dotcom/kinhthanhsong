@@ -24,12 +24,14 @@
 	let resume = $state<{ href: string; book: string; event: string } | null>(null);
 	onMount(() => {
 		const p: Record<string, number> = {};
+		const last = lastRead();
 		for (const b of data.featured) {
-			const i = b.events.findIndex((e) => e.id === savedEvent(b.id));
-			if (i > 0) p[b.id] = i + 1;
+			// Dự phòng bằng "đọc gần nhất" để đường đi của hành trình khớp thẻ Đọc tiếp.
+			const id = savedEvent(b.id) ?? (last?.book === b.id ? last.e : undefined);
+			const i = b.events.findIndex((e) => e.id === id);
+			if (i >= 0) p[b.id] = i + 1;
 		}
 		progress = p;
-		const last = lastRead();
 		const book = last && data.featured.find((b) => b.id === last.book);
 		const ev = book && book.events.find((e) => e.id === last!.e);
 		if (book && ev) resume = { href: `/${book.id}/${ev.id}`, book: book.id, event: ev.id };
@@ -154,7 +156,7 @@
 	a:focus-visible, .find:focus-visible { outline:2px solid var(--text); outline-offset:4px; }
 
 	/* Màn đầu: bên trái tựa và ô tìm, bên phải việc nên làm tiếp; hải đồ các hành trình nằm ngay bên dưới. */
-	.title-page { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:end; gap:2rem clamp(2rem,5vw,4rem); padding:clamp(1.75rem,5vh,3.25rem) 0 clamp(1.5rem,3.5vh,2.25rem); }
+	.title-page { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:center; gap:2rem clamp(2rem,5vw,4rem); padding:clamp(1.75rem,5vh,3.25rem) 0 clamp(1.5rem,3.5vh,2.25rem); }
 	.kicker { margin:0; font:700 0.7rem/1.5 var(--font-ui); letter-spacing:0.22em; text-transform:uppercase; color:var(--rubric); }
 	h1 { margin:0.5rem 0 0; font:650 56px/1.04 var(--font-serif); letter-spacing:-0.035em; text-wrap:balance; }
 	h1 span { display:block; }
@@ -166,11 +168,11 @@
 
 	.next { display:flex; flex-direction:column; align-items:stretch; gap:0.375rem; }
 	/* Thẻ Đọc tiếp. Ban ngày giấy kem, ban đêm nền tấm tranh có viền hổ phách; không quầng sáng. */
-	.resume { --plate:var(--surface-2); position:relative; display:flex; flex-direction:column; justify-content:center; gap:3px; min-height:6.75rem; padding:1rem 1.25rem 1.1rem; border:1px solid var(--border-strong); border-radius:14px; background:var(--paper); color:var(--text); text-align:left; text-decoration:none; transition:translate .22s var(--ease), border-color .22s; }
+	.resume { position:relative; display:flex; flex-direction:column; justify-content:center; gap:3px; min-height:6.75rem; padding:1rem 1.25rem 1.1rem; border:1px solid var(--text-3); border-radius:14px; background:var(--plate); box-shadow:var(--shadow-sm); color:var(--text); text-align:left; text-decoration:none; transition:translate .22s var(--ease), border-color .22s; }
 	.resume:hover { translate:0 -3px; border-color:var(--text); }
 	.resume:active { translate:0 0; }
-	@media (prefers-color-scheme:dark) { :global(:root:not([data-theme='light'])) .resume { background:var(--plate); border-color:var(--fire); } }
-	:global(:root[data-theme='dark']) .resume { background:var(--plate); border-color:var(--fire); }
+	@media (prefers-color-scheme:dark) { :global(:root:not([data-theme='light'])) .resume { border-color:var(--fire); } }
+	:global(:root[data-theme='dark']) .resume { border-color:var(--fire); }
 	.resume small { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font:600 0.6875rem/1.5 var(--font-ui); letter-spacing:0.14em; text-transform:uppercase; color:var(--text-2); }
 	.resume small i { font-style:normal; }
 	.resume small i::before { content:'·'; margin:0 0.6em; }
@@ -180,7 +182,7 @@
 	.at { display:flex; align-items:center; gap:0.875rem; margin-top:0.5rem; }
 	.track { position:relative; flex:1; border-top:1.5px dashed var(--border-strong); }
 	.track span { position:absolute; left:0; top:-2px; height:2.5px; background:var(--text); }
-	.track span::after { content:''; position:absolute; right:-5px; top:-3.75px; width:10px; height:10px; border-radius:50%; background:var(--fire); box-shadow:0 0 0 2.5px var(--paper); }
+	.track span::after { content:''; position:absolute; right:-5px; top:-3.75px; width:10px; height:10px; border-radius:50%; background:var(--fire); box-shadow:0 0 0 2.5px var(--plate); }
 	@media (prefers-color-scheme:dark) { :global(:root:not([data-theme='light'])) .track span::after { box-shadow:0 0 0 2.5px var(--plate); } }
 	:global(:root[data-theme='dark']) .track span::after { box-shadow:0 0 0 2.5px var(--plate); }
 	.at .n { flex:none; font:600 0.6875rem/1.5 var(--font-ui); letter-spacing:0.08em; color:var(--text-2); }
@@ -226,7 +228,7 @@
 		.find { max-width:none; height:48px; margin-top:1rem; }
 		.resume { min-height:5.75rem; padding:0.75rem 1rem 0.875rem; }
 		.resume strong { font-size:1.125rem; }
-		.all { min-height:40px; justify-content:flex-end; }
+		.all { min-height:36px; margin:-0.5rem 0 -0.5rem; justify-content:flex-end; }
 		.rule { margin-bottom:0.875rem; }
 		/* Điện thoại: năm hành trình thành năm dòng, tranh nhỏ bên trái. */
 		.chart ol { display:flex; flex-direction:column; gap:0.5rem; }
