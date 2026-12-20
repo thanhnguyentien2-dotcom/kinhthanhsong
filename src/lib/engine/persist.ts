@@ -1,7 +1,17 @@
 import type { BookBundle } from '#lib/content/schema.ts';
 
 /** Trạng thái hành trình cần nhớ giữa các lần mở: sự kiện, giả thuyết, tốc độ. */
-export type Saved = { e?: string; h?: string; r?: number };
+export type Saved = { e?: string; h?: string; r?: number; c?: number; v?: number };
+
+/** Câu đang ở dòng đọc: chương c, câu v (đều từ 1). */
+export type Anchor = { c: number; v: number };
+
+const isPos = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= 999;
+
+/** Lấy câu neo từ dữ liệu đã lưu; thiếu một trong hai (dữ liệu cũ) thì không có neo. */
+export function anchorOf(s: { c?: unknown; v?: unknown } | null | undefined): Anchor | null {
+	return s && isPos(s.c) && isPos(s.v) ? { c: s.c, v: s.v } : null;
+}
 
 /** Một câu hoặc đoạn câu trong cùng một chương, vd "14:5" hoặc "14:5-7". */
 export type Pin = { c: number; a: number; b: number };
@@ -37,16 +47,16 @@ export function load(bundle: BookBundle): Saved {
 export function save(bundle: BookBundle, s: Saved) {
 	try {
 		localStorage.setItem(key(bundle.meta.id), JSON.stringify(s));
-		localStorage.setItem(LAST, JSON.stringify({ book: bundle.meta.id, e: s.e }));
+		localStorage.setItem(LAST, JSON.stringify({ book: bundle.meta.id, e: s.e, ...anchorOf(s) }));
 	} catch {}
 }
 
 /** Sách và sự kiện đọc gần nhất (cho nút "Đọc tiếp" ở trang chủ). */
 const LAST = 'last-read';
-export function lastRead(): { book: string; e?: string } | null {
+export function lastRead(): ({ book: string; e?: string } & Partial<Anchor>) | null {
 	try {
 		const v = JSON.parse(localStorage.getItem(LAST) ?? 'null');
-		return v && typeof v.book === 'string' ? { book: v.book, e: typeof v.e === 'string' ? v.e : undefined } : null;
+		return v && typeof v.book === 'string' ? { book: v.book, e: typeof v.e === 'string' ? v.e : undefined, ...anchorOf(v) } : null;
 	} catch {
 		return null;
 	}
@@ -77,12 +87,36 @@ export function toUrl(bundle: BookBundle, s: Saved, pin?: Pin | null): string {
 	return q.length ? `${path}?${q.join('&')}` : path;
 }
 
-function validate(bundle: BookBundle, s: Saved): Saved {
+/** Kiểm tra dữ liệu lưu (cũ hoặc mới): giá trị lạ bị bỏ, c/v chỉ giữ khi đủ cặp. */
+export function validate(bundle: BookBundle, s: Saved): Saved {
 	const out: Saved = {};
 	if (typeof s.e === 'string' && bundle.events.some((e) => e.id === s.e)) out.e = s.e;
 	if (typeof s.h === 'string' && bundle.meta.hypotheses.some((h) => h.id === s.h)) out.h = s.h;
 	if (typeof s.r === 'number' && s.r > 0 && s.r <= 4) out.r = s.r;
+	const a = anchorOf(s);
+	if (a) Object.assign(out, a);
 	return out;
+}
+
+/** Câu gần nhất còn tồn tại trong chương có `len` câu (bản dịch khác nhau có thể lệch số câu). 0 nếu chương rỗng. */
+export function nearestVerse(len: number, v: number): number {
+	return len < 1 ? 0 : Math.min(Math.max(Math.trunc(v) || 1, 1), len);
+}
+
+const plainKey = (book: string) => `plain-at:${book}`;
+
+/** Sách chỉ có chữ: nhớ câu đang đọc (chương c, câu v). */
+export function savePlain(book: string, a: Anchor) {
+	try {
+		localStorage.setItem(plainKey(book), JSON.stringify(a));
+	} catch {}
+}
+export function loadPlain(book: string): Anchor | null {
+	try {
+		return anchorOf(JSON.parse(localStorage.getItem(plainKey(book)) ?? 'null'));
+	} catch {
+		return null;
+	}
 }
 
 /** Chỉ số sự kiện chứa câu c:v, hoặc -1. */

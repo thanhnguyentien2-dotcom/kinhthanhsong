@@ -98,6 +98,9 @@
 		})
 	);
 	let pin = $state<persist.Pin | null>(null);
+	/** Câu ở dòng đọc (khôi phục lúc mở, cập nhật khi cuộn). */
+	let anchor = $state<persist.Anchor | null>(null);
+	let anchorStart = $state<persist.Anchor | null>(null);
 	let reader = $state<Reader>();
 
 	// ---- Bố cục ----
@@ -180,6 +183,7 @@
 			const ei = persist.eventOfVerse(bundle, link.c, link.a);
 			if (ei >= 0 && !initialEvent) s.e = bundle.events[ei].id;
 		}
+		if (!link) anchor = anchorStart = persist.anchorOf(s);
 		if (s.h) journey.hypothesis = s.h;
 		if (s.r) journey.setRate(s.r);
 		const i = s.e ? bundle.events.findIndex((e) => e.id === s.e) : -1;
@@ -190,7 +194,7 @@
 			if (journey.index === 0 && !link && !localStorage.getItem(CUE_KEY)) cue = 'on';
 		} catch {}
 		// Bản dịch: tải lại khi người đọc đổi bản hoặc đổi ngôn ngữ (với lựa chọn "tự động").
-		$effect.root(() => {
+		const stopRoot = $effect.root(() => {
 			$effect(() => {
 				const want = bookText.wanted;
 				// Bản vừa tải lỗi thì không tự tải lại (tránh dội yêu cầu lên API); người đọc bấm Thử lại.
@@ -201,13 +205,14 @@
 			});
 		});
 		return () => {
+			stopRoot();
 			phone.removeEventListener('change', sync);
 			roomy.removeEventListener('change', sync);
 		};
 	});
 
 	const savedEvent = $derived(current.id);
-	const snapshot = () => ({ e: savedEvent, h: journey.hypothesis, r: journey.rate });
+	const snapshot = () => ({ e: savedEvent, h: journey.hypothesis, r: journey.rate, ...anchor });
 
 	// Nhớ vị trí đang đọc và cập nhật URL (chờ ngắn để lúc đang phát không ghi liên tục).
 	$effect(() => {
@@ -320,7 +325,7 @@
 					<button type="button" onclick={retryText}>{t('retry')}</button>
 				</p>
 			{/if}
-			<Reader bind:this={reader} bundle={book} {journey} text={bookText.text} {marks} {pin} ready={restored} {translation} boilFps={mobile ? 0 : quality.preset.boilFps} onplate={(i) => openPlate('scene', i)} />
+			<Reader bind:this={reader} bundle={book} {journey} text={bookText.text} {marks} {pin} anchor={anchorStart} onanchor={(a) => (anchor = a)} ready={restored} {translation} boilFps={mobile ? 0 : quality.preset.boilFps} onplate={(i) => openPlate('scene', i)} />
 			{#if cue !== 'off'}
 				<p class="cue" class:gone={cue === 'gone'} aria-hidden={cue === 'gone'}><span>{t('scrollCue')}</span></p>
 			{/if}
