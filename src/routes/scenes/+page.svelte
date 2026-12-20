@@ -26,7 +26,7 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<main>
+<main id="main">
 	{#if !data.books.length}
 		<p class="empty">Trang này chỉ dùng khi phát triển: chạy <code>npm run dev</code> rồi mở <code>/scenes</code>.</p>
 	{:else}

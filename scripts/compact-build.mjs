@@ -1,6 +1,6 @@
 // Bước dọn sau `vite build --mode compact` (npm run build:compact): giữ đầu ra dưới giới hạn số file
 // của hosting (mặc định 1000, đổi bằng BUILD_MAX_FILES).
-//  - bỏ văn bản của các sách chưa có nội dung (ứng dụng chỉ đọc văn bản của sách đã có sự kiện);
+//  - giữ văn bản của cả 66 sách (sách chưa có minh họa đọc thuần văn bản);
 //  - bỏ các trang chỉ dùng khi phát triển (/scenes, /models) và file rác của hệ điều hành;
 //  - đếm lại, in thống kê theo thư mục, báo lỗi nếu vượt giới hạn.
 import fs from 'node:fs/promises';
@@ -9,10 +9,6 @@ import path from 'node:path';
 const OUT = 'build';
 const MAX = Number(process.env.BUILD_MAX_FILES ?? 1000);
 const DEV_PAGES = ['scenes', 'models'];
-
-const ready = new Set(
-	(await fs.readdir('content/books', { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name)
-);
 
 async function walk(dir) {
 	const out = [];
@@ -34,8 +30,6 @@ for (const file of await walk(OUT)) {
 	const rel = path.relative(OUT, file).split(path.sep);
 	const name = rel.at(-1);
 	if (name === '.DS_Store' || name === 'Thumbs.db') await rm(file);
-	// text/<bản dịch>/<OSIS>.json của sách chưa có nội dung
-	else if (rel[0] === 'text' && rel.length === 3 && !ready.has(name.replace(/\.json(\.br|\.gz)?$/, ''))) await rm(file);
 	// /scenes, /models: trang HTML và dữ liệu
 	else if (DEV_PAGES.some((p) => rel[0] === p || rel[0].startsWith(`${p}.html`))) await rm(file);
 }

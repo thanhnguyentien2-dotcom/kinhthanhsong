@@ -61,7 +61,7 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<main>
+<main id="main">
 	<div class="stage"><Model3D model={id} {view} {hide} {explode} {tags} label="Xem trước mô hình {id}" /></div>
 	<aside>
 		<h1>Mô hình 3D</h1>

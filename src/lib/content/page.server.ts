@@ -20,3 +20,17 @@ export async function loadBookPage(id: string, fetchFn: Fetch) {
 	checkRefs(bundle, text);
 	return { bundle, text, library: libraryList() };
 }
+
+/**
+ * Trang một sách bất kỳ trong 66 sách: sách có minh họa trả về `bundle`; sách còn lại chỉ có văn bản
+ * (đọc thuần, không bản đồ). Chạy lúc build (prerender).
+ */
+export async function loadAnyBookPage(id: string, fetchFn: Fetch) {
+	if (availableBookIds().includes(id)) return { ...(await loadBookPage(id, fetchFn)), plain: null };
+	const book = canon.books.find((b) => b.id === id);
+	if (!book) error(404, 'Không có sách này.');
+	const res = await fetchFn(`/text/vi1925/${id}.json`);
+	if (!res.ok) error(404, 'Sách này chưa có văn bản.');
+	const text: string[][] = await res.json();
+	return { bundle: null, text, library: libraryList(), plain: { id, name: book.name, testament: book.testament } };
+}
