@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Phác thảo 01 — Trang chủ &amp; Thư viện | Hành Trình Kinh Thánh (agy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet" />
+<style>
+  /* ================= STUDIO PRESENTATION SHELL ================= */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #1C1A18;
+    color: #EAE4D9;
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .studio-bar {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    padding: 12px 24px;
+    background: #141210;
+    border-bottom: 1px solid #2E2924;
+    font-size: 12.5px;
+  }
+  .studio-id { display: flex; align-items: center; gap: 12px; }
+  .studio-tag {
+    padding: 3px 8px; border: 1px solid #594B3D; border-radius: 3px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #E07A5F;
+  }
+  .studio-title { font-weight: 600; color: #F2ECE0; }
+  .studio-sub { color: #9A9082; font-size: 12px; }
+  .studio-controls { display: flex; align-items: center; gap: 16px; }
+  .toggle-pill {
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    padding: 5px 12px; border: 1px solid #3D352E; border-radius: 999px;
+    background: #211D19; color: #DDD5C7; font-size: 12px; font-weight: 500;
+    user-select: none;
+  }
+  .toggle-pill:hover { border-color: #7D6D5D; }
+  .toggle-pill input { accent-color: #E07A5F; margin: 0; }
+
+  .stage-wrap {
+    padding: 32px 36px 72px;
+    overflow-x: auto;
+  }
+  .artboards {
+    display: flex; align-items: flex-start; gap: 48px;
+    width: max-content;
+    transform-origin: top left;
+    transition: transform 0.2s ease;
+  }
+  body:has(#scale-toggle:checked) .artboards {
+    transform: scale(0.72);
+    margin-bottom: -480px;
+  }
+  .board-col { display: flex; flex-direction: column; gap: 12px; }
+  .board-label {
+    display: flex; align-items: baseline; justify-content: space-between;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #A69C8E;
+  }
+  .board-label span:last-child { font-weight: 400; letter-spacing: 0.04em; text-transform: none; color: #7C7367; }
+
+  /* ================= DESIGN SYSTEM TOKENS (LIGHT DEFAULT) ================= */
+  .app-frame {
+    --font-serif: 'Literata', Georgia, serif;
+    --font-ui: 'Be Vietnam Pro', system-ui, sans-serif;
+
+    --bg-desk: #EDE7DA;
+    --bg-paper: #FAF6EE;
+    --bg-plate: #F2ECE0;
+    --bg-tint: #E8E0D0;
+    --ink: #1F1B16;
+    --ink-2: #544C41;
+    --ink-3: #6E6558;
+    --rubric: #A33D29;
+    --tekhelet: #23526B;
+    --tekhelet-soft: #E1EBF0;
+    --fire: #C4731C;
+    --fire-glow: rgba(196, 115, 28, 0.22);
+    --rule: #DDD4C3;
+    --rule-strong: #BBAE98;
+    --map-sea: #D4E1E6;
+    --map-land: #EAE1CE;
+    --map-relief: #DCD0B7;
+    --sketch-bg: #F5EFE2;
+    --sketch-ink: #2C251E;
+    --sketch-sky: #E7DEC9;
+    --sketch-water: #4A7891;
+    --sketch-night: #2B3B4B;
+    --sketch-sand: #D9C6A3;
+
+    background: var(--bg-paper);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+
+  /* PURE CSS DARK MODE ("ĐÊM SA MẠC & ÁNH ĐÈN DẦU") */
+  body:has(#theme-dark:checked) .app-frame {
+    --bg-desk: #12100E;
+    --bg-paper: #1A1714;
+    --bg-plate: #211D19;
+    --bg-tint: #2B2620;
+    --ink: #EFE8DC;
+    --ink-2: #BEB4A4;
+    --ink-3: #998F80;
+    --rubric: #E07A5F;
+    --tekhelet: #7CB2C7;
+    --tekhelet-soft: #1D303A;
+    --fire: #E89B42;
+    --fire-glow: rgba(232, 155, 66, 0.28);
+    --rule: #312B25;
+    --rule-strong: #4D443A;
+    --map-sea: #1A2730;
+    --map-land: #2A251F;
+    --map-relief: #373028;
+    --sketch-bg: #241F1B;
+    --sketch-ink: #E8DFCE;
+    --sketch-sky: #2C2722;
+    --sketch-water: #3B647A;
+    --sketch-night: #18232E;
+    --sketch-sand: #4B4033;
+  }
+
+  .desktop-frame { width: 1440px; border-radius: 6px; }
+  .mobile-frame {
+    width: 390px; border-radius: 36px;
+    border: 8px solid #100E0C;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px #3B342D;
+  }
+
+  /* ================= SHARED EDITORIAL COMPONENTS ================= */
+  .kicker {
+    margin: 0;
+    font: 700 11px/1.4 var(--font-ui);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--rubric);
+  }
+  .double-rule {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    padding: 12px 0 14px;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1px solid var(--rule-strong);
+    margin-bottom: 28px;
+  }
+  .double-rule h2 {
+    margin: 0;
+    font: 700 11.5px/1.4 var(--font-ui);
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink);
+  }
+  .double-rule span {
+    font: 500 12px/1.4 var(--font-ui);
+    color: var(--ink-3);
+  }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 12px; border: 1px solid var(--rule-strong); border-radius: 5px;
+    background: transparent; color: var(--ink);
+    font: 500 12.5px/1 var(--font-ui); text-decoration: none;
+  }
+  .btn-ink {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 5px;
+    background: var(--ink); color: var(--bg-paper);
+    font: 600 13px/1 var(--font-ui); text-decoration: none;
+  }
+
+  /* ================= DESKTOP HOME (1440px) ================= */
+  .d-header {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px; padding: 0 48px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg-paper);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font: 700 12.5px/1 var(--font-ui); letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink);
+  }
+  .d-nav { display: flex; align-items: center; gap: 28px; font-size: 13px; color: var(--ink-2); }
+  .d-nav strong { color: var(--ink); font-weight: 600; border-bottom: 1.5px solid var(--rubric); padding-bottom: 2px; }
+  .d-tools { display: flex; align-items: center; gap: 10px; }
+  .kbd-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    height: 34px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: 5px;
+    background: var(--bg-plate); color: var(--ink-2); font-size: 12.5px;
+  }
+  .kbd-btn kbd {
+    font-family: var(--font-ui); font-size: 10.5px; font-weight: 600;
+    padding: 2px 5px; border: 1px solid var(--rule-strong); border-radius: 3px;
+    color: var(--ink-3);
+  }
+  .tool-chip {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 34px; padding: 0 11px; border: 1px solid var(--rule); border-radius: 5px;
+    font-size: 12.5px; font-weight: 600; color: var(--ink-2);
+  }
+
+  /* Opening Folio: Editorial Intro + Living Biblical Atlas */
+  .d-opening {
+    display: grid; grid-template-columns: 520px 1fr;
+    border-bottom: 1px solid var(--rule-strong);
+    background: var(--bg-paper);
+  }
+  .d-intro {
+    padding: 44px 48px 44px 48px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border-right: 1px solid var(--rule);
+    background: linear-gradient(90deg, var(--bg-paper) 96%, rgba(31,27,22,0.04));
+  }
+  .d-intro h1 {
+    margin: 14px 0 0;
+    font: 600 54px/1.04 var(--font-serif);
+    font-variation-settings: "opsz" 72;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .d-intro h1 em {
+    display: block; font-style: italic; font-weight: 400; color: var(--rubric);
+  }
+  .d-lede {
+    margin: 18px 0 0;
+    font: italic 400 17px/1.6 var(--font-serif);
+    color: var(--ink-2);
+    max-width: 38ch;
+  }
+
+  /* Continue Reading Folio Slip */
+  .resume-slip {
+    margin-top: 32px;
+    padding: 18px 20px;
+    background: var(--bg-plate);
+    border-top: 2px solid var(--ink);
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule-strong);
+    border-left: 1px solid var(--rule);
+    border-radius: 2px;
+  }
+  .resume-top {
+    display: flex; align-items: center; justify-content: space-between;
+    font: 700 10.5px/1.3 var(--font-ui); letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--rubric);
+  }
+  .resume-top span:last-child { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .resume-main {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    margin-top: 10px;
+  }
+  .resume-main h3 {
+    margin: 0; font: 600 23px/1.2 var(--font-serif); color: var(--ink);
+  }
+  .resume-meta {
+    margin: 4px 0 0; font-size: 12.5px; color: var(--ink-2);
+  }
+  .progress-line {
+    position: relative; height: 2px; background: var(--rule-strong); margin-top: 16px;
+  }
+  .progress-fill {
+    position: relative; height: 2px; width: 61.7%; background: var(--tekhelet);
+  }
+  .progress-fill::after {
+    content: ''; position: absolute; right: -5px; top: -4px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--fire); box-shadow: 0 0 0 3px var(--bg-plate), 0 0 0 6px var(--fire-glow);
+  }
+
+  /* Living World Atlas Hero */
+  .d-atlas {
+    position: relative;
+    background: var(--bg-plate);
+    padding: 24px 36px 20px;
+    display: flex; flex-direction: column;
+  }
+  .atlas-canvas {
+    position: relative; flex: 1; min-height: 410px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    background: var(--map-sea);
+    overflow: hidden;
+  }
+  .atlas-canvas::after {
+    content: ''; position: absolute; inset: 5px;
+    border: 1px solid rgba(31,27,22,0.12); pointer-events: none;
+  }
+  .atlas-caption {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 12px; font-size: 12px; color: var(--ink-2);
+  }
+  .atlas-legend { display: flex; align-items: center; gap: 18px; font-size: 11.5px; color: var(--ink-3); }
+  .dot-leg { display: inline-flex; align-items: center; gap: 6px; }
+  .dot-leg i { display: inline-block; width: 10px; height: 2px; background: var(--tekhelet); }
+  .dot-leg i.fire { width: 8px; height: 8px; border-radius: 50%; background: var(--fire); }
+
+  /* Section 2: 5 Illustrated Folios */
+  .d-section { padding: 48px 48px 16px; }
+  .folio-row-top {
+    display: grid; grid-template-columns: 1.22fr 1fr; gap: 32px;
+    margin-bottom: 36px;
+  }
+  .folio-row-bottom {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  }
+  .book-plate {
+    display: flex; flex-direction: column;
+    background: var(--bg-paper);
+  }
+  .book-plate.featured {
+    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: stretch;
+    padding: 20px; background: var(--bg-plate);
+    border: 1px solid var(--rule-strong); border-radius: 3px;
+  }
+  .plate-art {
+    position: relative; overflow: hidden;
+    border: 1px solid var(--rule-strong); border-radius: 2px;
+    background: var(--sketch-bg);
+    aspect-ratio: 16 / 10;
+  }
+  .book-plate.featured .plate-art { aspect-ratio: auto; min-height: 240px; }
+  .plate-art::after {
+    content: ''; position: absolute; inset: 5px;
+    border: 1px solid rgba(255,255,255,0.22); pointer-events: none;
+  }
+  .plate-info {
+    display: flex; flex-direction: column; padding-top: 14px; flex: 1;
+  }
+  .book-plate.featured .plate-info { padding-top: 4px; }
+  .plate-num {
+    display: flex; align-items: center; justify-content: space-between;
+    font: 700 10.5px/1.4 var(--font-ui); letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--rubric);
+  }
+  .plate-num span:last-child { color: var(--ink-3); font-weight: 600; }
+  .plate-info h3 {
+    margin: 5px 0 0; font: 600 25px/1.18 var(--font-serif); color: var(--ink);
+  }
+  .book-plate.featured .plate-info h3 { font-size: 29px; }
+  .plate-info p {
+    margin: 8px 0 0; font: italic 400 14.5px/1.55 var(--font-serif); color: var(--ink-2);
+  }
+  .plate-tags {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px;
+  }
+  .ptag {
+    font-size: 11px; font-weight: 500; padding: 3px 8px;
+    background: var(--bg-tint); color: var(--ink-2); border-radius: 3px;
+  }
+  .plate-foot {
+    margin-top: auto; padding-top: 14px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .mini-bar { flex: 1; height: 2px; background: var(--rule); position: relative; }
+  .mini-bar span { position: absolute; left: 0; top: 0; height: 2px; background: var(--tekhelet); }
+  .mini-bar span.live::after {
+    content: ''; position: absolute; right: -4px; top: -3px;
+    width: 8px; height: 8px; border-radius: 50%; background: var(--fire);
+  }
+  .plate-foot b {
+    font: 600 11px/1 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-3); font-variant-numeric: tabular-nums;
+  }
+  .plate-foot b.active { color: var(--rubric); }
+
+  /* Section 3: 66-Book Printed Index */
+  .index-box {
+    margin: 36px 48px 40px;
+    padding: 28px 32px 32px;
+    background: var(--bg-plate);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+  }
+  .index-toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    margin-bottom: 24px;
+  }
+  .search-field {
+    display: flex; align-items: center; gap: 8px;
+    width: 300px; height: 38px; padding: 0 12px;
+    background: var(--bg-paper); border: 1px solid var(--rule-strong); border-radius: 5px;
+    font-size: 13px; color: var(--ink-3);
+  }
+  .filter-tabs { display: flex; gap: 6px; }
+  .ftab {
+    padding: 7px 12px; border-radius: 4px; font-size: 12px; font-weight: 600;
+    color: var(--ink-2); border: 1px solid transparent;
+  }
+  .ftab.on { background: var(--ink); color: var(--bg-paper); }
+  .index-cols { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; }
+  .testament-h {
+    margin: 0 0 14px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule-strong);
+    font: 600 18px/1.2 var(--font-serif); color: var(--ink);
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .testament-h small { font: 600 11px/1 var(--font-ui); color: var(--ink-3); letter-spacing: 0.1em; text-transform: uppercase; }
+  .cat-row {
+    display: grid; grid-template-columns: 124px 1fr; gap: 16px;
+    padding: 10px 0; border-bottom: 1px solid var(--rule);
+  }
+  .cat-row:last-child { border-bottom: 0; }
+  .cat-name {
+    font: 700 10.5px/1.5 var(--font-ui); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-3); padding-top: 2px;
+  }
+  .book-list {
+    display: flex; flex-wrap: wrap; gap: 6px 18px;
+    font-size: 13.5px; line-height: 1.65; color: var(--ink-2);
+  }
+  .bk-ready {
+    color: var(--ink); font-weight: 600;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .bk-ready i {
+    display: inline-block; width: 6px; height: 6px; background: var(--rubric); transform: rotate(45deg);
+  }
+  .bk-ready small { font-weight: 500; font-size: 11px; color: var(--rubric); }
+
+  .d-footer {
+    padding: 18px 48px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: var(--ink-3);
+    border-top: 1px solid var(--rule);
+  }
+
+  /* ================= MOBILE HOME (390px) ================= */
+  .m-status {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 22px 4px; font-size: 12px; font-weight: 600; color: var(--ink);
+  }
+  .m-header {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 48px; padding: 0 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .m-brand {
+    display: flex; align-items: center; gap: 7px;
+    font: 700 11.5px/1 var(--font-ui); letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .m-actions { display: flex; gap: 6px; }
+  .m-icon-btn {
+    width: 36px; height: 36px; display: grid; place-items: center;
+    border-radius: 5px; color: var(--ink-2); font-weight: 600; font-size: 13px;
+  }
+  .m-hero { padding: 22px 18px 18px; }
+  .m-hero h1 {
+    margin: 8px 0 0; font: 600 34px/1.08 var(--font-serif); letter-spacing: -0.025em;
+  }
+  .m-hero h1 em { font-style: italic; font-weight: 400; color: var(--rubric); }
+  .m-resume {
+    margin-top: 18px; padding: 14px 16px;
+    background: var(--bg-plate);
+    border-top: 2px solid var(--ink);
+    border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule-strong); border-left: 1px solid var(--rule);
+    border-radius: 2px;
+  }
+  .m-resume-row { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; gap: 10px; }
+  .m-resume h3 { margin: 0; font: 600 19px/1.2 var(--font-serif); }
+  .m-resume p { margin: 2px 0 0; font-size: 12px; color: var(--ink-2); }
+  .m-go {
+    flex: none; padding: 9px 12px; border-radius: 4px;
+    background: var(--ink); color: var(--bg-paper); font: 600 12px/1 var(--font-ui);
+  }
+  .m-atlas-strip {
+    margin: 0 18px 22px;
+    border: 1px solid var(--rule-strong); border-radius: 2px;
+    background: var(--map-sea); overflow: hidden;
+  }
+  .m-atlas-cap {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 12px; background: var(--bg-plate); border-top: 1px solid var(--rule);
+    font-size: 11.5px; color: var(--ink-2);
+  }
+  .m-sec-h {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin: 0 18px 14px; padding: 8px 0;
+    border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--rule-strong);
+  }
+  .m-sec-h h2 { margin: 0; font: 700 11px/1.3 var(--font-ui); letter-spacing: 0.16em; text-transform: uppercase; }
+  .m-sec-h span { font-size: 11px; color: var(--ink-3); }
+  .m-cards { display: flex; flex-direction: column; gap: 18px; padding: 0 18px 22px; }
+  .m-card {
+    display: grid; grid-template-columns: 118px 1fr; gap: 14px; align-items: center;
+    padding-bottom: 16px; border-bottom: 1px solid var(--rule);
+  }
+  .m-card:last-child { border-bottom: 0; padding-bottom: 0; }
+  .m-thumb {
+    aspect-ratio: 4 / 3; border: 1px solid var(--rule-strong); border-radius: 2px;
+    background: var(--sketch-bg); overflow: hidden;
+  }
+  .m-card h3 { margin: 2px 0 3px; font: 600 18px/1.2 var(--font-serif); }
+  .m-card p { margin: 0; font: italic 400 12.5px/1.45 var(--font-serif); color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .m-card-meta { margin-top: 7px; font: 600 10.5px/1 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--rubric); }
+  .m-index {
+    margin: 4px 18px 20px; padding: 14px;
+    background: var(--bg-plate); border: 1px solid var(--rule); border-radius: 3px;
+  }
+  .m-index-top { display: flex; gap: 6px; margin-bottom: 12px; }
+  .m-search {
+    flex: 1; height: 36px; padding: 0 10px; display: flex; align-items: center; gap: 6px;
+    background: var(--bg-paper); border: 1px solid var(--rule-strong); border-radius: 4px;
+    font-size: 12.5px; color: var(--ink-3);
+  }
+  .m-home-ind {
+    width: 120px; height: 4px; border-radius: 99px;
+    background: var(--ink-3); opacity: 0.35; margin: 10px auto 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="studio-bar">
+  <div class="studio-id">
+    <span class="studio-tag">agy · 01 / 04</span>
+    <span class="studio-title">Trang chủ &amp; Thư viện — Sách Mở Đôi</span>
+    <span class="studio-sub">Bàn đọc + Hải đồ 5 hành trình + Ấn bản minh họa + Chỉ mục 66 sách</span>
+  </div>
+  <div class="studio-controls">
+    <label class="toggle-pill"><input type="checkbox" id="theme-dark" /> Chế độ Tối (Ánh Đèn Dầu)</label>
+    <label class="toggle-pill"><input type="checkbox" id="scale-toggle" /> Thu gọn 72%</label>
+  </div>
+</div>
+
+<div class="stage-wrap">
+  <div class="artboards">
+
+    <!-- ==================== DESKTOP 1440px ==================== -->
+    <div class="board-col">
+      <div class="board-label">
+        <span>Desktop · 1440px</span>
+        <span>Hải đồ sống đặt cạnh trang tựa — thoát hoàn toàn bố cục landing page dọc dài</span>
+      </div>
+      <div class="app-frame desktop-frame">
+        <header class="d-header">
+          <div class="brand">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9" />
+              <polygon points="12,5 14.2,11.2 12,19 9.8,11.2" fill="var(--rubric)" stroke="none" />
+              <circle cx="12" cy="12" r="1.5" fill="var(--bg-paper)" stroke="none" />
+            </svg>
+            Hành Trình Kinh Thánh
+          </div>
+          <nav class="d-nav">
+            <strong>Thư viện</strong>
+            <span>5 Hành trình minh họa</span>
+            <span>Mục lục 66 sách</span>
+          </nav>
+          <div class="d-tools">
+            <div class="kbd-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <span>Tìm sự kiện, địa danh, câu…</span>
+              <kbd>⌘K</kbd>
+            </div>
+            <div class="tool-chip">VI</div>
+            <div class="tool-chip">Aa</div>
+          </div>
+        </header>
+
+        <!-- OPENING FOLIO SPREAD -->
+        <section class="d-opening">
+          <div class="d-intro">
+            <div>
+              <p class="kicker">Atlas Kinh Thánh Minh Họa · 66 Sách</p>
+              <h1>Đọc Kinh Thánh,<em>thấy lịch sử hiện ra</em></h1>
+              <p class="d-lede">Mỗi cuốn sách là một hành trình: văn bản tĩnh lặng đặt cạnh tranh vẽ phác nét mực, địa danh và con đường lịch sử sống động.</p>
+            </div>
+
+            <div class="resume-slip">
+              <div class="resume-top">
+                <span>Đọc tiếp · Xuất Ê-díp-tô Ký</span>
+                <span>Sự kiện 21 / 34</span>
+              </div>
+              <div class="resume-main">
+                <div>
+                  <h3>Vượt Biển Đỏ</h3>
+                  <p class="resume-meta">Xuất 14:1–31 · Bờ đông vịnh Suez · Tuyến phía nam</p>
+                </div>
+                <a class="btn-ink" href="#">Đọc tiếp →</a>
+              </div>
+              <div class="progress-line"><div class="progress-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="d-atlas">
+            <div class="atlas-canvas">
+              <!-- Hand-crafted Biblical World SVG Map -->
+              <svg viewBox="0 0 820 420" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                <!-- Grid / Graticule -->
+                <g stroke="var(--tekhelet)" stroke-opacity="0.14" stroke-width="0.8">
+                  <line x1="0" y1="90" x2="820" y2="90" />
+                  <line x1="0" y1="210" x2="820" y2="210" />
+                  <line x1="0" y1="330" x2="820" y2="330" />
+                  <line x1="160" y1="0" x2="160" y2="420" />
+                  <line x1="360" y1="0" x2="360" y2="420" />
+                  <line x1="560" y1="0" x2="560" y2="420" />
+                  <line x1="720" y1="0" x2="720" y2="420" />
+                </g>
+                <!-- Landmasses: Egypt, Sinai, Levant/Canaan, Arabia, Mesopotamia -->
+                <path d="M-10,165 L145,168 L175,180 L215,172 L245,186 L282,174 L330,130 L355,80 L380,45 L440,35 L580,20 L830,10 L830,430 L560,430 L450,360 L370,295 L340,250 L315,285 L278,360 L238,315 L212,262 L195,295 L235,380 L255,430 L-10,430 Z"
+                  fill="var(--map-land)" stroke="var(--rule-strong)" stroke-width="1.2" />
+                <!-- Cyprus -->
+                <path d="M235,76 Q268,66 292,72 Q278,86 248,88 Z" fill="var(--map-land)" stroke="var(--rule-strong)" stroke-width="1" />
+                <!-- Nile River & Delta -->
+                <path d="M142,425 Q150,340 162,250 L146,174 M162,250 L195,180 M162,250 L172,182"
+                  fill="none" stroke="var(--map-sea)" stroke-width="4" stroke-linecap="round" />
+                <!-- Jordan River, Galilee, Dead Sea -->
+                <ellipse cx="386" cy="148" rx="6" ry="10" fill="var(--map-sea)" stroke="var(--rule-strong)" stroke-width="0.8" />
+                <path d="M386,158 L384,196" stroke="var(--map-sea)" stroke-width="2.2" />
+                <ellipse cx="383" cy="212" rx="7" ry="18" fill="var(--map-sea)" stroke="var(--rule-strong)" stroke-width="0.8" />
+                <!-- Euphrates & Tigris -->
+                <path d="M510,20 Q560,85 635,135 Q710,185 775,255" fill="none" stroke="var(--map-sea)" stroke-width="2.5" opacity="0.85" />
+                <path d="M565,15 Q635,75 695,135 Q755,190 795,245" fill="none" stroke="var(--map-sea)" stroke-width="2.5" opacity="0.85" />
+                <!-- Subtle Mountain Relief Hatching (Sinai & Judea) -->
+                <g fill="none" stroke="var(--map-relief)" stroke-width="2" stroke-linecap="round">
+                  <path d="M266,315 L278,298 L290,315" />
+                  <path d="M276,328 L290,308 L304,328" />
+                  <path d="M356,178 L366,166 L376,178" />
+                  <path d="M358,200 L368,188 L378,200" />
+                  <path d="M402,208 L414,192 L426,208" />
+                </g>
+
+                <!-- ROUTE 1: Genesis (Mesopotamia -> Haran -> Canaan -> Egypt) -->
+                <path d="M715,212 Q620,105 520,76 Q445,86 368,184 Q295,205 182,216"
+                  fill="none" stroke="var(--ink-3)" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.7" />
+                <!-- ROUTE 4: Ruth (Moab -> Bethlehem) -->
+                <path d="M412,216 Q390,226 366,204"
+                  fill="none" stroke="var(--ink-3)" stroke-width="1.6" stroke-dasharray="3 3" />
+                <!-- ROUTE 5: Matthew (Bethlehem -> Galilee -> Jerusalem) -->
+                <path d="M366,204 Q375,168 384,142 Q398,172 370,196"
+                  fill="none" stroke="var(--tekhelet)" stroke-width="1.8" opacity="0.65" />
+
+                <!-- ROUTE 2 (ACTIVE HIGHLIGHT): EXODUS (Goshen -> Red Sea -> Sinai) -->
+                <!-- Arabia Alt dashed -->
+                <path d="M224,234 Q278,262 325,296 Q358,312 375,305"
+                  fill="none" stroke="var(--tekhelet)" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.55" />
+                <!-- Southern Route solid up to Red Sea (21/34), faded ahead -->
+                <path d="M188,208 L210,224 L224,234 L240,262"
+                  fill="none" stroke="var(--tekhelet)" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M240,262 Q256,288 268,308 Q280,322 290,326"
+                  fill="none" stroke="var(--tekhelet)" stroke-width="2" stroke-dasharray="2 4" opacity="0.8" />
+
+                <!-- Sea & Region Typography -->
+                <text x="86" y="102" font-family="Literata, serif" font-style="italic" font-size="14" fill="var(--tekhelet)" opacity="0.72" letter-spacing="2">ĐỊA TRUNG HẢI</text>
+                <text x="115" y="310" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="600" fill="var(--ink-3)" letter-spacing="2.2">AI CẬP</text>
+                <text x="615" y="158" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="600" fill="var(--ink-3)" letter-spacing="2">MÊ-SÔ-BÔ-TA-MI</text>
+                <text x="468" y="318" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="600" fill="var(--ink-3)" letter-spacing="2">XỨ MA-ĐI-AN</text>
+                <text x="200" y="388" font-family="Literata, serif" font-style="italic" font-size="12" fill="var(--tekhelet)" opacity="0.72" transform="rotate(52 200 388)">Biển Đỏ</text>
+
+                <!-- Book Callout Pins -->
+                <!-- I. Genesis -->
+                <g transform="translate(520,76)">
+                  <circle r="4" fill="var(--bg-paper)" stroke="var(--ink-2)" stroke-width="1.6" />
+                  <rect x="10" y="-13" width="118" height="24" rx="3" fill="var(--bg-paper)" stroke="var(--rule-strong)" />
+                  <text x="18" y="3" font-family="Be Vietnam Pro" font-size="11" font-weight="600" fill="var(--ink)">I · Sáng-thế Ký</text>
+                </g>
+
+                <!-- V. Matthew -->
+                <g transform="translate(384,142)">
+                  <circle r="4.5" fill="var(--bg-paper)" stroke="var(--tekhelet)" stroke-width="1.8" />
+                  <rect x="12" y="-14" width="108" height="24" rx="3" fill="var(--bg-paper)" stroke="var(--rule-strong)" />
+                  <text x="20" y="2" font-family="Be Vietnam Pro" font-size="11" font-weight="600" fill="var(--ink)">V · Ma-thi-ơ</text>
+                </g>
+
+                <!-- IV. Ruth -->
+                <g transform="translate(412,216)">
+                  <circle r="4" fill="var(--bg-paper)" stroke="var(--ink-2)" stroke-width="1.6" />
+                  <rect x="10" y="-12" width="90" height="24" rx="3" fill="var(--bg-paper)" stroke="var(--rule-strong)" />
+                  <text x="18" y="4" font-family="Be Vietnam Pro" font-size="11" font-weight="600" fill="var(--ink)">IV · Ru-tơ</text>
+                </g>
+
+                <!-- III. Leviticus -->
+                <g transform="translate(290,326)">
+                  <circle r="4.5" fill="var(--bg-paper)" stroke="var(--rubric)" stroke-width="1.8" />
+                  <rect x="12" y="-11" width="144" height="24" rx="3" fill="var(--bg-paper)" stroke="var(--rule-strong)" />
+                  <text x="20" y="5" font-family="Be Vietnam Pro" font-size="11" font-weight="600" fill="var(--ink)">III · Lê-vi Ký (Si-na-i)</text>
+                </g>
+
+                <!-- II. Exodus ACTIVE PILLAR OF FIRE -->
+                <g transform="translate(240,262)">
+                  <circle r="16" fill="var(--fire)" opacity="0.22" />
+                  <circle r="7" fill="var(--fire)" stroke="var(--bg-paper)" stroke-width="2" />
+                  <g transform="translate(-214,-28)">
+                    <rect width="198" height="46" rx="3" fill="var(--ink)" />
+                    <text x="12" y="18" font-family="Be Vietnam Pro" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--fire)">II · ĐANG ĐỌC · 21/34</text>
+                    <text x="12" y="36" font-family="Literata, serif" font-size="13.5" font-weight="600" fill="var(--bg-paper)">Xuất Ê-díp-tô Ký</text>
+                  </g>
+                </g>
+
+                <!-- Minimal Compass Rose -->
+                <g transform="translate(766,368)" opacity="0.65">
+                  <circle r="22" fill="none" stroke="var(--ink-3)" stroke-width="0.9" />
+                  <path d="M0,-18 L4,0 L0,18 L-4,0 Z" fill="var(--ink-2)" />
+                  <path d="M-18,0 L0,-3.5 L18,0 L0,3.5 Z" fill="var(--ink-3)" opacity="0.6" />
+                  <text x="0" y="-25" text-anchor="middle" font-size="9" font-weight="700" fill="var(--ink-2)">B</text>
+                </g>
+              </svg>
+            </div>
+            <div class="atlas-caption">
+              <span><strong>Hải đồ 5 hành trình đã minh họa</strong> — chọn một tuyến đường hoặc ấn bản bên dưới để mở sách</span>
+              <div class="atlas-legend">
+                <span class="dot-leg"><i></i> Tuyến đường</span>
+                <span class="dot-leg"><i class="fire"></i> Chỗ đang đọc</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: 5 ILLUSTRATED EDITIONS -->
+        <section class="d-section">
+          <div class="double-rule">
+            <h2>Năm hành trình đã minh họa</h2>
+            <span>139 sự kiện · Tranh vẽ phác mực tay &amp; bản đồ tương tác</span>
+          </div>
+
+          <div class="folio-row-top">
+            <!-- Featured Active Book: Exodus -->
+            <article class="book-plate featured">
+              <div class="plate-art">
+                <!-- SVG Sketch: Crossing the Red Sea -->
+                <svg viewBox="0 0 400 280" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                  <rect width="400" height="280" fill="var(--sketch-night)" />
+                  <!-- Stars & Crescent -->
+                  <g fill="#F4E7C5" opacity="0.85">
+                    <path d="M52,32 L54,38 L60,40 L54,42 L52,48 L50,42 L44,40 L50,38 Z" />
+                    <circle cx="96" cy="52" r="1.8" /><circle cx="148" cy="28" r="2" />
+                    <circle cx="255" cy="40" r="1.8" /><circle cx="338" cy="34" r="1.5" />
+                    <path d="M312,24 A16,16 0 1,0 326,46 A12,12 0 1,1 312,24 Z" fill="#F2D48E" />
+                  </g>
+                  <!-- Parted Sea Walls -->
+                  <path d="M0,100 Q80,82 145,104 L145,280 L0,280 Z" fill="var(--sketch-water)" stroke="var(--sketch-ink)" stroke-width="1.6" />
+                  <path d="M400,100 Q320,82 255,104 L255,280 L400,280 Z" fill="var(--sketch-water)" stroke="var(--sketch-ink)" stroke-width="1.6" />
+                  <!-- Wave ink strokes -->
+                  <g fill="none" stroke="var(--sketch-ink)" stroke-width="1.3" opacity="0.7" stroke-linecap="round">
+                    <path d="M15,134 Q55,126 95,136 T135,134" /><path d="M12,174 Q58,166 105,176 T138,174" /><path d="M20,218 Q68,210 118,220" />
+                    <path d="M265,134 Q305,126 348,136 T388,134" /><path d="M262,174 Q310,166 356,176 T392,174" /><path d="M268,218 Q318,210 375,220" />
+                  </g>
+                  <!-- Dry Sea Bed -->
+                  <path d="M145,172 L255,172 L268,280 L132,280 Z" fill="var(--sketch-sand)" stroke="var(--sketch-ink)" stroke-width="1.4" />
+                  <!-- Curling water crests -->
+                  <path d="M145,104 Q158,92 164,106 Q160,118 152,115" fill="none" stroke="#DCEAF0" stroke-width="2" stroke-linecap="round" />
+                  <path d="M255,104 Q242,92 236,106 Q240,118 248,115" fill="none" stroke="#DCEAF0" stroke-width="2" stroke-linecap="round" />
+                  <!-- Pillar of Fire -->
+                  <path d="M200,72 Q212,102 206,136 Q209,158 200,174 Q191,158 194,136 Q188,102 200,72 Z" fill="#E3973B" stroke="var(--sketch-ink)" stroke-width="1.5" />
+                  <path d="M200,92 Q205,120 200,164 Q195,120 200,92 Z" fill="#FCE2A6" />
+                  <!-- Crowd & Moses -->
+                  <g stroke="var(--sketch-ink)" stroke-width="1.6" stroke-linecap="round" fill="none">
+                    <circle cx="200" cy="216" r="8" fill="#E6C9A8" />
+                    <path d="M188,278 L194,230 L206,230 L212,278" fill="#A6653E" />
+                    <path d="M194,238 L178,212 M206,238 L222,210" />
+                    <line x1="223" y1="194" x2="220" y2="275" stroke-width="2" />
+                  </g>
+                </svg>
+              </div>
+              <div class="plate-info">
+                <div class="plate-num"><span>Tập II · Cựu Ước</span><span>Đang đọc</span></div>
+                <h3>Xuất Ê-díp-tô Ký</h3>
+                <p>Từ ách nô lệ ở Ai Cập đến núi Si-na-i: đi theo dân Y-sơ-ra-ên qua biển và đồng vắng.</p>
+                <div class="plate-tags">
+                  <span class="ptag">6 hồi · 34 sự kiện</span>
+                  <span class="ptag">2 giả thuyết tuyến</span>
+                </div>
+                <div class="plate-foot">
+                  <div class="mini-bar"><span class="live" style="width: 62%"></span></div>
+                  <b class="active">21 / 34</b>
+                </div>
+              </div>
+            </article>
+
+            <!-- Genesis -->
+            <article class="book-plate">
+              <div class="plate-art">
+                <svg viewBox="0 0 400 250" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                  <rect width="400" height="250" fill="var(--sketch-sky)" />
+                  <circle cx="200" cy="72" r="24" fill="#E6B966" stroke="var(--sketch-ink)" stroke-width="1.5" />
+                  <path d="M0,192 L115,108 L185,158 L268,94 L400,188 L400,250 L0,250 Z" fill="#C4B694" stroke="var(--sketch-ink)" stroke-width="1.6" />
+                  <path d="M0,210 Q120,188 220,206 T400,200 L400,250 L0,250 Z" fill="#8C9978" stroke="var(--sketch-ink)" stroke-width="1.4" />
+                  <!-- Tent & Patriarch figures -->
+                  <path d="M126,204 L164,162 L212,204 Z" fill="#D5B98C" stroke="var(--sketch-ink)" stroke-width="1.6" />
+                  <line x1="164" y1="162" x2="164" y2="204" stroke="var(--sketch-ink)" stroke-width="1.4" />
+                  <circle cx="242" cy="186" r="5" fill="#E6C9A8" stroke="var(--sketch-ink)" stroke-width="1.4" />
+                  <path d="M237,212 L242,191 L247,212" fill="none" stroke="var(--sketch-ink)" stroke-width="1.6" />
+                  <line x1="252" y1="184" x2="250" y2="213" stroke="var(--sketch-ink)" stroke-width="1.5" />
+                </svg>
+              </div>
+              <div class="plate-info">
+                <div class="plate-num"><span>Tập I · Cựu Ước</span><span>26 sự kiện</span></div>
+                <h3>Sáng-thế Ký</h3>
+                <p>Từ sự sáng tạo và nước lụt đến hành trình của các tổ phụ và con cháu Gia-cốp đi xuống Ai Cập.</p>
+                <div class="plate-foot">
+                  <div class="mini-bar"><span style="width: 15%"></span></div>
+                  <b>4 / 26</b>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="folio-row-bottom">
+            <!-- Leviticus -->
+            <article class="book-plate">
+              <div class="plate-art">
+                <svg viewBox="0 0 360 225" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                  <rect width="360" height="225" fill="var(--sketch-sky)" />
+                  <circle cx="275" cy="54" r="18" fill="#E6B966" stroke="var(--sketch-ink)" stroke-width="1.4" />
+                  <path d="M0,152 Q90,126 180,148 T360,142 L360,225 L0,225 Z" fill="var(--sketch-sand)" stroke="var(--sketch-ink)" stroke-width="1.5" />
+                  <!-- Tabernacle Tent & Altar Smoke -->
+                  <rect x="115" y="130" width="130" height="46" fill="#E9DEC8" stroke="var(--sketch-ink)" stroke-width="1.5" />
+                  <polygon points="110,130 180,104 250,130" fill="#B58E65" stroke="var(--sketch-ink)" stroke-width="1.5" />
+                  <rect x="164" y="166" width="32" height="22" fill="#A6653E" stroke="var(--sketch-ink)" stroke-width="1.5" />
+                  <path d="M180,162 Q170,138 184,116 Q194,95 178,72" fill="none" stroke="var(--sketch-ink)" stroke-width="1.5" stroke-dasharray="4 3" />
+                </svg>
+              </div>
+              <div class="plate-info">
+                <div class="plate-num"><span>Tập III · Cựu Ước</span><span>Chi tiết 3D</span></div>
+                <h3>Lê-vi Ký</h3>
+                <p>Luật pháp về của lễ, thầy tế lễ, sự thánh sạch và các kỳ lễ tại núi Si-na-i.</p>
+                <div class="plate-foot">
+                  <div class="mini-bar"></div>
+                  <b>26 sự kiện</b>
+                </div>
+              </div>
+            </article>
+
+            <!-- Ruth -->
+            <article class="book-plate">
+              <div class="plate-art">
+                <svg viewBox="0 0 360 225" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                  <rect width="360" height="225" fill="var(--sketch-sky)" />
+                  <path d="M0,146 Q120,104 240,132 T360,120 L360,225 L0,225 Z" fill="#C9BC96" stroke="var(--sketch-ink)" stroke-width="1.4" />
+                  <!-- Wheat stalks -->
+                  <g stroke="#B88B36" stroke-width="1.8" stroke-linecap="round">
+                    <path d="M36,225 Q40,185 48,162" /><path d="M58,225 Q60,188 66,166" />
+                    <path d="M84,225 Q88,190 92,168" /><path d="M276,225 Q272,188 264,162" />
+                    <path d="M300,225 Q296,184 290,158" /><path d="M324,225 Q320,188 312,166" />
+                  </g>
+                  <!-- Two figures walking toward Bethlehem -->
+                  <g stroke="var(--sketch-ink)" stroke-width="1.6" fill="none">
+                    <circle cx="158" cy="148" r="6" fill="#E6C9A8" />
+                    <path d="M150,195 L155,156 L161,156 L166,195" fill="#7D6857" />
+                    <circle cx="182" cy="152" r="5.5" fill="#E6C9A8" />
+                    <path d="M174,195 L179,159 L185,159 L190,195" fill="#3B647A" />
+                  </g>
+                </svg>
+              </div>
+              <div class="plate-info">
+                <div class="plate-num"><span>Tập IV · Cựu Ước</span><span>4 hồi</span></div>
+                <h3>Ru-tơ</h3>
+                <p>Từ xứ Mô-áp trở về Bết-lê-hem: câu chuyện về trung thành, lòng nhân từ và sự phục hồi.</p>
+                <div class="plate-foot">
+                  <div class="mini-bar"><span style="width: 100%"></span></div>
+                  <b>Đã đọc · 12/12</b>
+                </div>
+              </div>
+            </article>
+
+            <!-- Matthew -->
+            <article class="book-plate">
+              <div class="plate-art">
+                <svg viewBox="0 0 360 225" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                  <rect width="360" height="225" fill="var(--sketch-night)" />
+                  <!-- Bethlehem Star -->
+                  <path d="M180,32 L184,52 L204,56 L184,60 L180,80 L176,60 L156,56 L176,52 Z" fill="#F2D48E" />
+                  <!-- Hills & Sea of Galilee -->
+                  <path d="M0,136 Q95,108 190,130 T360,124 L360,160 L0,160 Z" fill="#5D645B" stroke="var(--sketch-ink)" stroke-width="1.4" />
+                  <rect x="0" y="152" width="360" height="73" fill="var(--sketch-water)" stroke="var(--sketch-ink)" stroke-width="1.4" />
+                  <!-- Galilee Boat -->
+                  <path d="M126,174 L234,174 L218,194 L142,194 Z" fill="#A6653E" stroke="var(--sketch-ink)" stroke-width="1.6" />
+                  <line x1="180" y1="126" x2="180" y2="174" stroke="var(--sketch-ink)" stroke-width="1.8" />
+                  <path d="M180,128 Q216,144 212,166 L180,166 Z" fill="#EFE6D5" stroke="var(--sketch-ink)" stroke-width="1.4" />
+                </svg>
+              </div>
+              <div class="plate-info">
+                <div class="plate-num"><span>Tập V · Tân Ước</span><span>6 hồi</span></div>
+                <h3>Ma-thi-ơ</h3>
+                <p>Tin Lành theo Ma-thi-ơ: từ Bết-lê-hem đến Ga-li-lê, từ Giê-ru-sa-lem đến ngôi mộ trống.</p>
+                <div class="plate-foot">
+                  <div class="mini-bar"><span style="width: 28%"></span></div>
+                  <b>11 / 41</b>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION 3: 66 BOOKS PRINTED INDEX -->
+        <section class="index-box">
+          <div class="double-rule" style="margin-bottom: 20px;">
+            <h2>Mục lục toàn bộ 66 sách Kinh Thánh</h2>
+            <span>Dấu ◆ là sách đã có tranh phác và bản đồ · Các sách khác đọc đầy đủ văn bản</span>
+          </div>
+          <div class="index-toolbar">
+            <div class="search-field">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <span>Lọc tên sách (không cần dấu)…</span>
+            </div>
+            <div class="filter-tabs">
+              <span class="ftab on">Tất cả (66)</span>
+              <span class="ftab">Đã minh họa (5)</span>
+              <span class="ftab">Cựu Ước (39)</span>
+              <span class="ftab">Tân Ước (27)</span>
+            </div>
+          </div>
+
+          <div class="index-cols">
+            <div>
+              <h3 class="testament-h">Cựu Ước <small>39 sách</small></h3>
+              <div class="cat-row">
+                <div class="cat-name">Ngũ Kinh</div>
+                <div class="book-list">
+                  <span class="bk-ready"><i></i>Sáng-thế Ký <small>26</small></span>
+                  <span class="bk-ready"><i></i>Xuất Ê-díp-tô Ký <small>34</small></span>
+                  <span class="bk-ready"><i></i>Lê-vi Ký <small>26</small></span>
+                  <span>Dân-số Ký</span><span>Phục-truyền Luật-lệ Ký</span>
+                </div>
+              </div>
+              <div class="cat-row">
+                <div class="cat-name">Lịch sử</div>
+                <div class="book-list">
+                  <span>Giô-suê</span><span>Các Quan Xét</span>
+                  <span class="bk-ready"><i></i>Ru-tơ <small>12</small></span>
+                  <span>I Sa-mu-ên</span><span>II Sa-mu-ên</span><span>I Các Vua</span><span>II Các Vua</span><span>I Sử-ký</span><span>II Sử-ký</span><span>E-xơ-ra</span><span>Nê-hê-mi</span><span>Ê-xơ-tê</span>
+                </div>
+              </div>
+              <div class="cat-row">
+                <div class="cat-name">Văn thơ</div>
+                <div class="book-list"><span>Gióp</span><span>Thi-thiên</span><span>Châm-ngôn</span><span>Truyền-đạo</span><span>Nhã-ca</span></div>
+              </div>
+              <div class="cat-row">
+                <div class="cat-name">Tiên tri</div>
+                <div class="book-list"><span>Ê-sai</span><span>Giê-rê-mi</span><span>Ca-thương</span><span>Ê-xê-chi-ên</span><span>Đa-ni-ên</span><span>Ô-sê</span><span>Giô-ên</span><span>A-mốt</span><span>Áp-đia</span><span>Giô-na</span><span>Mi-chê</span><span>Na-hum</span><span>Ha-ba-cúc</span><span>Sô-phô-ni</span><span>A-ghê</span><span>Xa-cha-ri</span><span>Ma-la-chi</span></div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="testament-h">Tân Ước <small>27 sách</small></h3>
+              <div class="cat-row">
+                <div class="cat-name">Phúc Âm</div>
+                <div class="book-list">
+                  <span class="bk-ready"><i></i>Ma-thi-ơ <small>41</small></span>
+                  <span>Mác</span><span>Lu-ca</span><span>Giăng</span>
+                </div>
+              </div>
+              <div class="cat-row">
+                <div class="cat-name">Công vụ</div>
+                <div class="book-list"><span>Công-vụ các Sứ-đồ</span></div>
+              </div>
+              <div class="cat-row">
+                <div class="cat-name">Thư tín</div>
+                <div class="book-list"><span>Rô-ma</span><span>I Cô-rinh-tô</span><span>II Cô-rinh-tô</span><span>Ga-la-ti</span><span>Ê-phê-sô</span><span>Phi-líp</span><span>Cô-lô-se</span><span>I Tê-sa-lô-ni-ca</span><span>II Tê-sa-lô-ni-ca</span><span>I Ti-mô-thê</span><span>II Ti-mô-thê</span><span>Tít</span><span>Phi-lê-môn</span><span>Hê-bơ-rơ</span><span>Gia-cơ</span><span>I Phi-e-rơ</span><span>II Phi-e-rơ</span><span>I Giăng</span><span>II Giăng</span><span>III Giăng</span><span>Giu-đe</span></div>
+              </div>
+              <div class="cat-row">
+                <div class="cat-name">Khải huyền</div>
+                <div class="book-list"><span>Khải-huyền</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="d-footer">
+          <span>Văn bản: Bản Truyền Thống 1925 &amp; King James 1769 (phạm vi công cộng) · Bản đồ nền: Natural Earth</span>
+          <span>Sẵn sàng đọc offline · Lưu tiến độ cục bộ trên máy này</span>
+        </footer>
+      </div>
+    </div>
+
+    <!-- ==================== MOBILE 390px ==================== -->
+    <div class="board-col">
+      <div class="board-label">
+        <span>Điện thoại · 390px</span>
+        <span>Vào thẳng Đọc tiếp + Hải đồ gọn</span>
+      </div>
+      <div class="app-frame mobile-frame">
+        <div class="m-status"><span>9:41</span><span>5G · 100%</span></div>
+        <header class="m-header">
+          <div class="m-brand">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9" />
+              <polygon points="12,5 14,11 12,19 10,11" fill="var(--rubric)" stroke="none" />
+            </svg>
+            Hành Trình Kinh Thánh
+          </div>
+          <div class="m-actions">
+            <div class="m-icon-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            </div>
+            <div class="m-icon-btn">Aa</div>
+          </div>
+        </header>
+
+        <section class="m-hero">
+          <p class="kicker">Atlas Kinh Thánh Minh Họa</p>
+          <h1>Đọc Kinh Thánh, <em>thấy lịch sử hiện ra</em></h1>
+
+          <div class="m-resume">
+            <div class="resume-top">
+              <span>Đọc tiếp · Xuất Hành</span>
+              <span>21 / 34</span>
+            </div>
+            <div class="m-resume-row">
+              <div>
+                <h3>Vượt Biển Đỏ</h3>
+                <p>Xuất 14 · Bờ đông vịnh Suez</p>
+              </div>
+              <span class="m-go">Đọc →</span>
+            </div>
+            <div class="progress-line" style="margin-top: 12px;"><div class="progress-fill"></div></div>
+          </div>
+        </section>
+
+        <!-- Compact World Atlas Strip on Mobile -->
+        <div class="m-atlas-strip">
+          <svg viewBox="0 0 360 135" width="100%" height="122" preserveAspectRatio="xMidYMid slice">
+            <rect width="360" height="135" fill="var(--map-sea)" />
+            <path d="M0,45 L75,48 L120,56 L175,24 L360,10 L360,135 L180,135 L155,100 L132,124 L102,94 L92,135 L0,135 Z" fill="var(--map-land)" stroke="var(--rule-strong)" stroke-width="1" />
+            <path d="M72,62 L90,72 L106,86 L124,106" fill="none" stroke="var(--tekhelet)" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M124,106 L142,116" fill="none" stroke="var(--tekhelet)" stroke-width="1.6" stroke-dasharray="3 3" />
+            <path d="M180,45 Q230,36 285,68" fill="none" stroke="var(--ink-3)" stroke-width="1.2" stroke-dasharray="3 3" />
+            <circle cx="106" cy="86" r="10" fill="var(--fire)" opacity="0.24" />
+            <circle cx="106" cy="86" r="4.5" fill="var(--fire)" stroke="var(--bg-paper)" stroke-width="1.5" />
+            <circle cx="184" cy="45" r="3.5" fill="var(--bg-paper)" stroke="var(--tekhelet)" stroke-width="1.5" />
+            <circle cx="142" cy="116" r="3.5" fill="var(--bg-paper)" stroke="var(--rubric)" stroke-width="1.5" />
+            <text x="118" y="83" font-family="Be Vietnam Pro" font-size="9.5" font-weight="700" fill="var(--ink)">Xuất Hành · 21</text>
+            <text x="193" y="48" font-family="Be Vietnam Pro" font-size="9" font-weight="600" fill="var(--ink-2)">Ma-thi-ơ</text>
+            <text x="242" y="72" font-family="Be Vietnam Pro" font-size="9" font-weight="600" fill="var(--ink-2)">Sáng-thế Ký</text>
+          </svg>
+          <div class="m-atlas-cap">
+            <span><strong>5 hành trình</strong> trên hải đồ</span>
+            <span style="color: var(--tekhelet); font-weight: 600;">Phóng lớn ›</span>
+          </div>
+        </div>
+
+        <div class="m-sec-h">
+          <h2>Đã minh họa (5)</h2>
+          <span>139 sự kiện</span>
+        </div>
+
+        <div class="m-cards">
+          <div class="m-card">
+            <div class="m-thumb">
+              <svg viewBox="0 0 120 90" width="100%" height="100%">
+                <rect width="120" height="90" fill="var(--sketch-night)" />
+                <path d="M0,34 Q24,28 44,36 L44,90 L0,90 Z" fill="var(--sketch-water)" />
+                <path d="M120,34 Q96,28 76,36 L76,90 L120,90 Z" fill="var(--sketch-water)" />
+                <path d="M44,58 L76,58 L80,90 L40,90 Z" fill="var(--sketch-sand)" />
+                <path d="M60,22 Q65,40 60,60 Q55,40 60,22 Z" fill="#E3973B" />
+              </svg>
+            </div>
+            <div>
+              <h3>Xuất Ê-díp-tô Ký</h3>
+              <p>Đi theo dân Y-sơ-ra-ên từ Ai Cập qua Biển Đỏ tới núi Si-na-i.</p>
+              <div class="m-card-meta">Đang đọc · 21 / 34</div>
+            </div>
+          </div>
+
+          <div class="m-card">
+            <div class="m-thumb">
+              <svg viewBox="0 0 120 90" width="100%" height="100%">
+                <rect width="120" height="90" fill="var(--sketch-sky)" />
+                <circle cx="60" cy="24" r="9" fill="#E6B966" />
+                <path d="M0,70 L38,40 L64,58 L92,34 L120,66 L120,90 L0,90 Z" fill="#C4B694" />
+                <path d="M40,76 L58,56 L78,76 Z" fill="#D5B98C" stroke="var(--sketch-ink)" stroke-width="1" />
+              </svg>
+            </div>
+            <div>
+              <h3>Sáng-thế Ký</h3>
+              <p>Từ sáng tạo và nước lụt đến hành trình các tổ phụ.</p>
+              <div class="m-card-meta" style="color: var(--ink-3);">4 / 26 sự kiện</div>
+            </div>
+          </div>
+
+          <div class="m-card">
+            <div class="m-thumb">
+              <svg viewBox="0 0 120 90" width="100%" height="100%">
+                <rect width="120" height="90" fill="var(--sketch-sky)" />
+                <path d="M0,58 Q60,48 120,56 L120,90 L0,90 Z" fill="var(--sketch-sand)" />
+                <rect x="34" y="48" width="52" height="22" fill="#E9DEC8" stroke="var(--sketch-ink)" stroke-width="1" />
+                <polygon points="32,48 60,36 88,48" fill="#B58E65" stroke="var(--sketch-ink)" stroke-width="1" />
+              </svg>
+            </div>
+            <div>
+              <h3>Lê-vi Ký</h3>
+              <p>Của lễ, thầy tế lễ và kỳ lễ tại núi Si-na-i · Chi tiết 3D.</p>
+              <div class="m-card-meta" style="color: var(--ink-3);">26 sự kiện</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="m-index">
+          <div class="m-index-top">
+            <div class="m-search">🔍 Tìm trong 66 sách…</div>
+          </div>
+          <div style="display:flex; gap:6px; margin-bottom:10px; font-size:11px; font-weight:600;">
+            <span style="padding:4px 9px; border-radius:4px; background:var(--ink); color:var(--bg-paper);">Tất cả</span>
+            <span style="padding:4px 9px; border-radius:4px; background:var(--bg-tint); color:var(--ink-2);">Cựu Ước (39)</span>
+            <span style="padding:4px 9px; border-radius:4px; background:var(--bg-tint); color:var(--ink-2);">Tân Ước (27)</span>
+          </div>
+          <div style="font-size:12.5px; line-height:1.85; color:var(--ink-2);">
+            <span class="bk-ready"><i></i>Sáng-thế Ký</span> ·
+            <span class="bk-ready"><i></i>Xuất Ê-díp-tô Ký</span> ·
+            <span class="bk-ready"><i></i>Lê-vi Ký</span> ·
+            <span>Dân-số Ký</span> ·
+            <span>Phục-truyền</span> ·
+            <span>Giô-suê</span> ·
+            <span class="bk-ready"><i></i>Ru-tơ</span> ·
+            <span class="bk-ready"><i></i>Ma-thi-ơ</span> …
+          </div>
+        </div>
+
+        <div class="m-home-ind"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

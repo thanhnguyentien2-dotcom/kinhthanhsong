@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Phác thảo 03 — Tờ Hải Đồ Hành Trình cả sách | Hành Trình Kinh Thánh (agy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #1C1A18; color: #EAE4D9;
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .studio-bar {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    padding: 12px 24px; background: #141210; border-bottom: 1px solid #2E2924; font-size: 12.5px;
+  }
+  .studio-id { display: flex; align-items: center; gap: 12px; }
+  .studio-tag {
+    padding: 3px 8px; border: 1px solid #594B3D; border-radius: 3px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #E07A5F;
+  }
+  .studio-title { font-weight: 600; color: #F2ECE0; }
+  .studio-sub { color: #9A9082; font-size: 12px; }
+  .studio-controls { display: flex; align-items: center; gap: 16px; }
+  .toggle-pill {
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    padding: 5px 12px; border: 1px solid #3D352E; border-radius: 999px;
+    background: #211D19; color: #DDD5C7; font-size: 12px; font-weight: 500; user-select: none;
+  }
+  .toggle-pill input { accent-color: #E07A5F; margin: 0; }
+
+  .stage-wrap { padding: 32px 36px 72px; overflow-x: auto; }
+  .artboards {
+    display: flex; align-items: flex-start; gap: 48px; width: max-content;
+    transform-origin: top left; transition: transform 0.2s ease;
+  }
+  body:has(#scale-toggle:checked) .artboards { transform: scale(0.72); margin-bottom: -240px; }
+  .board-col { display: flex; flex-direction: column; gap: 12px; }
+  .board-label {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #A69C8E;
+  }
+  .board-label span:last-child { font-weight: 400; letter-spacing: 0.04em; text-transform: none; color: #7C7367; }
+
+  /* ================= TOKENS ================= */
+  .app-frame {
+    --font-serif: 'Literata', Georgia, serif;
+    --font-ui: 'Be Vietnam Pro', system-ui, sans-serif;
+
+    --bg-paper: #FAF6EE;
+    --bg-plate: #F2ECE0;
+    --bg-tint: #E8E0D0;
+    --ink: #1F1B16;
+    --ink-2: #544C41;
+    --ink-3: #6E6558;
+    --rubric: #A33D29;
+    --tekhelet: #23526B;
+    --tekhelet-soft: #E1EBF0;
+    --fire: #C4731C;
+    --rule: #DDD4C3;
+    --rule-strong: #BBAE98;
+    --map-sea: #D2E0E6;
+    --map-land: #EAE1CE;
+    --map-relief: #D8CAAF;
+    --map-region: rgba(163, 61, 41, 0.10);
+    --sheet-shadow: 0 18px 46px rgba(31, 27, 22, 0.16);
+    --sketch-night: #2B3B4B;
+    --sketch-water: #4A7891;
+    --sketch-sand: #D9C6A3;
+
+    background: var(--map-sea); color: var(--ink); font-family: var(--font-ui);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    overflow: hidden; position: relative;
+  }
+  body:has(#theme-dark:checked) .app-frame {
+    --bg-paper: #1A1714;
+    --bg-plate: #211D19;
+    --bg-tint: #2B2620;
+    --ink: #EFE8DC;
+    --ink-2: #BEB4A4;
+    --ink-3: #998F80;
+    --rubric: #E07A5F;
+    --tekhelet: #7CB2C7;
+    --tekhelet-soft: #1D303A;
+    --fire: #E89B42;
+    --rule: #312B25;
+    --rule-strong: #4D443A;
+    --map-sea: #17232B;
+    --map-land: #29241E;
+    --map-relief: #383027;
+    --map-region: rgba(224, 122, 95, 0.14);
+    --sheet-shadow: 0 22px 54px rgba(0, 0, 0, 0.58);
+    --sketch-night: #17222D;
+    --sketch-water: #345B70;
+    --sketch-sand: #544738;
+  }
+
+  .desktop-frame { width: 1440px; height: 900px; border-radius: 6px; }
+  .mobile-frame {
+    width: 390px; height: 844px; border-radius: 36px;
+    border: 8px solid #100E0C;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px #3B342D;
+    display: flex; flex-direction: column;
+  }
+
+  /* ================= DESKTOP FULL-BLEED ATLAS ================= */
+  .map-bg { position: absolute; inset: 0; }
+
+  /* Top-left Cartographic Title & Hypothesis Card */
+  .atlas-card {
+    position: absolute; top: 24px; left: 24px; z-index: 10;
+    width: 348px; padding: 18px 20px 16px;
+    background: var(--bg-paper);
+    border-top: 2px solid var(--ink);
+    border-right: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    border-left: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    box-shadow: var(--sheet-shadow);
+  }
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; color: var(--ink-3); text-decoration: none;
+    margin-bottom: 10px;
+  }
+  .atlas-card h1 {
+    margin: 0; font: 650 25px/1.15 var(--font-serif); color: var(--ink);
+  }
+  .atlas-sub {
+    margin: 4px 0 14px; font: italic 400 13.5px/1.45 var(--font-serif); color: var(--ink-2);
+  }
+  .hyp-list { display: flex; flex-direction: column; gap: 8px; }
+  .hyp-opt {
+    padding: 9px 11px; border: 1px solid var(--rule); border-radius: 4px;
+    background: var(--bg-plate);
+  }
+  .hyp-opt.on {
+    background: var(--tekhelet-soft); border-color: var(--tekhelet);
+  }
+  .hyp-head {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12.5px; font-weight: 600; color: var(--ink);
+  }
+  .hyp-opt.on .hyp-head { color: var(--tekhelet); }
+  .hyp-desc { margin: 3px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--ink-2); }
+  .cert-legend {
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule);
+    display: flex; flex-wrap: wrap; gap: 6px 14px;
+    font-size: 11px; color: var(--ink-3);
+  }
+  .cert-legend span { display: inline-flex; align-items: center; gap: 5px; }
+
+  /* Right Chronicle Sheet (Event List & Selected Card) */
+  .chronicle-panel {
+    position: absolute; top: 24px; right: 24px; bottom: 112px; z-index: 10;
+    width: 340px;
+    background: var(--bg-paper);
+    border: 1px solid var(--rule-strong); border-radius: 3px;
+    box-shadow: var(--sheet-shadow);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .cp-head {
+    padding: 14px 18px; border-bottom: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg-plate);
+  }
+  .cp-head h2 { margin: 0; font: 700 11px/1.3 var(--font-ui); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); }
+  .cp-head span { font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+  /* Active Selected Event Preview */
+  .cp-active {
+    padding: 16px 18px; background: var(--bg-plate);
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .cp-active-top { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center; }
+  .cp-thumb {
+    aspect-ratio: 4 / 3; border: 1px solid var(--rule-strong); border-radius: 2px;
+    overflow: hidden; background: var(--sketch-night);
+  }
+  .cp-kicker { font: 700 10px/1.2 var(--font-ui); letter-spacing: 0.14em; text-transform: uppercase; color: var(--rubric); }
+  .cp-active h3 { margin: 3px 0 2px; font: 650 18px/1.2 var(--font-serif); }
+  .cp-ref { font-size: 11.5px; color: var(--ink-2); }
+  .cp-sum { margin: 10px 0 12px; font: italic 400 13.5px/1.5 var(--font-serif); color: var(--ink-2); }
+  .cp-cta {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; height: 38px; border-radius: 4px;
+    background: var(--ink); color: var(--bg-paper);
+    font: 600 12.5px/1 var(--font-ui); text-decoration: none;
+  }
+
+  /* Scrollable Event Index */
+  .cp-list { flex: 1; overflow: hidden; padding: 10px 0; }
+  .cp-act-lbl {
+    padding: 8px 18px 4px;
+    font: 700 10px/1.3 var(--font-ui); letter-spacing: 0.15em; text-transform: uppercase; color: var(--rubric);
+  }
+  .cp-item {
+    display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; align-items: baseline;
+    padding: 8px 18px; font-size: 13px; color: var(--ink-2);
+    border-left: 2.5px solid transparent;
+  }
+  .cp-item b { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .cp-item small { font-size: 11px; color: var(--ink-3); }
+  .cp-item.now {
+    background: var(--tekhelet-soft); border-left-color: var(--fire);
+    color: var(--ink); font-weight: 600;
+  }
+  .cp-item.now b { color: var(--rubric); }
+
+  /* Bottom Chronicle Scrubber (6 Acts + Autoplay) */
+  .scrubber {
+    position: absolute; left: 24px; right: 24px; bottom: 22px; z-index: 10;
+    height: 70px; padding: 0 20px;
+    background: var(--bg-paper);
+    border: 1px solid var(--rule-strong); border-radius: 4px;
+    box-shadow: var(--sheet-shadow);
+    display: flex; align-items: center; gap: 20px;
+  }
+  .play-big {
+    display: inline-flex; align-items: center; gap: 10px; flex: none;
+    height: 42px; padding: 0 16px 0 10px; border-radius: 999px;
+    background: var(--ink); color: var(--bg-paper);
+    font: 600 12.5px/1 var(--font-ui);
+  }
+  .play-big span.ico {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--fire); color: #1F1B16;
+    display: grid; place-items: center; font-size: 11px;
+  }
+  .speed-tag {
+    padding: 5px 8px; border: 1px solid var(--rule-strong); border-radius: 4px;
+    font-size: 11.5px; font-weight: 600; color: var(--ink-2);
+  }
+  .acts-track {
+    flex: 1; display: grid; grid-template-columns: 7fr 10fr 5fr 4fr 6fr 2.5fr; gap: 8px;
+  }
+  .act-col { display: flex; flex-direction: column; gap: 6px; }
+  .act-col-h {
+    display: flex; align-items: baseline; justify-content: space-between;
+    font-size: 11px; color: var(--ink-3); white-space: nowrap; overflow: hidden;
+  }
+  .act-col.on .act-col-h { color: var(--ink); font-weight: 700; }
+  .act-col.on .act-col-h b { color: var(--rubric); }
+  .act-bar { height: 5px; background: var(--rule); border-radius: 2px; position: relative; }
+  .act-col.done .act-bar { background: var(--tekhelet); opacity: 0.65; }
+  .act-col.on .act-bar::before {
+    content: ''; position: absolute; left: 0; top: 0; width: 76%; height: 100%;
+    background: var(--tekhelet); border-radius: 2px;
+  }
+  .act-col.on .act-bar::after {
+    content: ''; position: absolute; left: 76%; top: -4px; width: 13px; height: 13px;
+    border-radius: 50%; background: var(--fire); border: 2px solid var(--bg-paper);
+  }
+
+  /* ================= MOBILE JOURNEY (390 x 844) ================= */
+  .m-map-top {
+    position: relative; height: 455px; flex: none; background: var(--map-sea);
+  }
+  .m-status {
+    position: relative; z-index: 5;
+    display: flex; justify-content: space-between;
+    padding: 10px 22px 4px; font-size: 12px; font-weight: 600;
+  }
+  .m-map-bar {
+    position: relative; z-index: 5;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 14px;
+  }
+  .m-float-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 36px; padding: 0 12px;
+    background: var(--bg-paper); border: 1px solid var(--rule-strong); border-radius: 4px;
+    font-size: 12.5px; font-weight: 600; color: var(--ink);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  }
+  .m-sheet {
+    flex: 1; min-height: 0; z-index: 10;
+    background: var(--bg-paper);
+    border-top: 2px solid var(--ink);
+    border-radius: 14px 14px 0 0;
+    margin-top: -14px;
+    display: flex; flex-direction: column;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.16);
+  }
+  .m-handle { width: 38px; height: 4px; border-radius: 99px; background: var(--rule-strong); margin: 9px auto 8px; }
+  .m-play-row {
+    display: flex; align-items: center; gap: 8px; padding: 0 16px 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .m-play-btn {
+    display: inline-flex; align-items: center; gap: 6px; flex: none;
+    height: 34px; padding: 0 12px; border-radius: 999px;
+    background: var(--ink); color: var(--bg-paper); font-size: 11.5px; font-weight: 600;
+  }
+  .m-act-pills { display: flex; gap: 6px; overflow: hidden; font-size: 11.5px; }
+  .m-ap { padding: 6px 9px; border-radius: 4px; background: var(--bg-plate); color: var(--ink-2); white-space: nowrap; }
+  .m-ap.on { background: var(--tekhelet-soft); color: var(--tekhelet); font-weight: 700; }
+
+  .m-ev-now {
+    margin: 12px 16px 10px; padding: 12px;
+    background: var(--bg-plate); border: 1px solid var(--rule-strong); border-radius: 3px;
+    display: grid; grid-template-columns: 78px 1fr; gap: 12px; align-items: center;
+  }
+  .m-ev-now h3 { margin: 2px 0 3px; font: 650 17px/1.2 var(--font-serif); }
+  .m-ev-now p { margin: 0; font-size: 11.5px; color: var(--ink-2); }
+  .m-ev-go {
+    display: inline-block; margin-top: 8px; padding: 6px 10px; border-radius: 4px;
+    background: var(--ink); color: var(--bg-paper); font-size: 11.5px; font-weight: 600;
+  }
+  .m-next-list { padding: 4px 16px; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; color: var(--ink-2); }
+  .m-next-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+  .m-home-ind { width: 120px; height: 4px; border-radius: 99px; background: var(--ink-3); opacity: 0.35; margin: auto auto 8px; }
+</style>
+</head>
+<body>
+
+<div class="studio-bar">
+  <div class="studio-id">
+    <span class="studio-tag">agy · 03 / 04</span>
+    <span class="studio-title">Tờ Hải Đồ Hành Trình Cả Sách — Xuất Ê-díp-tô Ký</span>
+    <span class="studio-sub">Bản đồ giải phóng 100% khung nền · So sánh 2 giả thuyết tuyến · Thước 6 hồi &amp; Tự chạy</span>
+  </div>
+  <div class="studio-controls">
+    <label class="toggle-pill"><input type="checkbox" id="theme-dark" /> Chế độ Tối (Ánh Đèn Dầu)</label>
+    <label class="toggle-pill"><input type="checkbox" id="scale-toggle" /> Thu gọn 72%</label>
+  </div>
+</div>
+
+<div class="stage-wrap">
+  <div class="artboards">
+
+    <!-- ==================== DESKTOP 1440 x 900 ==================== -->
+    <div class="board-col">
+      <div class="board-label">
+        <span>Desktop · 1440 × 900</span>
+        <span>Hải đồ lịch sử toàn khổ — Tuyến phía nam (nét liền) song song Tuyến Ả Rập (nét đứt)</span>
+      </div>
+      <div class="app-frame desktop-frame">
+        <!-- FULL-BLEED CARTOGRAPHIC SVG -->
+        <div class="map-bg">
+          <svg viewBox="0 0 1440 900" width="1440" height="900">
+            <rect width="1440" height="900" fill="var(--map-sea)" />
+            <!-- Graticule lines -->
+            <g stroke="var(--tekhelet)" stroke-opacity="0.14" stroke-width="1">
+              <line x1="0" y1="180" x2="1440" y2="180" />
+              <line x1="0" y1="420" x2="1440" y2="420" />
+              <line x1="0" y1="660" x2="1440" y2="660" />
+              <line x1="320" y1="0" x2="320" y2="900" />
+              <line x1="660" y1="0" x2="660" y2="900" />
+              <line x1="1000" y1="0" x2="1000" y2="900" />
+            </g>
+
+            <!-- Landmass: Egypt, Sinai Peninsula, Canaan, Midian / NW Arabia -->
+            <path d="M0,150 L290,156 L425,180 L555,148 L705,85 L845,0 L1440,0 L1440,900 L995,900 L918,740 L875,655 L830,540 L795,625 L710,775 L640,810 L565,670 L490,515 L445,425 L415,495 L485,685 L550,900 L0,900 Z"
+              fill="var(--map-land)" stroke="var(--rule-strong)" stroke-width="1.6" />
+
+            <!-- Nile River & Delta Branches -->
+            <path d="M275,900 Q290,620 315,360 L265,165 M315,360 L385,175 M315,360 L330,170"
+              fill="none" stroke="var(--map-sea)" stroke-width="10" stroke-linecap="round" />
+
+            <!-- Dead Sea & Canaan top edge -->
+            <ellipse cx="892" cy="145" rx="14" ry="44" fill="var(--map-sea)" stroke="var(--rule-strong)" stroke-width="1" />
+
+            <!-- Uncertain Region Wash: Goshen & Midian -->
+            <ellipse cx="385" cy="242" rx="58" ry="34" fill="var(--map-region)" stroke="var(--rubric)" stroke-width="1" stroke-dasharray="4 4" />
+            <ellipse cx="975" cy="640" rx="76" ry="52" fill="var(--map-region)" stroke="var(--rubric)" stroke-width="1" stroke-dasharray="4 4" />
+
+            <!-- Sinai Mountain Relief (Engraved style peaks) -->
+            <g fill="none" stroke="var(--map-relief)" stroke-width="2.6" stroke-linecap="round">
+              <path d="M620,660 L645,625 L670,660" />
+              <path d="M645,695 L676,650 L706,695" />
+              <path d="M675,725 L704,686 L732,725" />
+              <path d="M590,710 L615,678 L640,710" />
+              <path d="M905,575 L930,542 L955,575" />
+              <path d="M935,602 L960,568 L985,602" />
+            </g>
+
+            <!-- Geography Water & Region Names -->
+            <text x="458" y="88" font-family="Literata, serif" font-style="italic" font-size="18" fill="var(--tekhelet)" opacity="0.72" letter-spacing="3.5">ĐỊA TRUNG HẢI</text>
+            <text x="470" y="655" font-family="Literata, serif" font-style="italic" font-size="15" fill="var(--tekhelet)" opacity="0.75" transform="rotate(64 470 655)" letter-spacing="2">Vịnh Suez</text>
+            <text x="802" y="675" font-family="Literata, serif" font-style="italic" font-size="14" fill="var(--tekhelet)" opacity="0.75" transform="rotate(-62 802 675)" letter-spacing="2">Vịnh Aqaba</text>
+            <text x="362" y="218" font-family="Be Vietnam Pro" font-size="10.5" font-weight="700" fill="var(--rubric)" letter-spacing="1.5">XỨ GÔ-SEN</text>
+            <text x="935" y="680" font-family="Be Vietnam Pro" font-size="11" font-weight="700" fill="var(--rubric)" letter-spacing="1.8">XỨ MA-ĐI-AN</text>
+            <text x="580" y="425" font-family="Be Vietnam Pro" font-size="12" font-weight="600" fill="var(--ink-3)" letter-spacing="4" opacity="0.65">BÁN ĐẢO SI-NA-I</text>
+
+            <!-- EARLIER ROUTE: Moses flees to Midian (faint ink) -->
+            <path d="M405,246 Q560,320 740,390 Q860,460 950,625"
+              fill="none" stroke="var(--ink-3)" stroke-width="1.3" stroke-dasharray="2 5" opacity="0.55" />
+
+            <!-- HYPOTHESIS 2: ARABIA ROUTE (dashed secondary comparison) -->
+            <path d="M474,312 Q610,382 732,462 Q812,520 842,542 Q896,574 928,582"
+              fill="none" stroke="var(--tekhelet)" stroke-width="2" stroke-dasharray="7 6" opacity="0.6" />
+            <circle cx="812" cy="520" r="4.5" fill="var(--bg-paper)" stroke="var(--tekhelet)" stroke-width="1.6" stroke-dasharray="2 2" />
+            <circle cx="928" cy="582" r="5" fill="var(--bg-paper)" stroke="var(--tekhelet)" stroke-width="1.8" stroke-dasharray="2 2" />
+            <text x="772" y="498" font-family="Be Vietnam Pro" font-size="11" font-weight="600" fill="var(--ink-2)">Nuweiba ?</text>
+            <text x="940" y="586" font-family="Be Vietnam Pro" font-size="11.5" font-weight="600" fill="var(--ink-2)">Jabal al-Lawz ?</text>
+            <text x="646" y="400" font-family="Literata, serif" font-style="italic" font-size="12" fill="var(--tekhelet)">Tuyến Ả Rập (giả thuyết phụ)</text>
+
+            <!-- HYPOTHESIS 1 (SELECTED): SOUTHERN ROUTE -->
+            <!-- Completed legs (events 1–21): Bold Solid Tekhelet -->
+            <path d="M405,246 L442,282 L474,312 L494,394 L518,418"
+              fill="none" stroke="var(--tekhelet)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Upcoming legs (events 22–34): Dotted Tekhelet -->
+            <path d="M518,418 L560,492 L572,522 L608,588 L658,645 L694,686"
+              fill="none" stroke="var(--tekhelet)" stroke-width="2.6" stroke-dasharray="3 6" stroke-linecap="round" />
+
+            <!-- Stop Markers -->
+            <!-- Ram-se (medium certainty: solid ring) -->
+            <circle cx="405" cy="246" r="5.5" fill="var(--bg-paper)" stroke="var(--tekhelet)" stroke-width="2.4" />
+            <text x="416" y="244" font-family="Be Vietnam Pro" font-size="12" font-weight="700" fill="var(--ink)">Ram-se</text>
+            <text x="416" y="258" font-family="Be Vietnam Pro" font-size="10" fill="var(--ink-3)">Chặng 2–17</text>
+
+            <!-- Su-cốt -->
+            <circle cx="442" cy="282" r="4.5" fill="var(--bg-paper)" stroke="var(--tekhelet)" stroke-width="2" />
+            <text x="454" y="285" font-family="Be Vietnam Pro" font-size="11.5" font-weight="600" fill="var(--ink-2)">Su-cốt (18)</text>
+
+            <!-- Ê-tam (low certainty: dashed ring) -->
+            <circle cx="474" cy="312" r="4.5" fill="var(--bg-paper)" stroke="var(--tekhelet)" stroke-width="2" stroke-dasharray="2 2" />
+            <text x="486" y="315" font-family="Be Vietnam Pro" font-size="11.5" font-weight="600" fill="var(--ink-2)">Ê-tam ? (20)</text>
+
+            <!-- Ma-ra & Ê-lim -->
+            <circle cx="560" cy="492" r="4" fill="var(--bg-paper)" stroke="var(--tekhelet)" stroke-width="1.8" stroke-dasharray="2 2" />
+            <text x="572" y="496" font-family="Be Vietnam Pro" font-size="11" fill="var(--ink-2)">Ma-ra ?</text>
+            <circle cx="572" cy="522" r="4.5" fill="var(--bg-paper)" stroke="var(--tekhelet)" stroke-width="1.8" stroke-dasharray="2 2" />
+            <text x="584" y="526" font-family="Be Vietnam Pro" font-size="11.5" font-weight="600" fill="var(--ink-2)">Ê-lim ? (23)</text>
+
+            <!-- Sin & Rephidim -->
+            <circle cx="608" cy="588" r="4.5" fill="var(--bg-paper)" stroke="var(--tekhelet)" stroke-width="1.8" stroke-dasharray="2 2" />
+            <text x="620" y="592" font-family="Be Vietnam Pro" font-size="11" fill="var(--ink-2)">Đồng vắng Sin ? (24)</text>
+            <circle cx="658" cy="645" r="4.5" fill="var(--bg-paper)" stroke="var(--tekhelet)" stroke-width="1.8" stroke-dasharray="2 2" />
+            <text x="670" y="647" font-family="Be Vietnam Pro" font-size="11" fill="var(--ink-2)">Rê-phi-đim ? (25)</text>
+
+            <!-- Mount Sinai (Destination) -->
+            <circle cx="694" cy="686" r="6.5" fill="var(--bg-paper)" stroke="var(--rubric)" stroke-width="2.4" stroke-dasharray="3 2" />
+            <text x="708" y="684" font-family="Literata, serif" font-size="14" font-weight="700" fill="var(--ink)">Núi Si-na-i ?</text>
+            <text x="708" y="699" font-family="Be Vietnam Pro" font-size="10.5" fill="var(--ink-3)">Jebel Musa · Chặng 27–34</text>
+
+            <!-- ACTIVE EVENT 21: EAST SHORE OF GULF OF SUEZ (PILLAR OF FIRE) -->
+            <g transform="translate(518,418)">
+              <circle r="28" fill="var(--fire)" opacity="0.16" />
+              <circle r="15" fill="var(--fire)" opacity="0.28" />
+              <circle r="8" fill="var(--fire)" stroke="var(--bg-paper)" stroke-width="2.5" />
+              <g transform="translate(18,-26)">
+                <rect width="206" height="50" rx="3" fill="var(--ink)" />
+                <text x="12" y="19" font-family="Be Vietnam Pro" font-size="10" font-weight="700" letter-spacing="1.2" fill="var(--fire)">CHẶNG 21 · ĐANG ĐỌC</text>
+                <text x="12" y="38" font-family="Literata, serif" font-size="14.5" font-weight="600" fill="var(--bg-paper)">Bờ đông vịnh Suez ?</text>
+              </g>
+            </g>
+
+            <!-- Scale Bar & Compass -->
+            <g transform="translate(396,772)" opacity="0.78">
+              <line x1="0" y1="0" x2="110" y2="0" stroke="var(--ink)" stroke-width="1.5" />
+              <line x1="0" y1="-4" x2="0" y2="4" stroke="var(--ink)" stroke-width="1.5" />
+              <line x1="55" y1="-3" x2="55" y2="3" stroke="var(--ink)" stroke-width="1.2" />
+              <line x1="110" y1="-4" x2="110" y2="4" stroke="var(--ink)" stroke-width="1.5" />
+              <text x="0" y="-8" font-size="10" font-weight="600" fill="var(--ink-2)">0</text>
+              <text x="102" y="-8" font-size="10" font-weight="600" fill="var(--ink-2)">100 km</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- TOP-LEFT CARTOGRAPHIC CONTROL CARD -->
+        <section class="atlas-card">
+          <a class="back-btn" href="#">← Quay lại trang đọc (Xuất 14)</a>
+          <h1>Xuất Ê-díp-tô Ký</h1>
+          <p class="atlas-sub">34 sự kiện qua 6 hồi · Bản đồ lịch sử có 2 giả thuyết tuyến đường</p>
+
+          <div class="hyp-list">
+            <div class="hyp-opt on">
+              <div class="hyp-head"><span>● Tuyến phía nam</span><span>Đang chọn</span></div>
+              <p class="hyp-desc">Vượt biển ở đầu vịnh Suez, núi Si-na-i là Jebel Musa. Quan điểm truyền thống.</p>
+            </div>
+            <div class="hyp-opt">
+              <div class="hyp-head"><span>○ Tuyến Ả Rập</span><span>Nét đứt</span></div>
+              <p class="hyp-desc">Vượt vịnh Aqaba tại Nuweiba, núi Si-na-i ở tây bắc Ả Rập. Ít học giả ủng hộ.</p>
+            </div>
+          </div>
+
+          <div class="cert-legend">
+            <span>● Ứng viên chính</span>
+            <span>◌ Phỏng đoán (?)</span>
+            <span>▤ Cả vùng</span>
+          </div>
+        </section>
+
+        <!-- RIGHT CHRONICLE SHEET -->
+        <aside class="chronicle-panel">
+          <div class="cp-head">
+            <h2>Mục lục hành trình</h2>
+            <span>21 / 34 sự kiện</span>
+          </div>
+
+          <div class="cp-active">
+            <div class="cp-active-top">
+              <div class="cp-thumb">
+                <svg viewBox="0 0 120 90" width="100%" height="100%">
+                  <rect width="120" height="90" fill="var(--sketch-night)" />
+                  <path d="M0,34 Q24,28 44,36 L44,90 L0,90 Z" fill="var(--sketch-water)" />
+                  <path d="M120,34 Q96,28 76,36 L76,90 L120,90 Z" fill="var(--sketch-water)" />
+                  <path d="M44,58 L76,58 L80,90 L40,90 Z" fill="var(--sketch-sand)" />
+                  <path d="M60,20 Q65,38 60,58 Q55,38 60,20 Z" fill="#E3973B" />
+                </svg>
+              </div>
+              <div>
+                <div class="cp-kicker">Phần III · Sự kiện 21</div>
+                <h3>Vượt Biển Đỏ</h3>
+                <div class="cp-ref">Xuất 14:1–31 · Bờ đông vịnh Suez</div>
+              </div>
+            </div>
+            <p class="cp-sum">Bị quân Pha-ra-ôn đuổi theo, dân đi qua giữa biển trên đất khô. Nước trở lại phủ lấp xe binh Ai Cập.</p>
+            <a class="cp-cta" href="#">Mở trang đọc Xuất 14 →</a>
+          </div>
+
+          <div class="cp-list">
+            <div class="cp-act-lbl">Phần III · Ra khỏi Ai Cập</div>
+            <div class="cp-item"><b>18</b><span>Lễ Vượt Qua và ra đi</span><small>Su-cốt</small></div>
+            <div class="cp-item"><b>19</b><span>Biệt riêng con đầu lòng</span><small>Su-cốt</small></div>
+            <div class="cp-item"><b>20</b><span>Trụ mây, trụ lửa</span><small>Ê-tam ?</small></div>
+            <div class="cp-item now"><b>21</b><span>Vượt Biển Đỏ</span><small>Vịnh Suez ?</small></div>
+            <div class="cp-item"><b>22</b><span>Bài ca của Môi-se</span><small>Vịnh Suez ?</small></div>
+
+            <div class="cp-act-lbl">Phần IV · Đồng vắng</div>
+            <div class="cp-item"><b>23</b><span>Ma-ra và Ê-lim</span><small>Ê-lim ?</small></div>
+            <div class="cp-item"><b>24</b><span>Ma-na và chim cút</span><small>Đồng vắng Sin ?</small></div>
+            <div class="cp-item"><b>25</b><span>Nước từ hòn đá, trận A-ma-léc</span><small>Rê-phi-đim ?</small></div>
+            <div class="cp-item"><b>26</b><span>Giê-trô thăm Môi-se</span><small>Rê-phi-đim ?</small></div>
+          </div>
+        </aside>
+
+        <!-- BOTTOM CHRONICLE SCRUBBER (AUTOPLAY + 6 ACTS) -->
+        <footer class="scrubber">
+          <div class="play-big">
+            <span class="ico">▶</span>
+            <span>Tự chạy hành trình</span>
+          </div>
+          <span class="speed-tag">1×</span>
+          <div class="acts-track">
+            <div class="act-col done">
+              <div class="act-col-h"><span><b>I</b> Môi-se được gọi</span><span>1–7</span></div>
+              <div class="act-bar"></div>
+            </div>
+            <div class="act-col done">
+              <div class="act-col-h"><span><b>II</b> Mười tai vạ</span><span>8–17</span></div>
+              <div class="act-bar"></div>
+            </div>
+            <div class="act-col on">
+              <div class="act-col-h"><span><b>III</b> Ra khỏi Ai Cập</span><span>21/22</span></div>
+              <div class="act-bar"></div>
+            </div>
+            <div class="act-col">
+              <div class="act-col-h"><span><b>IV</b> Đồng vắng</span><span>23–26</span></div>
+              <div class="act-bar"></div>
+            </div>
+            <div class="act-col">
+              <div class="act-col-h"><span><b>V</b> Núi Si-na-i</span><span>27–32</span></div>
+              <div class="act-bar"></div>
+            </div>
+            <div class="act-col">
+              <div class="act-col-h"><span><b>VI</b> Đền Tạm</span><span>33–34</span></div>
+              <div class="act-bar"></div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- ==================== MOBILE 390 x 844 ==================== -->
+    <div class="board-col">
+      <div class="board-label">
+        <span>Điện thoại · 390 × 844</span>
+        <span>Bản đồ rộng 54% + Tờ hành trình kéo lên</span>
+      </div>
+      <div class="app-frame mobile-frame">
+        <div class="m-map-top">
+          <svg viewBox="0 0 390 455" width="390" height="455" style="position:absolute; inset:0;">
+            <rect width="390" height="455" fill="var(--map-sea)" />
+            <path d="M0,95 L95,100 L155,115 L235,88 L390,30 L390,455 L292,455 L258,342 L232,375 L195,435 L154,365 L120,275 L102,315 L145,455 L0,455 Z"
+              fill="var(--map-land)" stroke="var(--rule-strong)" stroke-width="1.2" />
+            <path d="M72,455 Q80,310 92,180 L70,104 M92,180 L124,114" fill="none" stroke="var(--map-sea)" stroke-width="5" />
+            <!-- Arabia dashed -->
+            <path d="M148,202 Q232,248 286,306 Q326,326 350,322" fill="none" stroke="var(--tekhelet)" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.6" />
+            <!-- Southern solid + dotted -->
+            <path d="M108,162 L130,184 L148,202 L162,254 L178,270" fill="none" stroke="var(--tekhelet)" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M178,270 L206,326 L235,382 L254,404" fill="none" stroke="var(--tekhelet)" stroke-width="2" stroke-dasharray="2 5" />
+            <circle cx="108" cy="162" r="4" fill="var(--bg-paper)" stroke="var(--tekhelet)" stroke-width="2" />
+            <circle cx="254" cy="404" r="4.5" fill="var(--bg-paper)" stroke="var(--rubric)" stroke-width="2" stroke-dasharray="2 2" />
+            <!-- Active 21 -->
+            <circle cx="178" cy="270" r="18" fill="var(--fire)" opacity="0.22" />
+            <circle cx="178" cy="270" r="6" fill="var(--fire)" stroke="var(--bg-paper)" stroke-width="2" />
+            <text x="64" y="158" font-family="Be Vietnam Pro" font-size="10" font-weight="700" fill="var(--ink-2)">Ram-se</text>
+            <text x="262" y="408" font-family="Be Vietnam Pro" font-size="10.5" font-weight="700" fill="var(--ink-2)">Núi Si-na-i ?</text>
+            <g transform="translate(192,250)">
+              <rect width="154" height="36" rx="3" fill="var(--ink)" />
+              <text x="9" y="14" font-family="Be Vietnam Pro" font-size="8.5" font-weight="700" letter-spacing="1" fill="var(--fire)">CHẶNG 21 / 34</text>
+              <text x="9" y="28" font-family="Literata, serif" font-size="12" font-weight="600" fill="var(--bg-paper)">Bờ đông vịnh Suez ?</text>
+            </g>
+          </svg>
+
+          <div class="m-status"><span>9:41</span><span>5G · 100%</span></div>
+          <div class="m-map-bar">
+            <span class="m-float-btn">← Trang đọc</span>
+            <span class="m-float-btn" style="color:var(--tekhelet);">Tuyến phía nam ▾</span>
+          </div>
+        </div>
+
+        <section class="m-sheet">
+          <div class="m-handle"></div>
+          <div class="m-play-row">
+            <span class="m-play-btn">▶ Tự chạy</span>
+            <div class="m-act-pills">
+              <span class="m-ap">I</span>
+              <span class="m-ap">II</span>
+              <span class="m-ap on">III · Ra khỏi Ai Cập</span>
+              <span class="m-ap">IV</span>
+              <span class="m-ap">V</span>
+            </div>
+          </div>
+
+          <div class="m-ev-now">
+            <div class="cp-thumb">
+              <svg viewBox="0 0 120 90" width="100%" height="100%">
+                <rect width="120" height="90" fill="var(--sketch-night)" />
+                <path d="M0,34 Q24,28 44,36 L44,90 L0,90 Z" fill="var(--sketch-water)" />
+                <path d="M120,34 Q96,28 76,36 L76,90 L120,90 Z" fill="var(--sketch-water)" />
+                <path d="M44,58 L76,58 L80,90 L40,90 Z" fill="var(--sketch-sand)" />
+                <path d="M60,20 Q65,38 60,58 Q55,38 60,20 Z" fill="#E3973B" />
+              </svg>
+            </div>
+            <div>
+              <div class="cp-kicker">Sự kiện 21 · Xuất 14:1–31</div>
+              <h3>Vượt Biển Đỏ</h3>
+              <p>Bờ đông vịnh Suez · Phỏng đoán</p>
+              <span class="m-ev-go">Đọc đoạn này →</span>
+            </div>
+          </div>
+
+          <div class="m-next-list">
+            <div class="m-next-row"><span><strong>22</strong> · Bài ca của Môi-se</span><span style="color:var(--ink-3);">Xuất 15:1–21</span></div>
+            <div class="m-next-row"><span><strong>23</strong> · Ma-ra và Ê-lim</span><span style="color:var(--ink-3);">Xuất 15:22–27</span></div>
+            <div class="m-next-row" style="border-bottom:0;"><span><strong>24</strong> · Ma-na và chim cút</span><span style="color:var(--ink-3);">Xuất 16</span></div>
+          </div>
+
+          <div class="m-home-ind"></div>
+        </section>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

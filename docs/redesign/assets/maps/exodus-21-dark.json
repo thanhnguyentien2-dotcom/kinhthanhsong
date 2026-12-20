@@ -1,0 +1,120 @@
+{
+ "w": 1200,
+ "h": 1001,
+ "pts": {
+  "goshen": {
+   "x": 290.3,
+   "y": 222.4,
+   "nums": [
+    1,
+    5
+   ],
+   "name": "Xứ Gô-sen",
+   "certainty": "region"
+  },
+  "rameses": {
+   "x": 316.3,
+   "y": 211.5,
+   "nums": [
+    2,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "name": "Ram-se",
+   "certainty": "medium"
+  },
+  "midian": {
+   "x": 1025.8,
+   "y": 756.1,
+   "nums": [
+    3
+   ],
+   "name": "Xứ Ma-đi-an",
+   "certainty": "region"
+  },
+  "sinai-south": {
+   "x": 730.6,
+   "y": 714.1,
+   "nums": [
+    4,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+   ],
+   "name": "Núi Si-na-i",
+   "certainty": "low"
+  },
+  "sukkot": {
+   "x": 367.4,
+   "y": 266.4,
+   "nums": [
+    18,
+    19
+   ],
+   "name": "Su-cốt",
+   "certainty": "medium"
+  },
+  "etham": {
+   "x": 406.5,
+   "y": 293.5,
+   "nums": [
+    20
+   ],
+   "name": "Ê-tam",
+   "certainty": "low"
+  },
+  "ayun-musa": {
+   "x": 474.2,
+   "y": 415.8,
+   "nums": [
+    21,
+    22
+   ],
+   "name": "Bờ đông vịnh Suez",
+   "certainty": "low"
+  },
+  "elim-south": {
+   "x": 541.9,
+   "y": 547.1,
+   "nums": [
+    23
+   ],
+   "name": "Ê-lim",
+   "certainty": "low"
+  },
+  "sin-south": {
+   "x": 580.6,
+   "y": 616.0,
+   "nums": [
+    24
+   ],
+   "name": "Đồng vắng Sin",
+   "certainty": "low"
+  },
+  "rephidim-south": {
+   "x": 665.8,
+   "y": 676.0,
+   "nums": [
+    25,
+    26
+   ],
+   "name": "Rê-phi-đim",
+   "certainty": "low"
+  }
+ }
+}

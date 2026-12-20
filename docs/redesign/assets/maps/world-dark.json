@@ -1,0 +1,96 @@
+{
+ "w": 1400,
+ "h": 1381,
+ "pts": {
+  "Gen": {
+   "start": [
+    1680.0,
+    756.9
+   ],
+   "end": [
+    639.0,
+    818.7
+   ],
+   "cur": [
+    1668.8,
+    -265.6
+   ],
+   "startName": "Vườn Ê-đen",
+   "endName": "Măm-rê",
+   "curName": "Núi A-ra-rát",
+   "stops": 21
+  },
+  "Exod": {
+   "start": [
+    257.6,
+    922.9
+   ],
+   "end": [
+    512.4,
+    1216.6
+   ],
+   "cur": [
+    364.0,
+    1038.5
+   ],
+   "startName": "Xứ Gô-sen",
+   "endName": "Núi Si-na-i",
+   "curName": "Bờ đông vịnh Suez",
+   "stops": 13
+  },
+  "Lev": {
+   "start": [
+    512.4,
+    1216.6
+   ],
+   "end": [
+    512.4,
+    1216.6
+   ],
+   "cur": [
+    512.4,
+    1216.6
+   ],
+   "startName": "Núi Si-na-i",
+   "endName": "Núi Si-na-i",
+   "curName": "Núi Si-na-i",
+   "stops": 1
+  },
+  "Ruth": {
+   "start": [
+    714.6,
+    816.7
+   ],
+   "end": [
+    649.7,
+    796.1
+   ],
+   "cur": [
+    649.7,
+    796.1
+   ],
+   "startName": "Xứ Mô-áp",
+   "endName": "Bết-lê-hem",
+   "curName": "Bết-lê-hem",
+   "stops": 2
+  },
+  "Matt": {
+   "start": [
+    649.7,
+    796.1
+   ],
+   "end": [
+    682.1,
+    648.1
+   ],
+   "cur": [
+    689.1,
+    639.9
+   ],
+   "startName": "Bết-lê-hem",
+   "endName": "Núi ở Ga-li-lê",
+   "curName": "Núi Phước Lành",
+   "stops": 30
+  }
+ }
+}

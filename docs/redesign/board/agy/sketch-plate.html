@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Phác thảo 04 (Linh hồn) — Bàn Soi Chi Tiết, Đọc Ban Đêm &amp; Hồ Sơ | Hành Trình Kinh Thánh (agy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #110F0D; color: #EAE4D9;
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .studio-bar {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    padding: 12px 24px; background: #0C0A09; border-bottom: 1px solid #2A2520; font-size: 12.5px;
+  }
+  .studio-id { display: flex; align-items: center; gap: 12px; }
+  .studio-tag {
+    padding: 3px 8px; border: 1px solid #594B3D; border-radius: 3px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #E89B42;
+  }
+  .studio-title { font-weight: 600; color: #F2ECE0; }
+  .studio-sub { color: #9A9082; font-size: 12px; }
+  .studio-controls { display: flex; align-items: center; gap: 16px; }
+  .toggle-pill {
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    padding: 5px 12px; border: 1px solid #3D352E; border-radius: 999px;
+    background: #211D19; color: #DDD5C7; font-size: 12px; font-weight: 500; user-select: none;
+  }
+  .toggle-pill input { accent-color: #E89B42; margin: 0; }
+
+  .stage-wrap { padding: 32px 36px 80px; overflow-x: auto; }
+  .artboards-col {
+    display: flex; flex-direction: column; gap: 48px; width: max-content;
+    transform-origin: top left; transition: transform 0.2s ease;
+  }
+  body:has(#scale-toggle:checked) .artboards-col { transform: scale(0.72); margin-bottom: -360px; }
+  .artboards-row { display: flex; align-items: flex-start; gap: 48px; }
+  .board-col { display: flex; flex-direction: column; gap: 12px; }
+  .board-label {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #A69C8E;
+  }
+  .board-label span:last-child { font-weight: 400; letter-spacing: 0.04em; text-transform: none; color: #7C7367; }
+
+  /* ================= TOKENS (DEFAULT: DARK MODE "ÁNH ĐÈN DẦU") ================= */
+  .app-frame {
+    --font-serif: 'Literata', Georgia, serif;
+    --font-ui: 'Be Vietnam Pro', system-ui, sans-serif;
+
+    --bg-desk: #12100E;
+    --bg-gallery: #151210;
+    --bg-paper: #1A1714;
+    --bg-plate: #211D19;
+    --bg-tint: #2B2620;
+    --ink: #EFE8DC;
+    --ink-2: #BEB4A4;
+    --ink-3: #998F80;
+    --rubric: #E07A5F;
+    --tekhelet: #7CB2C7;
+    --tekhelet-soft: #1D303A;
+    --fire: #E89B42;
+    --rule: #312B25;
+    --rule-strong: #4D443A;
+    --warn-bg: #36211B;
+    --warn-ink: #F09A7E;
+    --ok-bg: #1B3126;
+    --ok-ink: #78C79B;
+    --iso-line: #D9CCB6;
+    --iso-accent: #E89B42;
+    --iso-tent: #3B3229;
+    --iso-court: #241F1A;
+
+    background: var(--bg-paper); color: var(--ink); font-family: var(--font-ui);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+
+  /* Pure CSS Light Mode Toggle */
+  body:has(#theme-light:checked) .app-frame {
+    --bg-desk: #EDE7DA;
+    --bg-gallery: #201C18; /* Phòng trưng bày Chi tiết giữ nền trầm ấm để nổi mô hình 3D */
+    --bg-paper: #FAF6EE;
+    --bg-plate: #F2ECE0;
+    --bg-tint: #E8E0D0;
+    --ink: #1F1B16;
+    --ink-2: #544C41;
+    --ink-3: #6E6558;
+    --rubric: #A33D29;
+    --tekhelet: #23526B;
+    --tekhelet-soft: #E1EBF0;
+    --fire: #C4731C;
+    --rule: #DDD4C3;
+    --rule-strong: #BBAE98;
+    --warn-bg: #F9EAE4;
+    --warn-ink: #9E472A;
+    --ok-bg: #E2F0E8;
+    --ok-ink: #2A6E4B;
+  }
+
+  .desktop-frame {
+    width: 1440px; height: 860px; border-radius: 6px;
+    display: flex; flex-direction: column;
+  }
+  .mobile-frame {
+    width: 390px; height: 844px; border-radius: 36px;
+    border: 8px solid #080706;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px #3B342D;
+    display: flex; flex-direction: column;
+  }
+
+  /* ================= DESKTOP DETAIL GALLERY (LEVITICUS 1) ================= */
+  .gal-top {
+    flex: none; height: 60px; padding: 0 28px;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    background: var(--bg-paper); border-bottom: 1px solid var(--rule);
+  }
+  .gal-title { display: flex; align-items: baseline; gap: 12px; }
+  .gal-num { font: 700 11px/1 var(--font-ui); letter-spacing: 0.14em; color: var(--rubric); }
+  .gal-title h1 { margin: 0; font: 600 19px/1.2 var(--font-serif); color: var(--ink); }
+  .gal-title small { font: italic 400 13.5px/1 var(--font-serif); color: var(--ink-3); }
+
+  .mode-seg {
+    display: inline-flex; padding: 3px;
+    background: var(--bg-plate); border: 1px solid var(--rule-strong); border-radius: 5px;
+    gap: 2px;
+  }
+  .mseg {
+    padding: 6px 14px; border-radius: 3px;
+    font-size: 12px; font-weight: 600; color: var(--ink-2);
+  }
+  .mseg.on { background: var(--ink); color: var(--bg-paper); }
+
+  .gal-close {
+    justify-self: end;
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 36px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: 5px;
+    font-size: 12px; font-weight: 600; color: var(--ink-2);
+  }
+
+  .gal-body {
+    flex: 1; min-height: 0;
+    display: grid; grid-template-columns: 1fr 400px;
+  }
+  .gal-stage {
+    position: relative; background: var(--bg-gallery);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 28px 36px;
+  }
+  .gal-badge-tl {
+    position: absolute; top: 22px; left: 26px;
+    font: 700 10.5px/1.4 var(--font-ui); letter-spacing: 0.16em; text-transform: uppercase;
+    color: #B8AD9D;
+  }
+  .gal-hint {
+    position: absolute; bottom: 20px; left: 26px;
+    font-size: 11.5px; color: #8E8477;
+  }
+
+  /* Right Explanation Narrative Panel */
+  .gal-aside {
+    background: var(--bg-paper); border-left: 1px solid var(--rule-strong);
+    padding: 32px 32px 24px;
+    display: flex; flex-direction: column;
+  }
+  .step-kicker {
+    display: flex; align-items: center; justify-content: space-between;
+    font: 700 11px/1.3 var(--font-ui); letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--rubric);
+  }
+  .step-bars { display: flex; gap: 5px; margin: 14px 0 22px; }
+  .step-bars i { flex: 1; height: 3px; background: var(--rule-strong); border-radius: 1px; }
+  .step-bars i.on { background: var(--fire); }
+
+  .gal-aside h2 {
+    margin: 0; font: 600 28px/1.2 var(--font-serif); color: var(--ink);
+  }
+  .gal-caption {
+    margin: 14px 0 0; font: 400 17px/1.75 var(--font-serif); color: var(--ink-2);
+  }
+  .ref-box {
+    margin-top: 20px; padding: 12px 14px;
+    background: var(--bg-plate); border-left: 2px solid var(--fire);
+    font-size: 12.5px; color: var(--ink-2);
+  }
+  .ref-box strong { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fire); margin-bottom: 3px; }
+
+  .step-list {
+    margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--rule);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .srow {
+    display: flex; align-items: baseline; gap: 10px; font-size: 13px; color: var(--ink-3);
+  }
+  .srow b { font-size: 11px; width: 18px; color: var(--ink-3); }
+  .srow.on { color: var(--ink); font-weight: 600; }
+  .srow.on b { color: var(--rubric); }
+
+  .gal-nav {
+    margin-top: auto; padding-top: 18px; border-top: 1px solid var(--rule);
+    display: flex; justify-content: space-between; gap: 10px;
+  }
+  .gbtn {
+    flex: 1; height: 42px; display: grid; place-items: center;
+    border: 1px solid var(--rule-strong); border-radius: 4px;
+    font-size: 12.5px; font-weight: 600; color: var(--ink-2);
+  }
+  .gbtn.pri { background: var(--ink); color: var(--bg-paper); border-color: var(--ink); }
+
+  /* ================= MOBILE DETAIL PLATE (390 x 844) ================= */
+  .m-status { display: flex; justify-content: space-between; padding: 10px 22px 4px; font-size: 12px; font-weight: 600; }
+  .m-gal-top {
+    padding: 8px 16px 10px; border-bottom: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .m-gal-seg {
+    margin: 10px 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+    padding: 3px; background: var(--bg-plate); border: 1px solid var(--rule-strong); border-radius: 5px;
+    text-align: center; font-size: 11.5px; font-weight: 600; color: var(--ink-2);
+  }
+  .m-gal-seg span { padding: 6px 0; border-radius: 3px; }
+  .m-gal-seg span.on { background: var(--ink); color: var(--bg-paper); }
+  .m-gal-art {
+    flex: none; height: 310px; background: var(--bg-gallery);
+    display: flex; align-items: center; justify-content: center; padding: 12px;
+  }
+  .m-gal-copy { flex: 1; padding: 18px 20px 14px; display: flex; flex-direction: column; }
+  .m-gal-copy h2 { margin: 6px 0 8px; font: 600 22px/1.2 var(--font-serif); }
+  .m-gal-copy p { margin: 0; font: 400 15px/1.68 var(--font-serif); color: var(--ink-2); }
+  .m-home-ind { width: 120px; height: 4px; border-radius: 99px; background: var(--ink-3); opacity: 0.35; margin: 10px auto 8px; }
+
+  /* ================= ROW 2: SOUL MICRO-COMPONENTS (CHARACTER + SEARCH + STATES) ================= */
+  .micro-grid {
+    width: 1878px;
+    display: grid; grid-template-columns: 440px 580px 1fr; gap: 32px;
+  }
+  .micro-card {
+    border-radius: 6px; padding: 24px 26px;
+    background: var(--bg-paper); border: 1px solid var(--rule-strong);
+  }
+  .mc-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding-bottom: 10px; margin-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .mc-head span { font: 700 10.5px/1 var(--font-ui); letter-spacing: 0.16em; text-transform: uppercase; color: var(--rubric); }
+  .mc-head small { font-size: 11.5px; color: var(--ink-3); }
+
+  /* Character Card */
+  .char-name { margin: 0; font: 650 28px/1.15 var(--font-serif); }
+  .char-alias { margin: 4px 0 12px; font-size: 12px; color: var(--ink-3); }
+  .char-bio { margin: 0 0 16px; font: italic 400 15px/1.6 var(--font-serif); color: var(--ink-2); }
+  .char-events { display: flex; flex-direction: column; gap: 8px; }
+  .cev {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 8px 10px; background: var(--bg-plate); border: 1px solid var(--rule); border-radius: 3px;
+    font-size: 13px;
+  }
+  .cev b { color: var(--rubric); font-size: 11px; margin-right: 8px; }
+  .cev small { color: var(--ink-3); font-size: 11.5px; }
+
+  /* Command Palette ⌘K */
+  .cmd-input {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 44px; padding: 0 14px;
+    background: var(--bg-plate); border: 1.5px solid var(--tekhelet); border-radius: 5px;
+    font-size: 14.5px; color: var(--ink); margin-bottom: 14px;
+  }
+  .cmd-input kbd { font-size: 11px; color: var(--ink-3); border: 1px solid var(--rule-strong); padding: 2px 6px; border-radius: 3px; }
+  .cmd-group { font: 700 10px/1 var(--font-ui); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); margin: 12px 0 6px; }
+  .cmd-hit {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 12px; border-radius: 4px; font-size: 13px; color: var(--ink-2);
+  }
+  .cmd-hit.on { background: var(--tekhelet-soft); color: var(--ink); font-weight: 600; }
+  .cmd-hit mark { background: transparent; color: var(--fire); font-weight: 700; }
+
+  /* System States: Offline, Translation Error, Text-Only Book */
+  .state-stack { display: flex; flex-direction: column; gap: 14px; }
+  .st-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 14px; border-radius: 4px; font-size: 12.5px; line-height: 1.45;
+  }
+  .st-warn { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid rgba(224,122,95,0.35); }
+  .st-ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid rgba(120,199,155,0.3); }
+  .st-btn {
+    flex: none; padding: 6px 11px; border-radius: 4px;
+    border: 1px solid currentColor; font-weight: 600; font-size: 11.5px;
+  }
+  .st-plain-book {
+    padding: 16px 18px; background: var(--bg-plate); border: 1px solid var(--rule); border-radius: 4px;
+  }
+  .st-plain-book h4 { margin: 4px 0 6px; font: 600 18px/1.2 var(--font-serif); color: var(--ink); }
+  .st-plain-book p { margin: 0; font: italic 400 13.5px/1.55 var(--font-serif); color: var(--ink-2); }
+</style>
+</head>
+<body>
+
+<div class="studio-bar">
+  <div class="studio-id">
+    <span class="studio-tag">agy · 04 / 04 (Linh hồn)</span>
+    <span class="studio-title">Tấm Xem Lớn (Chi tiết Đền Tạm), Chế Độ Đêm &amp; Tương Tác Hệ Thống</span>
+    <span class="studio-sub">Mặc định Chế độ Tối "Ánh Đèn Dầu" · Lê-vi Ký (Chi tiết 3D) + Hồ sơ nhân vật + Tìm ⌘K + Offline</span>
+  </div>
+  <div class="studio-controls">
+    <label class="toggle-pill"><input type="checkbox" id="theme-light" /> Chuyển sang Chế độ Sáng</label>
+    <label class="toggle-pill"><input type="checkbox" id="scale-toggle" /> Thu gọn 72%</label>
+  </div>
+</div>
+
+<div class="stage-wrap">
+  <div class="artboards-col">
+
+    <!-- ROW 1: DETAIL GALLERY PLATE (DESKTOP + MOBILE) -->
+    <div class="artboards-row">
+      <div class="board-col">
+        <div class="board-label">
+          <span>Desktop · 1440 × 860 · Chế độ Tối "Ánh Đèn Dầu"</span>
+          <span>Tấm xem lớn — Chế độ Chi Tiết (Lê-vi Ký 1 · Của lễ thiêu &amp; Mô hình Đền Tạm)</span>
+        </div>
+        <div class="app-frame desktop-frame">
+          <header class="gal-top">
+            <div class="gal-title">
+              <span class="gal-num">01 / 26</span>
+              <h1>Của lễ thiêu</h1>
+              <small>Lê-vi 1:1–17 · Núi Si-na-i</small>
+            </div>
+            <div class="mode-seg">
+              <span class="mseg">Minh họa</span>
+              <span class="mseg">Bản đồ</span>
+              <span class="mseg on">Chi tiết (4 bước)</span>
+            </div>
+            <div class="gal-close">Đóng ✕</div>
+          </header>
+
+          <div class="gal-body">
+            <!-- Architectural Isometric SVG of Tabernacle Courtyard -->
+            <div class="gal-stage">
+              <div class="gal-badge-tl">MÔ HÌNH PHỐI CẢNH · ĐỀN TẠM TẠI SI-NA-I</div>
+              <svg viewBox="0 0 880 540" width="100%" height="100%" style="max-width:860px;">
+                <defs>
+                  <radialGradient id="altarGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#E89B42" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#E89B42" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <!-- Subtle desert ground grid -->
+                <g stroke="#3A332B" stroke-width="0.8" opacity="0.6">
+                  <path d="M90,340 L440,165 L790,340 L440,515 Z" fill="#1C1814" />
+                </g>
+
+                <!-- Courtyard Fence (100 x 50 cubits isometric rectangle) -->
+                <polygon points="150,320 460,165 730,300 420,455" fill="#241F1A" stroke="#C9B89C" stroke-width="1.8" />
+                <!-- Fence vertical pillars & linen hangings -->
+                <g stroke="#9E8F79" stroke-width="1.2">
+                  <path d="M150,320 L150,285 L460,130 L460,165" fill="#2D2721" fill-opacity="0.7" />
+                  <path d="M460,130 L730,265 L730,300" fill="#27211C" fill-opacity="0.6" />
+                  <!-- Front walls translucent so interior is visible -->
+                  <path d="M150,285 L420,420 L420,455" fill="none" stroke-dasharray="4 3" opacity="0.55" />
+                  <path d="M420,420 L730,265" fill="none" stroke-dasharray="4 3" opacity="0.55" />
+                </g>
+
+                <!-- East Gate (Blue/Purple/Scarlet curtain) -->
+                <path d="M545,358 L615,323 L615,288 L545,323 Z" fill="#32586D" stroke="#E07A5F" stroke-width="2" />
+                <line x1="568" y1="312" x2="568" y2="346" stroke="#E89B42" stroke-width="1.5" />
+                <line x1="592" y1="300" x2="592" y2="334" stroke="#E07A5F" stroke-width="1.5" />
+
+                <!-- Bronze Altar of Burnt Offering (with warm fire glow) -->
+                <ellipse cx="486" cy="306" rx="56" ry="32" fill="url(#altarGlow)" />
+                <polygon points="454,306 486,290 518,306 486,322" fill="#9A5B36" stroke="#EFE8DC" stroke-width="1.5" />
+                <polygon points="454,306 486,322 486,342 454,326" fill="#784326" stroke="#EFE8DC" stroke-width="1.3" />
+                <polygon points="518,306 486,322 486,342 518,326" fill="#63351D" stroke="#EFE8DC" stroke-width="1.3" />
+                <!-- Flame & Rising Smoke -->
+                <path d="M486,272 Q495,288 486,304 Q477,288 486,272 Z" fill="#E89B42" />
+                <path d="M486,266 Q478,242 490,220 Q500,198 484,176" fill="none" stroke="#C9B89C" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.7" />
+
+                <!-- Bronze Laver (Thùng đồng) -->
+                <ellipse cx="406" cy="272" rx="18" ry="10" fill="#7CB2C7" stroke="#E8DFCE" stroke-width="1.4" />
+                <path d="M394,274 L400,290 L412,290 L418,274" fill="#8C6D46" stroke="#E8DFCE" stroke-width="1.2" />
+
+                <!-- The Tabernacle Tent (Hội mạc) -->
+                <!-- Outer body -->
+                <polygon points="222,272 340,213 398,242 280,301" fill="#3D342B" stroke="#EFE8DC" stroke-width="1.6" />
+                <polygon points="222,272 280,301 280,352 222,323" fill="#2E2720" stroke="#EFE8DC" stroke-width="1.5" />
+                <polygon points="280,301 398,242 398,293 280,352" fill="#4B4035" stroke="#EFE8DC" stroke-width="1.5" />
+                <!-- Pitched Roof -->
+                <polygon points="216,268 338,207 372,188 250,249" fill="#5E4D3C" stroke="#EFE8DC" stroke-width="1.5" />
+                <polygon points="338,207 404,240 372,188" fill="#745D47" stroke="#EFE8DC" stroke-width="1.4" />
+                <!-- Entrance Pillars -->
+                <line x1="354" y1="264" x2="354" y2="313" stroke="#E89B42" stroke-width="2" />
+                <line x1="378" y1="252" x2="378" y2="301" stroke="#E89B42" stroke-width="2" />
+
+                <!-- ARCHITECTURAL CALLOUT ANNOTATIONS (From content/books/Lev/explain.json) -->
+                <!-- 1. Hội mạc -->
+                <g>
+                  <circle cx="305" cy="240" r="4" fill="#E89B42" />
+                  <polyline points="305,240 245,152 140,152" fill="none" stroke="#E89B42" stroke-width="1.3" />
+                  <rect x="64" y="132" width="130" height="32" rx="3" fill="#1A1714" stroke="#5A4D3E" />
+                  <text x="129" y="152" text-anchor="middle" font-family="Be Vietnam Pro" font-size="12" font-weight="600" fill="#EFE8DC">Hội mạc (lều)</text>
+                </g>
+
+                <!-- 2. Thùng đồng -->
+                <g>
+                  <circle cx="406" cy="268" r="4" fill="#7CB2C7" />
+                  <polyline points="406,268 424,116 510,116" fill="none" stroke="#7CB2C7" stroke-width="1.3" />
+                  <rect x="510" y="98" width="120" height="32" rx="3" fill="#1A1714" stroke="#3F5965" />
+                  <text x="570" y="118" text-anchor="middle" font-family="Be Vietnam Pro" font-size="12" font-weight="600" fill="#EFE8DC">Thùng đồng</text>
+                </g>
+
+                <!-- 3. Bàn thờ của lễ thiêu -->
+                <g>
+                  <circle cx="508" cy="312" r="4.5" fill="#E07A5F" />
+                  <polyline points="508,312 630,224 720,224" fill="none" stroke="#E07A5F" stroke-width="1.4" />
+                  <rect x="636" y="204" width="184" height="34" rx="3" fill="#1A1714" stroke="#E07A5F" />
+                  <text x="728" y="225" text-anchor="middle" font-family="Be Vietnam Pro" font-size="12" font-weight="700" fill="#EFE8DC">Bàn thờ của lễ thiêu</text>
+                </g>
+
+                <!-- 4. Cổng sân -->
+                <g>
+                  <circle cx="585" cy="340" r="4" fill="#E89B42" />
+                  <polyline points="585,340 648,430 712,430" fill="none" stroke="#E89B42" stroke-width="1.3" />
+                  <rect x="630" y="412" width="176" height="34" rx="3" fill="#1A1714" stroke="#5A4D3E" />
+                  <text x="718" y="433" text-anchor="middle" font-family="Be Vietnam Pro" font-size="12" font-weight="600" fill="#EFE8DC">Cổng sân (hướng đông)</text>
+                </g>
+              </svg>
+              <div class="gal-hint">Kéo để xoay mô hình 3D · Bấm vào từng nhãn để soi cận cảnh</div>
+            </div>
+
+            <!-- Right Narrative Column -->
+            <aside class="gal-aside">
+              <div class="step-kicker">
+                <span>Bước 1 / 4 · Nghi lễ của lễ thiêu</span>
+                <span>Lê-vi Ký</span>
+              </div>
+              <div class="step-bars">
+                <i class="on"></i><i></i><i></i><i></i>
+              </div>
+
+              <h2>Đến cửa hội mạc hướng đông</h2>
+              <p class="gal-caption">Người dâng đem con bò, chiên hoặc dê đực không tì vít đến cửa hội mạc — cổng sân hướng đông, bàn thờ đặt ngay trước cửa.</p>
+
+              <div class="ref-box">
+                <strong>Tham chiếu Kinh Thánh</strong>
+                Xuất 26–27, 36–38 · Lê-vi 1:3–4
+              </div>
+
+              <div class="step-list">
+                <div class="srow on"><b>01</b><span>Sơ đồ 3D sân Đền Tạm &amp; cửa hội mạc</span></div>
+                <div class="srow"><b>02</b><span>Mô hình thực tế tại công viên Timna</span></div>
+                <div class="srow"><b>03</b><span>Đặt tay trên đầu con vật thay thế</span></div>
+                <div class="srow"><b>04</b><span>Rảy huyết quanh bàn thờ và dâng thiêu</span></div>
+              </div>
+
+              <div class="gal-nav">
+                <span class="gbtn" style="opacity:0.45;">← Bước trước</span>
+                <span class="gbtn pri">Bước 2: Ảnh Timna →</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE DETAIL GALLERY (390 x 844) -->
+      <div class="board-col">
+        <div class="board-label">
+          <span>Điện thoại · 390 × 844</span>
+          <span>Chi tiết Đền Tạm trên nền tối ấm</span>
+        </div>
+        <div class="app-frame mobile-frame">
+          <div class="m-status"><span>9:41</span><span>5G · 100%</span></div>
+          <div class="m-gal-top">
+            <div>
+              <div style="font-size:10px; font-weight:700; letter-spacing:0.12em; color:var(--rubric);">01 / 26 · LÊ-VI KÝ</div>
+              <div style="font:600 17px/1.2 var(--font-serif);">Của lễ thiêu</div>
+            </div>
+            <span style="width:34px; height:34px; display:grid; place-items:center; border:1px solid var(--rule-strong); border-radius:4px;">✕</span>
+          </div>
+
+          <div class="m-gal-seg">
+            <span>Minh họa</span>
+            <span>Bản đồ</span>
+            <span class="on">Chi tiết</span>
+          </div>
+
+          <div class="m-gal-art">
+            <svg viewBox="0 0 360 270" width="100%" height="100%">
+              <polygon points="40,170 185,96 320,164 175,238" fill="#241F1A" stroke="#C9B89C" stroke-width="1.4" />
+              <!-- Tent -->
+              <polygon points="75,146 135,116 164,130 104,160" fill="#4B4035" stroke="#EFE8DC" stroke-width="1.2" />
+              <polygon points="75,146 104,160 104,186 75,172" fill="#2E2720" stroke="#EFE8DC" stroke-width="1.2" />
+              <polygon points="104,160 164,130 164,156 104,186" fill="#5E4D3C" stroke="#EFE8DC" stroke-width="1.2" />
+              <!-- Laver -->
+              <ellipse cx="176" cy="146" rx="10" ry="6" fill="#7CB2C7" stroke="#EFE8DC" stroke-width="1" />
+              <!-- Altar -->
+              <polygon points="200,160 218,151 236,160 218,169" fill="#9A5B36" stroke="#EFE8DC" stroke-width="1.2" />
+              <path d="M218,136 Q224,146 218,158 Q212,146 218,136 Z" fill="#E89B42" />
+              <!-- Gate -->
+              <path d="M242,190 L276,173 L276,154 L242,171 Z" fill="#32586D" stroke="#E07A5F" stroke-width="1.5" />
+              <!-- Mobile Callout Tags -->
+              <line x1="115" y1="126" x2="88" y2="62" stroke="#E89B42" stroke-width="1.1" />
+              <rect x="34" y="38" width="96" height="24" rx="3" fill="#1A1714" stroke="#5A4D3E" />
+              <text x="82" y="54" text-anchor="middle" font-size="10.5" font-weight="600" fill="#EFE8DC">Hội mạc</text>
+
+              <line x1="218" y1="154" x2="255" y2="82" stroke="#E07A5F" stroke-width="1.2" />
+              <rect x="196" y="56" width="138" height="26" rx="3" fill="#1A1714" stroke="#E07A5F" />
+              <text x="265" y="73" text-anchor="middle" font-size="10.5" font-weight="700" fill="#EFE8DC">Bàn thờ của lễ thiêu</text>
+
+              <line x1="262" y1="184" x2="275" y2="232" stroke="#E89B42" stroke-width="1.1" />
+              <rect x="218" y="232" width="112" height="24" rx="3" fill="#1A1714" stroke="#5A4D3E" />
+              <text x="274" y="248" text-anchor="middle" font-size="10.5" font-weight="600" fill="#EFE8DC">Cổng sân đông</text>
+            </svg>
+          </div>
+
+          <div class="m-gal-copy">
+            <div class="step-kicker"><span>Bước 1 / 4</span><span>Xuất 26–27</span></div>
+            <div class="step-bars" style="margin: 10px 0 12px;">
+              <i class="on"></i><i></i><i></i><i></i>
+            </div>
+            <h2>Đến cửa hội mạc hướng đông</h2>
+            <p>Người dâng đem con bò, chiên hoặc dê đực không tì vít đến cửa hội mạc — cổng sân hướng đông, bàn thờ đặt ngay trước cửa.</p>
+            <div class="gal-nav" style="padding-top:14px;">
+              <span class="gbtn" style="height:40px; opacity:0.45;">← Trước</span>
+              <span class="gbtn pri" style="height:40px;">Bước 2 / 4 →</span>
+            </div>
+          </div>
+
+          <div class="m-home-ind"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 2: ESSENTIAL OVERLAYS & SYSTEM STATES IN WARM DARK MODE -->
+    <div class="board-col">
+      <div class="board-label">
+        <span>Tương tác &amp; Trạng thái hệ thống (BRIEF mục 6)</span>
+        <span>Phiếu hồ sơ nhân vật · Tìm kiếm ⌘K không dấu · Trạng thái lỗi bản dịch / Offline / Sách chưa minh họa</span>
+      </div>
+
+      <div class="micro-grid">
+        <!-- 1. Character Library Card -->
+        <div class="app-frame micro-card">
+          <div class="mc-head"><span>Phiếu nhân vật</span><small>Chạm tên trong chú thích</small></div>
+          <h3 class="char-name">Môi-se</h3>
+          <div class="char-alias">Tên khác: Môsê · Moses · Xuất hiện trong 31/34 sự kiện</div>
+          <p class="char-bio">Người được Đức Chúa Trời gọi để dẫn dân Y-sơ-ra-ên ra khỏi Ai Cập, nhận luật pháp tại núi Si-na-i.</p>
+          <div class="char-events">
+            <div class="cev"><span><b>02</b>Môi-se chào đời</span><small>Xuất 2:1–10</small></div>
+            <div class="cev"><span><b>04</b>Bụi gai cháy</span><small>Xuất 3–4</small></div>
+            <div class="cev" style="border-color:var(--fire);"><span><b>21</b>Vượt Biển Đỏ</span><small style="color:var(--fire);">Đang đọc</small></div>
+            <div class="cev"><span><b>27</b>Đến núi Si-na-i, Mười Điều Răn</span><small>Xuất 19–20</small></div>
+          </div>
+        </div>
+
+        <!-- 2. Command Palette ⌘K -->
+        <div class="app-frame micro-card">
+          <div class="mc-head"><span>Tìm kiếm nhanh ⌘K</span><small>Không phân biệt dấu</small></div>
+          <div class="cmd-input">
+            <span>🔍 &nbsp;bien do</span>
+            <kbd>ESC</kbd>
+          </div>
+          <div class="cmd-group">Sự kiện trong Xuất Ê-díp-tô Ký</div>
+          <div class="cmd-hit on">
+            <span>21 · Vượt <mark>Biển Đỏ</mark> (Xuất 14:1–31)</span>
+            <span style="font-size:11px; color:var(--tekhelet);">Enter ↵</span>
+          </div>
+          <div class="cmd-group">Địa danh &amp; Câu Kinh Thánh</div>
+          <div class="cmd-hit">
+            <span>Bờ đông vịnh Suez — <small style="color:var(--ink-3);">Nơi vượt Biển Đỏ (Tuyến nam)</small></span>
+            <span style="font-size:11px; color:var(--ink-3);">Bản đồ</span>
+          </div>
+          <div class="cmd-hit">
+            <span>Xuất 14:21 — “…giơ tay trên mặt biển…”</span>
+            <span style="font-size:11px; color:var(--ink-3);">Tới câu</span>
+          </div>
+          <div class="cmd-group">Mẹo tìm nhanh</div>
+          <div style="font-size:12px; color:var(--ink-3); padding-left:4px;">Gõ <code style="color:var(--ink-2);">14:21</code> để nhảy câu · <code style="color:var(--ink-2);">moi se</code> tìm nhân vật · <code style="color:var(--ink-2);">ru to</code> chuyển sách</div>
+        </div>
+
+        <!-- 3. System States & Text-Only Books -->
+        <div class="app-frame micro-card">
+          <div class="mc-head"><span>Trạng thái &amp; Sách chưa minh họa</span><small>PWA offline · 61 sách chỉ chữ</small></div>
+          <div class="state-stack">
+            <div class="st-banner st-warn">
+              <span><strong>Mất mạng · Lỗi tải YouVersion</strong><br/>Đang dùng tạm Bản Truyền Thống 1925 có sẵn trên máy.</span>
+              <span class="st-btn">Thử lại</span>
+            </div>
+            <div class="st-banner st-ok">
+              <span><strong>Sẵn sàng đọc offline</strong> · Đã lưu 5 hành trình &amp; văn bản 1925/KJV.<br/>Có phiên bản ứng dụng mới sẵn sàng cập nhật.</span>
+              <span class="st-btn">Tải lại</span>
+            </div>
+            <div class="st-plain-book">
+              <div style="font:700 10px/1 var(--font-ui); letter-spacing:0.14em; text-transform:uppercase; color:var(--rubric);">Chế độ đọc đơn trang · 61 sách còn lại</div>
+              <h4>Thi-thiên — Chương 23</h4>
+              <p>Khi mở sách chưa có tranh &amp; bản đồ, mặt trái tự động gập lại; Trang Kinh Thánh đứng giữa màn hình tĩnh lặng kèm thanh chọn chương và tùy chọn Aa.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
