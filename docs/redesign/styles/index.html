@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phòng thử phong cách đồ họa</title>
+<meta name="claude:search" content="Bảng so sánh sáu phong cách đồ họa cho một ứng dụng đọc Kinh Thánh có bản đồ hành trình: ký sự nét vẽ tay, kính màu, khắc gỗ, màu nước, hải đồ cổ và tối giản hiện đại. Cùng một tranh Vượt Biển Đỏ, khối đọc, bản đồ nhỏ, thẻ đọc tiếp và bộ biểu tượng được vẽ theo từng phong cách, kèm điểm chấm chéo của ban cố vấn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4efe4,#16130f);--card:light-dark(#fffaf0,#211d19);--ink:light-dark(#1f1b16,#efe8dc);--mute:light-dark(#6b6255,#b3a898);--line:light-dark(#d9cfbd,#3a332b);--acc:light-dark(#a33d29,#e58a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:28px;margin-bottom:16px}
+main{max-width:1240px;margin:0 auto;padding:32px 20px 64px}
+.lede{max-width:68ch;color:var(--mute);margin:12px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in}
+figcaption{padding:12px 14px 14px}
+figcaption b{font-family:Literata,Georgia,serif;font-size:20px;font-weight:600}
+figcaption span{display:block;color:var(--mute);font-size:14px}
+.score{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.score i{font-style:normal;font-size:13px;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
+section{margin-top:48px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.frame iframe{display:block;width:100%;height:min(80vh,900px);border:0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.win td{font-weight:600;color:var(--acc)}
+.scroll{overflow-x:auto}
+.note{color:var(--mute);font-size:14px;margin-top:10px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw}
+dialog img{max-width:96vw;max-height:92vh;display:block;border-radius:8px}
+dialog::backdrop{background:rgb(0 0 0/.75)}
+</style>
+</head>
+<body>
+<main>
+<h1>Sáu cách vẽ cùng một cảnh Vượt Biển Đỏ</h1>
+<p class="lede">Ban cố vấn của ứng dụng đọc Kinh Thánh (Sonnet, agy, codex) dựng cùng một bộ thành phần theo sáu phong cách: tranh sự kiện 4:3, khối đọc Xuất 14:21–23, bản đồ nhỏ hai tuyến, thẻ Đọc tiếp, tám biểu tượng, bản ngày và bản đêm. Bố cục ba cột đã chốt giữ nguyên; chỉ ngôn ngữ đồ họa thay đổi. Bấm tranh để phóng to.</p>
+
+<div class="grid" id="plates"></div>
+
+<section>
+<h2>Điểm chấm chéo</h2>
+<div class="scroll"><table id="votes"><thead><tr><th>Phong cách</th><th>Sonnet</th><th>agy</th><th>codex</th><th>Trung bình</th></tr></thead><tbody></tbody></table></div>
+<p class="note"><b>Cả ba người chấm đều đề xuất lai:</b> dựng tranh bằng mảng phẳng của Tối giản hiện đại (rẻ nhất khi vẽ 200+ tranh), lấy khí chất trầm và khung viền của Hải đồ cổ (Sonnet, agy) hoặc ánh sáng, chất giấy của Màu nước (codex). Hai bản lai đang được dựng để so tiếp.</p>
+<p class="note" id="vnote">Mỗi người chấm 1–10 theo sáu tiêu chí: thu hút, dễ nhìn, trang nghiêm, nhất quán, chi phí 200+ tranh, đọc lâu ban đêm; cột là trung bình sáu tiêu chí. Mỗi người chấm cả bài của chính mình.</p>
+</section>
+
+<section>
+<h2>Xem trọn từng bản</h2>
+<div class="tabs" id="tabs" role="group" aria-label="Chọn phong cách"></div>
+<div class="frame"><iframe id="view" title="Bản dựng phong cách" loading="lazy"></iframe></div>
+</section>
+</main>
+<dialog id="zoom"><img id="zimg" alt=""></dialog>
+<script>window.VOTES={'ky-su':[43/6,48/6,50/6],'kinh-mau':[39/6,41/6,46/6],'khac-go':[43/6,42/6,48/6],'mau-nuoc':[41/6,43/6,52/6],'hai-do-co':[42/6,49/6,48/6],'toi-gian':[47/6,49/6,51/6]};</script>
+<script>
+{
+const S=[
+ {id:'ky-su',name:'Sách ký sự',by:'Sonnet · bản đối chứng',feel:'Bình thản, thủ công, ấm áp'},
+ {id:'kinh-mau',name:'Kính màu',by:'Sonnet',feel:'Trang nghiêm, rực sáng, tinh thể'},
+ {id:'khac-go',name:'Khắc gỗ',by:'agy',feel:'Cổ kính, tương phản, gạch chéo'},
+ {id:'mau-nuoc',name:'Màu nước',by:'agy',feel:'Mềm, loang, ấm sáng'},
+ {id:'hai-do-co',name:'Hải đồ cổ',by:'codex',feel:'Trầm mặc, ký vĩ, hoài cổ'},
+ {id:'toi-gian',name:'Tối giản hiện đại',by:'codex',feel:'Tĩnh lặng, mạnh mẽ, khoáng đạt'}
+];
+const V=window.VOTES||{};
+const avg=a=>a.filter(x=>x!=null).reduce((s,x,_,r)=>s+x/r.length,0);
+document.getElementById('plates').innerHTML=S.map(s=>{
+ const v=V[s.id];
+ return `<figure><img src="shots/plate-${s.id}.png" alt="Tranh Vượt Biển Đỏ theo phong cách ${s.name}" data-id="${s.id}"><figcaption><b>${s.name}</b><span>${s.by} · ${s.feel}</span>${v?`<div class="score">${['Sonnet','agy','codex'].map((k,i)=>v[i]!=null?`<i>${k} ${v[i].toFixed(1)}</i>`:'').join('')}</div>`:''}</figcaption></figure>`}).join('');
+const rows=S.map(s=>({s,v:V[s.id]||[],a:avg(V[s.id]||[])})).sort((x,y)=>y.a-x.a);
+const best=rows[0]?.a||0;
+document.querySelector('#votes tbody').innerHTML=Object.keys(V).length?rows.map(r=>`<tr class="${r.a===best?'win':''}"><td>${r.s.name}</td>${[0,1,2].map(i=>`<td class="n">${r.v[i]!=null?r.v[i].toFixed(1):'—'}</td>`).join('')}<td class="n">${r.a.toFixed(2)}</td></tr>`).join(''):'<tr><td colspan="5">Đang chờ ba bài chấm.</td></tr>';
+const tabs=document.getElementById('tabs'),view=document.getElementById('view');
+tabs.innerHTML=S.map(s=>`<button type="button" data-id="${s.id}" aria-pressed="false">${s.name}</button>`).join('');
+const show=id=>{view.src=id+'.html';for(const b of tabs.children)b.setAttribute('aria-pressed',b.dataset.id===id)};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id)});
+show('hai-do-co');
+const z=document.getElementById('zoom'),zi=document.getElementById('zimg');
+document.getElementById('plates').addEventListener('click',e=>{const i=e.target.closest('img');if(!i)return;zi.src=i.src;zi.alt=i.alt;z.showModal()});
+z.addEventListener('click',()=>z.close());
+}
+</script>
+</body>
+</html>
