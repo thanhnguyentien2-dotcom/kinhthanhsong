@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>Mảng phẳng Màu nước (Lai) · Hành Trình Kinh Thánh</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* Day palette — warm ivory paper, deep ink, sacred sea indigo, muted terracotta & sand ochre */
+    --paper: #FAF6EE;
+    --surface: #FFFDF9;
+    --ink: #2A231D;
+    --ink-soft: #5F5246;
+    --ink-muted: #857668;
+    --sea-deep: #224E66;
+    --sea-wash: #4B7E94;
+    --terracotta: #A84A32;
+    --ochre: #C99546;
+    --rule: #E2D8C7;
+    --frame: #9B8A76;
+
+    /* Night palette — oil-lamp warm charcoal, parchment text (14.1:1), antique brass accent */
+    --night-bg: #1A1714;
+    --night-surface: #221E1A;
+    --night-ink: #ECE4D6;
+    --night-soft: #B9AC9A;
+    --night-sea: #7AA7BE;
+    --night-accent: #D4A459;
+    --night-terra: #D68065;
+    --night-rule: #352E28;
+
+    --serif: 'Literata', Georgia, serif;
+    --ui: 'Inter', system-ui, sans-serif;
+  }
+
+  html, body {
+    background: #2C2723;
+    color: var(--ink);
+    font-family: var(--ui);
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    justify-content: center;
+    padding: 18px 0;
+  }
+
+  /* Exhibition Board: 1440 x 1700 px */
+  .sheet {
+    width: 1440px;
+    min-height: 1700px;
+    background: var(--paper);
+    position: relative;
+    padding: 28px 46px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+  }
+
+  /* Restrained watercolor corner ambience on the outer sheet only — never behind body text */
+  .sheet-ambient {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .band {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Small section labels */
+  .comp-label {
+    font-family: var(--ui);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .comp-label .tag-num {
+    display: inline-block;
+    background: rgba(34, 78, 102, 0.11);
+    color: var(--sea-deep);
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.06em;
+  }
+  .comp-label .tag-accent {
+    color: var(--terracotta);
+    font-weight: 700;
+  }
+  .comp-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--rule), rgba(226, 216, 199, 0.12));
+  }
+
+  /* ================= 0. HEADER BAND ================= */
+  .header-band {
+    padding-bottom: 14px;
+    border-bottom: 1.5px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+
+  .style-eyebrow {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--sea-deep);
+    margin-bottom: 3px;
+  }
+
+  .style-title {
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .style-subtitle {
+    font-weight: 400;
+    font-size: 19px;
+    color: var(--ink-soft);
+    margin-left: 8px;
+  }
+
+  .mood-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 7px;
+  }
+  .mood-chip {
+    font-family: var(--serif);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 4px;
+    background: rgba(34, 78, 102, 0.09);
+    color: var(--sea-deep);
+    border: 1px solid rgba(34, 78, 102, 0.22);
+  }
+  .mood-chip.warm {
+    background: rgba(168, 74, 50, 0.09);
+    color: var(--terracotta);
+    border-color: rgba(168, 74, 50, 0.24);
+  }
+  .mood-chip.gold {
+    background: rgba(201, 149, 70, 0.14);
+    color: #7D581F;
+    border-color: rgba(201, 149, 70, 0.34);
+  }
+
+  .font-pair-box {
+    display: flex;
+    gap: 16px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 9px 16px;
+    align-items: center;
+  }
+  .font-sample {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .font-sample + .font-sample {
+    border-left: 1px solid var(--rule);
+    padding-left: 16px;
+  }
+  .font-sample .role {
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+  }
+  .font-sample .spec-serif {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .font-sample .spec-ui {
+    font-family: var(--ui);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .font-sample .stack {
+    font-size: 10px;
+    color: var(--ink-soft);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .header-meta-grid {
+    display: grid;
+    grid-template-columns: 644px 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .swatches-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+  }
+  .swatch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
+  .swatch-chip {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border-radius: 5px;
+    border: 1px solid rgba(42, 35, 29, 0.16);
+  }
+  .swatch-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .swatch-name {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .swatch-hex {
+    font-size: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--ink-soft);
+  }
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .note-box {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 8px 11px;
+    height: 100%;
+  }
+  .note-box h3 {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sea-deep);
+    margin-bottom: 4px;
+  }
+  .note-box p {
+    font-size: 11px;
+    line-height: 1.44;
+    color: var(--ink-soft);
+  }
+  .note-box strong {
+    color: var(--ink);
+  }
+  .note-box code {
+    font-size: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--ink);
+  }
+
+  /* ================= 1, 3, 5. VISUALS BAND ================= */
+  .visuals-band {
+    display: grid;
+    grid-template-columns: 576px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .plate-wrap {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 7px;
+    display: inline-block;
+    box-shadow: 0 8px 24px rgba(42, 35, 29, 0.08);
+  }
+  .plate-wrap svg {
+    display: block;
+    border-radius: 4px;
+  }
+  .plate-caption {
+    margin-top: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    font-family: var(--serif);
+    font-style: italic;
+  }
+  .plate-caption strong {
+    font-style: normal;
+    font-family: var(--ui);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sea-deep);
+  }
+
+  .right-visuals {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* 3. Mini Map */
+  .map-row {
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .map-frame {
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--surface);
+    padding: 5px;
+    flex-shrink: 0;
+    box-shadow: 0 5px 16px rgba(42, 35, 29, 0.06);
+  }
+  .map-frame svg {
+    display: block;
+    border-radius: 4px;
+  }
+
+  .map-meta {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .map-meta-kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--sea-deep);
+  }
+  .map-meta-place {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cert-badge {
+    font-family: var(--ui);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--terracotta);
+    background: rgba(168, 74, 50, 0.11);
+    border: 1px solid rgba(168, 74, 50, 0.24);
+    border-radius: 4px;
+    padding: 2px 7px;
+  }
+  .map-route-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 9px 0;
+    padding: 9px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    color: var(--ink);
+  }
+  .legend-line {
+    width: 34px;
+    height: 10px;
+    flex-shrink: 0;
+  }
+  .map-meta-note {
+    font-size: 11px;
+    line-height: 1.46;
+    color: var(--ink-soft);
+  }
+
+  /* 5. Unified 8 Icons Panel */
+  .icons-panel {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .icons-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+  }
+  .icon-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 4px 8px;
+    border-radius: 6px;
+    background: var(--paper);
+    border: 1px solid rgba(226, 216, 199, 0.85);
+    position: relative;
+  }
+  .icon-cell.active {
+    background: rgba(168, 74, 50, 0.08);
+    border-color: rgba(168, 74, 50, 0.34);
+  }
+  .icon-cell.active span {
+    color: var(--terracotta);
+    font-weight: 700;
+  }
+  .icon-cell svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+  }
+  .icon-cell span {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  /* Night icon strip proving day/night unity */
+  .icons-night-strip {
+    background: var(--night-bg);
+    border: 1px solid var(--night-rule);
+    border-radius: 6px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .icons-night-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--night-accent);
+    white-space: nowrap;
+  }
+  .icons-night-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .icons-night-row svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+  }
+
+  .icons-footnote {
+    font-size: 11px;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ================= 2 & 6. READING BLOCKS (660px DAY & NIGHT) ================= */
+  .dual-660-band {
+    display: grid;
+    grid-template-columns: 660px 660px;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .reading-block {
+    width: 660px;
+    padding: 24px 30px 22px;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Clean flat reading paper — NO texture noise behind body scripture */
+  .reading-block.day {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    box-shadow: 0 6px 18px rgba(42, 35, 29, 0.05);
+  }
+  .reading-block.day::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--sea-deep), var(--ochre), var(--terracotta));
+    opacity: 0.85;
+  }
+
+  .reading-block.night {
+    background: var(--night-bg);
+    color: var(--night-ink);
+    border: 1px solid var(--night-rule);
+    box-shadow: 0 4px 14px rgba(10, 8, 6, 0.22);
+  }
+  .reading-block.night::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--night-sea), var(--night-accent), var(--night-terra));
+    opacity: 0.7;
+  }
+
+  .rb-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .night .rb-top {
+    border-bottom-color: var(--night-rule);
+  }
+
+  .rb-kicker {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--sea-deep);
+  }
+  .night .rb-kicker {
+    color: var(--night-sea);
+  }
+
+  .rb-ref {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .rb-title {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+  }
+
+  .rb-route {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 7px;
+    margin-bottom: 16px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    padding: 4px 11px;
+    border-radius: 5px;
+    background: rgba(201, 149, 70, 0.12);
+    border: 1px solid rgba(201, 149, 70, 0.24);
+  }
+  .night .rb-route {
+    color: var(--night-soft);
+    background: var(--night-surface);
+    border-color: var(--night-rule);
+  }
+  .rb-route .dot-cert {
+    color: var(--terracotta);
+    font-weight: 700;
+  }
+  .night .rb-route .dot-cert {
+    color: var(--night-accent);
+  }
+
+  .scripture-body {
+    font-family: var(--serif);
+    font-size: 17.5px;
+    line-height: 1.66;
+  }
+  .scripture-body p {
+    margin-bottom: 10px;
+  }
+  .scripture-body p:last-child {
+    margin-bottom: 0;
+  }
+  /* High-contrast verse numbers: terracotta by day (5.65:1), warm brass by night (9.2:1) */
+  .vnum {
+    font-family: var(--ui);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--terracotta);
+    vertical-align: 0.34em;
+    margin-right: 6px;
+  }
+  .night .vnum {
+    color: var(--night-accent);
+  }
+
+  .contrast-pill {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--night-surface);
+    color: var(--night-accent);
+    border: 1px solid var(--night-rule);
+  }
+
+  /* ================= 4 & 6. CONTINUE READING CARDS ================= */
+  .continue-card {
+    width: 660px;
+    display: flex;
+    gap: 20px;
+    padding: 16px 18px;
+    border-radius: 10px;
+    align-items: center;
+    position: relative;
+  }
+
+  .continue-card.day {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    box-shadow: 0 6px 18px rgba(42, 35, 29, 0.06);
+  }
+  .continue-card.night {
+    background: var(--night-bg);
+    border: 1px solid var(--night-rule);
+    color: var(--night-ink);
+    box-shadow: 0 4px 12px rgba(10, 8, 6, 0.22);
+  }
+
+  .cc-thumb {
+    width: 196px;
+    height: 147px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    padding: 3px;
+    background: var(--paper);
+    overflow: hidden;
+  }
+  /* Soft warm charcoal mat in night mode — no harsh white border */
+  .night .cc-thumb {
+    border-color: var(--night-rule);
+    background: var(--night-surface);
+  }
+  .cc-thumb svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 4px;
+  }
+
+  .cc-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 140px;
+  }
+  .cc-meta {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sea-deep);
+  }
+  .night .cc-meta {
+    color: var(--night-sea);
+  }
+  .cc-title {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-top: 3px;
+  }
+  .cc-sub {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+  .night .cc-sub {
+    color: var(--night-soft);
+  }
+
+  .cc-progress-wrap {
+    margin: 10px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cc-track {
+    flex: 1;
+    height: 5px;
+    border-radius: 4px;
+    background: rgba(201, 149, 70, 0.22);
+    overflow: hidden;
+  }
+  .night .cc-track {
+    background: var(--night-surface);
+  }
+  .cc-fill {
+    height: 100%;
+    width: 61.7%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--sea-deep), var(--ochre));
+  }
+  .night .cc-fill {
+    background: linear-gradient(90deg, var(--night-sea), var(--night-accent));
+  }
+  .cc-pct {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .night .cc-pct {
+    color: var(--night-soft);
+  }
+
+  .cc-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  /* Day button: deep sea indigo (8.8:1); Night button: warm antique brass (7.85:1) */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-family: var(--ui);
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--sea-deep);
+    color: #FFFDF9;
+    text-decoration: none;
+  }
+  .night .btn-primary {
+    background: var(--night-accent);
+    color: #1A1714;
+  }
+  .cc-book-tag {
+    font-family: var(--serif);
+    font-size: 12px;
+    font-style: italic;
+    color: var(--ink-muted);
+  }
+  .night .cc-book-tag {
+    color: var(--night-soft);
+  }
+
+  /* ================= FOOTER ================= */
+  .review-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--rule);
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--ink-soft);
+  }
+  .review-footer strong {
+    color: var(--sea-deep);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 10px;
+  }
+  .criteria-list {
+    display: flex;
+    gap: 14px;
+  }
+  .criteria-list span::before {
+    content: "● ";
+    color: var(--ochre);
+    font-size: 9px;
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- Restrained ambient watercolor corner washes on the exhibition sheet backdrop -->
+  <svg class="sheet-ambient" width="1440" height="1700" viewBox="0 0 1440 1700" aria-hidden="true">
+    <defs>
+      <radialGradient id="sheet-ochre" cx="8%" cy="4%" r="30%">
+        <stop offset="0%" stop-color="#DFB772" stop-opacity="0.14"/>
+        <stop offset="100%" stop-color="#FAF6EE" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="sheet-sea" cx="94%" cy="18%" r="28%">
+        <stop offset="0%" stop-color="#4B7E94" stop-opacity="0.09"/>
+        <stop offset="100%" stop-color="#FAF6EE" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1440" height="1700" fill="url(#sheet-ochre)"/>
+    <rect width="1440" height="1700" fill="url(#sheet-sea)"/>
+  </svg>
+
+  <!-- ==================== HEADER: STYLE SPEC, PALETTE & NOTES ==================== -->
+  <header class="band header-band">
+    <div class="header-top">
+      <div>
+        <div class="style-eyebrow">Vòng lai phong cách · Hình khối Tối giản × Ánh sáng &amp; Chất giấy Màu nước</div>
+        <h1 class="style-title">Mảng phẳng Màu nước<span class="style-subtitle">— Crisp Wash Editorial</span></h1>
+        <div class="mood-row">
+          <span class="mood-chip">Trang nghiêm</span>
+          <span class="mood-chip warm">Ấm áp</span>
+          <span class="mood-chip gold">Sáng rõ</span>
+        </div>
+      </div>
+
+      <div class="font-pair-box">
+        <div class="font-sample">
+          <span class="role">Chữ đọc &amp; Tựa sự kiện</span>
+          <span class="spec-serif">Literata — Truyền Thống 1925</span>
+          <span class="stack">'Literata', Georgia, serif</span>
+        </div>
+        <div class="font-sample">
+          <span class="role">Nhãn &amp; Điều hướng</span>
+          <span class="spec-ui">Inter — Chặng đường · Chỉ mục</span>
+          <span class="stack">'Inter', system-ui, sans-serif</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-meta-grid">
+      <div>
+        <div class="comp-label"><span class="tag-num">MÀU</span> Bảng màu 8 ô (hạ bão hòa · ngà sáng, chàm biển, đất nung &amp; vàng đồng)</div>
+        <div class="swatches-grid">
+          <div class="swatch"><div class="swatch-chip" style="background:#FAF6EE"></div><div class="swatch-info"><span class="swatch-name">Giấy ngà sáng</span><span class="swatch-hex">#FAF6EE</span></div></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#FFFDF9"></div><div class="swatch-info"><span class="swatch-name">Mặt trang đọc</span><span class="swatch-hex">#FFFDF9</span></div></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#2A231D"></div><div class="swatch-info"><span class="swatch-name">Mực nâu trầm</span><span class="swatch-hex">#2A231D</span></div></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#224E66"></div><div class="swatch-info"><span class="swatch-name">Lam chàm biển</span><span class="swatch-hex">#224E66</span></div></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#4B7E94"></div><div class="swatch-info"><span class="swatch-name">Lam loang sáng</span><span class="swatch-hex">#4B7E94</span></div></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#A84A32"></div><div class="swatch-info"><span class="swatch-name">Đất nung trầm</span><span class="swatch-hex">#A84A32</span></div></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#C99546"></div><div class="swatch-info"><span class="swatch-name">Hoàng thổ cát</span><span class="swatch-hex">#C99546</span></div></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#1A1714"></div><div class="swatch-info"><span class="swatch-name">Đêm đèn dầu</span><span class="swatch-hex">#1A1714</span></div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="comp-label"><span class="tag-num">KỸ THUẬT</span> Ghi chú triển khai</div>
+        <div class="notes-grid">
+          <div class="note-box">
+            <h3>Chi phí 34 tranh &amp; 5 sách</h3>
+            <p><strong>2–3,5 giờ/tranh</strong> nhờ tái dùng thư viện bóng người phẳng, khuôn địa hình và lớp màu nước nền trời–nước. 34 tranh Xuất: <strong>~70–120 giờ</strong>; 200 tranh 5 sách: <strong>~450–650 giờ</strong>. Vẽ thử 5 cảnh để khóa thư viện trước khi nhân rộng.</p>
+          </div>
+          <div class="note-box">
+            <h3>Thư viện cần dùng</h3>
+            <p><strong>Không cần thư viện JS.</strong> Bản mẫu dùng hoàn toàn SVG tĩnh + CSS. Khi lên sản phẩm, xuất tranh ngày &amp; đêm sang WebP/AVIF (tránh chạy <code>feTurbulence</code> thời gian thực trên di động); giữ bản đồ và 8 biểu tượng là SVG inline.</p>
+          </div>
+          <div class="note-box">
+            <h3>Rủi ro khi đọc lâu</h3>
+            <p>Vân giấy phủ sau chữ làm giảm độ sắc; tranh sáng gây chói ban đêm. <strong>Khắc phục:</strong> giữ nền chữ phẳng sạch tuyệt đối; tách bản tranh đêm riêng hạ sáng ~25%; chữ đêm <code>#ECE4D6</code> trên <code>#1A1714</code> đạt <strong>14,1:1</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 01. ARTWORK + 03. MAP + 05. ICONS ==================== -->
+  <section class="band visuals-band">
+
+    <!-- 01. HYBRID MASTERPIECE ILLUSTRATION 560 x 420 -->
+    <div>
+      <div class="comp-label"><span class="tag-num">01</span> Tranh sự kiện 21 "Vượt Biển Đỏ" (Xuất 14) · <span class="tag-accent">560 × 420 (4:3)</span></div>
+      <div class="plate-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" viewBox="0 0 560 420" role="img" aria-label="Tranh mảng phẳng màu nước Vượt Biển Đỏ: Môi-se trùm khăn tối màu giơ gậy, dân Y-sơ-ra-ên đi trên đất khô giữa hai bức tường nước chàm loang sáng, trụ mây và trụ lửa rõ ranh giới phía xa">
+          <defs>
+            <!-- Subtle cold-press cotton paper tooth (applied ONLY inside sky, water & sand) -->
+            <filter id="wc-grain" x="0%" y="0%" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.64" numOctaves="3" seed="11" result="noise"/>
+              <feDiffuseLighting in="noise" lighting-color="#FFFDF8" surfaceScale="0.85">
+                <feDistantLight azimuth="46" elevation="62"/>
+              </feDiffuseLighting>
+            </filter>
+
+            <!-- Soft watercolor bloom: RESTRICTED strictly to background sky wash & ambient light halo -->
+            <filter id="wc-sky-wash" x="-12%" y="-12%" width="124%" height="124%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.019" numOctaves="3" seed="7" result="t"/>
+              <feDisplacementMap in="SourceGraphic" in2="t" scale="7.5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+              <feGaussianBlur in="d" stdDeviation="2.4"/>
+            </filter>
+
+            <!-- Soft internal pigment blur for translucent water depth (clipped inside crisp wave shapes!) -->
+            <filter id="wc-inner-glaze" x="-8%" y="-8%" width="116%" height="116%">
+              <feGaussianBlur stdDeviation="2.6"/>
+            </filter>
+
+            <!-- Clean crisp art viewport clip -->
+            <clipPath id="plate-clip">
+              <rect x="10" y="10" width="540" height="400" rx="3"/>
+            </clipPath>
+
+            <!-- Crisp outer silhouettes for left & right water walls (to hold internal watercolor glazes cleanly) -->
+            <clipPath id="wave-left-clip">
+              <path d="M10,20 C76,22 126,42 158,92 C182,130 166,174 206,204 L238,224 L82,410 L10,410 Z"/>
+            </clipPath>
+            <clipPath id="wave-right-clip">
+              <path d="M550,12 C480,16 426,38 392,90 C366,130 384,174 342,204 L306,224 L478,410 L550,410 Z"/>
+            </clipPath>
+
+            <!-- DAY GRADIENTS (Desaturated, sacred, warm light + deep sea blue) -->
+            <linearGradient id="sky-day" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#385269"/>
+              <stop offset="34%" stop-color="#6F8C9E"/>
+              <stop offset="68%" stop-color="#DEB983"/>
+              <stop offset="100%" stop-color="#F6E5C1"/>
+            </linearGradient>
+
+            <radialGradient id="halo-day" cx="50%" cy="68%" r="54%">
+              <stop offset="0%" stop-color="#FFF7DF" stop-opacity="0.92"/>
+              <stop offset="36%" stop-color="#E8BE73" stop-opacity="0.62"/>
+              <stop offset="72%" stop-color="#C97C56" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="#C97C56" stop-opacity="0"/>
+            </radialGradient>
+
+            <linearGradient id="water-wall-l" x1="0" y1="0.1" x2="1" y2="0.65">
+              <stop offset="0%" stop-color="#17384E"/>
+              <stop offset="48%" stop-color="#224E66"/>
+              <stop offset="84%" stop-color="#43768C"/>
+              <stop offset="100%" stop-color="#76A6B2"/>
+            </linearGradient>
+
+            <linearGradient id="water-wall-r" x1="1" y1="0.1" x2="0" y2="0.65">
+              <stop offset="0%" stop-color="#153449"/>
+              <stop offset="48%" stop-color="#224E66"/>
+              <stop offset="84%" stop-color="#43768C"/>
+              <stop offset="100%" stop-color="#76A6B2"/>
+            </linearGradient>
+
+            <linearGradient id="sand-day" x1="0.5" y1="0" x2="0.5" y2="1">
+              <stop offset="0%" stop-color="#F4E2B8"/>
+              <stop offset="38%" stop-color="#E4C694"/>
+              <stop offset="76%" stop-color="#D2AB77"/>
+              <stop offset="100%" stop-color="#BE9260"/>
+            </linearGradient>
+
+            <linearGradient id="fire-outer-day" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#A84329"/>
+              <stop offset="52%" stop-color="#C55B34"/>
+              <stop offset="100%" stop-color="#D9873E"/>
+            </linearGradient>
+
+            <linearGradient id="fire-mid-day" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#D47B38"/>
+              <stop offset="65%" stop-color="#E5B15B"/>
+              <stop offset="100%" stop-color="#F6DE9D"/>
+            </linearGradient>
+
+            <!-- Reusable flat-silhouette Israelite templates (zero face detail, scalable library for 200+ plates) -->
+            <g id="fig-a">
+              <path d="M-7,-2 L-28,9 L-14,9 L7,-1 Z" fill="#254459" opacity="0.28"/>
+              <path d="M-4,-11 V0 H-1.5 L0,-8 L3.5,-1 L6,-2.5 L3.5,-14 Z" fill="#2A231D"/>
+              <circle cx="0" cy="-37" r="4.8" fill="#2A231D"/>
+              <path d="M-5.5,-32 Q0,-36 5.5,-32 L9,-17 L6,-17.5 L9.5,-5 H-9 L-6,-18.5 L-10,-13 Z" fill="#224054"/>
+              <path d="M-4.5,-37 Q-2.5,-44 4.8,-39 L5.5,-33 L-1,-29 L-6.5,-20 Z" fill="#D5B278"/>
+            </g>
+            <g id="fig-b">
+              <path d="M-7,-2 L-28,9 L-14,9 L7,-1 Z" fill="#254459" opacity="0.28"/>
+              <path d="M-4,-11 V0 H-1.5 L0,-8 L3.5,-1 L6,-2.5 L3.5,-14 Z" fill="#2A231D"/>
+              <circle cx="0" cy="-37" r="4.8" fill="#2A231D"/>
+              <path d="M-5.5,-32 Q0,-36 5.5,-32 L9,-17 L6,-17.5 L9.5,-5 H-9 L-6,-18.5 L-10,-13 Z" fill="#8E422E"/>
+              <path d="M-4.5,-37 Q-2.5,-44 4.8,-39 L5.5,-33 L-1,-29 L-6.5,-20 Z" fill="#E4D3B2"/>
+              <line x1="9.5" y1="-34" x2="8.5" y2="0" stroke="#2A231D" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+            <g id="fig-c">
+              <path d="M-7,-2 L-26,9 L-13,9 L6,-1 Z" fill="#254459" opacity="0.28"/>
+              <path d="M-4,-11 V0 H-1.5 L0,-8 L3.5,-1 L6,-2.5 L3.5,-14 Z" fill="#2A231D"/>
+              <circle cx="0" cy="-37" r="4.6" fill="#2A231D"/>
+              <path d="M-5.5,-32 Q0,-36 5.5,-32 L8.5,-17 L6,-17.5 L9,-5 H-8.5 L-6,-18.5 L-9.5,-13 Z" fill="#4C584D"/>
+              <path d="M-4.5,-37 Q-2.5,-44 4.8,-39 L5.5,-33 L-1,-29 L-6,-20 Z" fill="#C99546"/>
+              <path d="M-7.5,-46 H7.5 L5,-41 H-5 Z" fill="#A86D3A"/>
+            </g>
+          </defs>
+
+          <!-- MASTER DAY PLATE GROUP (reused via <use> in Day Continue Card) -->
+          <g id="plate-day">
+            <!-- Warm ivory bookplate paper border -->
+            <rect width="560" height="420" fill="#FAF6EE"/>
+
+            <g clip-path="url(#plate-clip)">
+              <!-- ===== 1. WATERCOLOR SKY & SACRED DAWN LIGHT ===== -->
+              <rect x="10" y="10" width="540" height="232" fill="url(#sky-day)"/>
+
+              <!-- Soft wet-on-wet sky cloud washes framing upper corners -->
+              <g filter="url(#wc-sky-wash)" style="mix-blend-mode:multiply">
+                <path d="M10,10 H218 C192,46 156,70 112,86 C72,100 38,108 10,122 Z" fill="#2B4358" opacity="0.44"/>
+                <path d="M550,10 H336 C366,46 404,70 448,86 C488,100 520,108 550,120 Z" fill="#2B4358" opacity="0.42"/>
+                <ellipse cx="182" cy="108" rx="68" ry="20" fill="#BA6B49" opacity="0.26"/>
+                <ellipse cx="364" cy="104" rx="72" ry="20" fill="#BA6B49" opacity="0.24"/>
+              </g>
+
+              <!-- Radiant watercolor light halo behind the horizon opening -->
+              <ellipse cx="272" cy="194" rx="185" ry="132" fill="url(#halo-day)" filter="url(#wc-sky-wash)"/>
+
+              <!-- Subtle translucent shafts of golden dawn light -->
+              <g opacity="0.24" filter="url(#wc-sky-wash)">
+                <polygon points="270,218 168,10 210,10" fill="#FFF7DF"/>
+                <polygon points="272,218 242,10 302,10" fill="#FFF9E8"/>
+                <polygon points="274,218 334,10 378,10" fill="#FFF7DF"/>
+              </g>
+
+              <!-- ===== 2. PILLAR OF CLOUD (UPPER) & PILLAR OF FIRE (LOWER) — CRISP BOUNDARIES ===== -->
+              <!-- Upper Pillar of Cloud: clearly sculpted billowing column with crisp lit/shaded planes -->
+              <g>
+                <!-- Crisp cloud silhouette base -->
+                <path d="M242,10 H306 C324,18 332,36 318,52 C334,64 330,86 310,94 C318,106 310,120 296,124 H246 C232,118 226,104 236,92 C218,82 216,60 232,48 C220,34 226,16 242,10 Z"
+                      fill="#F3E8D1"/>
+                <!-- Cool slate-blue shadow side on right of cloud for crisp depth -->
+                <path d="M276,10 H306 C324,18 332,36 318,52 C334,64 330,86 310,94 C318,106 310,120 296,124 H270 C282,106 286,86 278,68 C288,48 286,26 276,10 Z"
+                      fill="#7D93A6" opacity="0.58"/>
+                <!-- Warm golden underside bounce light where fire meets cloud -->
+                <path d="M238,108 C252,116 272,116 296,112 C304,118 300,124 294,124 H248 C238,122 234,115 238,108 Z"
+                      fill="#E5B76E" opacity="0.72"/>
+                <!-- Subtle crisp cloud contour line separating cloud from sky -->
+                <path d="M242,10 C226,16 220,34 232,48 C216,60 218,82 236,92 C226,104 232,118 246,124 M306,10 C324,18 332,36 318,52 C334,64 330,86 310,94 C318,106 310,120 296,124"
+                      fill="none" stroke="#62788C" stroke-width="0.9" stroke-opacity="0.45"/>
+              </g>
+
+              <!-- Lower Pillar of Fire: distinct, sharp vertical flame descending from cloud to dry seabed -->
+              <g>
+                <!-- Soft warm watercolor glow strictly behind fire -->
+                <ellipse cx="271" cy="176" rx="46" ry="54" fill="#E39D4D" opacity="0.34" filter="url(#wc-sky-wash)"/>
+                <!-- Outer sacred terracotta flame silhouette (crisp flat geometry) -->
+                <path d="M248,225 C234,196 254,178 242,140 C252,146 256,158 256,164 C264,138 250,116 271,94 C284,114 276,138 284,160 C292,152 296,144 299,136 C304,170 284,192 294,225 Z"
+                      fill="url(#fire-outer-day)"/>
+                <!-- Middle amber-gold flame plane -->
+                <path d="M256,225 C246,200 264,186 256,162 C264,166 266,174 266,178 C272,156 264,136 272,118 C282,138 274,164 282,184 C286,198 280,210 286,225 Z"
+                      fill="url(#fire-mid-day)"/>
+                <!-- Luminous ivory-gold heart -->
+                <path d="M263,225 C259,206 268,192 271,168 C276,190 279,208 278,225 Z"
+                      fill="#FAF0D2"/>
+              </g>
+
+              <!-- ===== 3. LEFT TOWERING WALL OF WATER (CRISP SHAPES + INTERNAL WATERCOLOR GLAZE) ===== -->
+              <g clip-path="url(#wave-left-clip)">
+                <!-- Base luminous watercolor sea gradient -->
+                <rect x="10" y="16" width="234" height="394" fill="url(#water-wall-l)"/>
+
+                <!-- Translucent watercolor pigment pools inside the crisp wave silhouette -->
+                <g filter="url(#wc-inner-glaze)">
+                  <ellipse cx="64" cy="240" rx="84" ry="126" fill="#10293B" opacity="0.46" style="mix-blend-mode:multiply"/>
+                  <ellipse cx="146" cy="110" rx="68" ry="44" fill="#82B6BE" opacity="0.44"/>
+                  <ellipse cx="198" cy="196" rx="46" ry="38" fill="#E5C082" opacity="0.28"/>
+                </g>
+
+                <!-- Crisp layered flat-geometric wave tiers (inspired by toi-gian) -->
+                <g>
+                  <!-- Tier 1 (highest crest) -->
+                  <path d="M-12,18 C62,24 108,32 146,88 C174,130 154,174 228,226 L-12,350 Z" fill="#1A4158" opacity="0.86"/>
+                  <path d="M-8,44 C78,26 122,52 146,118 C164,168 182,198 214,224 C150,198 124,154 108,118 C82,78 36,78 -8,104 Z" fill="#2B617A"/>
+                  <path d="M-12,18 C62,24 108,32 146,88 C158,108 160,130 156,148 C142,102 122,82 94,68 L108,80 C52,48 14,50 -12,64 Z" fill="#528A9E"/>
+                  <path d="M-12,18 C62,24 108,32 146,88 C110,46 66,44 26,48 L48,40 L-12,44 Z" fill="#EFE9DB"/>
+
+                  <!-- Tier 2 -->
+                  <g transform="translate(14, 62) scale(0.89)">
+                    <path d="M-12,18 C62,24 108,32 146,88 C174,130 154,174 228,226 L-12,350 Z" fill="#16374D" opacity="0.92"/>
+                    <path d="M-8,44 C78,26 122,52 146,118 C164,168 182,198 214,224 C150,198 124,154 108,118 C82,78 36,78 -8,104 Z" fill="#265870"/>
+                    <path d="M-12,18 C62,24 108,32 146,88 C158,108 160,130 156,148 C142,102 122,82 94,68 L108,80 C52,48 14,50 -12,64 Z" fill="#4B8296"/>
+                    <path d="M-12,18 C62,24 108,32 146,88 C110,46 66,44 26,48 L48,40 L-12,44 Z" fill="#E8E1D0" opacity="0.92"/>
+                  </g>
+
+                  <!-- Tier 3 -->
+                  <g transform="translate(-14, 128) scale(0.79)">
+                    <path d="M-12,18 C62,24 108,32 146,88 C174,130 154,174 228,226 L-12,350 Z" fill="#143247"/>
+                    <path d="M-8,44 C78,26 122,52 146,118 C164,168 182,198 214,224 C150,198 124,154 108,118 C82,78 36,78 -8,104 Z" fill="#214E66"/>
+                    <path d="M-12,18 C62,24 108,32 146,88 C158,108 160,130 156,148 C142,102 122,82 94,68 L108,80 C52,48 14,50 -12,64 Z" fill="#42778C"/>
+                    <path d="M-12,18 C62,24 108,32 146,88 C110,46 66,44 26,48 L48,40 L-12,44 Z" fill="#E5DEC9" opacity="0.88"/>
+                  </g>
+
+                  <!-- Tier 4 (foreground lower left curl) -->
+                  <g transform="translate(-6, 196) scale(0.68)">
+                    <path d="M-12,18 C62,24 108,32 146,88 C174,130 154,174 228,226 L-12,350 Z" fill="#122C3F"/>
+                    <path d="M-8,44 C78,26 122,52 146,118 C164,168 182,198 214,224 C150,198 124,154 108,118 C82,78 36,78 -8,104 Z" fill="#1E475E"/>
+                    <path d="M-12,18 C62,24 108,32 146,88 C110,46 66,44 26,48 L48,40 L-12,44 Z" fill="#DDD5C0" opacity="0.84"/>
+                  </g>
+                </g>
+
+                <!-- Sunlit watercolor warmth brushing inner crest -->
+                <path d="M126,56 C158,92 174,138 192,188 L226,220 L182,226 C156,174 142,118 112,68 Z"
+                      fill="#E8C688" opacity="0.18" filter="url(#wc-inner-glaze)"/>
+              </g>
+
+              <!-- Subtle crisp spray dots left -->
+              <g fill="#F4EFE2" opacity="0.82">
+                <circle cx="146" cy="54" r="2.2"/><circle cx="170" cy="86" r="1.8"/>
+                <circle cx="182" cy="126" r="1.5"/><circle cx="156" cy="68" r="1.3"/>
+              </g>
+
+              <!-- ===== 4. RIGHT TOWERING WALL OF WATER (CRISP SHAPES + INTERNAL WATERCOLOR GLAZE) ===== -->
+              <g clip-path="url(#wave-right-clip)">
+                <rect x="302" y="10" width="248" height="400" fill="url(#water-wall-r)"/>
+
+                <g filter="url(#wc-inner-glaze)">
+                  <ellipse cx="496" cy="242" rx="86" ry="126" fill="#0F2738" opacity="0.46" style="mix-blend-mode:multiply"/>
+                  <ellipse cx="408" cy="104" rx="68" ry="44" fill="#82B6BE" opacity="0.44"/>
+                  <ellipse cx="352" cy="196" rx="46" ry="38" fill="#E5C082" opacity="0.28"/>
+                </g>
+
+                <g transform="translate(560, 0) scale(-1, 1)">
+                  <!-- Tier 1 -->
+                  <path d="M-14,12 C64,18 112,28 152,86 C182,130 160,174 236,226 L-14,354 Z" fill="#193F56" opacity="0.86"/>
+                  <path d="M-10,38 C80,22 126,50 152,116 C170,168 188,198 220,224 C156,198 128,154 112,118 C86,76 38,76 -10,102 Z" fill="#2B617A"/>
+                  <path d="M-14,12 C64,18 112,28 152,86 C164,106 166,128 162,146 C148,100 126,80 98,66 L112,78 C54,44 14,46 -14,60 Z" fill="#528A9E"/>
+                  <path d="M-14,12 C64,18 112,28 152,86 C114,42 68,40 28,44 L50,36 L-14,40 Z" fill="#EFE9DB"/>
+
+                  <!-- Tier 2 -->
+                  <g transform="translate(12, 60) scale(0.9)">
+                    <path d="M-14,12 C64,18 112,28 152,86 C182,130 160,174 236,226 L-14,354 Z" fill="#15354B" opacity="0.92"/>
+                    <path d="M-10,38 C80,22 126,50 152,116 C170,168 188,198 220,224 C156,198 128,154 112,118 C86,76 38,76 -10,102 Z" fill="#265870"/>
+                    <path d="M-14,12 C64,18 112,28 152,86 C164,106 166,128 162,146 C148,100 126,80 98,66 L112,78 C54,44 14,46 -14,60 Z" fill="#4B8296"/>
+                    <path d="M-14,12 C64,18 112,28 152,86 C114,42 68,40 28,44 L50,36 L-14,40 Z" fill="#E8E1D0" opacity="0.92"/>
+                  </g>
+
+                  <!-- Tier 3 -->
+                  <g transform="translate(-16, 128) scale(0.8)">
+                    <path d="M-14,12 C64,18 112,28 152,86 C182,130 160,174 236,226 L-14,354 Z" fill="#133045"/>
+                    <path d="M-10,38 C80,22 126,50 152,116 C170,168 188,198 220,224 C156,198 128,154 112,118 C86,76 38,76 -10,102 Z" fill="#214E66"/>
+                    <path d="M-14,12 C64,18 112,28 152,86 C164,106 166,128 162,146 C148,100 126,80 98,66 L112,78 C54,44 14,46 -14,60 Z" fill="#42778C"/>
+                    <path d="M-14,12 C64,18 112,28 152,86 C114,42 68,40 28,44 L50,36 L-14,40 Z" fill="#E5DEC9" opacity="0.88"/>
+                  </g>
+
+                  <!-- Tier 4 -->
+                  <g transform="translate(-6, 198) scale(0.68)">
+                    <path d="M-14,12 C64,18 112,28 152,86 C182,130 160,174 236,226 L-14,354 Z" fill="#112A3D"/>
+                    <path d="M-10,38 C80,22 126,50 152,116 C170,168 188,198 220,224 C156,198 128,154 112,118 C86,76 38,76 -10,102 Z" fill="#1E475E"/>
+                    <path d="M-14,12 C64,18 112,28 152,86 C114,42 68,40 28,44 L50,36 L-14,40 Z" fill="#DDD5C0" opacity="0.84"/>
+                  </g>
+                </g>
+
+                <path d="M430,52 C398,90 380,136 360,188 L324,220 L372,226 C398,174 414,116 446,64 Z"
+                      fill="#E8C688" opacity="0.18" filter="url(#wc-inner-glaze)"/>
+              </g>
+
+              <!-- Subtle crisp spray dots right -->
+              <g fill="#F4EFE2" opacity="0.82">
+                <circle cx="404" cy="48" r="2.2"/><circle cx="380" cy="82" r="1.8"/>
+                <circle cx="366" cy="124" r="1.5"/><circle cx="394" cy="64" r="1.3"/>
+              </g>
+
+              <!-- ===== 5. DRY SEABED CORRIDOR ===== -->
+              <path d="M236,222 H306 L362,256 L414,274 L490,328 L550,350 V410 H10 V356 L106,318 L170,262 L206,250 Z" fill="url(#sand-day)"/>
+
+              <!-- Flanking cool wall shadows grounding both water walls onto dry ground -->
+              <path d="M236,222 L92,410 H10 V356 L106,318 L170,262 L206,250 Z" fill="#2A4E66" opacity="0.22" style="mix-blend-mode:multiply"/>
+              <path d="M306,222 L462,410 H550 V350 L490,328 L414,274 L362,256 Z" fill="#2A4E66" opacity="0.2" style="mix-blend-mode:multiply"/>
+
+              <!-- Central sunlit reflection corridor from Pillar of Fire -->
+              <polygon points="260,222 284,222 332,410 170,410" fill="#FAF0D4" opacity="0.58"/>
+
+              <!-- Subtle mist ribbon at water wall feet -->
+              <g opacity="0.46" filter="url(#wc-inner-glaze)">
+                <path d="M236,222 L100,378 L86,374 L228,220 Z" fill="#FAF5E8"/>
+                <path d="M306,222 L434,368 L448,362 L314,220 Z" fill="#FAF5E8"/>
+              </g>
+
+              <!-- Minimalist dry-earth pebbles / ripples -->
+              <g fill="#A67E53" opacity="0.34">
+                <ellipse cx="192" cy="364" rx="10" ry="3.2"/>
+                <ellipse cx="292" cy="382" rx="12" ry="3.5"/>
+                <ellipse cx="238" cy="396" rx="8" ry="2.6"/>
+              </g>
+
+              <!-- Distant pursuing Egyptian chariots & spears far back near horizon (verse 23) -->
+              <g fill="#3E3C42" stroke="#3E3C42" opacity="0.44">
+                <circle cx="294" cy="220" r="2.2" fill="none" stroke-width="0.9"/>
+                <path d="M291,219 L292,214 L297,215 L297,219 Z" stroke="none"/>
+                <line x1="294" y1="214" x2="293" y2="205" stroke-width="0.75"/>
+                <circle cx="305" cy="220" r="2" fill="none" stroke-width="0.85"/>
+                <line x1="305" y1="215" x2="306" y2="206" stroke-width="0.7"/>
+                <line x1="311" y1="220" x2="312" y2="209" stroke-width="0.65"/>
+              </g>
+
+              <!-- ===== 6. ISRAELITES CROSSING (CRISP FLAT SILHOUETTES IN PERSPECTIVE) ===== -->
+              <g>
+                <!-- Far horizon ribbon -->
+                <use href="#fig-a" transform="translate(260, 229) scale(0.14)"/>
+                <use href="#fig-b" transform="translate(274, 230) scale(0.15)"/>
+                <use href="#fig-c" transform="translate(248, 231) scale(0.16)"/>
+                <use href="#fig-a" transform="translate(282, 232) scale(0.17)"/>
+                <use href="#fig-b" transform="translate(256, 234) scale(0.19)"/>
+                <use href="#fig-c" transform="translate(268, 236) scale(0.21)"/>
+                <use href="#fig-a" transform="translate(240, 239) scale(0.24)"/>
+                <use href="#fig-b" transform="translate(286, 241) scale(0.26)"/>
+                <use href="#fig-c" transform="translate(260, 244) scale(0.29)"/>
+                <use href="#fig-a" transform="translate(230, 248) scale(0.33)"/>
+                <use href="#fig-b" transform="translate(294, 250) scale(0.36)"/>
+                <use href="#fig-c" transform="translate(248, 254) scale(0.40)"/>
+                <use href="#fig-a" transform="translate(276, 258) scale(0.45)"/>
+                <use href="#fig-b" transform="translate(220, 263) scale(0.50)"/>
+                <use href="#fig-c" transform="translate(302, 267) scale(0.56)"/>
+                <use href="#fig-a" transform="translate(258, 273) scale(0.62)"/>
+                <use href="#fig-b" transform="translate(208, 281) scale(0.72)"/>
+                <use href="#fig-c" transform="translate(284, 287) scale(0.80)"/>
+                <use href="#fig-a" transform="translate(182, 298) scale(0.95)"/>
+                <use href="#fig-b" transform="translate(240, 309) scale(1.12)"/>
+                <use href="#fig-c" transform="translate(216, 314) scale(0.72)"/>
+                <use href="#fig-a" transform="translate(144, 336) scale(1.36)"/>
+                <use href="#fig-b" transform="translate(174, 344) scale(0.92)"/>
+                <use href="#fig-c" transform="translate(96, 376) scale(1.68)"/>
+                <use href="#fig-b" transform="translate(56, 398) scale(1.42)"/>
+              </g>
+
+              <!-- ===== 7. MOSES IN FOREGROUND RIGHT (FIXED: DARK HOODED HEADCLOTH, TUCKED SHOULDERS, CLEAR RAISED STAFF) ===== -->
+              <g id="moses-day">
+                <!-- Cast ground shadow -->
+                <path d="M350,378 L266,410 H384 L396,386 L428,396 L484,410 H528 L434,374 Z" fill="#22445C" opacity="0.28" style="mix-blend-mode:multiply"/>
+
+                <!-- Grounded stance legs -->
+                <path d="M354,364 L348,389 L334,397 L356,396 L372,364 M404,358 L418,390 L436,391 L424,360 Z" fill="#221C18"/>
+
+                <!-- Desaturated warm terracotta outer mantle flowing modestly in the east wind -->
+                <path d="M372,226 C394,218 416,226 436,244 C460,256 484,254 510,272 L486,274 C506,288 524,290 538,288 C504,316 474,306 452,298 C464,314 484,322 504,324 C462,334 430,312 410,294 L378,286 Z"
+                      fill="#A84A32"/>
+                <!-- Deep shadow folds inside mantle -->
+                <path d="M406,236 C440,262 470,264 494,264 C472,272 454,268 438,264 L484,292 L426,272 L474,314 L412,288 Z"
+                      fill="#7D3221"/>
+
+                <!-- Main stately dark indigo-umber robe -->
+                <path d="M364,224 L390,218 L412,232 L418,274 L446,366 L408,373 L384,368 L342,377 L320,368 L354,280 Z"
+                      fill="#1E3344"/>
+                <!-- Subtle vertical drape highlight on robe -->
+                <path d="M368,242 L334,364 L364,348 L388,268 L374,358 L410,365 L402,246 Z"
+                      fill="#2C495E"/>
+                <!-- Warm firelight rim touching left edge of robe -->
+                <path d="M364,230 L328,365 L335,365 L368,242 Z"
+                      fill="#D8AA64" opacity="0.46"/>
+
+                <!-- Raised left arm & natural hanging dark umber sleeve (NO bright cyan triangle!) -->
+                <path d="M368,228 L334,205 L314,166 L301,168 L319,216 L316,248 L352,244 L368,256 Z"
+                      fill="#2B211B"/>
+                <path d="M362,232 L330,210 L312,178 L316,214 L318,242 L348,238 Z"
+                      fill="#423228"/>
+                <!-- Hand gripping the staff -->
+                <path d="M302,172 L297,158 L307,151 L316,158 L314,171 Z" fill="#2A201A"/>
+
+                <!-- Tall wooden shepherd's staff angled clearly into the sunlit opening -->
+                <path d="M342,334 L290,114 C287,102 276,102 275,112"
+                      fill="none" stroke="#2B1F17" stroke-width="5" stroke-linecap="round"/>
+                <path d="M341,330 L289,116 C287,106 279,106 278,112"
+                      fill="none" stroke="#D9A85E" stroke-width="1.25" stroke-linecap="round" opacity="0.82"/>
+
+                <!-- Tucked shoulder drape over robe -->
+                <path d="M358,220 C382,212 404,218 418,236 L422,262 L398,250 L386,236 L364,264 L346,294 L354,248 L336,236 Z"
+                      fill="#8E3B27"/>
+                <path d="M358,220 C376,214 394,218 408,226 L380,226 L354,244 L336,236 Z"
+                      fill="#C98847" opacity="0.62"/>
+
+                <!-- FIXED HEAD: Dark hooded headcloth / mantle draping smoothly into shoulders (NO white helmet!) -->
+                <path d="M366,184 C372,174 388,174 394,186 L402,212 L412,228 L384,234 L356,226 L360,204 Z"
+                      fill="#2B211B"/>
+                <!-- Soft secondary dark fold on hood -->
+                <path d="M376,178 C388,178 394,186 398,204 L406,224 L388,228 L382,196 Z"
+                      fill="#3F3128"/>
+                <!-- Subtle golden firelight rim on left hood contour -->
+                <path d="M367,184 C362,192 361,206 360,222"
+                      fill="none" stroke="#DFB26A" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
+              </g>
+
+              <!-- ===== 8. RESTRAINED COTTON PAPER TOOTH OVERLAY ===== -->
+              <rect x="10" y="10" width="540" height="400" filter="url(#wc-grain)" opacity="0.14" style="mix-blend-mode:multiply"/>
+            </g>
+
+            <!-- Refined shared sacred bookplate frame + discreet Roman numeral XXI -->
+            <rect x="8" y="8" width="544" height="404" rx="3" fill="none" stroke="#9B8A76" stroke-width="1"/>
+            <rect x="12" y="12" width="536" height="396" rx="2" fill="none" stroke="#9B8A76" stroke-width="0.45" stroke-opacity="0.65"/>
+            <!-- Minimal corner ticks -->
+            <path d="M8,20 H16 M20,8 V16 M552,20 H544 M540,8 V16 M8,400 H16 M20,412 V404 M552,400 H544 M540,412 V404"
+                  stroke="#8C7860" stroke-width="0.9"/>
+            <!-- Discreet XXI stamp -->
+            <g transform="translate(502, 384)">
+              <rect width="38" height="18" rx="2" fill="#FAF6EE" fill-opacity="0.92" stroke="#9B8A76" stroke-width="0.8"/>
+              <text x="19" y="12.5" text-anchor="middle" font-family="'Literata', Georgia, serif" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#2A231D">XXI</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="plate-caption">
+        <span>Mảng phẳng ranh giới rõ · Màu nước tiết chế ở trời, vách biển &amp; ánh sáng · Đã sửa mũ Môi-se &amp; trụ mây–lửa</span>
+        <strong>Xuất 14:21–23</strong>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: 03. MINI MAP (320 x 220) + 05. 8 UNIFIED ICONS (24 px) -->
+    <div class="right-visuals">
+
+      <!-- 03. MINI MAP 320 x 220 -->
+      <div>
+        <div class="comp-label"><span class="tag-num">03</span> Bản đồ nhỏ · <span class="tag-accent">320 × 220</span> · Châu thổ Nin &amp; Vịnh Suez</div>
+        <div class="map-row">
+          <div class="map-frame">
+            <svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220" role="img" aria-label="Bản đồ hành trình châu thổ Nin, vịnh Suez, tuyến phía nam nét liền, tuyến Ả Rập nét đứt và ghim Biển Đỏ phỏng đoán">
+              <defs>
+                <linearGradient id="map-sea" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#CBE0E6"/>
+                  <stop offset="55%" stop-color="#B0CFD9"/>
+                  <stop offset="100%" stop-color="#96BDCC"/>
+                </linearGradient>
+                <linearGradient id="map-land" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FAF4E6"/>
+                  <stop offset="100%" stop-color="#EDE0C7"/>
+                </linearGradient>
+                <clipPath id="map-clip">
+                  <rect x="0" y="0" width="320" height="220" rx="4"/>
+                </clipPath>
+              </defs>
+
+              <g clip-path="url(#map-clip)">
+                <!-- Soft watercolor sea base (clean boundaries) -->
+                <rect width="320" height="220" fill="url(#map-sea)"/>
+                <ellipse cx="136" cy="18" rx="95" ry="26" fill="#5D92A8" opacity="0.22" filter="url(#wc-inner-glaze)"/>
+                <ellipse cx="186" cy="170" rx="46" ry="30" fill="#4B7E94" opacity="0.22" filter="url(#wc-inner-glaze)"/>
+
+                <!-- Crisp Egypt & Nile Delta Landmass -->
+                <path d="M0,48 L36,46 L68,40 L94,44 L118,48 L136,64 L138,88 L156,116 L176,152 L194,186 H0 Z"
+                      fill="url(#map-land)"/>
+                <!-- Restrained fertile Nile Delta sage wash -->
+                <path d="M44,44 L108,47 L78,108 L62,108 Z" fill="#8EA076" opacity="0.28"/>
+
+                <!-- Crisp Sinai & Arabia Landmass -->
+                <path d="M136,64 L168,62 L208,52 L248,34 L274,0 H320 V186 H252 L258,136 L252,118 L244,132 L222,178 L210,174 L182,130 L156,94 L144,86 L138,88 Z"
+                      fill="url(#map-land)"/>
+                <!-- Soft muted terracotta highland washes (Sinai & Midian) -->
+                <ellipse cx="204" cy="134" rx="22" ry="15" fill="#C47E58" opacity="0.22" filter="url(#wc-inner-glaze)"/>
+                <ellipse cx="288" cy="144" rx="20" ry="22" fill="#B8714D" opacity="0.2" filter="url(#wc-inner-glaze)"/>
+
+                <!-- Crisp sepia coastline strokes -->
+                <g fill="none" stroke="#6E5D4C" stroke-width="1.15" stroke-linejoin="round">
+                  <path d="M0,48 L36,46 L68,40 L94,44 L118,48 L136,64 L168,62 L208,52 L248,34 L274,0"/>
+                  <path d="M138,88 L156,116 L176,152 L194,186"/>
+                  <path d="M144,86 L156,94 L182,130 L210,174 L222,178 L244,132 L252,118 L258,136 L252,186"/>
+                </g>
+
+                <!-- Nile Delta river branches (crisp cerulean) -->
+                <g fill="none" stroke="#3E748B" stroke-linecap="round">
+                  <path d="M62,186 C65,156 70,126 74,104 C75,86 68,66 56,42" stroke-width="1.9"/>
+                  <path d="M74,102 C82,82 90,62 100,45" stroke-width="1.45"/>
+                  <path d="M75,98 C88,84 102,70 116,52" stroke-width="1.1"/>
+                  <path d="M72,92 C60,76 46,62 34,47" stroke-width="1.05"/>
+                </g>
+
+                <!-- Minimalist compass rose (top-right) -->
+                <g transform="translate(296, 26)">
+                  <path d="M0,-12 L3,-3 L10,0 L3,3 L0,12 L-3,3 L-10,0 L-3,-3 Z" fill="none" stroke="#6E5D4C" stroke-width="0.9"/>
+                  <path d="M0,-12 L3,-3 L0,0 Z" fill="#224E66"/>
+                  <path d="M0,-12 L-3,-3 L0,0 Z" fill="#A84A32"/>
+                  <text x="0" y="-14.5" text-anchor="middle" font-family="'Inter', system-ui, sans-serif" font-size="7.5" font-weight="700" fill="#5F5246">B</text>
+                </g>
+
+                <!-- ROUTE 2: Tuyến Ả Rập (dashed deep sea indigo) -->
+                <path d="M116,74 L144,92 L184,84 L228,96 L262,120 L298,136"
+                      fill="none" stroke="#224E66" stroke-width="2.2" stroke-dasharray="5.5 3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- ROUTE 1: Tuyến phía nam (solid desaturated terracotta) -->
+                <path d="M116,74 L144,92 L176,120 L204,154 L218,142"
+                      fill="none" stroke="#A84A32" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Departure dot: Ê-tam -->
+                <circle cx="116" cy="74" r="3.8" fill="#FFFDF9" stroke="#2A231D" stroke-width="1.7"/>
+                <text x="108" y="77" text-anchor="end" font-family="'Inter', system-ui, sans-serif" font-size="10" font-weight="700" fill="#2A231D">Ê-tam</text>
+
+                <!-- Geographic Labels (high legibility, zero overlap) -->
+                <text x="134" y="24" text-anchor="middle" font-family="'Literata', Georgia, serif" font-size="10" font-style="italic" fill="#1E4A62">Địa Trung Hải</text>
+                <text x="48" y="114" text-anchor="middle" font-family="'Inter', system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#4D4135">Châu thổ Nin</text>
+                <text x="44" y="154" text-anchor="middle" font-family="'Inter', system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="0.12em" fill="#6E5D4C">AI CẬP</text>
+                <text x="196" y="124" text-anchor="middle" font-family="'Literata', Georgia, serif" font-size="10.5" font-weight="600" fill="#4D4135">Si-na-i</text>
+                <text x="155" y="152" text-anchor="middle" font-family="'Literata', Georgia, serif" font-size="9.5" font-style="italic" fill="#1E4A62" transform="rotate(52 155 152)">Vịnh Suez</text>
+
+                <!-- PIN: Biển Đỏ (crisp terracotta beacon) -->
+                <g transform="translate(144, 92)">
+                  <circle cx="0" cy="0" r="9.5" fill="#A84A32" opacity="0.22"/>
+                  <path d="M0,0 C-7,-9 -7,-16 0,-16 C7,-16 7,-9 0,0 Z" fill="#A84A32" stroke="#FFFDF9" stroke-width="1.2"/>
+                  <circle cx="0" cy="-10.5" r="2.3" fill="#FFFDF9"/>
+                </g>
+
+                <!-- Clean Callout Label: Biển Đỏ · phỏng đoán -->
+                <path d="M149,81 L176,56" fill="none" stroke="#2A231D" stroke-width="1"/>
+                <g transform="translate(174, 34)">
+                  <rect width="104" height="36" rx="5" fill="#FFFDF9" stroke="#9B8A76" stroke-width="1"/>
+                  <rect width="4" height="36" rx="2" fill="#A84A32"/>
+                  <text x="12" y="15" font-family="'Literata', Georgia, serif" font-size="11.5" font-weight="600" fill="#2A231D">Biển Đỏ</text>
+                  <text x="12" y="28.5" font-family="'Inter', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#A84A32">phỏng đoán</text>
+                </g>
+
+                <!-- Clean bottom legend bar inside 320 x 220 -->
+                <rect x="0" y="184" width="320" height="36" fill="#FAF6EE" fill-opacity="0.96"/>
+                <line x1="0" y1="184" x2="320" y2="184" stroke="#E2D8C7" stroke-width="1"/>
+                <line x1="14" y1="202" x2="40" y2="202" stroke="#A84A32" stroke-width="2.6" stroke-linecap="round"/>
+                <text x="47" y="206" font-family="'Inter', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#2A231D">Tuyến phía nam</text>
+                <line x1="176" y1="202" x2="202" y2="202" stroke="#224E66" stroke-width="2.2" stroke-dasharray="5 3.5" stroke-linecap="round"/>
+                <text x="209" y="206" font-family="'Inter', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#2A231D">Tuyến Ả Rập</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="map-meta">
+            <div>
+              <div class="map-meta-kicker">Chặng 21 · Hải đồ phẳng màu nước</div>
+              <div class="map-meta-place">Biển Đỏ <span class="cert-badge">phỏng đoán</span></div>
+              <div style="font-size:12px; color:var(--ink-soft); margin-top:3px;">Ê-tam → Bờ đông vịnh Suez</div>
+            </div>
+
+            <div class="map-route-legend">
+              <div class="legend-item">
+                <svg class="legend-line" viewBox="0 0 34 10"><line x1="2" y1="5" x2="32" y2="5" stroke="#A84A32" stroke-width="2.6" stroke-linecap="round"/></svg>
+                <span><strong>Tuyến phía nam</strong> (nét liền · đất nung)</span>
+              </div>
+              <div class="legend-item">
+                <svg class="legend-line" viewBox="0 0 34 10"><line x1="2" y1="5" x2="32" y2="5" stroke="#224E66" stroke-width="2.2" stroke-dasharray="5.5 3.5" stroke-linecap="round"/></svg>
+                <span><strong>Tuyến Ả Rập</strong> (nét đứt · chàm biển)</span>
+              </div>
+            </div>
+
+            <p class="map-meta-note">Đường bờ phẳng sắc nét từ <em>Tối giản</em> kết hợp mặt biển loang nhẹ của <em>Màu nước</em>; cỡ địa danh ≥ 10 px, tách hẳn khỏi hai tuyến.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05. UNIFIED SET OF 8 ICONS (24 px, uniform 1.9px stroke + active accent dot + night strip) -->
+      <div>
+        <div class="comp-label"><span class="tag-num">05</span> Bộ 8 biểu tượng thống nhất · <span class="tag-accent">24 × 24 px</span> · Nét đều 2 px &amp; điểm nhấn trạng thái</div>
+        <div class="icons-panel">
+          <div class="icons-grid">
+            <!-- 1. Tìm -->
+            <div class="icon-cell">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#2A231D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10.5" cy="10.5" r="6.5"/>
+                <line x1="15.4" y1="15.4" x2="20.5" y2="20.5"/>
+              </svg>
+              <span>Tìm</span>
+            </div>
+            <!-- 2. Bản đồ -->
+            <div class="icon-cell">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#2A231D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3,6 L9,3.5 L15,6 L21,3.5 V18 L15,20.5 L9,18 L3,20.5 Z"/>
+                <line x1="9" y1="3.8" x2="9" y2="17.8"/>
+                <line x1="15" y1="6.2" x2="15" y2="20.2"/>
+              </svg>
+              <span>Bản đồ</span>
+            </div>
+            <!-- 3. Sách -->
+            <div class="icon-cell">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#2A231D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12,6.5 C9.8,4.8 6.5,4.2 3,4.8 V18.5 C6.5,17.9 9.8,18.5 12,20 C14.2,18.5 17.5,17.9 21,18.5 V4.8 C17.5,4.2 14.2,4.8 12,6.5 Z"/>
+                <line x1="12" y1="6.5" x2="12" y2="20"/>
+              </svg>
+              <span>Sách</span>
+            </div>
+            <!-- 4. Trước -->
+            <div class="icon-cell">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#2A231D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"/>
+                <polyline points="11,6 5,12 11,18"/>
+              </svg>
+              <span>Trước</span>
+            </div>
+            <!-- 5. Sau -->
+            <div class="icon-cell">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#2A231D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="13,6 19,12 13,18"/>
+              </svg>
+              <span>Sau</span>
+            </div>
+            <!-- 6. Cỡ chữ (clear Aa typography) -->
+            <div class="icon-cell">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#2A231D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3,18.5 L7.5,5.5 L12,18.5"/>
+                <line x1="4.7" y1="14.5" x2="10.3" y2="14.5"/>
+                <path d="M15.2,12.2 C16.2,11.1 18.8,11.1 19.6,12.6 V18.5"/>
+                <path d="M19.6,15.2 C18.1,14.5 15,14.8 15,16.7 C15,18.4 17.7,18.8 19.6,17.2"/>
+              </svg>
+              <span>Cỡ chữ</span>
+            </div>
+            <!-- 7. Đánh dấu (shown in Active State with terracotta accent dot) -->
+            <div class="icon-cell active">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#A84A32" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6,4 H18 V20.5 L12,16.5 L6,20.5 Z" fill="#A84A32" fill-opacity="0.16"/>
+                <circle cx="12" cy="9.5" r="1.6" fill="#A84A32" stroke="none"/>
+              </svg>
+              <span>Đánh dấu</span>
+            </div>
+            <!-- 8. Đóng -->
+            <div class="icon-cell">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#2A231D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="6" y1="6" x2="18" y2="18"/>
+                <line x1="18" y1="6" x2="6" y2="18"/>
+              </svg>
+              <span>Đóng</span>
+            </div>
+          </div>
+
+          <!-- Night mode adaptation strip -->
+          <div class="icons-night-strip">
+            <span class="icons-night-label">Bản đêm (#ECE4D6 · nhấn #D4A459)</span>
+            <div class="icons-night-row" aria-label="Bộ 8 biểu tượng bản đêm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ECE4D6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.4" y1="15.4" x2="20.5" y2="20.5"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ECE4D6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3,6 L9,3.5 L15,6 L21,3.5 V18 L15,20.5 L9,18 L3,20.5 Z"/><line x1="9" y1="3.8" x2="9" y2="17.8"/><line x1="15" y1="6.2" x2="15" y2="20.2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ECE4D6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12,6.5 C9.8,4.8 6.5,4.2 3,4.8 V18.5 C6.5,17.9 9.8,18.5 12,20 C14.2,18.5 17.5,17.9 21,18.5 V4.8 C17.5,4.2 14.2,4.8 12,6.5 Z"/><line x1="12" y1="6.5" x2="12" y2="20"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ECE4D6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="11,6 5,12 11,18"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ECE4D6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13,6 19,12 13,18"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ECE4D6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3,18.5 L7.5,5.5 L12,18.5"/><line x1="4.7" y1="14.5" x2="10.3" y2="14.5"/><path d="M15.2,12.2 C16.2,11.1 18.8,11.1 19.6,12.6 V18.5"/><path d="M19.6,15.2 C18.1,14.5 15,14.8 15,16.7 C15,18.4 17.7,18.8 19.6,17.2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#D4A459" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6,4 H18 V20.5 L12,16.5 L6,20.5 Z" fill="#D4A459" fill-opacity="0.2"/><circle cx="12" cy="9.5" r="1.6" fill="#D4A459" stroke="none"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ECE4D6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </div>
+          </div>
+
+          <div class="icons-footnote">
+            <span>Đồng nhất độ dày nét &amp; đầu bo; không lót vệt loang để tránh bết màu ở 24 px. Trạng thái chọn dùng chấm đất nung / vàng đồng.</span>
+            <strong>24 × 24 px · 1,9 px stroke</strong>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 02 & 06. READING BLOCKS (660px DAY & NIGHT) ==================== -->
+  <section class="band dual-660-band">
+    <!-- 02. DAY READING BLOCK -->
+    <div>
+      <div class="comp-label"><span class="tag-num">02</span> Khối đọc (cột 660 px) · <span class="tag-accent">Ban ngày (15,3:1)</span></div>
+      <article class="reading-block day">
+        <div class="rb-top">
+          <span class="rb-kicker">Xuất Ê-díp-tô Ký · Chương 14</span>
+          <span class="rb-ref">Bản Truyền Thống 1925 · Câu 21–23</span>
+        </div>
+        <h2 class="rb-title">Vượt Biển Đỏ</h2>
+        <div class="rb-route">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="5.5" cy="12" r="2.6" stroke="#224E66" stroke-width="2"/><line x1="8.5" y1="12" x2="15.5" y2="12" stroke="#5F5246" stroke-width="1.8" stroke-linecap="round"/><circle cx="18.5" cy="12" r="3" fill="#A84A32"/></svg>
+          <span>Ê-tam → Biển Đỏ · <span class="dot-cert">phỏng đoán</span></span>
+        </div>
+        <div class="scripture-body">
+          <p><span class="vnum">21</span>Vả, Môi-se giơ tay ra trên biển, Đức Giê-hô-va dẫn trận gió đông thổi mạnh đến đùa biển lại trọn cả đêm; Ngài làm cho biển bày ra khô, nước phân rẽ.</p>
+          <p><span class="vnum">22</span>Dân Y-sơ-ra-ên xuống giữa biển, đi như trên đất cạn; còn nước làm thành một tấm vách ngăn bên hữu và bên tả.</p>
+          <p><span class="vnum">23</span>Người Ê-díp-tô đuổi theo; các ngựa, binh xa, cùng lính kỵ của Pha-ra-ôn đều theo xuống giữa biển.</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- 06. NIGHT READING BLOCK -->
+    <div>
+      <div class="comp-label"><span class="tag-num">06</span> Khối đọc (cột 660 px) · <span class="tag-accent">Ban đêm (tương phản 14,1:1)</span></div>
+      <article class="reading-block night">
+        <div class="rb-top">
+          <span class="rb-kicker">Xuất Ê-díp-tô Ký · Chương 14</span>
+          <span class="contrast-pill">Nền #1A1714 · Chữ #ECE4D6 · 14,1:1</span>
+        </div>
+        <h2 class="rb-title">Vượt Biển Đỏ</h2>
+        <div class="rb-route">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="5.5" cy="12" r="2.6" stroke="#7AA7BE" stroke-width="2"/><line x1="8.5" y1="12" x2="15.5" y2="12" stroke="#B9AC9A" stroke-width="1.8" stroke-linecap="round"/><circle cx="18.5" cy="12" r="3" fill="#D4A459"/></svg>
+          <span>Ê-tam → Biển Đỏ · <span class="dot-cert">phỏng đoán</span></span>
+        </div>
+        <div class="scripture-body">
+          <p><span class="vnum">21</span>Vả, Môi-se giơ tay ra trên biển, Đức Giê-hô-va dẫn trận gió đông thổi mạnh đến đùa biển lại trọn cả đêm; Ngài làm cho biển bày ra khô, nước phân rẽ.</p>
+          <p><span class="vnum">22</span>Dân Y-sơ-ra-ên xuống giữa biển, đi như trên đất cạn; còn nước làm thành một tấm vách ngăn bên hữu và bên tả.</p>
+          <p><span class="vnum">23</span>Người Ê-díp-tô đuổi theo; các ngựa, binh xa, cùng lính kỵ của Pha-ra-ôn đều theo xuống giữa biển.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 04 & 06. CONTINUE READING CARDS (DAY & NIGHT) ==================== -->
+  <section class="band dual-660-band">
+    <!-- 04. DAY CONTINUE READING CARD -->
+    <div>
+      <div class="comp-label"><span class="tag-num">04</span> Thẻ Đọc tiếp (trang chủ) · <span class="tag-accent">Ban ngày</span></div>
+      <div class="continue-card day">
+        <div class="cc-thumb">
+          <svg viewBox="0 0 560 420" aria-hidden="true"><use href="#plate-day"/></svg>
+        </div>
+        <div class="cc-body">
+          <div>
+            <div class="cc-meta">Xuất Ê-díp-tô Ký · Sự kiện 21/34</div>
+            <div class="cc-title">Vượt Biển Đỏ</div>
+            <div class="cc-sub">Ê-tam → Biển Đỏ · phỏng đoán · Xuất 14:21–23</div>
+          </div>
+          <div class="cc-progress-wrap">
+            <div class="cc-track"><div class="cc-fill"></div></div>
+            <span class="cc-pct">21 / 34</span>
+          </div>
+          <div class="cc-actions">
+            <span class="btn-primary">Đọc tiếp <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13,6 19,12 13,18"/></svg></span>
+            <span class="cc-book-tag">Hồi III · Ra khỏi Ai Cập</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 06. NIGHT CONTINUE READING CARD (WITH DEDICATED DUSK-GRADED NIGHT PLATE!) -->
+    <div>
+      <div class="comp-label"><span class="tag-num">06</span> Thẻ Đọc tiếp (trang chủ) · <span class="tag-accent">Ban đêm (tranh bản đêm riêng, hạ sáng ~25%)</span></div>
+      <div class="continue-card night">
+        <div class="cc-thumb">
+          <!-- Dedicated Night Plate: lowered brightness, desaturated twilight sky/sea, soft lamp-glow fire, zero white border -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="Bản đêm dịu mắt của tranh Vượt Biển Đỏ">
+            <defs>
+              <linearGradient id="sky-night" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#131E2A"/>
+                <stop offset="42%" stop-color="#203242"/>
+                <stop offset="76%" stop-color="#4B4035"/>
+                <stop offset="100%" stop-color="#765F45"/>
+              </linearGradient>
+              <radialGradient id="halo-night" cx="50%" cy="68%" r="54%">
+                <stop offset="0%" stop-color="#D9B97E" stop-opacity="0.62"/>
+                <stop offset="45%" stop-color="#9A6C3F" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#9A6C3F" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="water-night-l" x1="0" y1="0.1" x2="1" y2="0.65">
+                <stop offset="0%" stop-color="#0D202F"/>
+                <stop offset="52%" stop-color="#163447"/>
+                <stop offset="100%" stop-color="#2B5568"/>
+              </linearGradient>
+              <linearGradient id="water-night-r" x1="1" y1="0.1" x2="0" y2="0.65">
+                <stop offset="0%" stop-color="#0C1D2B"/>
+                <stop offset="52%" stop-color="#163447"/>
+                <stop offset="100%" stop-color="#2B5568"/>
+              </linearGradient>
+              <linearGradient id="sand-night" x1="0.5" y1="0" x2="0.5" y2="1">
+                <stop offset="0%" stop-color="#7E6B52"/>
+                <stop offset="45%" stop-color="#61513F"/>
+                <stop offset="100%" stop-color="#453A2E"/>
+              </linearGradient>
+            </defs>
+
+            <g id="plate-night">
+              <rect width="560" height="420" fill="#1F1B17"/>
+              <g clip-path="url(#plate-clip)">
+                <!-- Husked twilight watercolor sky -->
+                <rect x="10" y="10" width="540" height="232" fill="url(#sky-night)"/>
+                <ellipse cx="272" cy="194" rx="175" ry="120" fill="url(#halo-night)"/>
+
+                <!-- Night Pillar of Cloud (cool twilight silver-slate) -->
+                <path d="M242,10 H306 C324,18 332,36 318,52 C334,64 330,86 310,94 C318,106 310,120 296,124 H246 C232,118 226,104 236,92 C218,82 216,60 232,48 C220,34 226,16 242,10 Z"
+                      fill="#5D6F80"/>
+                <path d="M276,10 H306 C324,18 332,36 318,52 C334,64 330,86 310,94 C318,106 310,120 296,124 H270 C282,106 286,86 278,68 C288,48 286,26 276,10 Z"
+                      fill="#384756" opacity="0.72"/>
+                <path d="M238,108 C252,116 272,116 296,112 C304,118 300,124 294,124 H248 C238,122 234,115 238,108 Z"
+                      fill="#A47B46" opacity="0.7"/>
+
+                <!-- Night Pillar of Fire (gentle warm oil-lamp amber, never glaring) -->
+                <path d="M248,225 C234,196 254,178 242,140 C252,146 256,158 256,164 C264,138 250,116 271,94 C284,114 276,138 284,160 C292,152 296,144 299,136 C304,170 284,192 294,225 Z"
+                      fill="#9E452C"/>
+                <path d="M256,225 C246,200 264,186 256,162 C264,166 266,174 266,178 C272,156 264,136 272,118 C282,138 274,164 282,184 C286,198 280,210 286,225 Z"
+                      fill="#C6833E"/>
+                <path d="M263,225 C259,206 268,192 271,168 C276,190 279,208 278,225 Z"
+                      fill="#E5C88B"/>
+
+                <!-- Left Night Water Wall -->
+                <g clip-path="url(#wave-left-clip)">
+                  <rect x="10" y="16" width="234" height="394" fill="url(#water-night-l)"/>
+                  <path d="M-12,18 C62,24 108,32 146,88 C174,130 154,174 228,226 L-12,350 Z" fill="#10283A"/>
+                  <path d="M-8,44 C78,26 122,52 146,118 C164,168 182,198 214,224 C150,198 124,154 108,118 C82,78 36,78 -8,104 Z" fill="#1C4054"/>
+                  <path d="M-12,18 C62,24 108,32 146,88 C110,46 66,44 26,48 L48,40 L-12,44 Z" fill="#7D98A3" opacity="0.72"/>
+                  <g transform="translate(14, 62) scale(0.89)">
+                    <path d="M-12,18 C62,24 108,32 146,88 C174,130 154,174 228,226 L-12,350 Z" fill="#0D2232"/>
+                    <path d="M-8,44 C78,26 122,52 146,118 C164,168 182,198 214,224 C150,198 124,154 108,118 C82,78 36,78 -8,104 Z" fill="#18384A"/>
+                    <path d="M-12,18 C62,24 108,32 146,88 C110,46 66,44 26,48 L48,40 L-12,44 Z" fill="#6F8A96" opacity="0.68"/>
+                  </g>
+                  <g transform="translate(-14, 128) scale(0.79)">
+                    <path d="M-12,18 C62,24 108,32 146,88 C174,130 154,174 228,226 L-12,350 Z" fill="#0B1D2B"/>
+                    <path d="M-8,44 C78,26 122,52 146,118 C164,168 182,198 214,224 C150,198 124,154 108,118 C82,78 36,78 -8,104 Z" fill="#153243"/>
+                    <path d="M-12,18 C62,24 108,32 146,88 C110,46 66,44 26,48 L48,40 L-12,44 Z" fill="#647E8A" opacity="0.62"/>
+                  </g>
+                </g>
+
+                <!-- Right Night Water Wall -->
+                <g clip-path="url(#wave-right-clip)">
+                  <rect x="302" y="10" width="248" height="400" fill="url(#water-night-r)"/>
+                  <g transform="translate(560, 0) scale(-1, 1)">
+                    <path d="M-14,12 C64,18 112,28 152,86 C182,130 160,174 236,226 L-14,354 Z" fill="#10283A"/>
+                    <path d="M-10,38 C80,22 126,50 152,116 C170,168 188,198 220,224 C156,198 128,154 112,118 C86,76 38,76 -10,102 Z" fill="#1C4054"/>
+                    <path d="M-14,12 C64,18 112,28 152,86 C114,42 68,40 28,44 L50,36 L-14,40 Z" fill="#7D98A3" opacity="0.72"/>
+                    <g transform="translate(12, 60) scale(0.9)">
+                      <path d="M-14,12 C64,18 112,28 152,86 C182,130 160,174 236,226 L-14,354 Z" fill="#0D2232"/>
+                      <path d="M-10,38 C80,22 126,50 152,116 C170,168 188,198 220,224 C156,198 128,154 112,118 C86,76 38,76 -10,102 Z" fill="#18384A"/>
+                      <path d="M-14,12 C64,18 112,28 152,86 C114,42 68,40 28,44 L50,36 L-14,40 Z" fill="#6F8A96" opacity="0.68"/>
+                    </g>
+                    <g transform="translate(-16, 128) scale(0.8)">
+                      <path d="M-14,12 C64,18 112,28 152,86 C182,130 160,174 236,226 L-14,354 Z" fill="#0B1D2B"/>
+                      <path d="M-10,38 C80,22 126,50 152,116 C170,168 188,198 220,224 C156,198 128,154 112,118 C86,76 38,76 -10,102 Z" fill="#153243"/>
+                      <path d="M-14,12 C64,18 112,28 152,86 C114,42 68,40 28,44 L50,36 L-14,40 Z" fill="#647E8A" opacity="0.62"/>
+                    </g>
+                  </g>
+                </g>
+
+                <!-- Twilight dry seabed + warm firelight path -->
+                <path d="M236,222 H306 L362,256 L414,274 L490,328 L550,350 V410 H10 V356 L106,318 L170,262 L206,250 Z" fill="url(#sand-night)"/>
+                <polygon points="260,222 284,222 332,410 170,410" fill="#B5935D" opacity="0.34"/>
+
+                <!-- Israelites in twilight silhouettes -->
+                <g opacity="0.82">
+                  <use href="#fig-a" transform="translate(260, 229) scale(0.14)"/>
+                  <use href="#fig-b" transform="translate(274, 230) scale(0.15)"/>
+                  <use href="#fig-c" transform="translate(248, 231) scale(0.16)"/>
+                  <use href="#fig-a" transform="translate(282, 232) scale(0.17)"/>
+                  <use href="#fig-b" transform="translate(256, 234) scale(0.19)"/>
+                  <use href="#fig-c" transform="translate(268, 236) scale(0.21)"/>
+                  <use href="#fig-a" transform="translate(240, 239) scale(0.24)"/>
+                  <use href="#fig-b" transform="translate(286, 241) scale(0.26)"/>
+                  <use href="#fig-c" transform="translate(260, 244) scale(0.29)"/>
+                  <use href="#fig-a" transform="translate(230, 248) scale(0.33)"/>
+                  <use href="#fig-b" transform="translate(294, 250) scale(0.36)"/>
+                  <use href="#fig-c" transform="translate(248, 254) scale(0.40)"/>
+                  <use href="#fig-a" transform="translate(276, 258) scale(0.45)"/>
+                  <use href="#fig-b" transform="translate(220, 263) scale(0.50)"/>
+                  <use href="#fig-c" transform="translate(302, 267) scale(0.56)"/>
+                  <use href="#fig-a" transform="translate(258, 273) scale(0.62)"/>
+                  <use href="#fig-b" transform="translate(208, 281) scale(0.72)"/>
+                  <use href="#fig-c" transform="translate(284, 287) scale(0.80)"/>
+                  <use href="#fig-a" transform="translate(182, 298) scale(0.95)"/>
+                  <use href="#fig-b" transform="translate(240, 309) scale(1.12)"/>
+                  <use href="#fig-a" transform="translate(144, 336) scale(1.36)"/>
+                  <use href="#fig-c" transform="translate(96, 376) scale(1.68)"/>
+                  <use href="#fig-b" transform="translate(56, 398) scale(1.42)"/>
+                </g>
+
+                <!-- Moses in hushed twilight tones (warm firelight rim) -->
+                <g>
+                  <path d="M354,364 L348,389 L334,397 L356,396 L372,364 M404,358 L418,390 L436,391 L424,360 Z" fill="#181310"/>
+                  <path d="M372,226 C394,218 416,226 436,244 C460,256 484,254 510,272 L486,274 C506,288 524,290 538,288 C504,316 474,306 452,298 C464,314 484,322 504,324 C462,334 430,312 410,294 L378,286 Z" fill="#7D3725"/>
+                  <path d="M364,224 L390,218 L412,232 L418,274 L446,366 L408,373 L384,368 L342,377 L320,368 L354,280 Z" fill="#152430"/>
+                  <path d="M368,228 L334,205 L314,166 L301,168 L319,216 L316,248 L352,244 L368,256 Z" fill="#1F1814"/>
+                  <path d="M342,334 L290,114 C287,102 276,102 275,112" fill="none" stroke="#1E1510" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M341,330 L289,116" fill="none" stroke="#B88E4D" stroke-width="1.25" stroke-linecap="round" opacity="0.7"/>
+                  <path d="M358,220 C382,212 404,218 418,236 L422,262 L398,250 L386,236 L364,264 L346,294 L354,248 L336,236 Z" fill="#692C1E"/>
+                  <path d="M366,184 C372,174 388,174 394,186 L402,212 L412,228 L384,234 L356,226 L360,204 Z" fill="#1E1713"/>
+                  <path d="M367,184 C362,192 361,206 360,222" fill="none" stroke="#C59852" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+                </g>
+              </g>
+
+              <!-- Quiet warm bronze night frame -->
+              <rect x="8" y="8" width="544" height="404" rx="3" fill="none" stroke="#4D4339" stroke-width="1.2"/>
+              <g transform="translate(502, 384)">
+                <rect width="38" height="18" rx="2" fill="#241F1B" stroke="#4D4339" stroke-width="0.9"/>
+                <text x="19" y="12.5" text-anchor="middle" font-family="'Literata', Georgia, serif" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#D4A459">XXI</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="cc-body">
+          <div>
+            <div class="cc-meta">Xuất Ê-díp-tô Ký · Sự kiện 21/34</div>
+            <div class="cc-title">Vượt Biển Đỏ</div>
+            <div class="cc-sub">Ê-tam → Biển Đỏ · phỏng đoán · Xuất 14:21–23</div>
+          </div>
+          <div class="cc-progress-wrap">
+            <div class="cc-track"><div class="cc-fill"></div></div>
+            <span class="cc-pct">21 / 34</span>
+          </div>
+          <div class="cc-actions">
+            <span class="btn-primary">Đọc tiếp <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13,6 19,12 13,18"/></svg></span>
+            <span class="cc-book-tag">Hồi III · Ra khỏi Ai Cập</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER REVIEW CRITERIA ==================== -->
+  <footer class="band review-footer">
+    <strong>Tiêu chí review (1–10)</strong>
+    <div class="criteria-list">
+      <span>Thu hút</span>
+      <span>Dễ nhìn</span>
+      <span>Hợp nội dung thánh, trang nghiêm</span>
+      <span>Nhất quán tranh–bản đồ–biểu tượng</span>
+      <span>Chi phí 200+ tranh</span>
+      <span>Đọc lâu ban đêm</span>
+    </div>
+    <span style="font-family:var(--serif); font-style:italic;">Hành Trình Kinh Thánh · lai-mau-nuoc · 1440 × 1700</span>
+  </footer>
+
+</div>
+</body>
+</html>

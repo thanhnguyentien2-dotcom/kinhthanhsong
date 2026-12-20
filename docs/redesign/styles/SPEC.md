@@ -60,7 +60,7 @@ Chấm 1–10 theo các tiêu chí:
 
 ## Quyết định của chủ sản phẩm (20/12/2026, 22:58)
 
-**Chọn Màu nước** ("tao đang thấy màu nước là đẹp nhất").
+**Ưu tiên Màu nước** ("tao đang thấy màu nước là đẹp nhất"). Đây là ý thích, chưa phải lệnh cứng: chủ sản phẩm muốn thêm nhiều ý sáng tạo, ví dụ nhân vật hoạt hình chạy nhảy khi cuộn trang.
 
 - Bản lai `lai-mau-nuoc.html` giữ ánh sáng, chất giấy và màu loang của Màu nước, rồi sửa các điểm yếu người chấm đã nêu: ranh giới trụ mây và trụ lửa, bóng người lổn nhổn, bản đêm. Bản này dùng làm bản mẫu triển khai.
 - `lai-hai-do.html` chỉ để tham khảo.
