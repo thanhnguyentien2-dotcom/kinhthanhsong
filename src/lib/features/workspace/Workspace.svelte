@@ -6,6 +6,7 @@
 	import Outline from '#lib/features/outline/Outline.svelte';
 	import ChartSheet from '#lib/features/stage/ChartSheet.svelte';
 	import Thread from '#lib/features/journey/Thread.svelte';
+	import ActToc from '#lib/features/outline/ActToc.svelte';
 	import RoutePicker from '#lib/features/stage/RoutePicker.svelte';
 	import SettingsMenu from '#lib/features/shell/SettingsMenu.svelte';
 	import CommandPalette from '#lib/features/search/CommandPalette.svelte';
@@ -126,7 +127,10 @@
 	const hasDetail = $derived(!!book.explain[current.id]);
 	const place = $derived(placeOf(book, current, journey.hypothesis));
 	const people = $derived(current.characters.map((id) => book.characters[id]?.name).filter(Boolean));
-	const CERTAINTY = $derived<Record<string, string>>({ low: t('certLow'), region: t('certRegion') });
+	const CERTAINTY = $derived<Record<string, string>>({ high: t('certHigh'), medium: t('certMedium'), low: t('certLow'), region: t('certRegion') });
+	const hyps = $derived(book.meta.hypotheses);
+	/** Nút tuyến ghi "Phỏng đoán" khi theo giả thuyết đó thì nơi của sự kiện này là phỏng đoán. */
+	const guessUnder = (h: string) => placeOf(book, current, h)?.certainty === 'low';
 
 	// Ghi chú bên lề: đang ở phần nào của sách, sự kiện liền trước và liền sau.
 	const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
@@ -209,7 +213,7 @@
 	let restored = $state(false);
 	onMount(() => {
 		const phone = matchMedia('(max-width: 767px), (max-width: 1024px) and (max-height: 520px) and (orientation: landscape)');
-		const roomy = matchMedia('(min-width: 1080px)');
+		const roomy = matchMedia('(min-width: 960px)');
 		const sync = () => {
 			mobile = phone.matches;
 			wide = roomy.matches && !phone.matches;
@@ -352,7 +356,7 @@
 		<div class="side end">
 			<TranslationPicker book={bundle.meta.id} text={bookText} onretry={retryText} />
 			<span class="m-only"><IconButton icon="map" label={t('chartTitle')} onclick={() => (chartOpen = true)} /></span>
-			<span class="m-only"><IconButton icon="list" label={t('openJourney')} onclick={() => (journeyOpen = true)} /></span>
+			<span class="m-only mid-only"><IconButton icon="list" label={t('openJourney')} onclick={() => (journeyOpen = true)} /></span>
 			<IconButton icon="search" label={t('search')} onclick={() => (paletteOpen = true)} aria-keyshortcuts="Control+K Meta+K" />
 			<SettingsMenu />
 		</div>
@@ -360,7 +364,7 @@
 	{#if !mounted || mobile}<Thread bundle={book} {journey} flat />{/if}
 
 	<div class="body">
-		{#if !mounted || !mobile}<Thread bundle={book} {journey} onjourney={() => (journeyOpen = true)} />{/if}
+		{#if !mounted || !mobile}<div class="left"><ActToc bundle={book} {journey} /></div>{/if}
 
 		<main class="page" id="main" tabindex="-1" onscrollcapture={onPageScroll}>
 			{#if bookText.loading}
@@ -389,17 +393,10 @@
 				<div class="notes">
 					<div class="act">
 						<p class="label">
-							<span>{act ? actLabel : t('journeyTitle')}</span>
+							<span>{act ? t('actHoi', { i: ROMAN[actAt] ?? actAt + 1 }) : t('journeyTitle')}</span>
 							<span class="count">{journey.index + 1} / {book.events.length}</span>
 						</p>
-						{#if act}
-							{#key actAt}<p class="act-name swap">{act.act.title}</p>{/key}
-							<p class="pips" aria-hidden="true">
-								{#each { length: act.to - act.from + 1 } as _, k (k)}
-									<i class:done={act.from + k < journey.index} class:now={act.from + k === journey.index}></i>
-								{/each}
-							</p>
-						{/if}
+						{#if act}{#key actAt}<p class="act-name swap">{act.act.title}</p>{/key}{/if}
 					</div>
 
 					<div class="map-box">
@@ -409,31 +406,32 @@
 					</div>
 
 					{#if place}
-						<dl class="where">
-							<div>
-								<dt>{t('where')}</dt>
-								{#key place.name}
-									<dd class="big place">{place.name}{#if CERTAINTY[place.certainty]}<small>{CERTAINTY[place.certainty]}</small>{/if}</dd>
-								{/key}
-								{#if book.meta.hypotheses.length > 1}
-									<dd class="route"><RoutePicker hypotheses={book.meta.hypotheses} {journey} /></dd>
-								{/if}
-							</div>
-						</dl>
-						{#key place.name}<span class="rule" aria-hidden="true"></span>{/key}
-					{/if}
-					<dl>
-						{#if people.length}
-							<div>
-								<dt>{t('who')}</dt>
-								{#key current.id}<dd class="swap">{people.join(', ')}</dd>{/key}
-							</div>
-						{/if}
-						<div>
-							<dt>{t('passage')}</dt>
-							{#key current.id}<dd class="swap">{refLabel(book.meta.abbr, current.refs)}</dd>{/key}
+						<div class="where">
+							<p class="dt">{t('where')}</p>
+							{#key place.name}
+								<p class="place-name place">{place.name}</p>
+							{/key}
+							<p class="cert" class:guess={place.certainty === 'low' || place.certainty === 'region'}>{CERTAINTY[place.certainty]}</p>
+							{#if hyps.length === 2}
+								<div class="routes" role="radiogroup" aria-label={t('routes')}>
+									{#each hyps as h (h.id)}
+										<button type="button" role="radio" aria-checked={journey.hypothesis === h.id} class="route-btn" onclick={() => (journey.hypothesis = h.id)} title={h.description}>
+											<span>{h.label}</span>
+											{#if guessUnder(h.id)}<small>{t('routeGuess')}</small>{/if}
+										</button>
+									{/each}
+								</div>
+							{:else if hyps.length > 2}
+								<div class="route"><RoutePicker hypotheses={hyps} {journey} /></div>
+							{/if}
 						</div>
-					</dl>
+					{/if}
+					{#if people.length}
+						<div class="who-card">
+							<p class="dt">{t('whoHere')}</p>
+							{#key current.id}<p class="swap">{people.join(', ')}</p>{/key}
+						</div>
+					{/if}
 					{#if hasDetail}
 						<button type="button" class="more" onclick={() => openPlate('detail')}><Icon name="layers" size={17} />{t('detailOpen')}</button>
 					{/if}
@@ -569,8 +567,10 @@
 	.rh span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
 
 	/* ---- Thân: sợi chỉ | trang sách | lề ---- */
-	.body { display:grid; grid-template-columns:auto minmax(0,1fr); flex:1; min-height:0; }
-	.body > :global(.thread) { border-right:1px solid var(--border); background:color-mix(in srgb,var(--surface-2) 88%,transparent); }
+	.body { display:grid; grid-template-columns:minmax(0,1fr); flex:1; min-height:0; }
+	.left { display:none; min-height:0; overflow:hidden; border-right:1px solid var(--border); background:color-mix(in srgb,var(--surface-2) 88%,transparent); }
+	.left > :global(.toc) { height:100%; --toc-w:200px; }
+	.mid-only { display:none; }
 	.page { position:relative; display:flex; flex-direction:column; min-width:0; min-height:0; outline:none; background:var(--surface); box-shadow:0 0 40px -28px rgb(0 0 0 / .65); }
 	.page :global(.reader) { flex:1; min-height:0; }
 
@@ -585,14 +585,10 @@
 	/* ---- Ghi chú bên lề ---- */
 	.margin { display:none; flex-direction:column; min-height:0; border-left:1px solid var(--border); background:var(--surface-2); }
 	.notes { display:flex; flex-direction:column; gap:22px; flex:1; min-height:0; overflow-y:auto; padding:26px var(--mx) 28px; scrollbar-width:thin; -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent); mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent); }
-	.label, dt { margin:0; font:600 0.6875rem/1.5 var(--font-ui); letter-spacing:.14em; text-transform:uppercase; color:var(--rubric); }
+	.label, .dt { margin:0; font:600 0.6875rem/1.5 var(--font-ui); letter-spacing:.14em; text-transform:uppercase; color:var(--rubric); }
 	.label { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
 	.count { flex:none; letter-spacing:.06em; color:var(--text-2); font-variant-numeric:tabular-nums; }
 	.act-name { margin:3px 0 0; font:600 1.125rem/1.3 var(--font-serif); letter-spacing:-.005em; }
-	.pips { display:flex; gap:3px; margin:11px 0 0; }
-	.pips i { flex:1; max-width:26px; height:3px; background:var(--border-strong); transition:background-color .3s var(--ease); }
-	.pips .done { background:var(--text); }
-	.pips .now { background:var(--fire); }
 
 	/* Bản đồ: một tấm dán vào lề. Chạm vào là mở tờ hải đồ (xem trước, không dời chỗ đọc). */
 	.map-box { flex:none; margin:2px 6px 0; }
@@ -602,15 +598,21 @@
 	.map-in, .map-in > :global(*) { position:absolute; inset:0; pointer-events:none; }
 	.map:focus-visible { outline-offset:8px; }
 
-	dl { display:flex; flex-direction:column; gap:16px; margin:0; }
-	dd { margin:3px 0 0; font:400 1rem/1.45 var(--font-serif); color:var(--text); }
-	dd.big { font:600 1.375rem/1.25 var(--font-serif); letter-spacing:-.01em; }
-	dd small { display:block; margin-top:3px; font:italic 400 0.875rem/1.4 var(--font-serif); letter-spacing:0; color:var(--text-2); }
-	dd.route { margin-top:10px; }
 	/* Đổi nơi chốn: tên nơi mới trồi lên, nét kẻ bên dưới được vẽ lại từ trái sang, để người đọc thấy mình vừa đi tiếp. */
+	.where { display:flex; flex-direction:column; gap:2px; }
+	.place-name { margin:2px 0 0; font:600 1.375rem/1.25 var(--font-serif); letter-spacing:-.01em; }
+	.cert { margin:2px 0 0; font:italic 400 0.875rem/1.4 var(--font-serif); color:var(--text-2); }
+	.cert.guess { color:var(--rubric); }
+	.routes { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:12px; }
+	.route-btn { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:1px; min-height:48px; padding:6px 10px; border:1px solid var(--border-strong); border-radius:3px; background:var(--surface); color:var(--text); font:500 0.875rem/1.25 var(--font-serif); text-align:left; cursor:pointer; }
+	.route-btn small { font:600 0.625rem/1.3 var(--font-ui); letter-spacing:.1em; text-transform:uppercase; color:var(--rubric); }
+	.route-btn:hover { border-color:var(--text); }
+	.route-btn[aria-checked='true'] { border-color:var(--text); background:var(--text); color:var(--surface); }
+	.route-btn[aria-checked='true'] small { color:inherit; opacity:.8; }
+	.route { margin-top:10px; }
+	.who-card { padding:12px 14px; border:1px solid var(--border); border-radius:4px; background:color-mix(in srgb,var(--surface) 60%,transparent); }
+	.who-card p:not(.dt) { margin:4px 0 0; font:400 0.9375rem/1.45 var(--font-serif); }
 	.place { animation:ink-in .35s var(--ease) both; --rise:8px; }
-	.rule { flex:none; height:1px; margin:-4px 0; background:var(--border-strong); transform-origin:left; animation:draw .35s var(--ease) .08s both; }
-	@keyframes draw { from { transform:scaleX(0); } }
 	.more { display:flex; align-items:center; justify-content:center; gap:8px; flex:none; min-height:46px; border:1px solid var(--border-strong); border-radius:10px; background:color-mix(in srgb,var(--surface) 58%,transparent); color:var(--text); font:600 0.8125rem var(--font-ui); letter-spacing:.04em; cursor:pointer; transition:background-color .15s, color .15s, border-color .15s; }
 	.more:hover { background:var(--text); color:var(--surface); }
 
@@ -677,14 +679,25 @@
 	.journey h2 { flex:1; min-width:0; margin:0; font:700 1.5rem/1.3 var(--font-serif); letter-spacing:-.01em; }
 	.journey :global(.outline) { flex:1; min-height:0; }
 
-	/* ---- Từ 1080px: có lề, không có thanh dưới ---- */
-	@media (min-width:1080px) {
-		.body { grid-template-columns:auto minmax(0,1fr) clamp(300px,24vw,370px); }
+	/* ---- Từ 960px: có cột phải (288px; 320px từ 1366px), không có thanh dưới ---- */
+	@media (min-width:960px) {
+		.body { grid-template-columns:minmax(0,1fr) 288px; }
 		.margin { display:flex; }
 		.dock { display:none; }
+		.mid-only { display:contents; }
+	}
+	/* Từ 1180px: thêm cột trái mục lục theo hồi (200px; 232px từ 1366px). */
+	@media (min-width:1180px) {
+		.body { grid-template-columns:200px minmax(0,1fr) 288px; }
+		.left { display:block; }
+		.mid-only { display:none; }
+	}
+	@media (min-width:1366px) {
+		.body { grid-template-columns:232px minmax(0,1fr) 320px; }
+		.left > :global(.toc) { --toc-w:232px; }
 	}
 	/* Thanh dưới đang hiện thì báo chiều cao cho các lớp nổi (thông báo PWA) qua --dock-h trên <html>. */
-	@media (max-width:1079.98px) {
+	@media (max-width:959.98px) {
 		:global(html:has(nav.dock)) { --dock-h:60px; }
 	}
 
@@ -692,7 +705,7 @@
 	@media (max-width:767px), (max-width:1024px) and (max-height:520px) and (orientation:landscape) {
 		.book > :global(.flat) { display:block; }
 		.body { grid-template-columns:minmax(0,1fr); }
-		.body > :global(.thread), .switch, .book-title, .running { display:none; }
+		.left, .switch, .book-title, .running { display:none; }
 		.masthead { grid-template-columns:minmax(0,1fr) auto; gap:8px; height:48px; border-bottom:0; }
 		.m-only { display:contents; }
 		.back { padding:0 4px; }
@@ -712,6 +725,6 @@
 	}
 
 	@media (prefers-reduced-motion:reduce) {
-		.swap, .place, .rule, .cue, .cue::before { animation:none; }
+		.swap, .place, .cue, .cue::before { animation:none; }
 	}
 </style>

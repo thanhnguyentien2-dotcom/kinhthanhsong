@@ -232,6 +232,7 @@
 			clearTimeout(settle);
 			settle = window.setTimeout(() => {
 				syncCredits();
+				framedPlace = undefined;
 				frame();
 			}, 180);
 		});
@@ -418,6 +419,7 @@
 	});
 
 	let fitted = '';
+	let framedPlace: string | undefined;
 	function frame() {
 		if (!map || !container || !active) return;
 		const duration = prefersReducedMotion() ? 0 : 1400;
@@ -442,6 +444,9 @@
 		// Chừa chỗ cho tên nơi đang đọc ở phía nó được đặt, để chữ không bị cắt ở mép khung nhỏ.
 		const room = currentPlace ? Math.min(currentPlace.name.length * 8.8 + 34, w * (clearR ? 0.3 : 0.5)) : 0;
 		const left = currentPlace?.labelSide === 'left';
+		// Cùng một nơi, không có đoạn đường mới: giữ nguyên khung hình, bản đồ không nhảy.
+		if (!currentRoute && currentPlace && currentPlace.id === framedPlace) return;
+		framedPlace = currentPlace?.id;
 		if (currentRoute) {
 			const cs = currentRoute.geometry.coordinates;
 			const lons = cs.map((c) => c[0]);

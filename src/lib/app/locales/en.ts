@@ -259,4 +259,7 @@ export const en: Record<MessageKey, string> = {
 	routePick: 'Choose route',
 	whoHere: 'Who is present',
 	marginMapOpen: 'Open the chart sheet',
+	certHigh: 'Location certain',
+	certMedium: 'Location fairly sure',
+	routeGuess: 'Conjecture',
 };

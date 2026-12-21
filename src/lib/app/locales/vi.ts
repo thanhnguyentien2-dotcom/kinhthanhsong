@@ -260,5 +260,8 @@ export const vi = {
 	routePick: 'Chọn tuyến',
 	whoHere: 'Ai có mặt',
 	marginMapOpen: 'Mở tờ hải đồ',
+	certHigh: 'Vị trí chắc chắn',
+	certMedium: 'Vị trí khá chắc',
+	routeGuess: 'Phỏng đoán',
 };
 export type MessageKey = keyof typeof vi;
