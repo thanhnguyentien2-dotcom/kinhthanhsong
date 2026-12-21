@@ -48,12 +48,13 @@
 	const ev = $derived(bundle.events[idx]);
 	const place = $derived(placeOf(bundle, ev, preview.hypothesis));
 	const scene = $derived(ev.scene ? bundle.scenes[ev.scene] : undefined);
-	const acts = $derived(actRanges(bundle).filter((a) => a.from >= 0));
-	const groups = $derived(
-		acts.length
-			? acts.map((a, k) => ({ key: a.act.id, n: k + 1, title: a.act.title, from: a.from, to: a.to }))
-			: [{ key: 'all', n: 0, title: '', from: 0, to: total - 1 }]
-	);
+	const groups = $derived.by(() => {
+		const acts = actRanges(bundle).filter((a) => a.from >= 0);
+		const out: { key: string; n: number; title: string; from: number; to: number }[] = [];
+		if (!acts.length || acts[0].from > 0) out.push({ key: 'pre', n: 0, title: '', from: 0, to: (acts[0]?.from ?? total) - 1 });
+		acts.forEach((a, k) => out.push({ key: a.act.id, n: k + 1, title: a.act.title, from: a.from, to: a.to }));
+		return out;
+	});
 	const actNow = $derived(groups.find((g) => idx >= g.from && idx <= g.to));
 	const same = $derived(idx === reading.index);
 	let listOpen = $state(false);
@@ -106,6 +107,8 @@
 		e.stopPropagation();
 		list?.querySelector<HTMLElement>(`[data-i="${Math.min(Math.max(to, 0), total - 1)}"]`)?.focus();
 	}
+	/** Dòng đọc cho trình đọc màn hình khi người dùng tự đổi cảnh xem (không đọc liên tục lúc tự chạy). */
+	const announce = $derived(preview.playing ? '' : t('chartViewing', { n: idx + 1, m: total }) + ': ' + ev.title);
 	const certLabel = (c?: string) => (c === 'low' ? t('guess') : c === 'region' ? t('certRegion').toLowerCase() : '');
 </script>
 
@@ -113,20 +116,32 @@
 	{#snippet children({ close })}
 		<div class="chart">
 			<header class="bar">
-				<button type="button" class="fold" onclick={close}>
+				<button type="button" class="fold" onclick={close} aria-label={t('chartFold')}>
 					<Icon name="chevron-left" size={18} /><span>{t('chartFold')}</span>
 				</button>
 				<span class="sep" aria-hidden="true"></span>
-				<h2>{t('chartTitle')}<span class="book"> · {bundle.meta.title}</span></h2>
+				<h2>{t('chartTitle')}<span class="book">{bundle.meta.title}</span></h2>
 				<span class="grow"></span>
 				<p class="stat read"><i aria-hidden="true"></i>{t('chartReading', { r: readingLabel })}</p>
 				<p class="stat view"><i aria-hidden="true"></i>{t('chartViewing', { n: idx + 1, m: total })}</p>
 			</header>
 
 			<div class="main">
-				<aside class="panel">
+				<aside class="panel" class:listing={listOpen}>
+					<p class="sr-only" role="status" aria-live="polite">{announce}</p>
+					<div class="ruler" role="group" aria-label={t('chartEvents')}>
+						{#each groups as g (g.key)}
+							{@const here = idx >= g.from && idx <= g.to}
+							<button type="button" style:flex={g.to - g.from + 1} class="seg" class:done={g.to < idx} class:now={here} aria-label={g.title ? t('actHoiTitle', { i: ROMAN[g.n - 1] ?? g.n, t: g.title }) : t('chartEvents')} aria-current={here ? 'true' : undefined} onclick={() => look(g.from)}>
+								<span class="bar-in">
+									{#if here}<i style:left="{((idx - g.from + 0.5) / (g.to - g.from + 1)) * 100}%"></i>{/if}
+									{#if reading.index >= g.from && reading.index <= g.to}<u style:left="{((reading.index - g.from + 0.5) / (g.to - g.from + 1)) * 100}%"></u>{/if}
+								</span>
+							</button>
+						{/each}
+					</div>
 					<div class="card">
-						<p class="kick">{t('chartViewingKick', { n: idx + 1, m: total, a: actNow?.n ? t('actHoi', { i: ROMAN[actNow.n - 1] ?? actNow.n }) : '' }).replace(/ · $/, '')}</p>
+						<p class="kick">{[t('chartViewing', { n: idx + 1, m: total }), actNow?.n ? t('actHoi', { i: ROMAN[actNow.n - 1] ?? actNow.n }) : ''].filter(Boolean).join(' · ')}</p>
 						<div class="head">
 							{#if scene && ev.scene}
 								<div class="plate" aria-hidden="true">
@@ -156,7 +171,7 @@
 					{/if}
 
 					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-					<div class="list" class:open={listOpen} bind:this={list} role="group" aria-label={t('chartEvents')} onkeydown={rowKeys}>
+					<div class="list" id="chart-list" class:open={listOpen} bind:this={list} role="group" aria-label={t('chartEvents')} onkeydown={rowKeys}>
 						{#each groups as g (g.key)}
 							{#if g.title}<p class="kick mute grp">{t('actHoiTitle', { i: ROMAN[g.n - 1] ?? g.n, t: g.title })}</p>{/if}
 							{#each bundle.events.slice(g.from, g.to + 1) as e, k (e.id)}
@@ -168,6 +183,7 @@
 									class:viewing={i === idx}
 									class:reading={i === reading.index}
 									data-i={i}
+									tabindex={i === idx ? 0 : -1}
 									aria-current={i === idx ? 'true' : undefined}
 									onclick={() => {
 										look(i);
@@ -183,11 +199,11 @@
 					</div>
 
 					<div class="foot">
-						<button type="button" class="tool" aria-pressed={preview.playing} onclick={() => preview.toggle()} aria-keyshortcuts="Space">
+						<button type="button" class="tool" aria-pressed={preview.playing} onclick={() => preview.toggle()}>
 							<Icon name={preview.playing ? 'pause' : 'play'} size={18} fill={!preview.playing} stroke={preview.playing ? 2.2 : 0} />
 							{preview.playing ? t('chartPause') : t('chartPlay')}
 						</button>
-						<button type="button" class="tool list-btn" aria-pressed={listOpen} onclick={() => (listOpen = !listOpen)}>
+						<button type="button" class="tool list-btn" aria-expanded={listOpen} aria-controls="chart-list" onclick={() => (listOpen = !listOpen)}>
 							<Icon name="list" size={18} />{t('chartList')}
 						</button>
 					</div>
@@ -195,14 +211,6 @@
 
 				<div class="chart-map">
 					<MapView {bundle} journey={preview} {basemap} {workerUrl} terrain={false} pitch={0} overview onplace={onPlace} readingIndex={reading.index} />
-					<div class="ruler" aria-hidden="true">
-						{#each groups as g (g.key)}
-							<span style:flex={g.to - g.from + 1} class:done={g.to < idx} class:now={idx >= g.from && idx <= g.to}>
-								{#if idx >= g.from && idx <= g.to}<i style:left="{((idx - g.from + 0.5) / (g.to - g.from + 1)) * 100}%"></i>{/if}
-								{#if reading.index >= g.from && reading.index <= g.to}<u style:left="{((reading.index - g.from + 0.5) / (g.to - g.from + 1)) * 100}%"></u>{/if}
-							</span>
-						{/each}
-					</div>
 				</div>
 			</div>
 		</div>
@@ -212,13 +220,14 @@
 <style>
 	.chart { --tek: var(--accent); display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--surface); }
 	.bar { display: flex; align-items: center; flex: none; gap: 10px; height: 48px; padding: 0 20px 0 8px; border-bottom: 1px solid var(--border-strong); background: var(--surface); }
-	.fold { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 12px 0 6px; border: 0; border-radius: 3px; background: none; color: var(--text); font: 600 0.875rem var(--font-ui); cursor: pointer; }
+	.fold { display: inline-flex; min-width: 44px; justify-content: center; align-items: center; gap: 2px; min-height: 44px; padding: 0 12px 0 6px; border: 0; border-radius: 3px; background: none; color: var(--text); font: 600 0.875rem var(--font-ui); cursor: pointer; }
 	.fold:hover span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 	.sep { width: 1px; height: 20px; background: var(--border-strong); }
 	h2 { min-width: 0; margin: 0 0 0 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 600 1rem/1.3 var(--font-serif); }
-	h2 .book { font-weight: 400; color: var(--text-2); }
+	h2 .book { margin-left: 0.5em; font-weight: 400; color: var(--text-2); }
+	h2 .book::before { content: '·'; margin-right: 0.5em; }
 	.grow { flex: 1; }
-	.stat { display: flex; align-items: center; gap: 8px; margin: 0; font: 500 0.8125rem/1.4 var(--font-ui); color: var(--text-2); white-space: nowrap; }
+	.stat { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; text-overflow: ellipsis; margin: 0; font: 500 0.8125rem/1.4 var(--font-ui); color: var(--text-2); white-space: nowrap; }
 	.stat i { flex: none; width: 10px; height: 10px; border-radius: 50%; }
 	.stat.read i { background: var(--fire); }
 	.stat.view { margin-left: 14px; color: var(--tek); font-weight: 600; }
@@ -269,15 +278,20 @@
 	.tool[aria-pressed='true'] { border-color: var(--text); background: var(--text); color: var(--surface); }
 	.list-btn { display: none; }
 	button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+	.fold:focus-visible { outline-offset: -3px; }
+	.list { scroll-padding-top: 36px; }
 
 	.chart-map { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: var(--surface-3); }
-	/* Thước theo hồi: dải mảnh dưới đáy bản đồ, chấm lửa = nơi đang đọc, vòng xanh = nơi đang xem. */
-	.ruler { position: absolute; z-index: 3; left: 72px; right: 72px; top: 22px; display: flex; gap: 3px; height: 6px; pointer-events: none; }
-	.ruler span { position: relative; background: color-mix(in srgb, var(--surface) 70%, var(--border-strong)); border-radius: 1px; }
-	.ruler span.done, .ruler span.now { background: color-mix(in srgb, var(--tek) 55%, var(--surface)); }
-	.ruler i, .ruler u { position: absolute; top: -4px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; }
-	.ruler i { z-index: 2; border: 2.5px solid var(--tek); background: var(--surface); }
-	.ruler u { background: var(--fire); border: 2px solid var(--surface); }
+	/* Thước theo hồi: bấm một hồi để xem trước đầu hồi đó. Chấm lửa đặc = nơi đang đọc, vòng xanh = nơi đang xem (cùng ký hiệu với bản đồ). */
+	.ruler { display: flex; flex: none; gap: 3px; padding: 4px 16px 0; border-bottom: 1px solid var(--border); }
+	.seg { display: flex; align-items: center; min-width: 0; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+	.seg .bar-in { position: relative; display: block; width: 100%; height: 6px; border-radius: 1px; background: color-mix(in srgb, var(--surface) 55%, var(--border-strong)); }
+	.seg.done .bar-in, .seg.now .bar-in { background: color-mix(in srgb, var(--tek) 55%, var(--surface)); }
+	.seg:hover .bar-in { outline: 1px solid var(--text); }
+	.bar-in i, .bar-in u { position: absolute; top: -4px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; box-sizing: border-box; }
+	.bar-in i { z-index: 2; border: 2.5px solid var(--tek); background: transparent; }
+	.bar-in u { background: var(--fire); border: 2px solid var(--surface); }
+	.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 	.swap { animation: ink-in 0.3s var(--ease) both; }
 	@keyframes ink-in { from { opacity: 0; translate: 0 4px; } }
@@ -304,7 +318,13 @@
 		.routes { padding: 4px 16px 10px; }
 		.routes .kick, .routes .note { display: none; }
 		.list { display: none; }
-		.list.open { display: block; flex: 1; border-top: 1px solid var(--border); }
+		.list.open { display: block; flex: 1; min-height: 168px; border-top: 1px solid var(--border); }
+		.panel.listing { max-height: 64dvh; }
+		.chart-map { min-height: 220px; }
+		.panel.listing .card .head, .panel.listing .card .note, .panel.listing .routes { display: none; }
+		.panel.listing .card { padding-bottom: 8px; }
+		.ruler { padding: 0 16px; }
+		.seg { height: 32px; }
 		.foot { padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
 		.list-btn { display: inline-flex; }
 	}

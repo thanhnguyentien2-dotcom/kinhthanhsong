@@ -53,9 +53,9 @@
 		/** Sự kiện cần mở ngay (từ địa chỉ /Exod/ex-red-sea); mặc định theo lần đọc trước. */
 		initialEvent?: string;
 		/** Ghi trạng thái lên thanh địa chỉ (vd "/Exod/ex-red-sea?h=arabia"); bỏ qua ở bản demo. */
-		syncUrl?: (url: string) => void;
+		syncUrl?: (url: string) => void | Promise<unknown>;
 		/** Thêm một mục lịch sử (Đọc từ đây trên tờ hải đồ): nút Back về đúng chỗ đang đọc trước đó. */
-		pushUrl?: (url: string) => void;
+		pushUrl?: (url: string) => void | Promise<unknown>;
 		/** Chuyển sang trang khác (sách khác, trang chủ). */
 		navigate?: (url: string) => void;
 	} = $props();
@@ -91,7 +91,13 @@
 	// svelte-ignore state_referenced_locally
 	const bookText = new BookText(bundle.meta.id, text);
 	const translation = $derived(catalog.info(bookText.shown));
-	onDestroy(() => bookText.destroy());
+	onDestroy(() => {
+		bookText.destroy();
+		// Rời trang khi đang tự chạy: dừng vòng requestAnimationFrame của cả hai Journey.
+		journey.stop();
+		preview.stop();
+		clearTimeout(pending);
+	});
 	/** Chương đang đọc (tải trước khi đổi bản dịch). */
 	const firstChapter = () => bundle.events[journey.index].refs[0].c - 1;
 	const retryText = () => bookText.use(bookText.wanted, firstChapter());
@@ -126,7 +132,25 @@
 	let stageView = $state<StageView>('scene');
 	const hasDetail = $derived(!!book.explain[current.id]);
 	const place = $derived(placeOf(book, current, journey.hypothesis));
-	const people = $derived(current.characters.map((id) => book.characters[id]?.name).filter(Boolean));
+	const people = $derived(current.characters.map((id) => book.characters[id]).filter((c) => !!c));
+	/** Phiếu nhân vật mở tại chỗ trong cột phải (đổi sự kiện thì đóng). */
+	let whoId = $state<string | null>(null);
+	$effect(() => {
+		void current.id;
+		whoId = null;
+	});
+	const who = $derived(whoId ? book.characters[whoId] : undefined);
+	/** Nút chọn tuyến là một nhóm radio: ←/→/↑/↓ đổi tuyến, chỉ một điểm Tab. */
+	function routeKeys(e: KeyboardEvent) {
+		const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+		if (!d) return;
+		e.preventDefault();
+		e.stopPropagation();
+		const i = hyps.findIndex((h) => h.id === journey.hypothesis);
+		const next = hyps[(i + d + hyps.length) % hyps.length];
+		journey.hypothesis = next.id;
+		(e.currentTarget as HTMLElement).querySelector<HTMLElement>(`[data-h="${next.id}"]`)?.focus();
+	}
 	const CERTAINTY = $derived<Record<string, string>>({ high: t('certHigh'), medium: t('certMedium'), low: t('certLow'), region: t('certRegion') });
 	const hyps = $derived(book.meta.hypotheses);
 	/** Nút tuyến ghi "Phỏng đoán" khi theo giả thuyết đó thì nơi của sự kiện này là phỏng đoán. */
@@ -137,7 +161,6 @@
 	const acts = $derived(actRanges(book));
 	const actAt = $derived(acts.findIndex((a) => journey.index >= a.from && journey.index <= a.to));
 	const act = $derived(actAt >= 0 ? acts[actAt] : undefined);
-	const actLabel = $derived(act ? t('actOf', { i: ROMAN[actAt] ?? actAt + 1, n: ROMAN[acts.length - 1] ?? acts.length }) : '');
 	const prevEvent = $derived(journey.index > 0 ? book.events[journey.index - 1] : undefined);
 	const nextEvent = $derived(journey.index < journey.max ? book.events[journey.index + 1] : undefined);
 
@@ -176,37 +199,46 @@
 			? `${book.meta.abbr} ${anchor.c}:${anchor.v}`
 			: refLabel(book.meta.abbr, current.refs)
 	);
-	/** Các chỗ đọc đã rời bằng "Đọc từ đây" (mới nhất ở cuối), để Back trả về đúng câu. */
-	let backStack: { e: string; at: persist.Anchor | null }[] = [];
-	let pushNext = false;
-	/** Sự kiện ở địa chỉ gần nhất mà trang tự ghi (để biết đổi địa chỉ nào do trang, nào do người dùng bấm Back). */
-	function readFromChart(i: number) {
+	/** Câu neo chỉ tin được khi nó thuộc sự kiện đang đọc (Reader cập nhật sự kiện trước, câu sau vài chục ms). */
+	const validAnchor = () => (anchor && persist.eventOfVerse(bundle, anchor.c, anchor.v) === journey.index ? anchor : null);
+	/** Hẹn ghi trạng thái (bộ nhớ + địa chỉ); hủy được khi người dùng bấm Back/Forward. */
+	let pending: ReturnType<typeof setTimeout> | undefined;
+	const urlOf = (s: persist.Saved) =>
+		// Đang xem liên kết tới một câu thì giữ nguyên địa chỉ đó cho tới khi người đọc đổi sự kiện.
+		persist.toUrl(bundle, s, pin && persist.eventOfVerse(bundle, pin.c, pin.a) === journey.index ? pin : null, true);
+
+	/**
+	 * "Đọc từ đây": làm ĐỒNG BỘ, không chờ bộ hẹn giờ. Mục lịch sử cũ được ghi lại cùng câu đang đọc của nó (?at=),
+	 * rồi đẩy một mục mới cho sự kiện kia. Nhờ vậy Back/Forward/F5 về đúng câu, kể cả bấm Back ngay lập tức.
+	 */
+	async function readFromChart(i: number) {
 		chartOpen = false;
 		if (i === journey.index) return;
-		// Chốt địa chỉ hiện tại cho mục lịch sử cũ trước khi đi tiếp.
-		const s = snapshot();
-		persist.save(bundle, s);
-		syncUrl?.(persist.toUrl(bundle, s, null));
-		backStack.push({ e: current.id, at: anchor });
-		if (backStack.length > 50) backStack.shift();
-		pushNext = !!pushUrl;
+		clearTimeout(pending);
+		const old = { e: current.id, h: journey.hypothesis, r: journey.rate, ...validAnchor() };
+		persist.save(bundle, old);
 		journey.goto(i);
+		const next = { e: bundle.events[i].id, h: journey.hypothesis, r: journey.rate };
+		if (syncUrl && pushUrl) {
+			await syncUrl(persist.toUrl(bundle, old, null, true));
+			await pushUrl(persist.toUrl(bundle, next, null, true));
+		}
 	}
-	/** Người dùng bấm Back/Forward của trình duyệt: đưa chỗ đọc về sự kiện của địa chỉ mới. */
+	/** Back/Forward của trình duyệt: đưa chỗ đọc, tuyến về đúng mục lịch sử (sự kiện, ?h=, ?at=). */
 	function onPopState() {
 		if (!syncUrl) return;
-		const [book, ev] = location.pathname.split('/').filter(Boolean);
-		if (book === bundle.meta.id) historyTo(ev);
-	}
-	function historyTo(eventId?: string) {
-		const id = eventId ?? bundle.events[0].id;
-		const i = bundle.events.findIndex((e) => e.id === id);
-		if (i < 0 || i === journey.index) return;
-		const k = backStack.findLastIndex((b) => b.e === id);
-		const back = k >= 0 ? backStack[k] : undefined;
-		if (k >= 0) backStack = backStack.slice(0, k);
-		if (back?.at && reader) reader.revealVerse(back.at.c, back.at.v);
-		else journey.goto(i);
+		const [b, ev] = location.pathname.split('/').filter(Boolean);
+		if (b !== bundle.meta.id) return;
+		clearTimeout(pending);
+		chartOpen = false;
+		plateOpen = false;
+		const i = bundle.events.findIndex((e) => e.id === (ev ?? bundle.events[0].id));
+		if (i < 0) return;
+		const s = persist.fromQuery(bundle, location.search);
+		journey.hypothesis = s.h ?? startHyp;
+		const at = persist.anchorOf(s);
+		if (at && persist.eventOfVerse(bundle, at.c, at.v) === i && reader?.restoreAnchor(at.c, at.v)) return;
+		if (i !== journey.index) journey.goto(i);
 	}
 
 	// Khôi phục sau khi mount để HTML prerender khớp lúc hydrate: URL được ưu tiên hơn lần xem trước.
@@ -263,7 +295,7 @@
 	});
 
 	const savedEvent = $derived(current.id);
-	const snapshot = () => ({ e: savedEvent, h: journey.hypothesis, r: journey.rate, ...anchor });
+	const snapshot = () => ({ e: savedEvent, h: journey.hypothesis, r: journey.rate, ...validAnchor() });
 
 	// Nhớ vị trí đang đọc và cập nhật URL (chờ ngắn để lúc đang phát không ghi liên tục).
 	$effect(() => {
@@ -271,14 +303,9 @@
 		const s = snapshot();
 		const t = setTimeout(() => {
 			persist.save(bundle, s);
-			// Đang xem liên kết tới một câu thì giữ nguyên địa chỉ đó cho tới khi người đọc đổi sự kiện.
-			const url = persist.toUrl(bundle, s, pin && persist.eventOfVerse(bundle, pin.c, pin.a) === journey.index ? pin : null);
-			// "Đọc từ đây": địa chỉ mới là một mục lịch sử mới (một lần), các lần sau chỉ thay thế.
-			if (pushNext && pushUrl) {
-				pushNext = false;
-				pushUrl(url);
-			} else syncUrl?.(url);
+			syncUrl?.(urlOf(s));
 		}, 300);
+		pending = t;
 		return () => clearTimeout(t);
 	});
 	// Đóng tab ngay sau khi chuyển sự kiện thì chưa kịp ghi: ghi nốt vào bộ nhớ (URL không cần).
@@ -301,15 +328,17 @@
 	/** Phím tắt toàn trang: ⌘K tìm, ←/→ = sự kiện trước/sau, Home/End, [ = hành trình. */
 	function shortcuts(e: KeyboardEvent) {
 		if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+			if (chartOpen) return;
 			e.preventDefault();
 			paletteOpen = !paletteOpen;
 			return;
 		}
-		if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || paletteOpen || plateOpen) return;
+		if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || paletteOpen || plateOpen || chartOpen || journeyOpen) return;
 		const t = e.target as HTMLElement | null;
 		// Sự kiện phím có thể tới thẳng window (không phải phần tử), nên closest có thể không tồn tại.
-		if (t?.closest?.('input, textarea, select, [contenteditable], [role="slider"], dialog')) return;
-		if (false) return;
+		if (t?.closest?.('input, textarea, select, [contenteditable], [role="slider"], [role="radiogroup"], [role="radio"], [role="listbox"], [role="option"], [role="menu"], [role="menuitem"], dialog')) return;
+		// Trong hai cột bên (mục lục, chọn tuyến…) phím mũi tên, Home/End thuộc về điều khiển đang focus.
+		if (e.key !== '/' && e.key !== '[' && t?.closest?.('.left, .margin')) return;
 		if (e.key === '/') paletteOpen = true;
 		else if (e.key === '[') journeyOpen = !journeyOpen;
 		else if (e.key === 'ArrowRight') journey.next();
@@ -413,9 +442,10 @@
 							{/key}
 							<p class="cert" class:guess={place.certainty === 'low' || place.certainty === 'region'}>{CERTAINTY[place.certainty]}</p>
 							{#if hyps.length === 2}
-								<div class="routes" role="radiogroup" aria-label={t('routes')}>
+								<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+								<div class="routes" role="radiogroup" tabindex="-1" aria-label={t('routes')} onkeydown={routeKeys}>
 									{#each hyps as h (h.id)}
-										<button type="button" role="radio" aria-checked={journey.hypothesis === h.id} class="route-btn" onclick={() => (journey.hypothesis = h.id)} title={h.description}>
+										<button type="button" role="radio" data-h={h.id} tabindex={journey.hypothesis === h.id ? 0 : -1} aria-checked={journey.hypothesis === h.id} class="route-btn" onclick={() => (journey.hypothesis = h.id)} title={h.description}>
 											<span>{h.label}</span>
 											{#if guessUnder(h.id)}<small>{t('routeGuess')}</small>{/if}
 										</button>
@@ -426,10 +456,23 @@
 							{/if}
 						</div>
 					{/if}
-					{#if people.length}
+					{#if who}
+						<section class="who-card open" aria-label={who.name}>
+							<p class="dt">{t('whoHere')}</p>
+							<h3>{who.name}</h3>
+							{#if who.aliases.length}<p class="alias">{who.aliases.join(' · ')}</p>{/if}
+							<p class="sum">{who.summary}</p>
+							<p class="meta">{t('whoIn', { n: book.events.filter((e) => e.characters.includes(who.id)).length })}</p>
+							<button type="button" class="back" onclick={() => (whoId = null)}><Icon name="chevron-left" size={15} />{t('whoBack')}</button>
+						</section>
+					{:else if people.length}
 						<div class="who-card">
 							<p class="dt">{t('whoHere')}</p>
-							{#key current.id}<p class="swap">{people.join(', ')}</p>{/key}
+							<ul class="chips">
+								{#each people as c (c.id)}
+									<li><button type="button" class="chip-who" onclick={() => (whoId = c.id)}>{c.name}</button></li>
+								{/each}
+							</ul>
 						</div>
 					{/if}
 					{#if hasDetail}
@@ -507,7 +550,7 @@
 				<IconButton icon="x" label={t('close')} variant="soft" onclick={close} />
 			</header>
 			<div class="lightbox-stage">
-				<Stage bundle={book} {journey} {quality} {basemap} {workerUrl} bind:view={stageView} compact={mobile} />
+				<Stage bundle={book} {journey} {quality} {basemap} {workerUrl} bind:view={stageView} compact={mobile} maps={false} />
 			</div>
 		</div>
 	{/snippet}
@@ -604,14 +647,24 @@
 	.cert { margin:2px 0 0; font:italic 400 0.875rem/1.4 var(--font-serif); color:var(--text-2); }
 	.cert.guess { color:var(--rubric); }
 	.routes { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:12px; }
-	.route-btn { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:1px; min-height:48px; padding:6px 10px; border:1px solid var(--border-strong); border-radius:3px; background:var(--surface); color:var(--text); font:500 0.875rem/1.25 var(--font-serif); text-align:left; cursor:pointer; }
+	.route-btn { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:1px; min-width:0; min-height:48px; padding:6px 8px; border:1px solid var(--border-strong); border-radius:3px; background:var(--surface); color:var(--text); font:500 0.8125rem/1.25 var(--font-serif); text-align:left; white-space:nowrap; cursor:pointer; }
+	.route-btn span { max-width:100%; overflow:hidden; text-overflow:ellipsis; }
 	.route-btn small { font:600 0.625rem/1.3 var(--font-ui); letter-spacing:.1em; text-transform:uppercase; color:var(--rubric); }
 	.route-btn:hover { border-color:var(--text); }
 	.route-btn[aria-checked='true'] { border-color:var(--text); background:var(--text); color:var(--surface); }
 	.route-btn[aria-checked='true'] small { color:inherit; opacity:.8; }
 	.route { margin-top:10px; }
 	.who-card { padding:12px 14px; border:1px solid var(--border); border-radius:4px; background:color-mix(in srgb,var(--surface) 60%,transparent); }
-	.who-card p:not(.dt) { margin:4px 0 0; font:400 0.9375rem/1.45 var(--font-serif); }
+	.chips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0; padding:0; list-style:none; }
+	.chip-who { min-height:36px; padding:0 12px; border:1px solid var(--border-strong); border-radius:999px; background:var(--surface); color:var(--text); font:500 0.9375rem/1 var(--font-serif); white-space:nowrap; cursor:pointer; position:relative; }
+	.chip-who::after { content:''; position:absolute; inset:-4px 0; }
+	.chip-who:hover { border-color:var(--text); }
+	.who-card h3 { margin:6px 0 0; font:650 1.25rem/1.25 var(--font-serif); }
+	.who-card .alias { margin:2px 0 0; font:italic 400 0.875rem/1.4 var(--font-serif); color:var(--text-2); }
+	.who-card .sum { margin:8px 0 0; font:400 0.9375rem/1.55 var(--font-serif); }
+	.who-card .meta { margin:8px 0 0; font:400 0.75rem/1.4 var(--font-ui); color:var(--text-2); }
+	.who-card .back { display:inline-flex; align-items:center; gap:4px; min-height:44px; margin-top:6px; padding:0 8px 0 0; border:0; background:none; color:var(--text); font:600 0.8125rem var(--font-ui); cursor:pointer; }
+	.who-card .back:hover { text-decoration:underline; text-underline-offset:3px; }
 	.place { animation:ink-in .35s var(--ease) both; --rise:8px; }
 	.more { display:flex; align-items:center; justify-content:center; gap:8px; flex:none; min-height:46px; border:1px solid var(--border-strong); border-radius:10px; background:color-mix(in srgb,var(--surface) 58%,transparent); color:var(--text); font:600 0.8125rem var(--font-ui); letter-spacing:.04em; cursor:pointer; transition:background-color .15s, color .15s, border-color .15s; }
 	.more:hover { background:var(--text); color:var(--surface); }

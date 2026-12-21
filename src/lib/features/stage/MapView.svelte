@@ -103,6 +103,7 @@
 	 * (đổi sáng/tối), nên màu chỉ khai báo ở một chỗ.
 	 */
 	function layersOf(p: MapPalette): LayerSpecification[] {
+		const chart = readingIndex !== undefined;
 		const round = { 'line-cap': 'round', 'line-join': 'round' } as const;
 		// Vị trí phỏng đoán vẽ nhạt hơn để người xem phân biệt.
 		const sure = ['match', ['get', 'certainty'], 'low', 0.72, 1] as unknown as number;
@@ -139,14 +140,18 @@
 					'circle-opacity': sure,
 					'circle-stroke-opacity': sure
 				} },
-			// Nơi đang đọc (khi đang xem một nơi khác): vòng khuyên rỗng màu trụ lửa.
+			// Tờ hải đồ: ĐANG ĐỌC = chấm đặc màu lửa, ĐANG XEM = vòng xanh (khớp chú giải và thước hồi).
+			// Cùng một nơi: chấm lửa nằm trong vòng xanh. Bản đồ thường chỉ có một chấm lửa (vị trí hiện tại).
 			{ id: 'reading-ring', type: 'circle', source: 'reading',
-				paint: { 'circle-radius': 9, 'circle-color': p.paper, 'circle-opacity': 0.55, 'circle-stroke-color': p.fire, 'circle-stroke-width': 2.4 } },
-			// Vị trí hiện tại: chấm màu trụ lửa viền giấy, cùng kiểu với chấm trên sợi chỉ hành trình.
+				paint: { 'circle-radius': 5.6, 'circle-color': p.fire, 'circle-stroke-color': p.paper, 'circle-stroke-width': 2.2 } },
 			{ id: 'token-ring', type: 'circle', source: 'token',
-				paint: { 'circle-radius': 10.5, 'circle-opacity': 0, 'circle-stroke-color': p.fire, 'circle-stroke-width': 1.2, 'circle-stroke-opacity': 0.65 } },
+				paint: chart
+					? { 'circle-radius': 11, 'circle-opacity': 0, 'circle-stroke-color': p.route, 'circle-stroke-width': 3, 'circle-stroke-opacity': 1 }
+					: { 'circle-radius': 10.5, 'circle-opacity': 0, 'circle-stroke-color': p.fire, 'circle-stroke-width': 1.2, 'circle-stroke-opacity': 0.65 } },
 			{ id: 'token', type: 'circle', source: 'token',
-				paint: { 'circle-radius': 5.6, 'circle-color': p.fire, 'circle-stroke-color': p.paper, 'circle-stroke-width': 2.2 } }
+				paint: chart
+					? { 'circle-radius': 0, 'circle-opacity': 0, 'circle-stroke-width': 0 }
+					: { 'circle-radius': 5.6, 'circle-color': p.fire, 'circle-stroke-color': p.paper, 'circle-stroke-width': 2.2 } }
 		];
 	}
 	function repaint(p: MapPalette) {
@@ -224,6 +229,27 @@
 				syncCredits(true);
 			});
 			m.on('move', scheduleDeclutter);
+			// Ghim là vùng bấm thật: bấm vào chấm (bán kính 22 px, đủ 44 px cho cảm ứng) cũng chọn nơi đó,
+			// kể cả khi tên địa danh đã bị ẩn vì chồng chữ.
+			if (onplace) {
+				m.on('click', (e) => {
+					const r = 22;
+					const hits = m.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ['places'] });
+					let best: { id: string; d: number } | undefined;
+					for (const f of hits) {
+						const c = (f.geometry as GeoJSON.Point).coordinates as [number, number];
+						const q = m.project(c);
+						const d = (q.x - e.point.x) ** 2 + (q.y - e.point.y) ** 2;
+						if (!best || d < best.d) best = { id: String(f.properties?.id), d };
+					}
+					if (best) onplace(best.id);
+				});
+				m.on('mousemove', (e) => {
+					const r = 14;
+					const over = m.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ['places'] }).length > 0;
+					m.getCanvas().style.cursor = over ? 'pointer' : '';
+				});
+			}
 		})();
 		// Khung đổi cỡ (ô nhỏ ↔ cả trang, xoay máy) → vẽ lại và đóng khung lại sự kiện khi đã ổn định.
 		let settle = 0;
@@ -279,6 +305,7 @@
 			const el = document.createElement('div');
 			el.className = p.id === currentPlace?.id ? 'place-label active' : 'place-label';
 			el.dataset.certainty = p.certainty;
+			el.dataset.side = p.labelSide;
 			el.textContent = p.name;
 			el.title = p.note ?? '';
 			if (onplace) {
@@ -339,8 +366,15 @@
 		const cut = (r: DOMRect) => r.left < box.left + 6 || r.right > box.right - 6 || r.top < box.top + 6 || r.bottom > box.bottom - 6;
 		for (const [id, m] of order) {
 			const el = m.getElement();
-			const r = el.getBoundingClientRect();
-			const hit = overlaps(r) || (id !== currentPlace?.id && cut(r));
+			el.classList.remove('flip');
+			let r = el.getBoundingClientRect();
+			// Tên nơi đang đọc sắp bị mép khung cắt: lật sang bên kia chấm để dấu "?" phỏng đoán vẫn hiện.
+			if (id === currentPlace?.id && cut(r)) {
+				el.classList.add('flip');
+				r = el.getBoundingClientRect();
+			}
+			// Ô nhỏ: tên nơi đang đọc vẫn bị cắt sau khi lật thì ẩn (tên đầy đủ đã có ở cột bên cạnh).
+			const hit = overlaps(r) || ((id !== currentPlace?.id || compact) && cut(r));
 			el.classList.toggle('hidden', hit);
 			if (!hit && r.width) kept.push(r);
 		}
@@ -397,11 +431,11 @@
 		untrack(frame);
 	});
 
-	// Nơi đang đọc: chỉ vẽ khi có sự kiện đọc riêng và nó ở nơi khác với nơi đang xem.
+	// Nơi đang đọc (tờ hải đồ): luôn vẽ, kể cả khi trùng nơi đang xem.
 	$effect(() => {
 		if (!ready || !map || !active) return;
 		const here = readingIndex !== undefined ? placeOf(bundle, bundle.events[readingIndex], h) : undefined;
-		(map.getSource('reading') as GeoJSONSource).setData(here && here.id !== currentPlace?.id ? point(here.coords) : EMPTY);
+		(map.getSource('reading') as GeoJSONSource).setData(here ? point(here.coords) : EMPTY);
 	});
 
 	// Bật/tắt địa hình 3D theo mức đồ họa; về góc nhìn thẳng khi tắt.
@@ -583,6 +617,12 @@
 		white-space: nowrap;
 		pointer-events: auto;
 		cursor: default;
+	}
+	.map :global(.place-label.flip) {
+		translate: calc(-100% - 18px) 0;
+	}
+	.map :global(.place-label.flip[data-side='left']) {
+		translate: calc(100% + 18px) 0;
 	}
 	.map :global(.place-label[role='button']) {
 		cursor: pointer;

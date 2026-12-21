@@ -246,7 +246,7 @@ export const en: Record<MessageKey, string> = {
 	chartPause: 'Pause',
 	chartPrev: 'Previous event',
 	chartNext: 'Next event',
-	chartPinOpen: 'Preview {t}',
+	chartPinOpen: 'Preview events at {t}',
 	readFromHere: 'Read from here',
 	readingBadge: 'Reading',
 	viewingBadge: 'Viewing',
@@ -262,4 +262,7 @@ export const en: Record<MessageKey, string> = {
 	certHigh: 'Location certain',
 	certMedium: 'Location fairly sure',
 	routeGuess: 'Conjecture',
+	whoBack: 'Back to the event',
+	whoIn: 'Appears in {n} events',
+	actGo: 'Go to the start of act {i}: {t}',
 };

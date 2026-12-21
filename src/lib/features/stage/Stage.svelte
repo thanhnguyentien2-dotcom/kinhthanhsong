@@ -35,7 +35,8 @@
 		view = $bindable('scene'),
 		compact = false,
 		chrome = true,
-		pip: pipEnabled = true
+		pip: pipEnabled = true,
+		maps = true
 	}: {
 		bundle: BookBundle;
 		journey: Journey;
@@ -48,6 +49,8 @@
 		chrome?: boolean;
 		/** false = không hiện ô xem nhỏ của chế độ còn lại (vd khi bản đồ đã có khung riêng). */
 		pip?: boolean;
+		/** false = không có chế độ bản đồ (bản đồ lớn là Tờ hải đồ); chỉ khi sự kiện không có tranh mới lùi về bản đồ. */
+		maps?: boolean;
 	} = $props();
 
 	const event = $derived(bundle.events[journey.index]);
@@ -57,7 +60,7 @@
 	const explain = $derived(bundle.explain[eventId]);
 	/** Chế độ thật sự hiển thị: sự kiện không có tranh/bản chi tiết thì lùi về chế độ có được. */
 	const shown = $derived<StageView>(
-		view === 'detail' && explain ? 'detail' : view === 'map' || !scene ? 'map' : 'scene'
+		view === 'detail' && explain ? 'detail' : view === 'map' && maps || !scene ? 'map' : 'scene'
 	);
 	let step = $state(0);
 	$effect(() => {
@@ -65,7 +68,7 @@
 		step = 0;
 	});
 
-	const pip = $derived(!pipEnabled || compact || shown === 'detail' ? null : shown === 'scene' ? 'map' : 'scene');
+	const pip = $derived(!pipEnabled || !maps || compact || shown === 'detail' ? null : shown === 'scene' ? 'map' : 'scene');
 	const mapVisible = $derived(shown === 'map' || pip === 'map');
 	const sceneVisible = $derived(!!scene && (shown === 'scene' || pip === 'scene'));
 	// Bản đồ (WebGL) chỉ tải khi cần thấy lần đầu.
@@ -90,7 +93,7 @@
 
 	const options = $derived([
 		...(scene ? [{ value: 'scene' as const, label: t('scene'), icon: 'image' as const }] : []),
-		{ value: 'map' as const, label: t('map'), icon: 'map' as const },
+		...(maps || !scene ? [{ value: 'map' as const, label: t('map'), icon: 'map' as const }] : []),
 		...(explain ? [{ value: 'detail' as const, label: t('detail'), icon: 'layers' as const }] : [])
 	]);
 

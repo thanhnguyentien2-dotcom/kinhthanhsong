@@ -89,7 +89,7 @@ export class Journey {
 		this.playing = false;
 		this.#dwellUntil = 0;
 		this.#target = null;
-		cancelAnimationFrame(this.#raf);
+		if (typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(this.#raf);
 	}
 
 	#start() {

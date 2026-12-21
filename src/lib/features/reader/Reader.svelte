@@ -235,6 +235,19 @@
 		if (i !== journey.index) journey.goto(i);
 		else showWanted(i);
 	}
+	/** Về đúng câu đã neo (Back/Forward của trình duyệt): đặt câu ở dòng đọc, không nhấn mạnh như kết quả tìm kiếm. */
+	export function restoreAnchor(c: number, v: number): boolean {
+		const i = table[c - 1]?.[v - 1] ?? -1;
+		if (i < 0) return false;
+		wanted = null;
+		fromScroll = -1;
+		clickTarget = -1;
+		setAnchor({ c, v });
+		anchorEvent = i;
+		if (i !== journey.index) journey.goto(i);
+		else reveal(i, false, `c${c}v${v}`, true);
+		return true;
+	}
 	function showWanted(i: number) {
 		if (!wanted) return;
 		const w = wanted;

@@ -102,6 +102,35 @@
 		box-shadow: 0 18px 48px -18px rgb(0 0 0 / .45);
 		animation: rise 0.28s var(--ease);
 	}
+	/* Trang đọc máy tính: toast nằm trong khoảng trống của cột phải, trên nút Trước/Tiếp theo; không che chữ Kinh Thánh. */
+	@media (min-width: 960px) {
+		:global(html:has(.margin)) .pwa {
+			right: 16px;
+			bottom: 190px;
+			width: 256px;
+			max-width: none;
+			flex-wrap: wrap;
+		}
+		:global(html:has(.margin)) .pwa .msg {
+			flex-basis: 150px;
+		}
+	}
+	@media (min-width: 1366px) {
+		:global(html:has(.margin)) .pwa {
+			width: 288px;
+		}
+	}
+	/* Điện thoại: thông báo nằm ngay dưới thanh trên, phía trên nội dung. */
+	@media (max-width: 767px) {
+		:global(html:has(.book)) .pwa {
+			top: calc(64px + env(safe-area-inset-top, 0px));
+			bottom: auto;
+			right: 8px;
+			left: 8px;
+			width: auto;
+			max-width: none;
+		}
+	}
 	.ic {
 		display: grid;
 		flex: none;

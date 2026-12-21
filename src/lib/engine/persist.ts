@@ -21,7 +21,8 @@ const key = (book: string) => `journey:${book}`;
 /** Đọc từ chuỗi query của liên kết cũ (?e=ex-red-sea&h=south). Giá trị lạ bị bỏ qua. */
 export function fromQuery(bundle: BookBundle, search: string): Saved {
 	const q = new URLSearchParams(search);
-	return validate(bundle, { e: q.get('e') ?? undefined, h: q.get('h') ?? undefined });
+	const at = /^(\d+):(\d+)$/.exec(q.get('at') ?? '');
+	return validate(bundle, { e: q.get('e') ?? undefined, h: q.get('h') ?? undefined, ...(at ? { c: +at[1], v: +at[2] } : {}) });
 }
 
 export function parsePin(search: string, text?: string[][]): Pin | null {
@@ -76,7 +77,7 @@ export function savedEvent(book: string): string | undefined {
  * Địa chỉ để chia sẻ: /Exod/ex-red-sea?h=arabia&v=14:5-7. Sự kiện đầu tiên dùng /Exod cho ngắn;
  * giả thuyết mặc định được bỏ.
  */
-export function toUrl(bundle: BookBundle, s: Saved, pin?: Pin | null): string {
+export function toUrl(bundle: BookBundle, s: Saved, pin?: Pin | null, withAnchor = false): string {
 	const id = bundle.meta.id;
 	const path = s.e && s.e !== bundle.events[0].id ? `/${id}/${s.e}` : `/${id}`;
 	const q: string[] = [];
@@ -84,6 +85,12 @@ export function toUrl(bundle: BookBundle, s: Saved, pin?: Pin | null): string {
 	if (s.h && s.h !== def && s.h !== '*') q.push(`h=${encodeURIComponent(s.h)}`);
 	// Dấu ":" hợp lệ trong query; giữ nguyên cho liên kết dễ đọc (?v=14:5-7).
 	if (pin) q.push(`v=${pinLabel(pin)}`);
+	// Câu đang đọc (?at=14:21): mỗi mục lịch sử nhớ chỗ đọc của riêng nó, nên Back/Forward/F5 đều về đúng câu.
+	// Câu đầu sự kiện thì bỏ cho địa chỉ gọn.
+	else if (withAnchor && s.c && s.v) {
+		const first = bundle.events.find((e) => e.id === (s.e ?? bundle.events[0].id))?.refs[0];
+		if (!first || first.c !== s.c || (first.v?.[0] ?? 1) !== s.v) q.push(`at=${s.c}:${s.v}`);
+	}
 	return q.length ? `${path}?${q.join('&')}` : path;
 }
 

@@ -247,7 +247,7 @@ export const vi = {
 	chartPause: 'Dừng',
 	chartPrev: 'Sự kiện trước',
 	chartNext: 'Sự kiện sau',
-	chartPinOpen: 'Xem sự kiện {t}',
+	chartPinOpen: 'Xem trước sự kiện tại {t}',
 	readFromHere: 'Đọc từ đây',
 	readingBadge: 'Đang đọc',
 	viewingBadge: 'Đang xem',
@@ -263,5 +263,8 @@ export const vi = {
 	certHigh: 'Vị trí chắc chắn',
 	certMedium: 'Vị trí khá chắc',
 	routeGuess: 'Phỏng đoán',
+	whoBack: 'Về sự kiện',
+	whoIn: 'Có mặt trong {n} sự kiện',
+	actGo: 'Tới đầu hồi {i}: {t}',
 };
 export type MessageKey = keyof typeof vi;

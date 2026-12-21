@@ -16,9 +16,11 @@
 	const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 	const groups = $derived.by(() => {
 		const acts = actRanges(bundle).filter((a) => a.from >= 0);
-		return acts.length
-			? acts.map((a, k) => ({ id: a.act.id, n: k + 1, title: a.act.title, from: a.from, to: a.to }))
-			: [{ id: 'all', n: 0, title: '', from: 0, to: bundle.events.length - 1 }];
+		const out: { id: string; n: number; title: string; from: number; to: number }[] = [];
+		// Sự kiện trước hồi đầu tiên (hoặc sách chưa chia hồi) nằm trong một nhóm không tên, luôn mở.
+		if (!acts.length || acts[0].from > 0) out.push({ id: 'pre', n: 0, title: '', from: 0, to: (acts[0]?.from ?? bundle.events.length) - 1 });
+		acts.forEach((a, k) => out.push({ id: a.act.id, n: k + 1, title: a.act.title, from: a.from, to: a.to }));
+		return out;
 	});
 	const cur = $derived(journey.index);
 
@@ -53,16 +55,17 @@
 			{@const past = g.to < cur}
 			<li class="act" class:now class:past>
 				{#if g.title}
-					<button type="button" class="head" data-nav tabindex="-1" aria-expanded={now} onclick={() => journey.goto(g.from, true)}>
+					<!-- Tiêu đề hồi là nút ĐI TỚI đầu hồi (không phải bung/gập: hồi đang đọc luôn mở), nên không có aria-expanded. -->
+					<button type="button" class="head" data-nav tabindex="-1" aria-current={now ? 'location' : undefined} aria-label={t('actGo', { i: ROMAN[g.n - 1] ?? g.n, t: g.title })} onclick={() => journey.goto(g.from, true)}>
 						<b>{ROMAN[g.n - 1] ?? g.n}</b>
 						<span class="name">{g.title}</span>
 						<span class="state">
-							{#if past}<Icon name="check" size={14} stroke={2.4} /><span class="sr-only">{t('tocFinish')}</span>{:else if !now}{g.to - g.from + 1}<span class="sr-only"> {t('tocCount', { n: g.to - g.from + 1 })}</span>{/if}
+							{#if past}<Icon name="check" size={14} stroke={2.4} />{:else if !now}{g.to - g.from + 1}{/if}
 						</span>
 					</button>
 				{/if}
 				{#if now || !g.title}
-					<ol class="events" aria-label={g.title ? t('actN', { i: ROMAN[g.n - 1] ?? g.n, t: g.title }) : undefined}>
+					<ol class="events" aria-label={g.title ? t('actHoiTitle', { i: ROMAN[g.n - 1] ?? g.n, t: g.title }) : undefined}>
 						{#each bundle.events.slice(g.from, g.to + 1) as e, k (e.id)}
 							{@const i = g.from + k}
 							<li>
@@ -91,9 +94,8 @@
 	.act.now > .head { min-height: 48px; color: var(--text); }
 	.act.now > .head .name { font-style: normal; font-weight: 650; }
 	.act.past > .head .state { color: var(--success); }
-	.events { margin: 0 0 8px; padding: 0 0 0 16px; }
-	.events { position: relative; }
-	.events::before { content: ''; position: absolute; left: 25px; top: 6px; bottom: 6px; border-left: 1.5px dashed var(--border-strong); }
+	.events { position: relative; margin: 0 0 8px; padding: 0 8px 0 16px; }
+	.events::before { content: ''; position: absolute; left: 33px; top: 6px; bottom: 6px; border-left: 1.5px dashed var(--border-strong); }
 	.ev { align-items: flex-start; gap: 10px; padding: 8px 12px 8px 8px; border-radius: 3px; color: var(--text); }
 	.ev .n { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 20px; height: 20px; margin-top: 1px; border: 1.5px solid var(--border-strong); border-radius: 50%; background: var(--surface-2); font: 600 0.625rem/1 var(--font-ui); font-variant-numeric: tabular-nums; color: var(--text-2); }
 	.ev.done .n { border-color: var(--text); background: var(--text); color: var(--surface); }
@@ -103,5 +105,4 @@
 	.ev.here .ti { font-weight: 700; }
 	.ev .rf { font: 400 0.75rem/1.45 var(--font-ui); color: var(--text-2); }
 	.ev.here { background: color-mix(in srgb, var(--fire) 13%, transparent); }
-	.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
