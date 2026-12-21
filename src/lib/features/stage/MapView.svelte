@@ -28,7 +28,10 @@
 		active = true,
 		terrain = false,
 		pitch = 0,
-		keepClear
+		keepClear,
+		onplace,
+		readingIndex,
+		overview = false
 	}: {
 		bundle: BookBundle;
 		journey: Journey;
@@ -43,6 +46,12 @@
 		pitch?: number;
 		/** Góc dưới bên phải đang bị che (ô tranh nhỏ dán lên bản đồ), px: đóng khung tránh ra và thu hẹp dòng ghi nguồn. */
 		keepClear?: { w: number; h: number };
+		/** Chạm một địa danh: báo mã nơi đó (tờ hải đồ dùng để xem trước sự kiện ở nơi ấy). */
+		onplace?: (id: string) => void;
+		/** Sự kiện đang đọc, nếu khác sự kiện đang xem: vẽ một vòng khuyên ở nơi đang đọc. */
+		readingIndex?: number;
+		/** Tờ hải đồ: đóng khung cả vùng của sách, camera đứng yên khi đổi sự kiện (chỉ dấu và đường đi đổi). */
+		overview?: boolean;
 	} = $props();
 
 	let container: HTMLDivElement;
@@ -130,6 +139,9 @@
 					'circle-opacity': sure,
 					'circle-stroke-opacity': sure
 				} },
+			// Nơi đang đọc (khi đang xem một nơi khác): vòng khuyên rỗng màu trụ lửa.
+			{ id: 'reading-ring', type: 'circle', source: 'reading',
+				paint: { 'circle-radius': 9, 'circle-color': p.paper, 'circle-opacity': 0.55, 'circle-stroke-color': p.fire, 'circle-stroke-width': 2.4 } },
 			// Vị trí hiện tại: chấm màu trụ lửa viền giấy, cùng kiểu với chấm trên sợi chỉ hành trình.
 			{ id: 'token-ring', type: 'circle', source: 'token',
 				paint: { 'circle-radius': 10.5, 'circle-opacity': 0, 'circle-stroke-color': p.fire, 'circle-stroke-width': 1.2, 'circle-stroke-opacity': 0.65 } },
@@ -194,6 +206,7 @@
 						traveled: { type: 'geojson', data: EMPTY },
 						current: { type: 'geojson', data: EMPTY, lineMetrics: true },
 						places: { type: 'geojson', data: EMPTY },
+						reading: { type: 'geojson', data: EMPTY },
 						token: { type: 'geojson', data: EMPTY }
 					},
 					layers: layersOf(untrack(() => pal))
@@ -267,6 +280,19 @@
 			el.dataset.certainty = p.certainty;
 			el.textContent = p.name;
 			el.title = p.note ?? '';
+			if (onplace) {
+				el.setAttribute('role', 'button');
+				el.tabIndex = 0;
+				el.setAttribute('aria-label', t('chartPinOpen', { t: p.name }));
+				el.addEventListener('click', () => onplace(p.id));
+				el.addEventListener('keydown', (e) => {
+					if (e.key === 'Enter' || e.key === ' ') {
+						e.preventDefault();
+						e.stopPropagation();
+						onplace(p.id);
+					}
+				});
+			}
 			names.add(p.name.toLowerCase());
 			labels.set(p.id, new ml.Marker({ element: el, ...(p.labelSide === 'left' ? { anchor: 'right' as const, offset: [-9, 0] as [number, number] } : { anchor: 'left' as const, offset: [9, 0] as [number, number] }) }).setLngLat(p.coords).addTo(map!));
 		}
@@ -370,6 +396,13 @@
 		untrack(frame);
 	});
 
+	// Nơi đang đọc: chỉ vẽ khi có sự kiện đọc riêng và nó ở nơi khác với nơi đang xem.
+	$effect(() => {
+		if (!ready || !map || !active) return;
+		const here = readingIndex !== undefined ? placeOf(bundle, bundle.events[readingIndex], h) : undefined;
+		(map.getSource('reading') as GeoJSONSource).setData(here && here.id !== currentPlace?.id ? point(here.coords) : EMPTY);
+	});
+
 	// Bật/tắt địa hình 3D theo mức đồ họa; về góc nhìn thẳng khi tắt.
 	$effect(() => {
 		if (!ready || !map || !active) return;
@@ -384,12 +417,20 @@
 		untrack(() => repaint(p));
 	});
 
+	let fitted = '';
 	function frame() {
 		if (!map || !container || !active) return;
 		const duration = prefersReducedMotion() ? 0 : 1400;
 		const w = container.clientWidth;
 		const h = container.clientHeight;
 		if (!w || !h) return;
+		if (overview) {
+			const key = `${w}x${h}`;
+			if (key === fitted) return;
+			fitted = key;
+			map.fitBounds(bundle.meta.view.bounds as LngLatBoundsLike, { padding: Math.min(48, w * 0.08), pitch: 0, bearing: 0, duration: 0 });
+			return;
+		}
 		// Lề tỉ lệ theo khung để ô bản đồ nhỏ vẫn đóng khung được.
 		const v = Math.min(70, h * 0.14);
 		const s = Math.min(60, w * 0.12);
@@ -537,6 +578,13 @@
 		white-space: nowrap;
 		pointer-events: auto;
 		cursor: default;
+	}
+	.map :global(.place-label[role='button']) {
+		cursor: pointer;
+	}
+	.map :global(.place-label[role='button']:focus-visible) {
+		outline: 2px solid var(--map-ink);
+		outline-offset: 2px;
 	}
 	/* Vị trí phỏng đoán: dấu hỏi sau tên, theo lệ của bản đồ lịch sử. */
 	.map :global(.place-label[data-certainty='low'])::after {

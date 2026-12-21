@@ -243,7 +243,7 @@
 		anchorEvent = i;
 		pinShown = w;
 		setTimeout(() => pinShown === w && (pinShown = null), 4000);
-		reveal(i, true, `c${w.c}v${w.a}`);
+		reveal(i, true, `c${w.c}v${w.a}`, true);
 	}
 
 	// Sự kiện đổi → cuộn văn bản tới câu đầu tiên của sự kiện.

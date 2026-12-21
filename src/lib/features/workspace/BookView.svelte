@@ -15,6 +15,7 @@
 		{library}
 		initialEvent={event}
 		syncUrl={(url) => goto(url, { state: {}, shallow: true, replace: true })}
+		pushUrl={(url) => goto(url, { state: {}, shallow: true, reset: false })}
 		navigate={(url) => goto(url)}
 	/>
 {/key}

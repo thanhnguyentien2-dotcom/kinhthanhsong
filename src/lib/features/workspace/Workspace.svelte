@@ -4,6 +4,7 @@
 	import Stage, { type StageView } from '#lib/features/stage/Stage.svelte';
 	import Reader from '#lib/features/reader/Reader.svelte';
 	import Outline from '#lib/features/outline/Outline.svelte';
+	import ChartSheet from '#lib/features/stage/ChartSheet.svelte';
 	import Thread from '#lib/features/journey/Thread.svelte';
 	import RoutePicker from '#lib/features/stage/RoutePicker.svelte';
 	import SettingsMenu from '#lib/features/shell/SettingsMenu.svelte';
@@ -39,6 +40,7 @@
 		workerUrl,
 		initialEvent,
 		syncUrl,
+		pushUrl,
 		navigate = (url) => location.assign(url)
 	}: {
 		bundle: BookBundle;
@@ -51,6 +53,8 @@
 		initialEvent?: string;
 		/** Ghi trạng thái lên thanh địa chỉ (vd "/Exod/ex-red-sea?h=arabia"); bỏ qua ở bản demo. */
 		syncUrl?: (url: string) => void;
+		/** Thêm một mục lịch sử (Đọc từ đây trên tờ hải đồ): nút Back về đúng chỗ đang đọc trước đó. */
+		pushUrl?: (url: string) => void;
 		/** Chuyển sang trang khác (sách khác, trang chủ). */
 		navigate?: (url: string) => void;
 	} = $props();
@@ -59,6 +63,9 @@
 	const startHyp = bundle.meta.hypotheses.find((h) => h.default)?.id ?? bundle.meta.hypotheses[0]?.id ?? '*';
 	// svelte-ignore state_referenced_locally
 	const journey = new Journey(bundle.events.length, startHyp);
+	/** Xem trước trên tờ hải đồ: tách khỏi chỗ đang đọc; chỉ "Đọc từ đây" mới dời `journey`. */
+	// svelte-ignore state_referenced_locally
+	const preview = new Journey(bundle.events.length, startHyp);
 	// Mở thẳng một sự kiện từ địa chỉ: đặt ngay từ đầu (không đợi mount) để HTML prerender đã đúng sự kiện đó.
 	// svelte-ignore state_referenced_locally
 	const startIdx = initialEvent ? bundle.events.findIndex((e) => e.id === initialEvent) : -1;
@@ -158,6 +165,46 @@
 		plateOpen = true;
 	}
 
+	// ---- Tờ hải đồ ----
+	let chartOpen = $state(false);
+	const readingLabel = $derived(
+		anchor && persist.eventOfVerse(bundle, anchor.c, anchor.v) === journey.index
+			? `${book.meta.abbr} ${anchor.c}:${anchor.v}`
+			: refLabel(book.meta.abbr, current.refs)
+	);
+	/** Các chỗ đọc đã rời bằng "Đọc từ đây" (mới nhất ở cuối), để Back trả về đúng câu. */
+	let backStack: { e: string; at: persist.Anchor | null }[] = [];
+	let pushNext = false;
+	/** Sự kiện ở địa chỉ gần nhất mà trang tự ghi (để biết đổi địa chỉ nào do trang, nào do người dùng bấm Back). */
+	function readFromChart(i: number) {
+		chartOpen = false;
+		if (i === journey.index) return;
+		// Chốt địa chỉ hiện tại cho mục lịch sử cũ trước khi đi tiếp.
+		const s = snapshot();
+		persist.save(bundle, s);
+		syncUrl?.(persist.toUrl(bundle, s, null));
+		backStack.push({ e: current.id, at: anchor });
+		if (backStack.length > 50) backStack.shift();
+		pushNext = !!pushUrl;
+		journey.goto(i);
+	}
+	/** Người dùng bấm Back/Forward của trình duyệt: đưa chỗ đọc về sự kiện của địa chỉ mới. */
+	function onPopState() {
+		if (!syncUrl) return;
+		const [book, ev] = location.pathname.split('/').filter(Boolean);
+		if (book === bundle.meta.id) historyTo(ev);
+	}
+	function historyTo(eventId?: string) {
+		const id = eventId ?? bundle.events[0].id;
+		const i = bundle.events.findIndex((e) => e.id === id);
+		if (i < 0 || i === journey.index) return;
+		const k = backStack.findLastIndex((b) => b.e === id);
+		const back = k >= 0 ? backStack[k] : undefined;
+		if (k >= 0) backStack = backStack.slice(0, k);
+		if (back?.at && reader) reader.revealVerse(back.at.c, back.at.v);
+		else journey.goto(i);
+	}
+
 	// Khôi phục sau khi mount để HTML prerender khớp lúc hydrate: URL được ưu tiên hơn lần xem trước.
 	let restored = $state(false);
 	onMount(() => {
@@ -221,7 +268,12 @@
 		const t = setTimeout(() => {
 			persist.save(bundle, s);
 			// Đang xem liên kết tới một câu thì giữ nguyên địa chỉ đó cho tới khi người đọc đổi sự kiện.
-			syncUrl?.(persist.toUrl(bundle, s, pin && persist.eventOfVerse(bundle, pin.c, pin.a) === journey.index ? pin : null));
+			const url = persist.toUrl(bundle, s, pin && persist.eventOfVerse(bundle, pin.c, pin.a) === journey.index ? pin : null);
+			// "Đọc từ đây": địa chỉ mới là một mục lịch sử mới (một lần), các lần sau chỉ thay thế.
+			if (pushNext && pushUrl) {
+				pushNext = false;
+				pushUrl(url);
+			} else syncUrl?.(url);
 		}, 300);
 		return () => clearTimeout(t);
 	});
@@ -242,7 +294,7 @@
 		} else journey.goto(hit.event);
 	}
 
-	/** Phím tắt toàn trang: ⌘K tìm, Cách = tự chạy/dừng, ←/→ = sự kiện trước/sau, Home/End, [ = hành trình. */
+	/** Phím tắt toàn trang: ⌘K tìm, ←/→ = sự kiện trước/sau, Home/End, [ = hành trình. */
 	function shortcuts(e: KeyboardEvent) {
 		if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
 			e.preventDefault();
@@ -253,10 +305,9 @@
 		const t = e.target as HTMLElement | null;
 		// Sự kiện phím có thể tới thẳng window (không phải phần tử), nên closest có thể không tồn tại.
 		if (t?.closest?.('input, textarea, select, [contenteditable], [role="slider"], dialog')) return;
-		if (e.key === ' ' && t?.closest?.('button, a')) return;
+		if (false) return;
 		if (e.key === '/') paletteOpen = true;
 		else if (e.key === '[') journeyOpen = !journeyOpen;
-		else if (e.key === ' ') journey.toggle();
 		else if (e.key === 'ArrowRight') journey.next();
 		else if (e.key === 'ArrowLeft') journey.prev();
 		else if (e.key === 'Home') journey.goto(0);
@@ -266,7 +317,7 @@
 	}
 </script>
 
-<svelte:window onkeydown={shortcuts} onpagehide={flush} />
+<svelte:window onkeydown={shortcuts} onpagehide={flush} onpopstate={onPopState} />
 
 <svelte:head>
 	<title>{pageTitle}</title>
@@ -300,7 +351,7 @@
 		</p>
 		<div class="side end">
 			<TranslationPicker book={bundle.meta.id} text={bookText} onretry={retryText} />
-			<span class="m-only"><IconButton icon="map" label={t('bigMap')} onclick={() => openPlate('map')} /></span>
+			<span class="m-only"><IconButton icon="map" label={t('chartTitle')} onclick={() => (chartOpen = true)} /></span>
 			<span class="m-only"><IconButton icon="list" label={t('openJourney')} onclick={() => (journeyOpen = true)} /></span>
 			<IconButton icon="search" label={t('search')} onclick={() => (paletteOpen = true)} aria-keyshortcuts="Control+K Meta+K" />
 			<SettingsMenu />
@@ -352,12 +403,8 @@
 					</div>
 
 					<div class="map-box">
-						<button type="button" class="map" onclick={() => openPlate('map')} aria-label={t('bigMap')}>
+						<button type="button" class="map" onclick={() => (chartOpen = true)} aria-label={t('marginMapOpen')}>
 							<span class="map-in" inert>{#if mounted && wide}<MapView bundle={book} {journey} {basemap} {workerUrl} compact />{/if}</span>
-						</button>
-						<button type="button" class="auto" onclick={() => journey.toggle()} aria-pressed={journey.playing} aria-keyshortcuts="Space">
-							<span class="ring"><Icon name={journey.playing ? 'pause' : 'play'} size={13} fill={!journey.playing} stroke={journey.playing ? 2.4 : 0} /></span>
-							{t('autoplay')}
 						</button>
 					</div>
 
@@ -425,7 +472,7 @@
 					<span class="d-txt"><small>{t('prevShort')}</small>{#key prevEvent.id}<em class="swap">{prevEvent.title}</em>{/key}</span>
 				{/if}
 			</button>
-			<button type="button" class="where-btn" onclick={() => openPlate('map')}>
+			<button type="button" class="where-btn" onclick={() => (chartOpen = true)}>
 				<Icon name="map" size={19} />
 				<span class="w-txt">
 					<small>
@@ -437,24 +484,9 @@
 						<strong class="swap"><span class="w-title">{current.title}</span><span class="w-where">{place?.name ?? current.title}</span></strong>
 					{/key}
 				</span>
-				<span class="sr-only">{t('bigMap')}</span>
+				<span class="sr-only">{t('chartTitle')}</span>
 			</button>
-			<button
-				type="button"
-				class="sq d-auto"
-				onclick={() => journey.toggle()}
-				aria-pressed={journey.playing}
-				aria-label={t('autoplay')}
-				aria-keyshortcuts="Space"
-				title={journey.playing ? t('autoplayStop') : t('autoplay')}
-			>
-				<span><Icon name={journey.playing ? 'pause' : 'play'} size={17} fill={!journey.playing} stroke={journey.playing ? 2.2 : 0} /></span>
-			</button>
-			{#if journey.playing}
-				<button type="button" class="sq d-list" onclick={() => journey.stop()} aria-label={t('autoplayStop')}><span class="on"><Icon name="pause" size={18} stroke={2.2} /></span></button>
-			{:else}
-				<button type="button" class="sq d-list" onclick={() => (journeyOpen = true)} aria-label={t('openJourney')}><Icon name="list" size={21} /></button>
-			{/if}
+			<button type="button" class="sq d-list" onclick={() => (journeyOpen = true)} aria-label={t('openJourney')}><Icon name="list" size={21} /></button>
 			<button type="button" class="d-turn fwd" onclick={() => journey.next()} disabled={!nextEvent} aria-label={nextEvent ? t('nextEvent', { t: nextEvent.title }) : t('nextShort')}>
 				{#if nextEvent}
 					<span class="d-txt"><small>{t('nextShort')}</small>{#key nextEvent.id}<em class="swap">{nextEvent.title}</em>{/key}</span>
@@ -483,24 +515,13 @@
 	{/snippet}
 </Sheet>
 
+<ChartSheet bind:open={chartOpen} bundle={book} reading={journey} {preview} {readingLabel} {basemap} {workerUrl} onread={readFromChart} />
+
 <Sheet bind:open={journeyOpen} side={mobile ? 'bottom' : 'left'} label={t('journeyTitle')} width={380}>
 	{#snippet children({ close })}
 		<div class="journey">
 			<header>
 				<h2>{t('journeyTitle')}</h2>
-				{#if mobile}
-					<button
-						type="button"
-						class="j-auto"
-						aria-pressed={journey.playing}
-						onclick={() => {
-							journey.toggle();
-							close();
-						}}
-					>
-						<Icon name={journey.playing ? 'pause' : 'play'} size={15} fill={!journey.playing} stroke={journey.playing ? 2.2 : 0} />{t('autoplay')}
-					</button>
-				{/if}
 				<IconButton icon="x" label={t('close')} variant="soft" onclick={close} />
 			</header>
 			<Outline bundle={book} {journey} onpick={close} />
@@ -573,19 +594,13 @@
 	.pips .done { background:var(--text); }
 	.pips .now { background:var(--fire); }
 
-	/* Bản đồ: một tấm dán vào lề. Nút tự chạy nằm ngay dưới tấm bản đồ, vì thứ nó làm chuyển động chính là đường đi. */
+	/* Bản đồ: một tấm dán vào lề. Chạm vào là mở tờ hải đồ (xem trước, không dời chỗ đọc). */
 	.map-box { flex:none; margin:2px 6px 0; }
 	.map { position:relative; display:block; width:100%; aspect-ratio:16 / 11; max-height:30vh; padding:0; overflow:hidden; border:1px solid var(--border-strong); border-radius:12px; background:var(--surface-3); box-shadow:0 14px 28px -20px rgb(0 0 0 / .7); cursor:zoom-in; transition:translate .2s, border-color .2s, box-shadow .2s; }
 	.map:hover { translate:0 -3px; border-color:var(--text); box-shadow:0 20px 36px -22px rgb(0 0 0 / .75); }
 	/* Bản đồ thu nhỏ chỉ để nhìn: cả tấm là một nút mở bản đồ lớn, nên phần bên trong không nhận focus hay chuột. */
 	.map-in, .map-in > :global(*) { position:absolute; inset:0; pointer-events:none; }
 	.map:focus-visible { outline-offset:8px; }
-	.auto { display:flex; align-items:center; gap:10px; min-height:44px; margin:10px 0 -12px -6px; padding:0 6px; border:0; background:none; color:var(--text-2); font:600 0.6875rem/1.5 var(--font-ui); letter-spacing:.14em; text-transform:uppercase; cursor:pointer; }
-	.ring { display:grid; place-items:center; flex:none; width:26px; height:26px; border:1px solid var(--border-strong); border-radius:50%; color:var(--text); transition:background-color .15s, color .15s, border-color .15s; }
-	.auto:hover { color:var(--text); }
-	.auto:hover .ring { border-color:var(--text); }
-	.auto[aria-pressed='true'] { color:var(--text); }
-	.auto[aria-pressed='true'] .ring { border-color:var(--text); background:var(--text); color:var(--surface-2); }
 
 	dl { display:flex; flex-direction:column; gap:16px; margin:0; }
 	dd { margin:3px 0 0; font:400 1rem/1.45 var(--font-serif); color:var(--text); }
@@ -636,11 +651,8 @@
 	.where-btn strong { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font:600 1rem/1.4 var(--font-serif); }
 	.where-btn:hover strong { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
 		.sq { display:grid; place-items:center; flex:none; width:52px; padding:0; }
-	.sq span { display:grid; place-items:center; width:40px; height:40px; border:1px solid var(--border-strong); border-radius:50%; transition:background-color .15s, color .15s, border-color .15s; }
-	.sq:hover span { border-color:var(--text); }
-	.sq[aria-pressed='true'] span, .sq span.on { border-color:var(--text); background:var(--text); color:var(--surface); }
-	.d-auto { width:60px; padding-right:8px; border-right:1px solid var(--border); }
-	.w-place, .w-title, .sq.d-list { display:none; }
+	.w-place, .w-title { display:none; }
+	.d-list { width:60px; border-left:1px solid var(--border); }
 
 	/* ---- Tấm phủ xem lớn ---- */
 	.lightbox { display:flex; flex-direction:column; height:100%; }
@@ -663,8 +675,6 @@
 	.journey { display:flex; flex-direction:column; height:100%; min-height:0; }
 	.journey > header { display:flex; align-items:center; gap:12px; flex:none; padding:14px 12px 10px 22px; }
 	.journey h2 { flex:1; min-width:0; margin:0; font:700 1.5rem/1.3 var(--font-serif); letter-spacing:-.01em; }
-	.j-auto { display:inline-flex; align-items:center; gap:8px; flex:none; min-height:44px; padding:0 14px; border:1px solid var(--border-strong); border-radius:3px; background:none; color:var(--text); font:600 0.8125rem var(--font-ui); cursor:pointer; }
-	.j-auto[aria-pressed='true'] { border-color:var(--text); background:var(--text); color:var(--surface); }
 	.journey :global(.outline) { flex:1; min-height:0; }
 
 	/* ---- Từ 1080px: có lề, không có thanh dưới ---- */
@@ -698,7 +708,6 @@
 		.lb-title p { max-width:none; }
 		.journey > header { padding:12px 8px 6px 18px; }
 		.journey h2 { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:1.3125rem; }
-		.j-auto { padding:0 12px; }
 		.cue { font-size:0.875rem; }
 	}
 

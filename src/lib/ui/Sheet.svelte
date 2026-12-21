@@ -14,7 +14,7 @@
 		children
 	}: {
 		open?: boolean;
-		side?: 'center' | 'full' | 'left' | 'bottom';
+		side?: 'center' | 'full' | 'screen' | 'left' | 'bottom';
 		label: string;
 		width?: number;
 		children: Snippet<[{ close: () => void }]>;
@@ -146,6 +146,15 @@
 		height: 93dvh;
 		transform: translateX(-50%);
 		animation: rise 0.22s var(--ease);
+	}
+	/* Cả màn hình (tờ hải đồ): không viền, không bo, không lộ trang phía sau. */
+	.screen {
+		inset: 0;
+		width: 100%;
+		height: 100dvh;
+		border: 0;
+		border-radius: 0;
+		animation: dim 0.2s ease-out;
 	}
 	.left {
 		inset: 0 auto 0 0;
